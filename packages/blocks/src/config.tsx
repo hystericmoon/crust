@@ -40,6 +40,7 @@ import type { SpacingStep } from "./tokens";
 import { ContactForm, type ContactFormProps } from "./contact-form";
 import { IconMark, iconBlocks, type DividerProps, type IconProps, type SocialLinksProps } from "./icon-blocks";
 import { blocksV3, type PricingProps, type StatsProps, type TableProps, type VideoProps } from "./blocks-v3";
+import { showpieceBlocks, type ImageRevealProps, type MovingWordsProps } from "./showpieces";
 import { interactiveBlocks, type CardSliderProps, type MapProps, type SlideshowProps, type TabsProps } from "./interactive";
 import {
   pageDesignBlocks,
@@ -161,6 +162,9 @@ export type Components = {
   SocialLinks: SocialLinksProps & Visibility;
   Stats: StatsProps & Visibility;
   Video: VideoProps & Visibility;
+  /** F103: showpieces. */
+  ImageReveal: ImageRevealProps & Visibility;
+  MovingWords: MovingWordsProps & Visibility;
   Table: TableProps & Visibility;
   Pricing: PricingProps & Visibility;
   Slideshow: SlideshowProps & Visibility;
@@ -209,6 +213,8 @@ const blocks: Config<Components> = {
     layout: { title: "Layout", components: ["Section", "Columns", "Grid", "Spacer", "Divider"] },
     content: { title: "Content", components: ["Heading", "Text", "Image", "Button", "Card", "Icon", "IconList", "Stats", "Table", "Pricing", "Quote", "Accordion", "Tabs", "SocialLinks"] },
     media: { title: "Media", components: ["Gallery", "Slideshow", "CardSlider", "Video", "ImageOverlay", "LogoRow", "Map"] },
+    // F103: big moments that move with the scroll.
+    showpieces: { title: "Showpieces", components: ["ImageReveal", "MovingWords"] },
     forms: { title: "Forms", components: ["ContactForm"] },
     // F043: added through Layouts → Linked sections, not from the block list.
     linked: { title: "Linked", components: ["LinkedSection"], visible: false },
@@ -636,6 +642,7 @@ const blocks: Config<Components> = {
     ContactForm: ContactForm as unknown as Config<Components>["components"]["ContactForm"],
     ...(iconBlocks as unknown as Pick<Config<Components>["components"], keyof typeof iconBlocks>),
     ...(blocksV3 as unknown as Pick<Config<Components>["components"], keyof typeof blocksV3>),
+    ...(showpieceBlocks as unknown as Pick<Config<Components>["components"], keyof typeof showpieceBlocks>),
     ...(interactiveBlocks as unknown as Pick<Config<Components>["components"], keyof typeof interactiveBlocks>),
     LinkedSection: LinkedSection as unknown as Config<Components>["components"]["LinkedSection"],
     ...(pageDesignBlocks as unknown as Pick<Config<Components>["components"], keyof typeof pageDesignBlocks>),

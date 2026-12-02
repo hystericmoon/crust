@@ -1,5 +1,5 @@
 import { checkPost, config, defaultBlog, menuFromPages, migrateChrome, tokensToCss,
-  HEADER_V2_CSS, ICONS_CSS, BLOCKS_V3_CSS, INTERACTIVE_CSS, designNames, isDesignKind, type DesignKind, type BlogSettings, type MenuLink, type Page, type Post, type Site, type SiteChrome, type SiteTokens } from "@crust/blocks";
+  HEADER_V2_CSS, ICONS_CSS, BLOCKS_V3_CSS, INTERACTIVE_CSS, SHOWPIECES_CSS, designNames, isDesignKind, type DesignKind, type BlogSettings, type MenuLink, type Page, type Post, type Site, type SiteChrome, type SiteTokens } from "@crust/blocks";
 import { Puck, type Data } from "@puckeditor/core";
 import { useCallback, useEffect, useMemo, useState, type ReactNode } from "react";
 import siteJson from "../../../content/site.json";
@@ -229,7 +229,7 @@ function AppScreens() {
   const [githubOn, setGithubOn] = useState<boolean | null>(null);
   // The builder shows unsaved token edits too, so switching screens loses nothing.
   // F076: the builder always has the header and footer v2 CSS (published pages only when used).
-  useTokenStyles(useMemo(() => `${tokensToCss(draft)}\n${HEADER_V2_CSS}\n${ICONS_CSS}\n${BLOCKS_V3_CSS}\n${INTERACTIVE_CSS}`, [draft]));
+  useTokenStyles(useMemo(() => `${tokensToCss(draft)}\n${HEADER_V2_CSS}\n${ICONS_CSS}\n${BLOCKS_V3_CSS}\n${INTERACTIVE_CSS}\n${SHOWPIECES_CSS}`, [draft]));
 
   useEffect(() => {
     void getStatus().then((s) => setGithubOn(s.ok && s.configured));

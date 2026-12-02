@@ -16,6 +16,7 @@ type Level = "h1" | "h2" | "h3" | "h4";
 
 export const layoutCategories = [
   "Hero",
+  "Showpieces",
   "Intro",
   "About",
   "Features",

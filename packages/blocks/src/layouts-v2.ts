@@ -210,6 +210,9 @@ const PLANS = [
 
 // --- Sections ------------------------------------------------------------------------------
 
+/** F103: a photo section that plays a video once one is pasted; until then (and for Reduce motion) the photo shows. */
+const withVideo = (s: ComponentData): ComponentData => ({ ...s, props: { ...s.props, bgKind: "video", videoSrc: "" } });
+
 const L = (id: string, name: string, category: SectionLayout["category"], description: string, build: () => ComponentData[]): SectionLayout => ({
   id,
   name,
@@ -301,6 +304,31 @@ export const sectionLayoutsV2: SectionLayout[] = [
   ]),
 
   // Intro
+  // Showpieces (F103): they move with the visitor's scroll when the site's Motion is on, and stay still otherwise.
+  L("show-hero-full", "Full-screen hero", "Showpieces", "A photo fills the screen and eases back as visitors scroll on; your header sits on it.", () => [
+    section("dark", [
+      h1("Walk the long ridge", { eyebrow: "Six slow days" }),
+      text("Small groups, no rush, every route tested by us the season before.", "left", "default"),
+      spacer("sm"),
+      button("See the trips", "/trips"),
+    ], { photo: "stair", height: "full", valign: "bottom", tint: "medium", headerOver: true, width: "wide", parallax: true, focus: { x: 50, y: 40 } }),
+  ]),
+  L("show-hero-video", "Full-screen video hero", "Showpieces", "Like the full-screen hero, with a short silent video. The photo shows first, and instead of the video for Reduce motion.", () => [
+    withVideo(
+      section("dark", [
+        h1("Made by hand, slowly", { eyebrow: "The workshop" }),
+        text("Paste a short .mp4 or .webm clip (no sound) in this section's background.", "left", "default"),
+        spacer("sm"),
+        button("Visit the studio", "/contact"),
+      ], { photo: "pottery", height: "full", valign: "bottom", tint: "strong", headerOver: true, width: "wide", parallax: true }),
+    ),
+  ]),
+  L("show-reveal", "Image reveal", "Showpieces", "A big photo that opens from a framed card to its full size as visitors scroll.", () => [
+    section("background", [block("ImageReveal", { src: src("pool"), alt: alt("pool"), caption: "", shape: "screen", placeholder: ["src"] })], { width: "full", paddingY: "md" }),
+  ]),
+  L("show-words", "Moving words", "Showpieces", "One giant line of words that slides sideways as visitors scroll.", () => [
+    section("background", [block("MovingWords", { text: "Slow travel · Open ridges · Good company", size: "giant", direction: "left" })], { width: "full", paddingY: "lg" }),
+  ]),
   L("intro-statement", "One large sentence", "Intro", "A single statement in big type, centred, with room around it.", () => [
     section("background", [
       heading("We design homes around the way light moves through a day, and the way people move through a home.", { align: "center", display: true, eyebrow: "What we do" }),

@@ -172,6 +172,15 @@ text in plain paragraphs; `look`: `underline`, `pills`, `side`;
 no). Each block's small script is added only to pages that use it; the
 map loads from OpenStreetMap only when "Show map" is pressed.
 
+F103 adds two blocks (all props optional): `ImageReveal` (`src`, `alt`,
+`caption`; `shape`: `wide`, `tall`, `screen`) and `MovingWords` (`text`,
+one short line; `size`: `big`, `giant`; `direction`: `left`, `right`).
+They move only with the visitor's scroll and only when Motion is on; at
+rest, and otherwise, the whole photo shows and the words wrap. A
+full-screen hero is a Section (`height: "full"`, photo or video,
+`headerOver`, `parallax`); as the page's first section its photo eases
+back while the visitor scrolls away. No script.
+
 `tokens.style.motion` (optional, F075): `off`, `subtle` or `lively`;
 missing means Off. A Section may carry `entrance` (`rise`, `zoom`,
 `slide`, `none`; missing means Rise) and `parallax` (`true`: its photo

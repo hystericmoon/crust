@@ -221,6 +221,9 @@ const sampleBlocks = (n: string): Content => [
       height: "medium",
     },
   },
+  // F103: showpieces, so axe checks the reveal's photo and the moving words (read once) on every section style.
+  { type: "ImageReveal", props: { id: `reveal-${n}`, src: "/sample.jpg", alt: "A terrace above a valley", caption: "Day three.", shape: "wide" } },
+  { type: "MovingWords", props: { id: `words-${n}`, text: "Slow travel · Open ridges", size: "big", direction: "left" } },
 ];
 
 export function blockSamples(): Content {
