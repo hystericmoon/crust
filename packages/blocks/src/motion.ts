@@ -168,12 +168,12 @@ function showpiecesMotionCss(level: "subtle" | "lively"): string {
   /* The frame clips its photo (a scroll container of its own), so the photo follows the frame's named timeline. */
   .cr-reveal-frame { view-timeline: --cr-reveal block; animation: cr-reveal-open both linear; animation-timeline: --cr-reveal; animation-range: entry 0% cover 50%; }
   .cr-reveal-media { animation: cr-reveal-zoom both linear; animation-timeline: --cr-reveal; animation-range: entry 0% cover 50%; }
-  /* F103: one line that slides sideways only while the page scrolls; its copies fill the line. */
+  /* F103: one line that slides sideways only while the page scrolls; its repeats (drawn by CSS, not read out) fill the line. */
   @keyframes cr-words-left { from { translate: 0 0; } to { translate: -${travel}% 0; } }
   @keyframes cr-words-right { from { translate: -${travel}% 0; } to { translate: 0 0; } }
   .cr-words { view-timeline: --cr-words block; }
   .cr-words-line { white-space: nowrap; width: max-content; text-wrap: nowrap; animation: cr-words-left both linear; animation-timeline: --cr-words; animation-range: cover; }
   .cr-words-right .cr-words-line { animation-name: cr-words-right; }
-  .cr-words-copy { display: inline; }
+  .cr-words-line::after { content: attr(data-copy) / ""; }
 `;
 }

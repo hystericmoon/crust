@@ -31,7 +31,7 @@ describe("F103 published", () => {
     expect(html).not.toContain("cr-hero-ease");
     expect(html).not.toContain("cr-reveal-open");
     expect(html).not.toContain("cr-words-left{");
-    expect(html).toMatch(/\.cr-words-copy\s*\{\s*display:\s*none;?\s*\}/);
+    expect(html).not.toContain("attr(data-copy)");
   });
 
   it("the hero's H1 is the page's only H1 and the header sits on its photo", () => {

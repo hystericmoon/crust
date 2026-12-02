@@ -10,7 +10,6 @@
  * photo shows and the words wrap onto as many lines as they need.
  */
 import type { ComponentConfig } from "@puckeditor/core";
-import type { ReactNode } from "react";
 import { Img } from "./media-img";
 import { safeUrl } from "./url";
 
@@ -65,8 +64,16 @@ export const wordsDirectionNames: Record<WordsDirection, string> = { left: "To t
 
 export type MovingWordsProps = { text: string; size: WordsSize; direction: WordsDirection };
 
-/** How many extra copies follow the words while they move, so the line never runs out. Hidden from screen readers. */
+/**
+ * How many times the words repeat after themselves while they move, so the line never runs out.
+ * The repeats are drawn by CSS (`::after`, with empty alternative text), not written in the page:
+ * screen readers read the words once, and a contrast check never measures a repeat that sits
+ * off screen (it would compare it with the wrong background). The words themselves stay real text.
+ */
 export const WORDS_COPIES = 2;
+
+/** The repeats' text: " · words" as many times as WORDS_COPIES. */
+export const wordsCopy = (words: string): string => ` · ${words}`.repeat(WORDS_COPIES);
 
 export const MovingWords: ComponentConfig<MovingWordsProps> = {
   label: "Moving words",
@@ -79,19 +86,10 @@ export const MovingWords: ComponentConfig<MovingWordsProps> = {
   render: ({ text, size, direction }) => {
     const words = str(text).trim();
     if (!words) return <p className="cr-words cr-image-empty">Type a short line of words</p>;
-    const copies: ReactNode[] = [];
-    for (let i = 0; i < WORDS_COPIES; i++)
-      copies.push(
-        <span key={i} className="cr-words-copy" aria-hidden="true">
-          {" · "}
-          {words}
-        </span>,
-      );
     return (
       <div className={`cr-words cr-words-${pick(wordsSizes, size, "giant")} cr-words-${pick(wordsDirections, direction, "left")}`}>
-        <p className="cr-words-line">
-          <span className="cr-words-text">{words}</span>
-          {copies}
+        <p className="cr-words-line" data-copy={wordsCopy(words)}>
+          {words}
         </p>
       </div>
     );
@@ -121,5 +119,4 @@ export const SHOWPIECES_CSS = `/* --- F103: Image reveal, Moving words ---------
 }
 .cr-words-big .cr-words-line { font-size: clamp(3rem, 10vw, 8rem); }
 .cr-words-giant .cr-words-line { font-size: clamp(3.75rem, 16vw, 14rem); }
-.cr-words-copy { display: none; }
 `;

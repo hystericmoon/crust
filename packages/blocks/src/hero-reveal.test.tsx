@@ -7,7 +7,7 @@ import { defaultTokens } from "./tokens";
 import { findSectionLayout } from "./layouts";
 import { motionCss } from "./motion";
 import { blockName, markableFields } from "./placeholders";
-import { needsShowpiecesCss, SHOWPIECES_CSS, WORDS_COPIES } from "./showpieces";
+import { needsShowpiecesCss, SHOWPIECES_CSS, wordsCopy } from "./showpieces";
 
 type Render = (props: Record<string, unknown>) => ReactNode;
 function html(name: keyof Components, props: Record<string, unknown> = {}) {
@@ -96,12 +96,14 @@ describe("F103 Image reveal", () => {
 });
 
 describe("F103 Moving words", () => {
-  it("is read once: the copies that fill the moving line are hidden from screen readers", () => {
+  it("is read once: the repeats that fill the moving line are drawn by CSS, not written in the page", () => {
     const out = html("MovingWords", { text: "Slow travel <b>", size: "big", direction: "right" });
     expect(out).toContain('class="cr-words cr-words-big cr-words-right"');
-    expect(out.match(/class="cr-words-text"/g)).toHaveLength(1);
-    expect(out.match(/class="cr-words-copy" aria-hidden="true"/g)).toHaveLength(WORDS_COPIES);
-    expect(out).toContain("Slow travel &lt;b&gt;");
+    // The words appear once as text; the repeats live only in an attribute the moving CSS draws.
+    expect(out).toContain('<p class="cr-words-line" data-copy=" · Slow travel &lt;b&gt; · Slow travel &lt;b&gt;">Slow travel &lt;b&gt;</p>');
+    expect(wordsCopy("A")).toBe(" · A · A");
+    // Drawn with empty alternative text, so screen readers and contrast checks skip them.
+    expect(motionCss(withMotion("subtle"))).toContain('.cr-words-line::after { content: attr(data-copy) / ""; }');
   });
 
   it("asks for words when empty", () => {
@@ -109,15 +111,15 @@ describe("F103 Moving words", () => {
   });
 
   it("wraps and stays still unless motion is on and allowed; moves only with the scroll", () => {
-    // Still: copies hidden, no nowrap, no animation.
-    expect(SHOWPIECES_CSS).toContain(".cr-words-copy { display: none; }");
+    // Still: no repeats, no nowrap, no animation.
+    expect(SHOWPIECES_CSS).not.toContain("attr(data-copy)");
     expect(SHOWPIECES_CSS).not.toContain("nowrap");
     const css = motionCss(withMotion("subtle"));
     const supports = css.indexOf("@supports (animation-timeline: view())");
     expect(css.indexOf("white-space: nowrap")).toBeGreaterThan(supports);
     expect(css).toContain("animation-timeline: --cr-words; animation-range: cover;");
     // Scroll-linked, never a timed loop that would need a pause button (WCAG 2.2.2).
-    const words = css.slice(css.indexOf("F103: one line"), css.indexOf(".cr-words-copy { display: inline; }"));
+    const words = css.slice(css.indexOf("F103: one line"), css.indexOf(".cr-words-line::after"));
     expect(words).not.toMatch(/infinite|\d+(\.\d+)?s linear/);
   });
 });
