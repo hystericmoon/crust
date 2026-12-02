@@ -5,6 +5,61 @@ Notes moved out of HANDOVER.md on 2026-11-03 so a new session reads less
 Nothing here is needed to start a feature; look things up when a feature
 touches an older area ("How it fits" notes per feature, newest first).
 
+## Archived 2026-12-02 (HANDOVER trim, owner asked: finished items only)
+
+### From the 2026-11-11 checkpoint (finished items)
+
+## Checkpoint (2026-11-11, updated at the owner's request to clear): real-world tries and the home page
+
+Done today (all on main, nothing open): automatic merge and publish (`automerge.yml`); contact form (F037 closed); site menu in the editor no
+longer slides under the rail (PR #88); template preview now fills the screen (PR #90); release fixed in three steps (early key check,
+the key passed into Tauri's config, installers on a GitHub release because Pages refuses files over 25 MiB; DECISIONS 2026-11-11).
+- **Release 0.1.1 is live**: https://crust-downloads.pages.dev (feed there, files on GitHub release v0.1.1). **The owner installed it on his
+  Mac and it opens.** He found "a couple of bugs" and will send them later (he could not share when he said it): ask him first thing.
+- **Home page is live** (owner chose option B): https://crust-home.pages.dev, built with Crust (`home/content`), published by hand with
+  Actions -> Publish home (`publish-home.yml`). He has not yet said what he thinks of it. It leaves out "Updates itself" until 0.1.2 proves it.
+00000. **Two-level left menu: step 1 (F100) and step 2 (F101, all-sites screen: Sites cards, Templates browse, Settings) are both built (2026-11-25), waiting for the owner's review.** F101 code: `app-frame/SiteNav.tsx` (`AllSitesNav`), `sites/AllSitesViews.tsx`, `sites/SitesScreen.tsx` (cards); DECISIONS "F101". Nothing is left to build in this item. Original notes for F100: F100/F101 are in features.json. Read DECISIONS "F100: a left menu inside each site" (where each item goes; Media is a new `#/media` screen; Site settings groups are addressable). Code: `app-frame/SiteNav.tsx`, `SiteShell.tsx`, `media/MediaScreen.tsx`; the old dropdown is gone. F101: `#/sites` (desktop) gets level 1 (Sites, Templates, Settings; sites as cards); drill into a site shows level 2 with "← All sites" back; focus to the new heading; web opens straight into level 2. Final screens (private): https://claude.ai/artifact/WAudsU5VLCm13PzYRmXt9V . Show him a browser preview after each step. Open question for him: Settings still shows its own group list beside the menu (two lists on that screen).
+0000. **Audit fix queue: ALL DONE (2026-11-26; A100/A106 fixed on own judgment, A005 left as is, DECISIONS "Audit A100, A106, A005"; no open findings).** Older note: done except six items. Merged: A303, A209, A105, A110, A103, A006. **PR #118 merged** (16 fixes in one PR, owner allowed batching: A003, A004, A007, A008, A104, A109, A111, A112, A113, A203, A206, A208, A306, A307, A308, A309). The patch files are gone. **Left, all the owner's calls, do not build:** A005 (audit says leave), A100/A106 (wait for his Mac check). A310, A205, A207 were built 2026-11-26 (his picks, DECISIONS "Audit picks"); ask him to check the Cloudflare link on his Mac. Branch restarted from main (2026-11-25). Next session: ask him about the six. Tips: in a sandbox worktree, `node_modules` as a symlink makes vitest refuse `styles.css?raw`; use an untracked `vitest.nofs.config.ts` (mergeConfig of vitest.config with `server.fs.strict=false`) and never commit it. Four tests (local-publish x3, home-site) fail in the sandbox with "React is not defined" but pass in CI.
+000. **UI/UX audit: Gate 2 done (2026-11-25).** Owner chose the recommended option on all five decisions; fixed in PRs #103 to #107 (merged; decision 4 built as a variant, DECISIONS 2026-11-25). 40 findings stay open in `docs/audit/findings.json` (none S1). **Owner, 2026-11-25: "after we clear, start on the open findings": work through them S2 first (A102, A103, A106, A108, A202 follow-ups, A203, A206, A207, A209 etc.; list with `status: open`), then S3, one PR per fix, one at a time (CI about 25 min each; wait for each merge before the next). Do not take A100/A106 until he confirms on his Mac; skip any that need a product call and list them for him.** Ask him whether A100 (broken "sample-site" template card) and A106 ("fields marked in red" with no red field) show on his Mac. Report https://claude.ai/artifact/3z5gZQ86svBbzgMBoriYF3. He said 2026-11-25: drop the 0.1.1 bugs item (do not ask again). Older notes: He asked for a full deep audit (Haiku for mechanical work, Sonnet for judging, Opus max 3 calls, **no humans in any test**). Method and rules: skill `crust-audit`; plan `docs/audit/PLAN.md`; 104 screens `docs/audit/inventory.md`; pilot (areas 1 and 3) findings `docs/audit/findings.json` (8, none S1); capture script `scripts/audit/capture.mjs` (v2, verified; v1 was discarded after a spot-check). Report: https://claude.ai/artifact/GeZQkwzeLFETvfLVQc3cLb ; plan page https://claude.ai/artifact/QkWLECje1aAKrrYsh7K3ay. **Ask him:** scale to the other 10 areas (recommended, plus the naive-agent run and four-lens walkthrough on first-run-to-published), fix the pilot findings first, or stop. Fixes need his pick (Gate 2); audit never edits features.json. Opus used 0 of 3. The Design and Axe plugin card was never enabled by him; the Design plugin's public checklists were borrowed into crust-audit. Spot-check any Haiku numbers before using them.
+00. **Milestone 10 (an easier editor) is built and PASSED by the owner (F095 to F099, 2026-11-24)**; Puck's default Blocks/Outline/Fields rail icons are hidden (PR #99). Audit findings A001 ("Move down" label shown twice on the section toolbar) and A002 (a button named "root" in top-level section settings) come from F097/F099; fix only on his pick.
+0. (done) F095 passed.
+1. Ask the owner for the bugs he saw in 0.1.1 (app, home page or downloads page). Fix what he reports, one PR per fix (automatic merge).
+Start of next session: PR #123 (audit picks A310/A205/A207) may still be open: check it, fix CI if red. Then bring the session branch up to date with main using `git merge origin/main` (force-push is denied in settings, so do not reset).
+
+### Model plan, older notes
+
+Every feature in features.json is built (F001 to F093); there is no next feature to start. The owner asked on
+2026-11-10 for Sonnet and Haiku only ("Keep everything using sonnet and haiku"). Milestone 9 plan: docs/milestone-9.md.
+
+Every row of the plan confirmed on 2026-11-03 (F063–F068) is built.
+
+### From "Next" (2026-11-10/11 notes)
+
+
+**No unbuilt features are left** (`npm run next` says so) and nothing waits for the owner's review. 2026-11-11: F094 passed
+and **PR #82 is merged** (main has everything). The branch was restarted from main; one PR per feature from now on.
+**Free first (owner, 2026-11-11):** no budget for a domain, app signing or payments, so those rows are parked in BLOCKED.md
+(DECISIONS "Free first"). Contact form email (F037) works since 2026-11-11 (owner got the test email; Worker crust-contact, page /contact, published by the automatic publish). The app update key (F061) was entered by the owner on 2026-11-11 from run #2 of Make update key (two secrets + CRUST_UPDATE_PUBKEY;
+not yet proven by a real release, because he wasn't sure earlier values came from the same run, so all three were re-entered). Open for him: trying
+F058, F059 and F061 once for real. Scope is the owner's: new ideas go to DECISIONS.md "Proposals", never into features.json. Use Sonnet (his rule).
+
+Where things are (Milestone 9): tokens `apps/admin/src/app-theme/app-theme.css` (use `--app-*` for every colour; a guard test
+fails on raw colours); `app-frame/` (top bar, `EditorBar`, `railPlugins`, `useAutosave`); `page-first/` (F087);
+`layouts/AddSectionPanel` (F088); `inline-text/` (F090); `pages-panel/` (F091); `styles-panel/` (F092);
+F093: `keyboard/puck-chrome.ts` (landmarks), `keyboard/drag-status.ts`, `keyboard/focus-clear.ts`,
+`settings/heading.tsx`, test `app-words.test.tsx`, `scripts/check-builder-a11y.mjs` (now scans the page preview, Styles
+panel and Site settings sheet). Details per feature in DECISIONS.md (search the id). Words: use "saved", "kept in this
+browser", "publish", "your site"; never "GitHub" in screen text (the F093 test fails on it).
+
+React Bits code can't be used (MIT + Commons Clause): aesthetic only (DECISIONS 2026-11-06).
+
+Notes from 2026-11-10 (night run, all built with Sonnet on the owner's word "keep everything using sonnet and haiku"):
+- F090 fix after F093 (commit 1c6c5c1): a real mouse click never opened typing (Puck sets `pointer-events: none`
+  inside blocks); now a capture-phase listener (`useClickToType`). check:builder uses a real click.
+- CI once failed `ftp::tests::ftps_connects_with_a_trusted_certificate` (crates/crust-desktop, "InvalidContentType")
+  on abf9e15, a push with no Rust change; it passed locally and on every later push. If it fails again, root-cause the
+  local FTPS test server rather than re-running.
+
 ## F091 (archived 2026-11-10)
 
 **F091 built (2026-11-10)**: `apps/admin/src/pages-panel/` (`PagesPanel` is both the

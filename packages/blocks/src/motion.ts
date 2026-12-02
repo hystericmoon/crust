@@ -55,8 +55,8 @@ export const MARQUEE_MIN = 8;
 export const marqueeRepeat = (count: number): number => (count <= 0 ? 0 : Math.ceil(MARQUEE_MIN / count));
 
 const levels = {
-  subtle: { rise: "24px", zoom: "0.96", reach: 30, step: 4, lift: "-3px", button: "-2px", photo: "", time: 3.5 },
-  lively: { rise: "56px", zoom: "0.9", reach: 40, step: 6, lift: "-6px", button: "-3px", photo: "1.05", time: 2.5 },
+  subtle: { hero: 8, rise: "24px", zoom: "0.96", reach: 30, step: 4, lift: "-3px", button: "-2px", photo: "", time: 3.5 },
+  lively: { hero: 16, rise: "56px", zoom: "0.9", reach: 40, step: 6, lift: "-6px", button: "-3px", photo: "1.05", time: 2.5 },
 } as const;
 
 /**
@@ -68,10 +68,12 @@ export function motionCss(tokens: Pick<SiteTokens, "style">): string {
   if (level === "off") return "";
   const l = levels[level];
   // What enters: each block in a section, except rows of things, whose items enter one by one instead.
+  // F103: Image reveal and Moving words have their own scroll motion; they don't also rise in.
   const groups = ".cr-columns, .cr-grid, .cr-gallery";
+  const own = ".cr-reveal, .cr-words";
   const items = [
-    `.cr-section > .cr-container > :not(${groups}, :has(> .cr-columns, > .cr-grid, > .cr-gallery))`,
-    `.cr-columns > :not(:has(${groups}))`,
+    `.cr-section > .cr-container > :not(${groups}, ${own}, :has(> .cr-columns, > .cr-grid, > .cr-gallery))`,
+    `.cr-columns > :not(${own}, :has(${groups}))`,
     ".cr-grid > li",
     ".cr-gallery > *",
   ].join(",\n  ");
@@ -84,6 +86,7 @@ export function motionCss(tokens: Pick<SiteTokens, "style">): string {
 @keyframes cr-photo-in { from { opacity: 0; } }
 @keyframes cr-parallax { from { transform: translateY(-6%) scale(1.16); } to { transform: translateY(6%) scale(1.16); } }
 @keyframes cr-marquee { to { transform: translateX(-50%); } }
+@keyframes cr-hero-ease { to { transform: translateY(${l.hero}%) scale(1.08); } }
 @supports (animation-timeline: view()) {
   .cr-section { --cr-enter: cr-enter-rise; --cr-photo: cr-photo-in; }
   .cr-enter-zoom { --cr-enter: cr-enter-zoom; }
@@ -98,7 +101,7 @@ export function motionCss(tokens: Pick<SiteTokens, "style">): string {
     animation-range: cover calc(var(--cr-i, 0) * ${l.step}vh) cover calc(${l.reach}vh + var(--cr-i, 0) * ${l.step}vh);
   }
   /* Photos fade in (words never do), timed by the block they're in: a card clips its photo, which would hide the scroll from it. Background photos and logos stay put. */
-  .cr-section img:not(.cr-section-media, .cr-logos img) {
+  .cr-section img:not(.cr-section-media, .cr-reveal-media, .cr-logos img) {
     animation: var(--cr-photo) both ease-out;
     animation-timeline: --cr-item;
     animation-range: cover calc(var(--cr-i, 0) * ${l.step}vh) cover calc(${l.reach}vh + var(--cr-i, 0) * ${l.step}vh);
@@ -109,7 +112,12 @@ export function motionCss(tokens: Pick<SiteTokens, "style">): string {
   .cr-columns > :nth-child(4n+4), .cr-grid > :nth-child(4n+4), .cr-gallery > :nth-child(4n+4) { --cr-i: 3; }
   /* Light parallax: the photo moves a little slower than the page; the words don't move. */
   .cr-parallax > .cr-section-media, .cr-parallax > .cr-picture > .cr-section-media { animation: cr-parallax linear both; animation-timeline: view(); animation-range: cover; }
-}
+  /* F103: a hero (the page's first section, with a photo and light parallax) starts still and eases back as you scroll away from it. */
+  #content > section.cr-section.cr-parallax:first-of-type > .cr-section-media,
+  #content > section.cr-section.cr-parallax:first-of-type > .cr-picture > .cr-section-media,
+  #content > :first-child > section.cr-section.cr-parallax:first-of-type > .cr-section-media,
+  #content > :first-child > section.cr-section.cr-parallax:first-of-type > .cr-picture > .cr-section-media { animation: cr-hero-ease linear both; animation-timeline: view(); animation-range: exit 0% exit 100%; }
+${showpiecesMotionCss(level)}}
 /* Hover lift: only cards and buttons that link somewhere, so it tells what can be pressed. */
 .cr-card:has(a[href]) { transition: transform 0.25s ${ease}, box-shadow 0.25s ease; }
 .cr-card:has(a[href]):focus-within { transform: translateY(${l.lift}); box-shadow: 0 12px 32px rgb(0 0 0 / 0.14); }
@@ -142,5 +150,30 @@ ${
 .cr-marquee-pause:has(input:focus-visible) { outline: 3px solid currentColor; outline-offset: 2px; }
 .cr-marquee:hover .cr-marquee-track, .cr-marquee:focus-within .cr-marquee-track, .cr-marquee:has(.cr-marquee-pause input:checked) .cr-marquee-track { animation-play-state: paused; }
 }
+`;
+}
+
+/**
+ * F103: the moving parts of Image reveal and Moving words (showpieces.tsx), added when the site's Motion is on.
+ * Lively moves further than Subtle. Inside prefers-reduced-motion: no-preference
+ * and @supports (animation-timeline: view()) there.
+ */
+function showpiecesMotionCss(level: "subtle" | "lively"): string {
+  const inset = level === "lively" ? 12 : 7;
+  const zoom = level === "lively" ? 1.15 : 1.08;
+  const travel = level === "lively" ? 45 : 30;
+  return `  /* F103: the photo opens from a framed card to its full size while it scrolls up to the middle of the screen. */
+  @keyframes cr-reveal-open { from { clip-path: inset(${Math.round(inset * 6) / 10}% ${inset}% round calc(var(--cr-radius) + 24px)); } to { clip-path: inset(0 round var(--cr-radius)); } }
+  @keyframes cr-reveal-zoom { from { scale: ${zoom}; } }
+  /* The frame clips its photo (a scroll container of its own), so the photo follows the frame's named timeline. */
+  .cr-reveal-frame { view-timeline: --cr-reveal block; animation: cr-reveal-open both linear; animation-timeline: --cr-reveal; animation-range: entry 0% cover 50%; }
+  .cr-reveal-media { animation: cr-reveal-zoom both linear; animation-timeline: --cr-reveal; animation-range: entry 0% cover 50%; }
+  /* F103: one line that slides sideways only while the page scrolls; its repeats (drawn by CSS, not read out) fill the line. */
+  @keyframes cr-words-left { from { translate: 0 0; } to { translate: -${travel}% 0; } }
+  @keyframes cr-words-right { from { translate: -${travel}% 0; } to { translate: 0 0; } }
+  .cr-words { view-timeline: --cr-words block; }
+  .cr-words-line { white-space: nowrap; width: max-content; text-wrap: nowrap; animation: cr-words-left both linear; animation-timeline: --cr-words; animation-range: cover; }
+  .cr-words-right .cr-words-line { animation-name: cr-words-right; }
+  .cr-words-line::after { content: attr(data-copy) / ""; }
 `;
 }

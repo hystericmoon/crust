@@ -1114,7 +1114,7 @@
       "description": "Full-screen hero (photo, optional short video with a still fallback), image reveal on scroll, giant moving text line. Reduce-motion version, readable text over photos, keyboard access. Approved 2026-11-26; docs/milestone-11.md.",
       "depends_on": ["F102"],
       "done_check": "npm test -- hero-reveal && npm run typecheck && npm run check:builder",
-      "passes": false,
+      "passes": true,
       "needs_review": true
     },
     {

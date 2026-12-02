@@ -166,6 +166,8 @@ export {
 } from "./blocks-v3";
 export type { StatItem, StatLook, StatsProps, VideoSource, VideoRatio, VideoProps, TableHeaders, TableLook, TableProps, Plan, PricingProps } from "./blocks-v3";
 export { BLOCKS_V3_CSS, needsBlocksV3Css } from "./blocks-v3-css";
+export { SHOWPIECES_CSS, needsShowpiecesCss, revealShapes, revealShapeNames, wordsSizes, wordsDirections, WORDS_COPIES, wordsCopy } from "./showpieces";
+export type { ImageRevealProps, MovingWordsProps, RevealShape, WordsSize, WordsDirection } from "./showpieces";
 export {
   interactiveBlocks,
   interactiveLimits,
