@@ -19,6 +19,7 @@ import { NextStepsLink } from "../page-first/PageFirst";
 import { PageDrawing } from "../page-drawing/PageDrawing";
 import { SettingsPath } from "../page-drawing/SettingsPath";
 import { PageDesignsPanel, SharedSectionsPanel } from "./site-places";
+import { BackToPublish, PUBLISH_PLACE, PublishPlace, type PublishPlaceProps } from "../publish-sidebar/PublishPlace";
 
 export interface RailOptions {
   /** Pages for the Pages panel. */
@@ -35,6 +36,8 @@ export interface RailOptions {
   hidePages?: boolean;
   /** F110: the Header and menu, and Footer, panels (they need the styles context). */
   chromePanel?: (part: "header" | "footer") => React.ReactElement;
+  /** F112: Publish in the sidebar (a third tab): the app's publish panel, and the site's default summary for search. */
+  publish?: PublishPlaceProps;
 }
 
 function Panel({ title, children }: { title: string; children: React.ReactNode }) {
@@ -237,7 +240,7 @@ type SitePlace = "pages" | "blog" | "media" | "header" | "footer" | "shared" | "
 
 const usePuck = createUsePuck();
 
-export function railPlugins({ pages, hrefFor, quickEdit, pagesPanel, stylesPanel, siteSettings, hidePages, chromePanel }: RailOptions): Plugin[] {
+export function railPlugins({ pages, hrefFor, quickEdit, pagesPanel, stylesPanel, siteSettings, hidePages, chromePanel, publish }: RailOptions): Plugin[] {
   const blocks = blocksPlugin();
   /** F099: a picked block's settings, in plain fields, in the sidebar. F109: under the path (page › its sections › it). */
   function SectionSettings() {
@@ -250,6 +253,7 @@ export function railPlugins({ pages, hrefFor, quickEdit, pagesPanel, stylesPanel
     return (
       <div className="af-place af-section-settings">
         <SettingsPath />
+        <BackToPublish id={(item?.props?.id as string | undefined) ?? null} />
         <h2 className="af-panel-title pd-settings-title" ref={heading} tabIndex={-1}>
           {label} settings
         </h2>
@@ -446,5 +450,6 @@ export function railPlugins({ pages, hrefFor, quickEdit, pagesPanel, stylesPanel
     // "This page" keeps Puck's block list under the name "this-page" so drag-and-drop from the Add view still works.
     { ...blocks, name: "this-page", label: "This page", icon: <FrameIcon name="layers" size={18} />, render: () => <ThisPage /> },
     { name: "your-site", label: "Your site", icon: <FrameIcon name="site" size={18} />, render: () => <YourSite /> },
+    ...(publish ? [{ name: PUBLISH_PLACE, label: "Publish", icon: <FrameIcon name="publish" size={18} />, render: () => <PublishPlace {...publish} /> }] : []),
   ];
 }

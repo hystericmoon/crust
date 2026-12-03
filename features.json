@@ -1195,7 +1195,7 @@
       "description": "One add-section gallery with filters, Mine and a choice of where it lands (after the selected section, top, bottom). Publish in the sidebar: where it goes, what changed, the checks, and Fix that jumps to the problem. docs/milestone-12.md.",
       "depends_on": ["F108"],
       "done_check": "npm test -- publish-sidebar && npm run typecheck",
-      "passes": false,
+      "passes": true,
       "needs_review": true
     },
     {

@@ -108,8 +108,11 @@ const screens = [
   ["Pages panel, page menu", "/#/edit?path=/", null, null, ['[class*="NavItem-link"]:has-text("Your site")', '.af-place-link:has(strong:text-is("Pages"))', 'button[aria-label^="More for"]', '.pp-menu']],
   // F098: the one full-screen gallery: opened from This page, a layout chosen, the Hero topic, and the Mine tab.
   ["layout gallery", "/#/edit?path=/", null, null, ['[class*="NavItem-link"]:has-text("This page")', '.af-add-section', "dialog[open]"]],
-  ["layout gallery, Hero chosen", "/#/edit?path=/", null, null, ['[class*="NavItem-link"]:has-text("This page")', '.af-add-section', "select:.lg-dialog select:has(option[value=Hero])=Hero", ".lg-card-button"]],
-  ["layout gallery, whole pages", "/#/edit?path=/", null, null, ['[class*="NavItem-link"]:has-text("This page")', '.af-add-section', "select:.lg-dialog select:has(option[value=page])=page"]],
+  ["layout gallery, Hero chosen", "/#/edit?path=/", null, null, ['[class*="NavItem-link"]:has-text("This page")', '.af-add-section', '.ag-filter-option:has-text("Hero")', ".lg-card-button"]],
+  ["layout gallery, whole pages", "/#/edit?path=/", null, null, ['[class*="NavItem-link"]:has-text("This page")', '.af-add-section', '.ag-filter-option:has-text("Whole pages")']],
+  // F112: the gallery with a section selected first ("Put it: After …" is offered), and Publish in the sidebar.
+  ["layout gallery, after a section", "/#/edit?path=/", null, '[data-puck-component^="Section"]', [], { then: ['.pd-path-page:visible', '.af-add-section:visible'] }],
+  ["Publish in the sidebar", "/#/edit?path=/", null, null, ["button.af-publish", ".pb-summary"]],
   ["layout gallery, Mine", "/#/edit?path=/", null, null, ['[class*="NavItem-link"]:has-text("This page")', '.af-add-section', '.lg-kind-option:has-text("Mine")']],
   // F078: the Table's cells, the Video's notes, Pricing's Style tab, an Icon list switched to Numbers.
   ["Table cells", "/#/post?slug=check-blocks", blocksPost, '[data-puck-component^="Table"]'],
@@ -126,7 +129,7 @@ const screens = [
   ["Columns Style tab, boxes and highlight", "/#/edit?path=/", null, '[data-puck-component^="Card"]', [], { then: ['button:text-is("Columns"):visible', '.tb-tab:has-text("Style"):visible', '[aria-label="Box behind each column"] [aria-label="Muted"]:visible', '[aria-label="Highlight a column"] [aria-label="Column 2"]:visible'] }],
   // F082: the post page design with its Post title block selected, the blog design's starting designs, and the Posts screen's design cards.
   ["post page design, title selected", "/#/design?kind=post", null, '[data-puck-component^="PostTitle"]', []],
-  ["blog page design, starting designs", "/#/design?kind=blog", null, null, ['button:has-text("Layouts")', "select:.lg-dialog select:has(option[value=page])=page"]],
+  ["blog page design, starting designs", "/#/design?kind=blog", null, null, ['button:has-text("Layouts")', '.ag-filter-option:has-text("Starting designs")']],
   ["Page not found design", "/#/design?kind=notFound", null, null, []],
   ["posts screen with designs", "/#/posts", null, null, [], { wait: ".dz-status" }],
   // F081: the media library's photo details with the focal point picker.

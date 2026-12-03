@@ -31,10 +31,10 @@ describe("app frame: the top bar is not clipped", () => {
   });
 });
 
-describe("app frame: rail shows only the two places", () => {
-  it("hides Puck's own Blocks, Outline and Fields icons, keeping items 3 and 4 (This page, Your site)", () => {
+describe("app frame: rail shows only our places", () => {
+  it("hides Puck's own Blocks and Outline (items 1 and 2) and its mobile-only Fields, keeping This page, Your site and Publish", () => {
     const css = readFileSync("apps/admin/src/app-frame/app-frame.css", "utf8");
-    expect(css).toMatch(/NavItem"\]:not\(:nth-child\(3\)\):not\(:nth-child\(4\)\)\s*\{\s*display:\s*none/);
+    expect(css).toMatch(/li\[class\*="NavItem"\]:nth-child\(-n \+ 2\),\s*nav\[class\*="Nav"\] > ul > li\[class\*="NavItem--mobileOnly"\]\s*\{\s*display:\s*none/);
   });
 });
 
@@ -253,7 +253,8 @@ describe("app frame: the builder", () => {
     expect(within(bar).getByRole("combobox", { name: "Page" })).toBeTruthy();
     expect(within(bar).getByRole("button", { name: "Redo" })).toBeTruthy();
     expect(within(bar).getByRole("button", { name: "Preview" }).getAttribute("aria-pressed")).toBe("false");
-    expect(within(bar).getByRole("link", { name: /^Publish/ })).toBeTruthy();
+    // F112: in the builder, Publish opens in the sidebar (a button), instead of linking to the pages screen.
+    expect(within(bar).getByRole("button", { name: /^Publish/ })).toBeTruthy();
     const widths = within(within(bar).getByRole("group", { name: "Page width" })).getAllByRole("button");
     expect(widths.map((b) => b.getAttribute("aria-label"))).toEqual(["Desktop width", "Tablet width", "Phone width"]);
     // Puck picks the width closest to the window; the test page has no size, so at most one is on.

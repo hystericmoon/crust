@@ -4170,3 +4170,32 @@ Visuals the owner saw: options https://claude.ai/artifact/CAdDkEgqo4xrHjJu2BskhE
   turns it off; leaving the Styles panel turns it off too, so the canvas never stays hidden.
 - Fix found while testing: the page list given to the sidebar was rebuilt on every change, which rebuilt the sidebar
   and sent you from Styles back to the Your site list after any edit. It is now kept until the pages change.
+
+## F112: Add a section and Publish in the sidebar (2026-12-03)
+
+- One add-section gallery for every editor (pages, posts, page designs, shared sections), built on the F098 gallery's
+  cards, saving and insert planning. Layouts, Mine and Linked are tabs; what kind of section is one radio list beside
+  the pictures (one Tab stop, arrows move; counts in each label) instead of a dropdown, so the choices are visible
+  (recognition over recall). Mine has its own filter (Everything, Sections, Whole pages). A search sits in the header
+  and takes the keyboard when the gallery opens.
+- "Put it" at the foot: After the selected section (the default when one is selected or was the last box visited in
+  the page drawing), At the top, At the bottom. "After" is not offered for the last section (it is the same place as
+  the bottom: one name per place). A "+" between sections on the canvas opens with that place chosen. An empty page
+  needs no choice. After Add: one Undo step; the drawing comes back with the keyboard on the new section's box, the box
+  outlined on the canvas, and the screen reader hears what was added and where.
+- Publish is a third sidebar tab in the page builder (not in the post editor, which keeps the link to the pages
+  screen). The yellow Publish button opens it (bringing the sidebar back from Full-size preview) with the focus on its
+  heading. A tab rather than an overlay so you can see where you are and come back to it by keyboard after a Fix.
+- The place shows this page's checks first, problems first: a summary for search (publishing stops without one; the
+  site's default counts), every photo's description (in columns and lists too), and sample content from a template.
+  Each problem has Fix (its spoken name says what it fixes). Fix on a photo or sample selects the block: its settings
+  open with "Back to Publish" at the top and the keyboard in the field to fill in. Fix on the summary opens the page's
+  settings beside the canvas with the keyboard in the description, while Publish stays in the sidebar and the check
+  turns to a pass as you type. Back to Publish lands on the same Fix while it still fails, or on the summary line
+  ("1 thing to fix…" / "This page is ready to publish.") once it passes.
+- Under the checks: the pages screen's own Publish panel (where it goes, what changed, the button and the last
+  publish), as a level-3 part of the place, so publishing itself is not rebuilt. In the desktop app it is the desktop
+  panel. Other pages' problems are checked again by publishing, as before ("Publishing checks every page again").
+- Keyboard and screen readers: checks are a named list; pass/fail is said in words ("passes", "to fix"), not only by
+  colour or the mark; Fix buttons are 32 px tall and 44 px wide at least. The new screens are in the builder's axe scan
+  (gallery after a section, Publish in the sidebar), light and dark.

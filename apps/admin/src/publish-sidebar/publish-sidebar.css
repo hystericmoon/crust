@@ -1,0 +1,39 @@
+/* F112: Publish in the sidebar (Sidebar studio). Checks first (a problem in sodium with Fix, a pass in green), then
+   the publish panel the pages screen uses, fitted to the sidebar's width. Colours are --app-* tokens only. */
+.pb-place h2:focus { outline: none; }
+.pb-sub { margin: 4px 0 0; font-size: 14px; font-weight: 700; color: var(--app-ink); }
+.pb-checks { display: grid; gap: 8px; }
+.pb-summary { margin: 0; font-size: 14px; font-weight: 600; }
+.pb-summary:focus { outline: none; }
+.pb-summary.is-ready { color: var(--app-ok); }
+.pb-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.pb-check {
+  display: grid; grid-template-columns: 22px minmax(0, 1fr) auto; align-items: start; gap: 8px;
+  padding: 10px; border: 1px solid var(--app-line); border-radius: 10px; background: var(--app-panel);
+}
+.pb-check.is-todo { border-color: var(--app-sun-line); background: var(--app-sun-soft); }
+.pb-mark {
+  display: grid; place-items: center; width: 22px; height: 22px; border-radius: 50%;
+  font-size: 13px; font-weight: 800; line-height: 1;
+}
+.pb-check.is-ok .pb-mark { background: var(--app-ok-soft); color: var(--app-ok); }
+.pb-check.is-todo .pb-mark { background: var(--app-sun); color: var(--app-sun-fg); }
+.pb-text { display: grid; gap: 2px; min-width: 0; }
+.pb-text strong { font-size: 14px; font-weight: 600; line-height: 1.35; }
+.pb-text small { font-size: 13px; color: var(--app-mute); line-height: 1.45; overflow-wrap: anywhere; }
+.pb-fix {
+  min-width: 44px; min-height: 32px; padding: 0 12px; border: 1px solid var(--app-line-strong); border-radius: 8px;
+  background: var(--app-panel); color: var(--app-ink); font: inherit; font-size: 13px; font-weight: 600; cursor: pointer;
+}
+.pb-fix:hover { background: var(--app-hover); }
+.pb-fix:focus-visible, .pb-back:focus-visible { outline: 2px solid var(--app-acc); outline-offset: 2px; }
+.pb-back { justify-self: start; }
+
+/* The pages screen's panel, in the sidebar: no card around it, its heading as this place's second part. */
+.pb-panel { border-top: 1px solid var(--app-line); padding-top: 12px; }
+.pb-panel .st-card { margin: 0; padding: 0; border: 0; background: none; box-shadow: none; }
+.pb-panel .st-card h3[id="publish-h"] { margin: 0 0 6px; font-size: 14px; font-weight: 700; }
+.pb-panel .st-card h3[id="publish-h"]:focus { outline: none; }
+.pb-panel .st-lede { font-size: 13px; }
+.pb-panel .st-button, .pb-panel button { max-width: 100%; }
+.pb-panel ul { padding-left: 18px; }
