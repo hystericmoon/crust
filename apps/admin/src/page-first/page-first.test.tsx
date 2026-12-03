@@ -1,7 +1,7 @@
 // @vitest-environment happy-dom
 /** F087 Page first: open on Home at fit width, a right panel that follows the selection, Next steps. */
 import { readFileSync } from "node:fs";
-import { act, cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
+import { act, cleanup, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { App, parseRoute } from "../App";
 import { setAppFrame } from "../app-frame/AppTopBar";
@@ -156,7 +156,7 @@ describe("page first: the right panel", () => {
 });
 
 describe("page first: a section's settings in the left panel (F099)", () => {
-  it("picking a section shows its settings under Back to Outline; the right panel stays shut; Back returns to the outline", async () => {
+  it("picking a section shows its settings under the path (F109); the right panel stays shut; the page step returns to the drawing", async () => {
     await openBuilder();
     fireEvent.click(screen.getByRole("button", { name: "This page" }));
     const open = await waitFor(() => {
@@ -166,13 +166,14 @@ describe("page first: a section's settings in the left panel (F099)", () => {
       return b;
     });
     fireEvent.click(open);
-    const back = await screen.findByRole("button", { name: "Back to Outline" });
+    const path = await screen.findByRole("navigation", { name: "Path" });
+    const back = within(path).getAllByRole("button")[0]!;
     expect(screen.getByRole("heading", { name: /settings$/ })).toBeTruthy();
     // Audit A002: a top-level section's parent is the page, whose internal name "root" must not show as a button.
     expect(screen.queryByRole("button", { name: /^root$/i })).toBeNull();
     expect(panelShown()).toBe(false);
     fireEvent.click(back);
-    await waitFor(() => expect(screen.queryByRole("button", { name: "Back to Outline" })).toBeNull());
+    await waitFor(() => expect(screen.queryByRole("navigation", { name: "Path" })).toBeNull());
     expect(screen.getByRole("button", { name: "Add section" })).toBeTruthy();
   }, BUILDER_TEST_MS);
 });

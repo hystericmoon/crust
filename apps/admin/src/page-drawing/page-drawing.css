@@ -38,3 +38,19 @@
 @media (prefers-reduced-motion: reduce) {
   .pd-item { transition: none; }
 }
+
+/* F109: the path above a block's settings. */
+.pd-path ol { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 2px; font-size: 13px; }
+.pd-path li { display: flex; align-items: center; min-width: 0; }
+.pd-path li + li::before { content: "›"; padding: 0 4px; color: var(--app-mute); }
+.pd-path-step {
+  display: inline-flex; align-items: center; gap: 4px; min-height: 28px; max-width: 180px; padding: 0 6px; border: 0; border-radius: 6px;
+  background: transparent; color: var(--app-acc); font: inherit; font-weight: 600; cursor: pointer; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.pd-path-step:hover { background: var(--app-hover); }
+.pd-path-step:focus-visible { outline: 3px solid var(--app-acc); outline-offset: 1px; }
+.pd-path-here { color: var(--app-ink); cursor: default; box-shadow: inset 0 -2px 0 var(--app-sun-line); border-radius: 0; }
+.pd-settings-title { margin: 2px 0 0; font-size: 16px; font-weight: 600; letter-spacing: 0; text-transform: none; color: var(--app-ink); }
+/* A heading that takes focus to announce the change, not a control: no ring. */
+.pd-settings-title:focus { outline: none; }
+@media (pointer: coarse) { .pd-path-step { min-height: 44px; } }

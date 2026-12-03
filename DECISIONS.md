@@ -4126,3 +4126,18 @@ Visuals the owner saw: options https://claude.ai/artifact/CAdDkEgqo4xrHjJu2BskhE
   moved ones. The spec said "since the last publish", but the app only knows that per page, not per section; a per-section
   live copy would mean fetching the published page. Recorded here; F112 (Publish in the sidebar) can revisit it.
 - Both editors now open on the This page tab (Puck opened on its hidden Blocks list before, so no tab looked chosen).
+
+## F109: Settings in the sidebar (2026-12-03)
+
+- What already existed was kept: a block's settings open in the sidebar (F099), in Content / Style / Advanced tabs (F030),
+  and lists of items have Move up / Move down / Remove on every item (F032). F109 adds what the studio design asked for.
+- The path above the settings: the page's title › each block the picked one sits in › the block itself (marked as the
+  current location, `aria-current="location"`, sodium underline). Earlier steps are buttons; the page step goes back to
+  the drawing. It replaces "Back to Outline" and the single parent button (the path covers both, at any depth).
+- Escape goes back too: the builder's own Escape (deselect) now notes the block first when the key came from its
+  settings, so the drawing puts the keyboard on that block's box (`page-drawing/return.ts`, no imports, so the keyboard
+  module and the drawing share it without an import cycle). Escape in a field, a menu or a dialog stays theirs.
+- Focus: the settings' name takes the focus when they open and after a path step, so the change is heard; a pick on the
+  canvas while they are open leaves the focus on the canvas, so its keys keep working. The name is a heading, not a
+  control, so it shows no ring.
+- One hint line under the tabs says what the open tab holds ("Words, photos, links and lists." …).

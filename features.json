@@ -1168,7 +1168,7 @@
       "description": "Selecting a section or element opens its settings in the sidebar under the path, in Content / Style / Advanced tabs; lists of items (cards, photos) edited in place with a keyboard way to reorder. docs/milestone-12.md.",
       "depends_on": ["F108"],
       "done_check": "npm test -- sidebar-settings && npm run typecheck",
-      "passes": false,
+      "passes": true,
       "needs_review": true
     },
     {

@@ -40,3 +40,5 @@
 .es-confirm { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; font-size: 0.8125rem; color: var(--app-ink); }
 .es-danger { min-height: 32px; padding: 0 10px; border: 0; border-radius: 6px; background: var(--app-danger); color: var(--app-danger-fg); font: inherit; font-size: 0.8125rem; font-weight: 600; cursor: pointer; }
 .es-apply:focus-visible, .es-link:focus-visible, .es-save:focus-visible, .es-danger:focus-visible { outline: 3px solid var(--app-acc); outline-offset: 2px; }
+/* F109: what the open tab holds, in one line. */
+.tb-hint { margin: 2px 0 6px; font-size: 0.8125rem; color: var(--app-mute); }
