@@ -30,7 +30,7 @@ https://claude.ai/artifact/C93V5H6BpNAWySF4iJRyva.
 - Photos: shipped templates CC0 only; the showcase demo may use Pexels or Pixabay (needs his free API key or photo links he picks;
   pexels.com is blocked here; Pixabay licence is its own, not CC0). Owner suggested (2026-12-03) StockSnap (CC0; stocksnap.io
   refuses automated visits here, Cloudflare 403) and Shopify Burst (reachable; licence page moved, check its terms before use).
-  **Owner, 2026-12-03: "just use the Shopify Burst" for F106** (hosted showcase only; credit photos; F105 template stays CC0/placeholders).
+  **Owner, 2026-12-03: "just use the Shopify Burst" for F106** (hosted showcase only; credit photos; F105 template stays CC0/placeholders). Owner: "If the license doesn't allow it, we can replace it in the future. For now, just use it first."
 
 ## Waiting on the owner
 
