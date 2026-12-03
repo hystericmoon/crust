@@ -22,7 +22,7 @@ const blocksIn = (items: ComponentData[]): ComponentData[] =>
 
 describe("F103 showpieces: in the builder", () => {
   it("lists Image reveal and Moving words in a Showpieces group, with plain names", () => {
-    expect(config.categories?.showpieces).toEqual({ title: "Showpieces", components: ["ImageReveal", "MovingWords"] });
+    expect(config.categories?.showpieces).toEqual({ title: "Showpieces", components: ["ImageReveal", "MovingWords", "SidewaysGallery", "PinnedStory"] });
     expect(config.components.ImageReveal.label).toBe("Image reveal");
     expect(config.components.MovingWords.label).toBe("Moving words");
     expect(blockName("ImageReveal")).toBe("Image reveal");
@@ -91,7 +91,7 @@ describe("F103 Image reveal", () => {
     expect(css).toContain("animation-range: entry 0% cover 50%");
     // The reveal and the words have their own motion: the usual entrance and photo fade leave them alone.
     expect(css).toContain(".cr-reveal, .cr-words");
-    expect(css).toContain(".cr-section img:not(.cr-section-media, .cr-reveal-media, .cr-logos img)");
+    expect(css).toContain(".cr-section img:not(.cr-section-media, .cr-reveal-media, .cr-sideways-media, .cr-story-photo, .cr-logos img)");
   });
 });
 

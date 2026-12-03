@@ -77,7 +77,7 @@ describe("motion: the CSS", () => {
       expect(enters).toHaveLength(3);
       for (const k of enters) expect(k).not.toContain("opacity");
       expect(css).toContain("@keyframes cr-photo-in { from { opacity: 0; } }");
-      expect(css).toContain(".cr-section img:not(.cr-section-media, .cr-reveal-media, .cr-logos img)");
+      expect(css).toContain(".cr-section img:not(.cr-section-media, .cr-reveal-media, .cr-sideways-media, .cr-story-photo, .cr-logos img)");
     }
   });
 
