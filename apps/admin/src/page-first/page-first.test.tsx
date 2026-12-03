@@ -160,7 +160,8 @@ describe("page first: a section's settings in the left panel (F099)", () => {
     await openBuilder();
     fireEvent.click(screen.getByRole("button", { name: "This page" }));
     const open = await waitFor(() => {
-      const b = document.querySelector<HTMLElement>('[class*="Layer-clickable"]');
+      // F108: the outline is the page drawn as boxes; a box's row selects its block.
+      const b = document.querySelector<HTMLElement>('.pd-row[role="treeitem"]');
       if (!b) throw new Error("no outline row yet");
       return b;
     });

@@ -4104,3 +4104,22 @@ Visuals the owner saw: options https://claude.ai/artifact/CAdDkEgqo4xrHjJu2BskhE
 - Now each download must be a JPEG of the listed width and height (`scripts/showcase/jpeg.ts`, read from the frame
   header). A missing photo, an error page or a different crop still stops the publish. `bytes` stays in photos.json
   as information only.
+
+## F108: The page drawn in the sidebar (2026-12-03)
+
+- "This page" draws the page as boxes: each section a box, its elements smaller boxes inside, a Columns block's shown
+  columns side by side (hidden columns beyond its count are left out). Each box shows the block's name and a few of its
+  own words (heading, text or label), so two "Text" boxes can be told apart. Replaces Puck's outline list (same place).
+- Find both ways: hovering or focusing a box outlines its block on the canvas in sodium (the canvas copies the app's
+  styles, so the rule lives in page-drawing.css); hovering a block on the canvas lights its box. The canvas listener is
+  on the capture phase because Puck stops hover events from bubbling. Clicking selects, and the block's settings open in
+  the sidebar (F099, unchanged).
+- Keyboard: a WAI-ARIA tree with one Tab stop (roving tabindex). Up/Down, Home/End, Right opens or goes in, Left folds
+  or goes out, Enter/Space selects, Alt+Up/Down moves the block using the canvas toolbar's own moves (`planMove`), with
+  focus kept on the moved box and the move announced. The row is the tree item and owns its children's group
+  (`aria-owns`), so its spoken name is just its visible words plus a spoken-only tail ("Heading Build fast sites,
+  changed"); naming the whole box failed axe's label-in-name rule (WCAG 2.5.3) because a box shows its children's words.
+- Change dots mark sections changed **since the page was opened** (Puck's first history entry is the baseline), including
+  moved ones. The spec said "since the last publish", but the app only knows that per page, not per section; a per-section
+  live copy would mean fetching the published page. Recorded here; F112 (Publish in the sidebar) can revisit it.
+- Both editors now open on the This page tab (Puck opened on its hidden Blocks list before, so no tab looked chosen).

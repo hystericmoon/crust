@@ -1,11 +1,11 @@
 /**
  * F096: the left rail has two places (Puck plugins). "This page": the
- * outline plus "+ Add section" (the Add by picture panel opens in the
+ * page drawn as boxes (F108) plus "+ Add section" (the Add by picture panel opens in the
  * same place, with a back arrow). "Your site": Pages, Blog, Media, Look,
  * Site settings and Help, one panel at a time, each with a back arrow
  * that names where you came from.
  */
-import { blocksPlugin, createUsePuck, outlinePlugin, Puck, useGetPuck, type Plugin } from "@puckeditor/core";
+import { blocksPlugin, createUsePuck, Puck, useGetPuck, type Plugin } from "@puckeditor/core";
 import { formatBytes, type MediaItem } from "@crust/blocks";
 import { openKeyboardHelp } from "../keyboard/KeyboardEditing";
 import { openLayoutGallery } from "../layouts/library";
@@ -16,6 +16,7 @@ import { ACCEPT } from "../media/shrink";
 import { addPhoto, loadMedia, removePhoto, useMedia } from "../media/store";
 import { FrameIcon, type FrameIconName } from "./icons";
 import { NextStepsLink } from "../page-first/PageFirst";
+import { PageDrawing } from "../page-drawing/PageDrawing";
 
 export interface RailOptions {
   /** Pages for the Pages panel. */
@@ -243,27 +244,6 @@ const usePuck = createUsePuck();
 
 export function railPlugins({ pages, hrefFor, quickEdit, pagesPanel, stylesPanel, siteSettings, hidePages }: RailOptions): Plugin[] {
   const blocks = blocksPlugin();
-  const outline = outlinePlugin();
-
-  /**
-   * Puck draws each outline row as a focusable "button" (drag handle) that holds two real buttons (open, expand):
-   * buttons inside a button, which assistive tech can't use (axe nested-interactive). The two real buttons are
-   * the keyboard way in; moving a section by keyboard is Move up / Move down on its toolbar. So the row is a plain box.
-   */
-  const ROW_ATTRS = ["role", "tabindex", "aria-roledescription", "aria-describedby", "aria-pressed", "aria-disabled"];
-  function useCleanOutline(ref: React.RefObject<HTMLElement | null>) {
-    useEffect(() => {
-      const root = ref.current;
-      if (!root) return;
-      const clean = () =>
-        root.querySelectorAll('[class*="Layer-inner"]').forEach((row) => ROW_ATTRS.forEach((a) => row.hasAttribute(a) && row.removeAttribute(a)));
-      clean();
-      const observer = new MutationObserver(clean);
-      observer.observe(root, { subtree: true, childList: true, attributes: true, attributeFilter: ROW_ATTRS });
-      return () => observer.disconnect();
-    }, [ref]);
-  }
-
   /** F099: a picked section's settings, in plain fields, under "Back to Outline" (Puck's own fields form, drawn here). */
   function SectionSettings() {
     const item = usePuck((s) => s.selectedItem);
@@ -307,12 +287,10 @@ export function railPlugins({ pages, hrefFor, quickEdit, pagesPanel, stylesPanel
   }
 
   function ThisPage() {
-    const place = useRef<HTMLDivElement>(null);
-    useCleanOutline(place);
     const picked = usePuck((s) => !!s.appState.ui.itemSelector);
     if (picked) return <SectionSettings />;
     return (
-      <div className="af-place" ref={place}>
+      <div className="af-place">
         <h2 className="af-panel-title">This page</h2>
         <button
           type="button"
@@ -321,8 +299,7 @@ export function railPlugins({ pages, hrefFor, quickEdit, pagesPanel, stylesPanel
         >
           <FrameIcon name="add" size={14} /> Add section
         </button>
-        <p className="af-panel-note">Your sections, top to bottom. Select one to edit it.</p>
-        {outline.render?.()}
+        <PageDrawing />
         <details className="af-addsec-elements">
           <summary>Add an element</summary>
           {blocks.render?.()}

@@ -1159,7 +1159,7 @@
       "description": "The This page panel draws the page as nested boxes: sections, columns side by side, elements inside. Hovering a box outlines it on the canvas and the other way round; clicking selects it on both. A keyboard tree underneath (arrows move, Enter selects, Alt+Up/Down moves the selected section or element). A dot marks sections changed since the last publish. docs/milestone-12.md.",
       "depends_on": ["F107"],
       "done_check": "npm test -- page-drawing && npm run typecheck",
-      "passes": false,
+      "passes": true,
       "needs_review": true
     },
     {
