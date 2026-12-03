@@ -8,11 +8,11 @@ export const SIDEWAYS_PINNED_CSS = `/* --- F104: Sideways gallery, Pinned story 
 .cr-sideways-track { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--cr-space-sm); margin: 0; padding: 0; list-style: none; }
 @media (min-width: 48rem) { .cr-sideways-track { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 .cr-sideways-item { margin: 0; }
-.cr-sideways-media, .cr-sideways-item > .cr-image-empty { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: var(--cr-radius); }
+.cr-sideways-media, .cr-sideways-item > .cr-image-empty { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; border-radius: var(--cr-radius); }
 .cr-sideways-tall .cr-sideways-media, .cr-sideways-tall .cr-sideways-item > .cr-image-empty { aspect-ratio: 4 / 5; }
 .cr-sideways figcaption { margin-top: var(--cr-space-xs); font-size: 0.875rem; color: var(--cr-sec-muted, var(--cr-color-muted)); }
 .cr-story { display: grid; gap: var(--cr-space-md); margin: 0 0 var(--cr-space-sm); }
-.cr-story-photo, .cr-story-media > .cr-image-empty { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: var(--cr-radius); }
+.cr-story-photo, .cr-story-media > .cr-image-empty { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; border-radius: var(--cr-radius); }
 .cr-story-steps { display: grid; gap: var(--cr-space-md); margin: 0; padding: 0; list-style: none; }
 .cr-story-step > :first-child { margin-top: 0; }
 .cr-story-step > :last-child { margin-bottom: 0; }

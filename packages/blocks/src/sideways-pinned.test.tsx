@@ -149,6 +149,12 @@ describe("F104 CSS on published pages", () => {
     expect(SIDEWAYS_PINNED_CSS).not.toContain("position: sticky");
     expect(SIDEWAYS_PINNED_CSS).not.toContain("animation");
   });
+
+  it("keeps each photo's shape: a library photo's height attribute never stretches it", () => {
+    // Library photos carry width and height attributes; without height: auto the height attribute wins over aspect-ratio.
+    expect(SIDEWAYS_PINNED_CSS).toMatch(/\.cr-sideways-media[^{]*\{[^}]*height: auto; aspect-ratio: 4 \/ 3/);
+    expect(SIDEWAYS_PINNED_CSS).toMatch(/\.cr-story-photo[^{]*\{[^}]*height: auto; aspect-ratio: 16 \/ 9/);
+  });
 });
 
 describe("F104 motion", () => {
