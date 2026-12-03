@@ -224,6 +224,16 @@ const sampleBlocks = (n: string): Content => [
   // F103: showpieces, so axe checks the reveal's photo and the moving words (read once) on every section style.
   { type: "ImageReveal", props: { id: `reveal-${n}`, src: "/sample.jpg", alt: "A terrace above a valley", caption: "Day three.", shape: "wide" } },
   { type: "MovingWords", props: { id: `words-${n}`, text: "Slow travel · Open ridges", size: "big", direction: "left" } },
+  // F104: sideways gallery and pinned story, checked on every section style.
+  { type: "SidewaysGallery", props: { id: `sideways-${n}`, shape: "wide", images: [
+    { src: "/sample.jpg", alt: "A terrace above a valley", caption: "Day one." },
+    { src: "/sample.jpg", alt: "A path along a ridge", caption: "" },
+    { src: "/sample.jpg", alt: "A table set for lunch", caption: "" },
+  ] } },
+  { type: "PinnedStory", props: { id: `story-${n}`, src: "/sample.jpg", alt: "A terrace above a valley", titleLevel: "h3", side: "left", steps: [
+    { title: "Day one", text: "We set out early." },
+    { title: "Day two", text: "A slow morning by the water." },
+  ] } },
 ];
 
 export function blockSamples(): Content {
