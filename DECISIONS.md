@@ -4104,6 +4104,9 @@ Visuals the owner saw: options https://claude.ai/artifact/CAdDkEgqo4xrHjJu2BskhE
 - Now each download must be a JPEG of the listed width and height (`scripts/showcase/jpeg.ts`, read from the frame
   header). A missing photo, an error page or a different crop still stops the publish. `bytes` stays in photos.json
   as information only.
+- 2026-12-03, second run: one portrait photo (cold-lake-rocks) is now served at 2400×3600 for `width=2400`; it was
+  recorded at 1400×2100 (Burst used to cap it). Its address now asks for `width=1400`, the size the site's media list
+  already gives it. All 17 checked from an empty folder.
 
 ## F108: The page drawn in the sidebar (2026-12-03)
 
