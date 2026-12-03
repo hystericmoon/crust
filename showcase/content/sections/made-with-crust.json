@@ -1,0 +1,83 @@
+{
+  "id": "made-with-crust",
+  "name": "Made with Crust",
+  "content": [
+    {
+      "type": "Section",
+      "props": {
+        "id": "crust-section-5",
+        "background": "dark",
+        "paddingY": "xl",
+        "height": "auto",
+        "valign": "center",
+        "imageSrc": "",
+        "tint": "medium",
+        "content": [
+          {
+            "type": "Columns",
+            "props": {
+              "id": "crust-columns-4",
+              "count": "2",
+              "gap": "xl",
+              "column1": [
+                {
+                  "type": "Heading",
+                  "props": {
+                    "id": "crust-heading-1",
+                    "text": "This site was made with Crust",
+                    "level": "h2",
+                    "align": "left",
+                    "size": "normal",
+                    "eyebrow": "A demo"
+                  }
+                }
+              ],
+              "column2": [
+                {
+                  "type": "Text",
+                  "props": {
+                    "id": "crust-text-2",
+                    "text": {
+                      "rich": 1,
+                      "blocks": [
+                        {
+                          "type": "p",
+                          "children": [
+                            {
+                              "text": "Stillwater isn't real. Its site is a Crust template with new photos, published as plain, fast pages."
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    "align": "left",
+                    "tone": "default"
+                  }
+                },
+                {
+                  "type": "Button",
+                  "props": {
+                    "id": "crust-button-3",
+                    "label": "Make a site like this",
+                    "href": "https://crust-home.pages.dev",
+                    "variant": "primary",
+                    "align": "left"
+                  }
+                }
+              ],
+              "column3": [],
+              "column4": [],
+              "widths": {
+                "desktop": "two-one",
+                "tablet": "two-one",
+                "phone": "stack"
+              },
+              "valign": "bottom"
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "savedAt": "2026-12-03T00:00:00.000Z"
+}

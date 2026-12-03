@@ -11,3 +11,6 @@ target/
 
 # Impeccable design tool working files
 .impeccable/
+
+# F106: the showcase site's photos are downloaded when it is published, never committed.
+showcase/content/media/

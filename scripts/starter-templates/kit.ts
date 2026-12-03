@@ -18,8 +18,13 @@ type Step = "xs" | "sm" | "md" | "lg" | "xl";
 type Style = "background" | "surface" | "primary" | "dark";
 
 export const img = (file: string) => `/media/${file}`;
+/** F106: photos that aren't in a starter template (the hosted showcase site's), so the helpers can describe them too. */
+const extraPhotos: { file: string; alt: string }[] = [];
+export function addPhotos(list: readonly { file: string; alt: string }[]): void {
+  for (const p of list) if (!extraPhotos.some((x) => x.file === p.file)) extraPhotos.push({ file: p.file, alt: p.alt });
+}
 export function altOf(file: string): string {
-  const p = allPhotos.find((x) => x.file === file);
+  const p = allPhotos.find((x) => x.file === file) ?? extraPhotos.find((x) => x.file === file);
   if (!p) throw new Error(`No photo called ${file}`);
   return p.alt;
 }

@@ -1,0 +1,101 @@
+{
+  "kind": "notFound",
+  "title": "Page not found",
+  "savedAt": "",
+  "content": [
+    {
+      "type": "Section",
+      "props": {
+        "id": "design-section-7",
+        "background": "background",
+        "paddingY": "xl",
+        "height": "medium",
+        "valign": "center",
+        "imageSrc": "",
+        "tint": "medium",
+        "width": "narrow",
+        "content": [
+          {
+            "type": "Heading",
+            "props": {
+              "id": "design-heading-1",
+              "text": "Lost in the fog",
+              "level": "h1",
+              "align": "left",
+              "size": "display",
+              "eyebrow": "Page not found"
+            }
+          },
+          {
+            "type": "Text",
+            "props": {
+              "id": "design-text-2",
+              "text": {
+                "rich": 1,
+                "blocks": [
+                  {
+                    "type": "p",
+                    "children": [
+                      {
+                        "text": "This address doesn't lead anywhere. The journeys are a click away."
+                      }
+                    ]
+                  }
+                ]
+              },
+              "align": "left",
+              "tone": "muted"
+            }
+          },
+          {
+            "type": "Spacer",
+            "props": {
+              "id": "design-spacer-3",
+              "size": "sm"
+            }
+          },
+          {
+            "type": "Columns",
+            "props": {
+              "id": "design-columns-6",
+              "count": "2",
+              "gap": "sm",
+              "column1": [
+                {
+                  "type": "Button",
+                  "props": {
+                    "id": "design-button-4",
+                    "label": "Go to the home page",
+                    "href": "/",
+                    "variant": "primary",
+                    "align": "left"
+                  }
+                }
+              ],
+              "column2": [
+                {
+                  "type": "Button",
+                  "props": {
+                    "id": "design-button-5",
+                    "label": "See the journeys",
+                    "href": "/journeys",
+                    "variant": "arrow",
+                    "align": "left"
+                  }
+                }
+              ],
+              "column3": [],
+              "column4": [],
+              "widths": {
+                "desktop": "one-three",
+                "tablet": "one-three",
+                "phone": "stack"
+              },
+              "valign": "middle"
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

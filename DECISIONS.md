@@ -4061,3 +4061,19 @@ Visuals the owner saw: options https://claude.ai/artifact/CAdDkEgqo4xrHjJu2BskhE
 
 - Owner asked to install https://github.com/google-gemini/demolab/blob/main/skills/gemini-frontend-design/SKILL.md. Copied unchanged into `.claude/skills/gemini-frontend-design/` with its Apache-2.0 LICENSE and a SOURCE.md.
 - Use: guidance for new design work (design snapshots, new screens, the app overhaul the owner asked for on 2026-12-03). It does not rework finished features; where it disagrees with this project's rules (CLAUDE.md, the app theme tokens, WCAG 2.2 AA), the project's rules win.
+
+## F106: Showcase site, a hosted demo (2026-12-03)
+
+- Owner: "just use the Shopify Burst. Many people is using that." and "If the license doesn't allow it, we can replace it in the future. For now, just use it first." Built on Opus (owner allowed).
+- Business: Stillwater, a made-up slow-walking travel company. Look Matte · Oat, Motion Lively, like the Showcase template, so it shows what that template can become with real photos. Pages: Home (every Showpieces block), Journeys, About, Photos (credits). Every page carries the shared section "Made with Crust", linking to the Crust home page; the footer says it is a made-up company.
+- Burst licence (read 2026-12-03): free for commercial use on a website; credit encouraged, not required; not allowed: selling the photos as files, or building a competing photo service. We credit every photo by name with a link to its Burst page on /photos.
+- Photos stay out of the repository and out of every template: `showcase/photos.json` lists them (Burst CDN address, size, description, photographer); the hand-started workflow "Publish showcase" downloads them before rendering (`scripts/showcase/fetch-photos.ts`, sizes checked) into the ignored `showcase/content/media/`. A test checks no listed photo is tracked or inside a template.
+- Hosted as its own Cloudflare Pages project `crust-showcase` (https://crust-showcase.pages.dev), published only by hand (`workflow_dispatch`), like the home page. Content is built from TypeScript (`npm run build:showcase` → `showcase/content`), reusing the template kit (`addPhotos` in kit.ts).
+- Proposals (owner's call): link the showcase from the Crust home page; add the Showcase template to the store list.
+
+## App overhaul: Sidebar studio (owner, 2026-12-03)
+
+- Owner asked for an end-to-end redesign "without looking on how the app now looks", then "Take reference from yootheme page builder", then chose: "Go with Sidebar studio, draw the remaining screens".
+- Direction: one sidebar for every tool, the site full size on the right; the page drawn in the sidebar as sections/rows/columns (a keyboard tree underneath); find by hover and click both ways; Content/Style/Advanced tabs; changed dots and reset in Style; one add-section gallery with placement; Publish with changes and checks in the sidebar; phone as a bottom sheet. Look: marine, silver, sodium yellow, Schibsted Grotesk (OFL), light and dark. Ideas only from the reference, nothing copied.
+- Pages: https://claude.ai/artifact/GJSowQG4x5KXFmfyi6PzVJ (core screens), https://claude.ai/artifact/L8fx2pEZUjjG5bAWLkfPLb (remaining screens and the nine-stage rollout plan).
+- Not in features.json yet: the rollout plan waits for his "add them" (scope is his). No content-format change planned.

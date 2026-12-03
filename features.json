@@ -1141,7 +1141,7 @@
       "description": "A hosted demo built with Crust (like home/content) with striking photos, for the home page and screenshots. Photos credited and kept in the hosted site only, not as loose files in the public repo and not in the downloadable template. Needs photos from the owner (Pexels API key or links he picks). Approved 2026-11-26; docs/milestone-11.md.",
       "depends_on": ["F105"],
       "done_check": "npm test -- home-site && npm run typecheck",
-      "passes": false,
+      "passes": true,
       "needs_review": true
     }
   ]

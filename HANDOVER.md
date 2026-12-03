@@ -13,7 +13,7 @@ message the owner asked for every time). Content JSON: `crust-content-format`.
 The message after every `/clear` stays the same: "Read HANDOVER.md on
 branch <branch> and continue".
 
-Last updated: 2026-12-03 (F104 built; F105 and F106 on Opus, owner allowed); branch `ccr-d50f7e80-weuq18`.
+Last updated: 2026-12-03 (F104 merged; F105 PR #129; F106 built; app overhaul designs waiting on him); branch `ccr-d50f7e80-weuq18`.
 
 ## Now: Milestone 11, a 2030 look (owner, 2026-11-26)
 
@@ -28,12 +28,19 @@ https://claude.ai/artifact/C93V5H6BpNAWySF4iJRyva.
   (still + moving CSS; no imports, or motion.ts gets an import cycle under tsx), layouts `show-sideways`, `show-story`.
 - **F105 Showcase template**: built 2026-12-03 (Opus), waits for his review (DECISIONS "F105"). Code: `scripts/starter-templates/showcase.ts`,
   `templates/showcase.crust` (`npm run build:starters`). Not in `store/list.json` yet (his call).
-- **F106 Showcase site**: next, on Opus, with Shopify Burst photos (owner). A helper collected candidates in the scratchpad
-  (`burst/photos.json`); the scratchpad can be wiped, so re-fetch if missing.
-- Photos: shipped templates CC0 only; the showcase demo may use Pexels or Pixabay (needs his free API key or photo links he picks;
-  pexels.com is blocked here; Pixabay licence is its own, not CC0). Owner suggested (2026-12-03) StockSnap (CC0; stocksnap.io
-  refuses automated visits here, Cloudflare 403) and Shopify Burst (reachable; licence page moved, check its terms before use).
-  **Owner, 2026-12-03: "just use the Shopify Burst" for F106** (hosted showcase only; credit photos; F105 template stays CC0/placeholders). Owner: "If the license doesn't allow it, we can replace it in the future. For now, just use it first."
+- **F106 Showcase site**: built 2026-12-03 (Opus), waits for his review (DECISIONS "F106"). Stillwater, hosted at
+  https://crust-showcase.pages.dev via the hand-started "Publish showcase" workflow (dispatch on main after the PR merges).
+  Code: `scripts/showcase/` (site.ts, build.ts → `showcase/content`, fetch-photos.ts), `showcase/photos.json` (17 Burst photos, credited
+  on /photos; downloaded at publish, never committed). Owner, 2026-12-03: "just use the Shopify Burst"; "If the license doesn't
+  allow it, we can replace it in the future."
+- **Milestone 11 is fully built.** Proposals waiting on him: link the showcase from the home page; Showcase in `store/list.json`.
+
+## App overhaul (owner, 2026-12-03, design only, nothing approved yet)
+
+He asked for an end-to-end redesign "without looking at how the app looks now", then "take reference from yootheme page builder".
+**He chose Sidebar studio** ("Go with Sidebar studio, draw the remaining screens"; DECISIONS "App overhaul").
+Core screens https://claude.ai/artifact/GJSowQG4x5KXFmfyi6PzVJ; remaining screens and the nine-stage rollout plan
+https://claude.ai/artifact/L8fx2pEZUjjG5bAWLkfPLb. Waiting for his "add them" before adding the stages to features.json.
 
 ## Waiting on the owner
 
