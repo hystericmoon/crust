@@ -12,6 +12,7 @@
 import type { ComponentConfig } from "@puckeditor/core";
 import { Img } from "./media-img";
 import { safeUrl } from "./url";
+import { SIDEWAYS_PINNED_CSS } from "./sideways-pinned-css";
 
 const pick = <T extends string>(list: readonly T[], v: unknown, fallback: T): T => ((list as readonly unknown[]).includes(v) ? (v as T) : fallback);
 const str = (v: unknown): string => (typeof v === "string" ? v : "");
@@ -100,8 +101,8 @@ export const showpieceBlocks = { ImageReveal, MovingWords };
 
 // --- CSS ---------------------------------------------------------------------------------
 
-/** Only pages that show one of these blocks get their CSS. */
-export const needsShowpiecesCss = (html: string): boolean => /class="(?:[^"]*\s)?cr-(?:reveal|words)(?=["\s])/.test(html);
+/** Only pages that show one of these blocks (F103 and F104's sideways gallery and pinned story) get their CSS. */
+export const needsShowpiecesCss = (html: string): boolean => /class="(?:[^"]*\s)?cr-(?:reveal|words|sideways|story)(?=["\s])/.test(html);
 
 /** The still look: what every visitor sees at rest, and all they see without motion. */
 export const SHOWPIECES_CSS = `/* --- F103: Image reveal, Moving words ------------------------------------------------ */
@@ -119,4 +120,4 @@ export const SHOWPIECES_CSS = `/* --- F103: Image reveal, Moving words ---------
 }
 .cr-words-big .cr-words-line { font-size: clamp(3rem, 10vw, 8rem); }
 .cr-words-giant .cr-words-line { font-size: clamp(3.75rem, 16vw, 14rem); }
-`;
+${SIDEWAYS_PINNED_CSS}`;

@@ -13,7 +13,7 @@ message the owner asked for every time). Content JSON: `crust-content-format`.
 The message after every `/clear` stays the same: "Read HANDOVER.md on
 branch <branch> and continue".
 
-Last updated: 2026-12-02 (F103 built; HANDOVER trimmed, finished items moved to the archive); branch `ccr-d50f7e80-weuq18`.
+Last updated: 2026-12-03 (F104 built; F105 and F106 on Opus, owner allowed); branch `ccr-d50f7e80-weuq18`.
 
 ## Now: Milestone 11, a 2030 look (owner, 2026-11-26)
 
@@ -23,9 +23,14 @@ https://claude.ai/artifact/C93V5H6BpNAWySF4iJRyva.
 - **F103 Hero and reveal blocks**: built 2026-12-02 (Opus, owner allowed), waits for his review (snapshot
   https://claude.ai/artifact/2ah2Gng9H9nUER92N36NMx, DECISIONS "F103"). Code: `packages/blocks/src/showpieces.tsx` (ImageReveal,
   MovingWords, still CSS), the moving parts and the hero ease in `motion.ts`, Showpieces layouts in `layouts-v2.ts`.
-- **F104 Sideways gallery and pinned story**: next (design snapshot first). Reuse F103's pattern: scroll-linked, CSS only, still by default.
+- **F104 Sideways gallery and pinned story**: built 2026-12-03 (Opus, owner allowed), waits for his review (snapshot
+  https://claude.ai/artifact/G63KPfRZa9h8YnGn5qurVU, DECISIONS "F104"). Code: `sideways-pinned.tsx` (blocks), `sideways-pinned-css.ts`
+  (still + moving CSS; no imports, or motion.ts gets an import cycle under tsx), layouts `show-sideways`, `show-story`.
+- **F105 Flagship template**: next, on Opus (owner, 2026-12-03: "do it in Opus"; F105 and F106 back to back in this session).
 - Photos: shipped templates CC0 only; the showcase demo may use Pexels or Pixabay (needs his free API key or photo links he picks;
-  pexels.com is blocked here; Pixabay licence is its own, not CC0).
+  pexels.com is blocked here; Pixabay licence is its own, not CC0). Owner suggested (2026-12-03) StockSnap (CC0; stocksnap.io
+  refuses automated visits here, Cloudflare 403) and Shopify Burst (reachable; licence page moved, check its terms before use).
+  **Owner, 2026-12-03: "just use the Shopify Burst" for F106** (hosted showcase only; credit photos; F105 template stays CC0/placeholders).
 
 ## Waiting on the owner
 
@@ -59,15 +64,15 @@ https://claude.ai/artifact/C93V5H6BpNAWySF4iJRyva.
 
 ## Model plan
 
-Owner, 2026-11-10: Sonnet and Haiku only ("Keep everything using sonnet and haiku"). Exception: F103 on Opus (owner, 2026-12-02).
+Owner, 2026-11-10: Sonnet and Haiku only ("Keep everything using sonnet and haiku"). Exceptions: F103 on Opus (owner, 2026-12-02); F104, F105, F106 on Opus (owner, 2026-12-03).
 
 | Feature | Model |
 |---|---|
 | F102 Matte look | sonnet |
 | F103 Hero and reveal blocks | sonnet (Opus allowed) |
-| F104 Sideways gallery and pinned story | sonnet |
-| F105 Flagship template | sonnet |
-| F106 Showcase site | sonnet |
+| F104 Sideways gallery and pinned story | opus (owner allowed) |
+| F105 Flagship template | opus (owner allowed) |
+| F106 Showcase site | opus (owner allowed) |
 
 ## Where things stand
 

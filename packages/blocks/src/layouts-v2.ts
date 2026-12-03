@@ -329,6 +329,31 @@ export const sectionLayoutsV2: SectionLayout[] = [
   L("show-words", "Moving words", "Showpieces", "One giant line of words that slides sideways as visitors scroll.", () => [
     section("background", [block("MovingWords", { text: "Slow travel · Open ridges · Good company", size: "giant", direction: "left" })], { width: "full", paddingY: "lg" }),
   ]),
+  L("show-sideways", "Sideways gallery", "Showpieces", "A row of photos that holds on screen and slides sideways as visitors scroll down. Still, as a grid, for Reduce motion.", () => [
+    section("background", [
+      block("SidewaysGallery", {
+        images: (["terraces", "pool", "tree", "stair", "lounge"] as LayoutPhotoId[]).map((id) => ({ src: src(id), alt: alt(id), caption: "" })),
+        shape: "wide",
+        placeholder: ["images"],
+      }),
+    ], { width: "full", paddingY: "md" }),
+  ]),
+  L("show-story", "Pinned story", "Showpieces", "One photo stays on screen while short steps of words rise over it on cards. Still, as a list, for Reduce motion.", () => [
+    section("background", [
+      block("PinnedStory", {
+        src: src("terraces"),
+        alt: alt("terraces"),
+        steps: [
+          { title: "Day one", text: "We set out early and follow the ridge until the valley opens below." },
+          { title: "Day two", text: "A slow morning, a long lunch, and a walk down to the water." },
+          { title: "Day three", text: "One last climb, then the terrace and the view that makes it worth it." },
+        ],
+        titleLevel: "h3",
+        side: "left",
+        placeholder: ["src"],
+      }),
+    ], { width: "full", paddingY: "md" }),
+  ]),
   L("intro-statement", "One large sentence", "Intro", "A single statement in big type, centred, with room around it.", () => [
     section("background", [
       heading("We design homes around the way light moves through a day, and the way people move through a home.", { align: "center", display: true, eyebrow: "What we do" }),

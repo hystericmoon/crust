@@ -12,6 +12,7 @@
  * move while being edited.
  */
 import type { SiteTokens } from "./tokens";
+import { sidewaysPinnedMotionCss } from "./sideways-pinned-css";
 
 export const motionLevels = ["off", "subtle", "lively"] as const;
 export type MotionLevel = (typeof motionLevels)[number];
@@ -70,7 +71,8 @@ export function motionCss(tokens: Pick<SiteTokens, "style">): string {
   // What enters: each block in a section, except rows of things, whose items enter one by one instead.
   // F103: Image reveal and Moving words have their own scroll motion; they don't also rise in.
   const groups = ".cr-columns, .cr-grid, .cr-gallery";
-  const own = ".cr-reveal, .cr-words";
+  // F104: the sideways gallery and pinned story hold on screen while they move; they don't rise in either.
+  const own = ".cr-reveal, .cr-words, .cr-sideways, .cr-story";
   const items = [
     `.cr-section > .cr-container > :not(${groups}, ${own}, :has(> .cr-columns, > .cr-grid, > .cr-gallery))`,
     `.cr-columns > :not(${own}, :has(${groups}))`,
@@ -101,7 +103,7 @@ export function motionCss(tokens: Pick<SiteTokens, "style">): string {
     animation-range: cover calc(var(--cr-i, 0) * ${l.step}vh) cover calc(${l.reach}vh + var(--cr-i, 0) * ${l.step}vh);
   }
   /* Photos fade in (words never do), timed by the block they're in: a card clips its photo, which would hide the scroll from it. Background photos and logos stay put. */
-  .cr-section img:not(.cr-section-media, .cr-reveal-media, .cr-logos img) {
+  .cr-section img:not(.cr-section-media, .cr-reveal-media, .cr-sideways-media, .cr-story-photo, .cr-logos img) {
     animation: var(--cr-photo) both ease-out;
     animation-timeline: --cr-item;
     animation-range: cover calc(var(--cr-i, 0) * ${l.step}vh) cover calc(${l.reach}vh + var(--cr-i, 0) * ${l.step}vh);
@@ -117,7 +119,7 @@ export function motionCss(tokens: Pick<SiteTokens, "style">): string {
   #content > section.cr-section.cr-parallax:first-of-type > .cr-picture > .cr-section-media,
   #content > :first-child > section.cr-section.cr-parallax:first-of-type > .cr-section-media,
   #content > :first-child > section.cr-section.cr-parallax:first-of-type > .cr-picture > .cr-section-media { animation: cr-hero-ease linear both; animation-timeline: view(); animation-range: exit 0% exit 100%; }
-${showpiecesMotionCss(level)}}
+${showpiecesMotionCss(level)}${sidewaysPinnedMotionCss(level)}}
 /* Hover lift: only cards and buttons that link somewhere, so it tells what can be pressed. */
 .cr-card:has(a[href]) { transition: transform 0.25s ${ease}, box-shadow 0.25s ease; }
 .cr-card:has(a[href]):focus-within { transform: translateY(${l.lift}); box-shadow: 0 12px 32px rgb(0 0 0 / 0.14); }

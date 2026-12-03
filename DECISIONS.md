@@ -4035,3 +4035,13 @@ Visuals the owner saw: options https://claude.ai/artifact/CAdDkEgqo4xrHjJu2BskhE
 - Image reveal: the clip starts as a framed card (7-12% inset), never empty, and is fully open by the time the photo's middle reaches the middle of the screen. Missing alt text is left out so the publish check flags it, as for Image.
 - Not done: the editor panel's "Darken photo cannot go below 4.5:1" from the snapshot already holds through the existing tint rules (`effectiveTint`); no new control was added.
 
+
+## F104: Sideways gallery and pinned story (2026-12-03)
+
+- Owner: "Opus for F104" (and use Sonnet helper agents to speed it up). Built direction A of both blocks in https://claude.ai/artifact/G63KPfRZa9h8YnGn5qurVU (Claude's recommendation; the feature didn't ask the owner to pick first).
+- Sideways gallery A (pinned row): the block gets taller only while it moves (100svh + 50svh per photo on Subtle, 40svh on Lively); its stage sticks to the top and the row slides left until the last photo meets the container's right edge (`translate: calc(-100% + 100cqi)`, the stage is an inline-size container). Why A over B (drifting row) and C (swipe carousel): B hides photos 5+ behind a sideways swipe and needs an extra Tab stop; C needs a script and doesn't follow the scroll (misses the brief).
+- Pinned story A (words rise over a full-screen photo): photo sticky at 100svh, steps on solid cards in the site's own background and text colours, so contrast never depends on the photo. Why A over B (split) and C (a photo per step): B leaves little room for words on a phone and repeats the sticky column (F074); C asks for 3–6 photos per block and can be added later as an option.
+- Keyboard route: the page's own scrolling drives both; neither adds a Tab stop; screen readers read each photo and step once, in order. Nothing moves by itself (scroll-linked only), so no pause button (WCAG 2.2.2). Words never fade.
+- Still version (Motion off, Reduce motion, builder, browsers without scroll-linked animation): a 2-column (3 on wide screens) photo grid, and the photo followed by the steps as a list. Their CSS is part of the Showpieces CSS that only pages using these blocks get; the moving part is in `motionCss`.
+- Accepted: with motion on, gallery photos to the right are off screen until the visitor scrolls (same as any scroll-linked row). Captions are one line while moving (ellipsis), full in the still version.
+- New block props are additive (spec.md "F104"); no migration.

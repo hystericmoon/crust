@@ -181,6 +181,15 @@ full-screen hero is a Section (`height: "full"`, photo or video,
 `headerOver`, `parallax`); as the page's first section its photo eases
 back while the visitor scrolls away. No script.
 
+F104 adds two blocks (all props optional, additive, no migration):
+`SidewaysGallery` (`images`, 3 to 12 of `src`, `alt`, `caption`; `shape`:
+`wide`, `tall`) and `PinnedStory` (`src`, `alt`; `steps`, 2 to 6 of
+`title`, `text`; `titleLevel`: `h2`, `h3`, `h4`; `side`: `left`, `right`).
+The gallery holds on screen and slides sideways as the visitor scrolls
+down; the story keeps one photo on screen while its steps rise over it on
+cards. They move only when Motion is on; otherwise, and for Reduce
+motion, the gallery is a grid and the story a list. No script.
+
 `tokens.style.motion` (optional, F075): `off`, `subtle` or `lively`;
 missing means Off. A Section may carry `entrance` (`rise`, `zoom`,
 `slide`, `none`; missing means Rise) and `parallax` (`true`: its photo

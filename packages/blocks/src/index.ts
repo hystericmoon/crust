@@ -168,6 +168,8 @@ export type { StatItem, StatLook, StatsProps, VideoSource, VideoRatio, VideoProp
 export { BLOCKS_V3_CSS, needsBlocksV3Css } from "./blocks-v3-css";
 export { SHOWPIECES_CSS, needsShowpiecesCss, revealShapes, revealShapeNames, wordsSizes, wordsDirections, WORDS_COPIES, wordsCopy } from "./showpieces";
 export type { ImageRevealProps, MovingWordsProps, RevealShape, WordsSize, WordsDirection } from "./showpieces";
+export { SIDEWAYS_PINNED_CSS, sidewaysPinnedMotionCss, sidewaysLimits, storyLimits, sidewaysShapes, storySides } from "./sideways-pinned";
+export type { SidewaysGalleryProps, SidewaysPhoto, SidewaysShape, PinnedStoryProps, StoryStep, StorySide } from "./sideways-pinned";
 export {
   interactiveBlocks,
   interactiveLimits,
