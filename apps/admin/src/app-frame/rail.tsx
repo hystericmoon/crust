@@ -282,6 +282,25 @@ export function railPlugins({ pages, hrefFor, quickEdit, pagesPanel, stylesPanel
 
   function YourSite() {
     const [place, setPlace] = useState<SitePlace | null>(null);
+    // F110 review: keep keyboard focus when a place opens (its heading) or closes (the row you came from). WCAG 2.4.3.
+    const box = useRef<HTMLElement | null>(null);
+    const left = useRef<SitePlace | null>(null);
+    const opened = useRef(false);
+    useEffect(() => {
+      if (!opened.current) {
+        opened.current = true;
+        return;
+      }
+      const root = box.current;
+      if (!root) return;
+      if (place) {
+        const heading = root.querySelector<HTMLElement>("h2");
+        if (heading) {
+          if (!heading.hasAttribute("tabindex")) heading.setAttribute("tabindex", "-1");
+          heading.focus();
+        } else root.querySelector<HTMLElement>(".pd-path-page")?.focus();
+      } else if (left.current) root.querySelector<HTMLElement>(`[data-place="${left.current}"]`)?.focus();
+    }, [place]);
     const places: { id: SitePlace; label: string; note: string; icon: FrameIconName; skip?: boolean }[] = [
       { id: "pages", label: "Pages", note: "Add, rename and open pages", icon: "pages", skip: hidePages },
       { id: "blog", label: "Blog", note: "Posts and how they look", icon: "blog" },
@@ -296,14 +315,14 @@ export function railPlugins({ pages, hrefFor, quickEdit, pagesPanel, stylesPanel
     ];
     if (!place) {
       return (
-        <section className="af-panel af-place" aria-label="Your site">
+        <section className="af-panel af-place" aria-label="Your site" ref={box}>
           <h2 className="af-panel-title">Your site</h2>
           <ul className="af-places">
             {places
               .filter((p) => !p.skip)
               .map((p) => (
                 <li key={p.id}>
-                  <button type="button" className="af-place-link" onClick={() => setPlace(p.id)}>
+                  <button type="button" className="af-place-link" data-place={p.id} onClick={() => setPlace(p.id)}>
                     <FrameIcon name={p.icon} size={18} />
                     <span>
                       <strong>{p.label}</strong>
@@ -323,7 +342,12 @@ export function railPlugins({ pages, hrefFor, quickEdit, pagesPanel, stylesPanel
       <nav className="pd-path" aria-label="Path">
         <ol>
           <li>
-            <button type="button" className="pd-path-step pd-path-page" onClick={() => setPlace(null)} aria-label="Back to Your site">
+            <button type="button" className="pd-path-step pd-path-page" onClick={() => {
+                left.current = place;
+                setPlace(null);
+              }}
+              aria-label="Back to Your site"
+            >
               <FrameIcon name="back" size={14} />
               Your site
             </button>
@@ -349,13 +373,13 @@ export function railPlugins({ pages, hrefFor, quickEdit, pagesPanel, stylesPanel
           </a>
         </Panel>
       );
-    else if (place === "shared") body = <SharedSectionsPanel from={location.hash || "#/"} />;
+    else if (place === "shared") body = <SharedSectionsPanel from={location.hash && location.hash !== "#" ? location.hash : "#/edit?path=%2F"} />;
     else if (place === "designs") body = <PageDesignsPanel />;
     else if (place === "look")
       body = stylesPanel ? (
         stylesPanel()
       ) : (
-        <Panel title="Look">
+        <Panel title="Styles">
           <p className="af-panel-note">Colours, fonts, buttons, spacing and the header and footer, for the whole site.</p>
           <a className="af-panel-link" href="#/settings">
             Open styles
@@ -411,7 +435,7 @@ export function railPlugins({ pages, hrefFor, quickEdit, pagesPanel, stylesPanel
         </Panel>
       );
     return (
-      <div className="af-place">
+      <div className="af-place" ref={(el) => void (box.current = el)}>
         {back}
         {body}
       </div>

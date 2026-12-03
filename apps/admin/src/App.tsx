@@ -325,6 +325,16 @@ function AppScreens() {
     save: () => saveSiteTokens(draft),
     discard: () => setDraft(saved),
   };
+  // F110 review: the Styles, Header and Footer panels keep a draft until Save. Warn before the tab closes or reloads
+  // with it unsaved, as the full Site settings screen does.
+  const siteDraftUnsaved =
+    !sameTokens(saved, draft) || !sameChrome(savedChrome, chromeDraft) || savedAddress !== addressDraft || !sameDetails(savedDetails, detailsDraft);
+  useEffect(() => {
+    if (!siteDraftUnsaved) return;
+    const warn = (e: BeforeUnloadEvent) => e.preventDefault();
+    window.addEventListener("beforeunload", warn);
+    return () => window.removeEventListener("beforeunload", warn);
+  }, [siteDraftUnsaved]);
 
   // F024: shown in the builder and Site settings top bars; counted again on each screen change.
   // F086: and after each save, so the top bar's "3 changes not live" keeps up.

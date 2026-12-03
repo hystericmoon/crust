@@ -41,6 +41,22 @@ describe("F110 Your site", () => {
     expect(screen.getByRole("button", { name: /^Shared sections/ })).toBeTruthy();
   });
 
+  it("keeps keyboard focus: on the place's heading when it opens, on the row you came from when you go back", () => {
+    site();
+    open("Blog");
+    expect(document.activeElement?.textContent).toBe("Blog");
+    expect(document.activeElement?.tagName).toBe("H2");
+    fireEvent.click(screen.getByRole("button", { name: "Back to Your site" }));
+    expect(document.activeElement?.getAttribute("data-place")).toBe("blog");
+  });
+
+  it("says Styles, not Look, in the post editor's fallback panel", () => {
+    site({ hidePages: true });
+    open("Styles");
+    expect(screen.getByRole("heading", { name: "Styles" })).toBeTruthy();
+    expect(screen.queryByRole("heading", { name: "Look" })).toBeNull();
+  });
+
   it("draws Header and menu and Footer with the builder's own panel, and links to Site settings without it", () => {
     site({ chromePanel: (part) => <p>CHROME {part}</p> });
     open("Header and menu");
