@@ -1186,7 +1186,7 @@
       "description": "Style in the sidebar: a dot and Reset on every changed value, contrast results beside every colour, and a Show every element switch that swaps the canvas for a specimen of headings, text, buttons and section styles. docs/milestone-12.md.",
       "depends_on": ["F110"],
       "done_check": "npm test -- style-sidebar && npm run typecheck",
-      "passes": false,
+      "passes": true,
       "needs_review": true
     },
     {

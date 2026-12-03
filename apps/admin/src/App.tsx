@@ -75,6 +75,7 @@ import { EditorBar, EditorFrameContext, PageSwitcher } from "./app-frame/EditorB
 import { railPlugins } from "./app-frame/rail";
 import { StylesPanelContext } from "./styles-panel/context";
 import { ChromePanel, StylesPanel } from "./styles-panel/StylesPanel";
+import { SpecimenOverlay } from "./styles-panel/Specimen";
 import { SiteSettingsButton } from "./styles-panel/SiteSettingsSheet";
 import "./page-first/page-first.css";
 import { PageFirstContext, PageFirstWatcher, SettingsButton, SettingsPanel, withSettingsLabel } from "./page-first/PageFirst";
@@ -200,7 +201,9 @@ function usePageOptions(githubOn: boolean | null, active: boolean) {
       if (res.ok) setPages(mergePageRows(res.pages, localDrafts()));
     });
   }, [githubOn, active]);
-  return pages.map((p) => ({ path: p.path, title: p.title }));
+  // F111: the same list object until the pages change. A new one on every render rebuilt the sidebar, so a style
+  // change sent you back from Styles to the Your site list.
+  return useMemo(() => pages.map((p) => ({ path: p.path, title: p.title })), [pages]);
 }
 
 /** F100: every screen sits beside the site menu. */
@@ -320,6 +323,7 @@ function AppScreens() {
   // F025: the builder edits the same draft as Site settings ("Whole site" mode).
   const siteStyle: SiteStyle = {
     tokens: draft,
+    saved,
     setTokens: setDraft,
     dirty: !sameTokens(saved, draft),
     save: () => saveSiteTokens(draft),
@@ -475,6 +479,8 @@ function AppScreens() {
             </StylesPanelContext.Provider>
           </PagesMenuContext.Provider>
           <MediaPicker />
+          {/* F111: the specimen over the canvas while "Show every element" is on. */}
+          <SpecimenOverlay site={{ name: site.name, baseUrl: addressDraft, language: savedDetails.language, header: chromeDraft.header, footer: chromeDraft.footer }} tokens={draft} />
         </SiteChromeContext.Provider>
       </SiteStyleContext.Provider>
     );
