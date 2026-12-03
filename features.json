@@ -1177,7 +1177,7 @@
       "description": "Your site becomes one list in the sidebar: Pages, Blog, Media, Header and menu, Footer, Shared sections, Page designs, Style, Site settings; each opens in the sidebar with the path and a back arrow. docs/milestone-12.md.",
       "depends_on": ["F107"],
       "done_check": "npm test -- site-menu && npm run typecheck",
-      "passes": false,
+      "passes": true,
       "needs_review": true
     },
     {

@@ -4141,3 +4141,17 @@ Visuals the owner saw: options https://claude.ai/artifact/CAdDkEgqo4xrHjJu2BskhE
   canvas while they are open leaves the focus on the canvas, so its keys keep working. The name is a heading, not a
   control, so it shows no ring.
 - One hint line under the tabs says what the open tab holds ("Words, photos, links and lists." …).
+
+## F110: The site menu (2026-12-03)
+
+- Your site is one list: Pages, Blog, Photos, Header and menu, Footer, Shared sections, Page designs, Styles, Site
+  settings, Help. Each row has a line saying what it holds; each opens in the sidebar under a path ("Your site ›
+  Footer") whose first step goes back (spoken "Back to Your site", so it is not confused with the Your site tab).
+- "Photos", not the spec's "Media": audit A104 settled on one word for the pictures an owner uploads. "Styles", not
+  "Look", matches the Styles panel's own heading and the rail.
+- Header and menu, and Footer, are panels of their own using the same controls as the Styles panel's rows (one edit,
+  one Save bar). Shared sections lists the linked sections with where each is used, each opening its own editor;
+  empty, it says how to make one (Make linked on a section's toolbar). Page designs lists the post, blog and "Page not
+  found" designs with whether each is yours or built in. Nothing was rebuilt: each place leads to what already exists.
+- The 72 px site rail stays for now: it is the way to the full-screen screens (the Pages list, Posts) and the phone bar.
+  Folding it into Your site would remove the one way to those screens before the phone sheet (F114) replaces the bar.
