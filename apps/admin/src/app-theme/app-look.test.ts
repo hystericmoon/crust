@@ -11,16 +11,17 @@ import { installSpotlight } from "./spotlight";
 const read = (name: string): string => readFileSync(fileURLToPath(new URL(name, import.meta.url)), "utf8");
 const look = read("./app-look.css").replace(/\/\*[\s\S]*?\*\//g, "");
 
-describe("F095 font", () => {
-  it("uses Instrument Sans for the app and Geist Mono for small print", () => {
-    expect(APP_FONTS.heading).toContain("Instrument Sans");
-    expect(APP_FONTS.body).toContain("Geist Mono");
-    expect(read("./app-theme.css")).toMatch(/--app-font: "Instrument Sans"/);
+describe("F107 font", () => {
+  it("uses Schibsted Grotesk for headings and text, and a system monospace only for code", () => {
+    expect(APP_FONTS.heading).toContain("Schibsted Grotesk");
+    expect(APP_FONTS.body).toContain("Schibsted Grotesk");
+    expect(read("./app-theme.css")).toMatch(/--app-font: "Schibsted Grotesk"/);
+    expect(read("./app-theme.css")).toMatch(/--app-mono: ui-monospace/);
   });
 
-  it("loads the bundled Instrument Sans files, so the desktop app works offline", () => {
+  it("loads the bundled Schibsted Grotesk files, so the desktop app works offline", () => {
     const css = fontFaceCss(APP_FONTS);
-    expect(css).toContain("instrument-sans-latin.woff2");
+    expect(css).toContain("schibsted-grotesk-latin.woff2");
     expect(css).toContain("url(/fonts/");
   });
 });

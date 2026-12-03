@@ -8,7 +8,8 @@
   --app-r-btn: 10px;
   --app-r-card: 12px;
   --app-r-field: 8px;
-  --app-edge: conic-gradient(from 200deg, var(--app-warn), var(--app-ok), var(--app-acc), var(--app-warn));
+  /* F107: Publish is the sodium button; its edge runs from the light sodium to the darker outline tone. */
+  --app-edge: linear-gradient(180deg, var(--app-sun-hover), var(--app-sun-line));
   --app-hi: color-mix(in srgb, var(--app-pri-fg) 22%, transparent);
 }
 
@@ -23,13 +24,14 @@
   box-shadow: inset 0 1px 0 var(--app-hi), 0 1px 2px var(--app-shadow);
 }
 
-/* The one moment: Publish carries a thin coloured edge and a soft glow. */
+/* The one moment: Publish is sodium with dark words (F107), a thin edge and a soft glow. */
 :root .af-hero {
-  border: 1px solid transparent;
-  background: linear-gradient(var(--app-pri), var(--app-pri)) padding-box, var(--app-edge) border-box;
-  box-shadow: inset 0 1px 0 var(--app-hi), 0 8px 16px -8px color-mix(in srgb, var(--app-acc) 55%, transparent);
+  border: 1px solid transparent; color: var(--app-sun-fg);
+  background: linear-gradient(var(--app-sun), var(--app-sun)) padding-box, var(--app-edge) border-box;
+  box-shadow: inset 0 1px 0 var(--app-hi), 0 8px 16px -8px color-mix(in srgb, var(--app-sun) 70%, transparent);
 }
-:root .af-hero:hover { background: linear-gradient(var(--app-pri-hover), var(--app-pri-hover)) padding-box, var(--app-edge) border-box; }
+:root .af-hero:hover { background: linear-gradient(var(--app-sun-hover), var(--app-sun-hover)) padding-box, var(--app-edge) border-box; }
+:root .af-hero .af-count { background: var(--app-sun-fg); color: var(--app-sun); }
 
 /* Menus and cards: 12px corners, a tinted footer under the picture. */
 :root :is(.af-menu, .pp-menu) { border-radius: var(--app-r-card); }

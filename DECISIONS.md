@@ -4076,4 +4076,22 @@ Visuals the owner saw: options https://claude.ai/artifact/CAdDkEgqo4xrHjJu2BskhE
 - Owner asked for an end-to-end redesign "without looking on how the app now looks", then "Take reference from yootheme page builder", then chose: "Go with Sidebar studio, draw the remaining screens".
 - Direction: one sidebar for every tool, the site full size on the right; the page drawn in the sidebar as sections/rows/columns (a keyboard tree underneath); find by hover and click both ways; Content/Style/Advanced tabs; changed dots and reset in Style; one add-section gallery with placement; Publish with changes and checks in the sidebar; phone as a bottom sheet. Look: marine, silver, sodium yellow, Schibsted Grotesk (OFL), light and dark. Ideas only from the reference, nothing copied.
 - Pages: https://claude.ai/artifact/GJSowQG4x5KXFmfyi6PzVJ (core screens), https://claude.ai/artifact/L8fx2pEZUjjG5bAWLkfPLb (remaining screens and the nine-stage rollout plan).
-- Not in features.json yet: the rollout plan waits for his "add them" (scope is his). No content-format change planned.
+- Added as Milestone 12 (F107 to F115, `docs/milestone-12.md`) on 2026-12-03: he then asked Claude to "finish this from end to end without asking me ... You have to do your own decisions", which is his "add them". No content-format change.
+
+## F107: New look and app frame (2026-12-03)
+
+- Tokens: marine ink #0D2B3E, silver #EDF0F2 (canvas), white panels, sodium #F0A500 as a fill only (always with `--app-sun-fg`
+  #1B1300, 9:1), `--app-sun-line` #A86F00 for sodium outlines and underlines (3:1 on white, silver and the dark panels).
+  Links and focus stay blue (`--app-acc` #1D5A86 light, #8EC2F2 dark): sodium fails 3:1 on white, so it never carries text or focus.
+- Font: Schibsted Grotesk (already bundled, SIL OFL 1.1) for the app; code and paths keep the system monospace (no third family).
+- Frame (desktop, from 900 px): one 380 px sidebar = the top bar (page switcher, light/dark, saved state, Preview, Publish),
+  the two places as tabs (This page, Your site), today's panel unchanged, and a 60 px bar at the foot (device switch,
+  undo/redo, settings panel, Full-size preview). The site fills the rest. Done with CSS on Puck's grid, so every label,
+  role and test hook stays; under 900 px the earlier frame stays until the phone sheet (F114).
+- Full-size preview hides the sidebar; its bar floats at the bottom-left of the site so the switch back is always on
+  screen (keyboard: Tab to it, Enter). Kept per browser (`crust:studio-full`), mirrored as `<html data-studio-full>`.
+- Publish: sodium fill, dark words, a sodium edge (the F095 `--app-edge`, now sodium) and a soft glow; still the only `.af-hero`.
+- Kept for later stages: the 72 px site rail (F110 decides), the settings panel on the right (F109 moves it). The path: in F107 its
+  page step is the page switcher at the top of the sidebar; the site and element steps come with the site menu (F110) and the
+  drawn page (F108), where they have somewhere to lead.
+

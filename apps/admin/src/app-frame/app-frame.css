@@ -249,3 +249,64 @@ nav[class*="Nav"] > ul > li[class*="NavItem"]:not(:nth-child(3)):not(:nth-child(
   .sn-sheet:not([hidden]) { display: block; }
   .sn-sheet .sn-link { flex-direction: row; justify-content: flex-start; font-size: 14px; text-align: left; min-height: 44px; }
 }
+
+/* F107: Sidebar studio (docs/milestone-12.md). On a desktop-sized window the builder is one sidebar on the left (the
+   path and Publish at the top, the two places as tabs, the panel, the device bar at the bottom) and the site fills the
+   rest at full size. Narrower windows keep the earlier frame until the phone sheet (F114). */
+@media (min-width: 900px) {
+  .Puck [class*="_PuckLayout_"] [class*="_PuckLayout-inner_"] {
+    --st-side: 380px;
+    --st-bar: 60px;
+    grid-template-areas: "header editor right" "sidenav editor right" "left editor right";
+    grid-template-columns: var(--st-side) minmax(0, 1fr) 0;
+    grid-template-rows: auto auto minmax(0, 1fr);
+  }
+  .Puck [class*="_PuckLayout--rightSideBarVisible_"] [class*="_PuckLayout-inner_"] {
+    grid-template-columns: var(--st-side) minmax(0, 1fr) var(--puck-sidebar-right-width);
+  }
+  /* The header becomes the top of the sidebar: the path and light/dark on one row, saved, Preview and Publish under it. */
+  .Puck [class*="_PuckLayout-header_"]:has(.af-top) { position: static; overflow: visible; border-right: 1px solid var(--app-line); background: var(--app-top); }
+  .Puck .af-top { position: static; border-bottom: 0; padding: 12px 14px 8px; gap: 8px; row-gap: 10px; }
+  .Puck .af-top > .af-where { order: 1; flex: 1 1 0; min-width: 0; }
+  .Puck .af-top > .af-theme { order: 1; }
+  .Puck .af-top > .af-status { order: 3; flex: 1 1 0; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+  .Puck .af-top > .af-button { order: 4; }
+  .Puck .af-top > .af-publish { order: 5; }
+  .Puck .af-top > .af-grow { order: 2; flex: 0 0 100%; height: 0; }
+  .Puck .af-top .af-switch { flex: 1 1 auto; min-width: 0; max-width: none; }
+  .Puck .af-top .af-switch select { flex: 1 1 auto; min-width: 0; max-width: none; }
+  /* The device switch, undo/redo, the settings panel and Full-size preview: a bar along the sidebar's foot. */
+  .Puck .af-top > .af-tools {
+    position: absolute; left: 0; bottom: 0; z-index: 3; box-sizing: border-box; width: var(--st-side); height: var(--st-bar);
+    padding: 0 12px; gap: 4px; background: var(--app-top); border-top: 1px solid var(--app-line); border-right: 1px solid var(--app-line);
+  }
+  .Puck .af-tools > .af-divider { margin-left: auto; }
+  /* The two places as tabs under the header. */
+  .Puck [class*="_PuckLayout-nav_"] { border-right: 1px solid var(--app-line); border-bottom: 1px solid var(--app-line); background: var(--app-top); }
+  .Puck [class*="_PuckLayout-nav_"] nav { display: block; }
+  .Puck [class*="_PuckLayout-nav_"] ul[class*="_Nav-list_"] { flex-direction: row; gap: 4px; padding: 0 12px; width: auto; }
+  .Puck [class*="_PuckLayout-nav_"] li[class*="_NavItem_"] { flex: 1 1 0; }
+  .Puck [class*="_PuckLayout-nav_"] [class*="_NavItem-link_"] {
+    flex-direction: row; justify-content: center; gap: 8px; width: 100%; min-height: 44px; padding: 0 8px;
+    border: 0; border-bottom: 3px solid transparent; border-radius: 0; font-size: 14px; font-weight: 500;
+  }
+  .Puck [class*="_PuckLayout-nav_"] [class*="_NavItem-linkIcon_"] { width: 18px; height: 18px; }
+  .Puck [class*="_PuckLayout-nav_"] [class*="_NavItem--active_"] > [class*="_NavItem-link_"] { border-bottom-color: var(--app-sun-line); color: var(--app-ink); font-weight: 600; }
+  /* The panel fills what is left, above the bar. */
+  .Puck [class*="_Sidebar--left_"] { display: flex; padding-bottom: var(--st-bar); box-sizing: border-box; min-height: 0; }
+  .Puck [class*="_Sidebar--left_"] + [class*="_Sidebar-resizeHandle_"] { display: none; }
+
+  /* Full-size preview: the sidebar folds away and the bar floats over the corner of the site. */
+  :root[data-studio-full] .Puck [class*="_PuckLayout-inner_"] { grid-template-columns: 0 minmax(0, 1fr) 0; }
+  :root[data-studio-full] .Puck [class*="_PuckLayout--rightSideBarVisible_"] [class*="_PuckLayout-inner_"] { grid-template-columns: 0 minmax(0, 1fr) var(--puck-sidebar-right-width); }
+  :root[data-studio-full] .Puck .af-top > :not(.af-tools),
+  :root[data-studio-full] .Puck [class*="_PuckLayout-nav_"],
+  :root[data-studio-full] .Puck [class*="_Sidebar--left_"] { display: none; }
+  :root[data-studio-full] .Puck [class*="_PuckLayout-header_"]:has(.af-top) { border: 0; }
+  :root[data-studio-full] .Puck .af-top { padding: 0; min-height: 0; }
+  :root[data-studio-full] .Puck .af-top > .af-tools {
+    left: 16px; bottom: 16px; width: auto; border: 1px solid var(--app-line); border-radius: var(--app-r-card, 12px); box-shadow: 0 8px 24px var(--app-shadow);
+  }
+  :root[data-studio-full] .Puck .af-tools > .af-divider { margin-left: 4px; }
+}
+.af-studio-toggle[aria-pressed="true"] { background: var(--app-sun-soft); color: var(--app-ink); box-shadow: inset 0 0 0 1px var(--app-sun-line); }

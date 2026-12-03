@@ -11,6 +11,7 @@ import { usePanelToggle } from "../page-first/PageFirst";
 import { isDesktopWidth } from "../page-first/store";
 import { AppTopBar } from "./AppTopBar";
 import { FrameIcon, type FrameIconName } from "./icons";
+import { useStudioFull } from "./studio";
 import type { SavePhase } from "./autosave";
 
 const usePuck = createUsePuck();
@@ -99,6 +100,23 @@ function PanelToggle() {
   );
 }
 
+/** F107: hide the sidebar so the site fills the window; pressed again brings it back. */
+function SidebarToggle() {
+  const [full, setFull] = useStudioFull();
+  return (
+    <button
+      type="button"
+      className="af-icon-button af-studio-toggle"
+      aria-pressed={full}
+      aria-label="Full-size preview"
+      title={full ? "Show the sidebar" : "Hide the sidebar"}
+      onClick={() => setFull(!full)}
+    >
+      <FrameIcon name="sidebar" />
+    </button>
+  );
+}
+
 /** Preview: the page as visitors use it (links and buttons work), pressed again to edit. */
 function PreviewButton() {
   const mode = usePuck((s) => s.appState.ui.previewMode);
@@ -130,6 +148,7 @@ export function EditorBar() {
           <UndoRedo />
           <PanelToggle />
           <span className="af-divider" aria-hidden="true" />
+          <SidebarToggle />
         </>
       }
       phase={phase}
