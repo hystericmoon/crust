@@ -17,6 +17,7 @@ import { isInlineEditing, isInlineType, startInlineEdit } from "../inline-text/s
 import { ActionBar, createUsePuck, useGetPuck, type ComponentData, type Config, type Data } from "@puckeditor/core";
 import { useEffect, useRef, useSyncExternalStore, type ReactNode } from "react";
 import { SectionToolbar } from "../sections/editing";
+import { returnToBox } from "../page-drawing/return";
 import { availableMoves, planInsert, planMove, type MoveKind } from "./moves";
 import { installDragStatus } from "./drag-status";
 import { installFocusClear } from "./focus-clear";
@@ -239,6 +240,8 @@ export function handleKey(e: KeyboardEvent, getPuck: () => PuckApi) {
   }
 
   if (e.key === "Escape" && puck.selectedItem && !target?.closest("dialog")) {
+    // F109: from the block's settings in the sidebar, the page drawing comes back with the keyboard on that block's box.
+    if (target?.closest(".af-section-settings")) returnToBox(String(puck.selectedItem.props.id));
     select(getPuck, null);
     announce("Nothing selected.");
     return;

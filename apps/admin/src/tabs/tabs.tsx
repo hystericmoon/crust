@@ -118,21 +118,31 @@ function useRefreshFields() {
   };
 }
 
+/** F109: one line under the tabs saying what the open tab holds. */
+export const tabHints: Record<Tab, string> = {
+  content: "Words, photos, links and lists.",
+  style: "How it looks: colours, layout and size.",
+  advanced: "Spacing, hiding on phones, and a name to link to.",
+};
+
 export function TabBar() {
   const tab = useTab();
   const refresh = useRefreshFields();
   return (
-    <RadioGroup<Tab>
-      label="Settings to show"
-      className="tb-tabs"
-      optionClass="tb-tab"
-      value={tab}
-      onChange={(t) => {
-        setTab(t);
-        refresh();
-      }}
-      options={tabs.map((t) => ({ value: t, label: tabNames[t] }))}
-    />
+    <>
+      <RadioGroup<Tab>
+        label="Settings to show"
+        className="tb-tabs"
+        optionClass="tb-tab"
+        value={tab}
+        onChange={(t) => {
+          setTab(t);
+          refresh();
+        }}
+        options={tabs.map((t) => ({ value: t, label: tabNames[t] }))}
+      />
+      <p className="tb-hint">{tabHints[tab]}</p>
+    </>
   );
 }
 

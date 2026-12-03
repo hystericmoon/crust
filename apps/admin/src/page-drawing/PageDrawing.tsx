@@ -10,6 +10,7 @@ import { createUsePuck, useGetPuck, type Data } from "@puckeditor/core";
 import { useCallback, useEffect, useMemo, useRef, useState, type KeyboardEvent, type ReactNode } from "react";
 import { announce, select } from "../keyboard/KeyboardEditing";
 import { planMove } from "../keyboard/moves";
+import { clearReturn, takeReturn } from "./return";
 import "./page-drawing.css";
 import { changedSections, drawPage, parentOf, spokenExtra, walkOrder, type DrawNode } from "./tree";
 
@@ -77,14 +78,15 @@ export function PageDrawing() {
   const changed = useMemo(() => changedSections(opened, data), [opened, data]);
   const [folded, setFolded] = useState<Set<string>>(() => new Set());
   const order = useMemo(() => walkOrder(nodes, folded), [nodes, folded]);
-  const [active, setActive] = useState<string | null>(null);
-  const focusNext = useRef(false);
+  const [active, setActive] = useState<string | null>(() => takeReturn());
+  const focusNext = useRef(takeReturn() !== null);
   const tree = useRef<HTMLDivElement>(null);
   const hovered = useCanvasHover();
 
   const current = order.some((n) => n.key === active) ? active : (order[0]?.key ?? null);
 
   useEffect(() => {
+    clearReturn();
     if (!focusNext.current || !current) return;
     focusNext.current = false;
     tree.current?.querySelector<HTMLElement>(`[data-key="${CSS.escape(current)}"]`)?.focus();

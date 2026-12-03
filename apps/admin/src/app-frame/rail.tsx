@@ -17,6 +17,7 @@ import { addPhoto, loadMedia, removePhoto, useMedia } from "../media/store";
 import { FrameIcon, type FrameIconName } from "./icons";
 import { NextStepsLink } from "../page-first/PageFirst";
 import { PageDrawing } from "../page-drawing/PageDrawing";
+import { SettingsPath } from "../page-drawing/SettingsPath";
 
 export interface RailOptions {
   /** Pages for the Pages panel. */
@@ -244,43 +245,20 @@ const usePuck = createUsePuck();
 
 export function railPlugins({ pages, hrefFor, quickEdit, pagesPanel, stylesPanel, siteSettings, hidePages }: RailOptions): Plugin[] {
   const blocks = blocksPlugin();
-  /** F099: a picked section's settings, in plain fields, under "Back to Outline" (Puck's own fields form, drawn here). */
+  /** F099: a picked block's settings, in plain fields, in the sidebar. F109: under the path (page › its sections › it). */
   function SectionSettings() {
     const item = usePuck((s) => s.selectedItem);
     const label = usePuck((s) => (item ? (s.config.components[item.type]?.label ?? item.type) : ""));
-    const parentId = usePuck((s) => {
-      const id = s.selectedItem?.props?.id as string | undefined;
-      return (id ? (s.getParentById(id)?.props?.id as string | undefined) : undefined) ?? "";
-    });
-    const parentLabel = usePuck((s) => {
-      const p = parentId ? s.getItemById(parentId) : undefined;
-      // Audit A002: a section directly on the page has the page itself as its parent (internal name "root"); only a real block counts.
-      return p && s.config.components[p.type] ? (s.config.components[p.type]?.label ?? p.type) : "";
-    });
-    const parent = parentId && parentLabel ? { id: parentId, label: parentLabel } : null;
-    const getPuck = useGetPuck();
     const heading = useRef<HTMLHeadingElement>(null);
+    // Opening the settings puts the focus on their name, so the change is heard. Later picks on the canvas keep the
+    // focus there (the canvas's own keys keep working); a step in the path refocuses this heading itself.
     useEffect(() => heading.current?.focus(), []);
     return (
       <div className="af-place af-section-settings">
-        <BackButton to="Outline" onClick={() => getPuck().dispatch({ type: "setUi", ui: { itemSelector: null }, recordHistory: false })} />
-        <h2 className="af-panel-title" ref={heading} tabIndex={-1}>
+        <SettingsPath />
+        <h2 className="af-panel-title pd-settings-title" ref={heading} tabIndex={-1}>
           {label} settings
         </h2>
-        {parent ? (
-          // Puck's own "go up to the parent" link lived in the right panel; a card inside Columns needs it here.
-          <button
-            type="button"
-            className="af-panel-link"
-            onClick={() => {
-              const puck = getPuck();
-              const sel = puck.getSelectorForId(parent.id);
-              if (sel) puck.dispatch({ type: "setUi", ui: { itemSelector: sel }, recordHistory: false });
-            }}
-          >
-            {parent.label}
-          </button>
-        ) : null}
         <Puck.Fields wrapFields={false} />
       </div>
     );

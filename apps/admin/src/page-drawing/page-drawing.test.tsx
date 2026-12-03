@@ -159,7 +159,7 @@ describe("F108 in the builder", () => {
     fireEvent.keyDown(first!, { key: "ArrowLeft" });
     await waitFor(() => expect(first!.getAttribute("aria-expanded")).toBe("false"));
     fireEvent.keyDown(first!, { key: "Enter" });
-    expect(await screen.findByRole("button", { name: "Back to Outline" })).toBeTruthy();
+    expect(await screen.findByRole("navigation", { name: "Path" })).toBeTruthy();
   }, 20_000);
 
   it("moves a section with Alt+Down, keeps focus on it and marks it changed", async () => {
