@@ -1132,7 +1132,7 @@
       "description": "One finished template using the Matte look and the new blocks. Ships only CC0 photos or neutral placeholders with clear 'replace this photo' slots; the template check must pass. Approved 2026-11-26; docs/milestone-11.md.",
       "depends_on": ["F104"],
       "done_check": "npm test -- templates && npm run typecheck",
-      "passes": false,
+      "passes": true,
       "needs_review": true
     },
     {

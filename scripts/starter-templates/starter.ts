@@ -1,5 +1,5 @@
 /**
- * The starter templates: Harbour, Signal and Corner. First made in F049–F053;
+ * The starter templates: Harbour, Signal, Corner and (F105) Showcase. First made in F049–F053;
  * rebuilt in F084 on the Milestone 8 layer (Style library looks, bundled
  * fonts, display headings and labels, sections v2, the new blocks, post /
  * blog / 404 designs, header and footer v2) with full-length pages and
@@ -20,7 +20,8 @@ import { fileURLToPath } from "node:url";
 import { cornerParts } from "./corner";
 import { harbourParts } from "./harbour";
 import type { StarterParts } from "./parts";
-import { cornerPhotos, harbourPhotos, signalLogos, signalPhotos, type Photo } from "./photo-sets";
+import { cornerPhotos, harbourPhotos, showcasePhotos, signalLogos, signalPhotos, type Photo } from "./photo-sets";
+import { showcaseParts } from "./showcase";
 import { signalParts } from "./signal";
 import { toBase64 } from "./standins";
 
@@ -79,7 +80,19 @@ export const corner: StarterSpec = {
   parts: cornerParts,
 };
 
-export const starters: StarterSpec[] = [harbour, signal, corner];
+/** F105: the flagship template, on the Matte look with the Showpieces blocks. */
+export const showcase: StarterSpec = {
+  id: "showcase",
+  name: "Showcase",
+  description: "Big photos and calm motion, for photographers, architects and studios: a full-screen opening, moving words, a photo that opens as you scroll, a sideways gallery and a pinned story. Matte look, Oat.",
+  siteName: "Northlight",
+  look: { id: "matte", variation: "oat" },
+  motion: "lively",
+  photos: showcasePhotos,
+  parts: showcaseParts,
+};
+
+export const starters: StarterSpec[] = [harbour, signal, corner, showcase];
 
 const photoDir = join(dirname(fileURLToPath(import.meta.url)), "photos");
 

@@ -48,12 +48,18 @@ const MUST_MARK: Record<string, string> = {
   LogoRow: "logos",
   Quote: "text",
   ImageOverlay: "imageSrc",
+  // F105: the Showpieces blocks (F103, F104).
+  ImageReveal: "src",
+  MovingWords: "text",
+  SidewaysGallery: "images",
+  PinnedStory: "src",
 };
 
 const PAGES: Record<string, { paths: string[]; menu: string[]; contact: string; blog: string }> = {
   harbour: { paths: ["/", "/about", "/services", "/work", "/contact"], menu: ["Studio", "Services", "Projects", "Journal", "Contact"], contact: "/contact", blog: "Journal" },
   signal: { paths: ["/", "/work", "/services", "/about", "/contact"], menu: ["Work", "Services", "Studio", "Notes", "Contact"], contact: "/contact", blog: "Notes" },
   corner: { paths: ["/", "/menu", "/workshops", "/about", "/visit"], menu: ["Menu", "Workshops", "Our story", "News", "Visit us"], contact: "/visit", blog: "News" },
+  showcase: { paths: ["/", "/work", "/studio", "/contact"], menu: ["Work", "Studio", "Journal", "Contact"], contact: "/contact", blog: "Journal" },
 };
 
 describe.each(starters)("starter template $name (F049–F053, rebuilt in F084)", (spec) => {

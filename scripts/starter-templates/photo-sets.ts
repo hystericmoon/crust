@@ -74,4 +74,18 @@ export const signalLogos: Photo[] = inDir("signal", [
   { file: "logo-orbit.png", alt: "Orbit", width: 315, height: 82 },
 ]);
 
+/**
+ * Showcase's photos (F105): the quiet architecture the other starters already ship (CC0, credited),
+ * chosen for the Matte look. Same files, so no new photos enter the repository.
+ */
+const SHOWCASE_FILES = [
+  "terraces.jpg", "pool-house.jpg", "angles.jpg", "wood-spiral.jpg", "grid.jpg", "window-tree.jpg", "white-stair.jpg", "balconies.jpg", "shadows.jpg", "home-office.jpg",
+  "copper-stair.jpg", "stair-lights.jpg", "spiral-amber.jpg", "concrete-tower.jpg", "atrium.jpg",
+];
+export const showcasePhotos: Photo[] = SHOWCASE_FILES.map((f) => {
+  const p = [...harbourPhotos, ...signalPhotos].find((x) => x.file === f);
+  if (!p) throw new Error(`No photo called ${f}`);
+  return p;
+});
+
 export const allPhotos: Photo[] = [...harbourPhotos, ...signalPhotos, ...signalLogos, ...cornerPhotos];

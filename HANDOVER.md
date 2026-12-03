@@ -26,7 +26,10 @@ https://claude.ai/artifact/C93V5H6BpNAWySF4iJRyva.
 - **F104 Sideways gallery and pinned story**: built 2026-12-03 (Opus, owner allowed), waits for his review (snapshot
   https://claude.ai/artifact/G63KPfRZa9h8YnGn5qurVU, DECISIONS "F104"). Code: `sideways-pinned.tsx` (blocks), `sideways-pinned-css.ts`
   (still + moving CSS; no imports, or motion.ts gets an import cycle under tsx), layouts `show-sideways`, `show-story`.
-- **F105 Flagship template**: next, on Opus (owner, 2026-12-03: "do it in Opus"; F105 and F106 back to back in this session).
+- **F105 Showcase template**: built 2026-12-03 (Opus), waits for his review (DECISIONS "F105"). Code: `scripts/starter-templates/showcase.ts`,
+  `templates/showcase.crust` (`npm run build:starters`). Not in `store/list.json` yet (his call).
+- **F106 Showcase site**: next, on Opus, with Shopify Burst photos (owner). A helper collected candidates in the scratchpad
+  (`burst/photos.json`); the scratchpad can be wiped, so re-fetch if missing.
 - Photos: shipped templates CC0 only; the showcase demo may use Pexels or Pixabay (needs his free API key or photo links he picks;
   pexels.com is blocked here; Pixabay licence is its own, not CC0). Owner suggested (2026-12-03) StockSnap (CC0; stocksnap.io
   refuses automated visits here, Cloudflare 403) and Shopify Burst (reachable; licence page moved, check its terms before use).
