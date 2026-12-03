@@ -1,0 +1,124 @@
+{
+  "name": "Stillwater",
+  "baseUrl": "https://crust-showcase.pages.dev",
+  "language": "en",
+  "tokens": {
+    "colors": {
+      "background": "#E9E4DA",
+      "surface": "#DDD6C9",
+      "text": "#1F1D1A",
+      "muted": "#5A554C",
+      "primary": "#3B3A33",
+      "onPrimary": "#F3EFE6"
+    },
+    "fonts": {
+      "heading": "'Hanken Grotesk', system-ui, -apple-system, 'Segoe UI', sans-serif",
+      "body": "'Inter Tight', system-ui, -apple-system, 'Segoe UI', sans-serif"
+    },
+    "spacing": {
+      "none": 0,
+      "xs": 0.5,
+      "sm": 1,
+      "md": 2,
+      "lg": 4,
+      "xl": 6
+    },
+    "radius": 6,
+    "maxWidth": 1120,
+    "style": {
+      "typeScale": "dramatic",
+      "headingWeight": 500,
+      "headingTracking": "tighter",
+      "buttonShape": "pill",
+      "cardStyle": "flat",
+      "linkStyle": "underline",
+      "displayWeight": 500,
+      "displayTracking": "tightest",
+      "labelStyle": "plain",
+      "photoText": "scrim",
+      "motion": "lively"
+    },
+    "sectionStyles": {
+      "background": {
+        "bg": "background",
+        "button": "solid"
+      },
+      "surface": {
+        "bg": "surface",
+        "button": "solid"
+      },
+      "primary": {
+        "bg": "primary",
+        "button": "inverse"
+      },
+      "dark": {
+        "bg": "text",
+        "button": "inverse"
+      }
+    }
+  },
+  "header": {
+    "show": true,
+    "logo": {
+      "text": "Stillwater",
+      "imageSrc": "",
+      "imageAlt": ""
+    },
+    "menu": [
+      {
+        "label": "Journeys",
+        "href": "/journeys"
+      },
+      {
+        "label": "About",
+        "href": "/about"
+      },
+      {
+        "label": "Photos",
+        "href": "/photos"
+      }
+    ],
+    "cta": {
+      "label": "",
+      "href": ""
+    },
+    "sticky": false,
+    "style": "background",
+    "layout": "classic",
+    "overHero": true
+  },
+  "footer": {
+    "show": true,
+    "text": "Stillwater is a made-up company. This demo site was made with Crust; the photos are from Burst.",
+    "columns": [
+      {
+        "title": "Stillwater",
+        "links": [
+          {
+            "label": "Journeys",
+            "href": "/journeys"
+          },
+          {
+            "label": "About",
+            "href": "/about"
+          },
+          {
+            "label": "Photo credits",
+            "href": "/photos"
+          }
+        ]
+      },
+      {
+        "title": "Crust",
+        "links": [
+          {
+            "label": "Make a site like this",
+            "href": "https://crust-home.pages.dev"
+          }
+        ]
+      }
+    ],
+    "copyright": "© {year} {name}",
+    "style": "surface"
+  }
+}

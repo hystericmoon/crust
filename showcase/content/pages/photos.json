@@ -1,0 +1,283 @@
+{
+  "path": "/photos",
+  "title": "Photo credits",
+  "description": "Who took the photos on this demo site. All are from Burst, Shopify's free stock photo library.",
+  "puck": {
+    "root": {
+      "props": {}
+    },
+    "content": [
+      {
+        "type": "Section",
+        "props": {
+          "id": "photos-section-4",
+          "background": "background",
+          "paddingY": "xl",
+          "height": "auto",
+          "valign": "center",
+          "imageSrc": "",
+          "tint": "medium",
+          "width": "narrow",
+          "content": [
+            {
+              "type": "Heading",
+              "props": {
+                "id": "photos-heading-1",
+                "text": "Photo credits",
+                "level": "h1",
+                "align": "left",
+                "size": "display",
+                "eyebrow": "Thank you"
+              }
+            },
+            {
+              "type": "Text",
+              "props": {
+                "id": "photos-text-2",
+                "text": {
+                  "rich": 1,
+                  "blocks": [
+                    {
+                      "type": "p",
+                      "children": [
+                        {
+                          "text": "Every photo on this demo site comes from Burst, Shopify's free stock photo library, and is used under its licence. Thank you to the photographers."
+                        }
+                      ]
+                    }
+                  ]
+                },
+                "align": "left",
+                "tone": "muted"
+              }
+            },
+            {
+              "type": "Text",
+              "props": {
+                "id": "photos-text-3",
+                "text": {
+                  "rich": 1,
+                  "blocks": [
+                    {
+                      "type": "p",
+                      "children": [
+                        {
+                          "text": "Lush Green Rolling Hills And Waterway With Misty Clouds, by Sabrina Wishak. "
+                        },
+                        {
+                          "text": "See it on Burst",
+                          "href": "https://www.shopify.com/stock-photos/photos/lush-green-rolling-hills-and-waterway-with-misty-clouds"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "p",
+                      "children": [
+                        {
+                          "text": "Mountain By Glassy Lake With Reflection, by Ryan Bruce. "
+                        },
+                        {
+                          "text": "See it on Burst",
+                          "href": "https://www.shopify.com/stock-photos/photos/mountain-by-glassy-lake-with-reflection"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "p",
+                      "children": [
+                        {
+                          "text": "Fog Lingers Over Calm Lake, by Ilana Beer. "
+                        },
+                        {
+                          "text": "See it on Burst",
+                          "href": "https://www.shopify.com/stock-photos/photos/fog-lingers-over-calm-lake"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "p",
+                      "children": [
+                        {
+                          "text": "Foggy Landscape Reflected In Lake, by Ilana Beer. "
+                        },
+                        {
+                          "text": "See it on Burst",
+                          "href": "https://www.shopify.com/stock-photos/photos/foggy-landscape-reflected-in-lake"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "p",
+                      "children": [
+                        {
+                          "text": "Fog Covered City Waterside, by Matthew Henry. "
+                        },
+                        {
+                          "text": "See it on Burst",
+                          "href": "https://www.shopify.com/stock-photos/photos/fog-covered-city-waterside"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "p",
+                      "children": [
+                        {
+                          "text": "A Long Rock Plateau Reaches Out Into The Cold Grey Sea, by Matthew Henry. "
+                        },
+                        {
+                          "text": "See it on Burst",
+                          "href": "https://www.shopify.com/stock-photos/photos/a-long-rock-plateau-reaches-out-into-the-cold-grey-sea"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "p",
+                      "children": [
+                        {
+                          "text": "A Big Stone Outcrop Stands Apart From Cliffs In The Grey Sea, by Matthew Henry. "
+                        },
+                        {
+                          "text": "See it on Burst",
+                          "href": "https://www.shopify.com/stock-photos/photos/a-big-stone-outcrop-stands-apart-from-cliffs-in-the-grey-sea"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "p",
+                      "children": [
+                        {
+                          "text": "Green Cliffs Of Ireland, by Fernanda Publio. "
+                        },
+                        {
+                          "text": "See it on Burst",
+                          "href": "https://www.shopify.com/stock-photos/photos/green-cliffs-of-ireland"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "p",
+                      "children": [
+                        {
+                          "text": "Paddling On Perfect Calm Lake, by Ilana Beer. "
+                        },
+                        {
+                          "text": "See it on Burst",
+                          "href": "https://www.shopify.com/stock-photos/photos/paddling-on-perfect-calm-lake"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "p",
+                      "children": [
+                        {
+                          "text": "Hiking The Mountains Around The Lake, by Cherie Lee. "
+                        },
+                        {
+                          "text": "See it on Burst",
+                          "href": "https://www.shopify.com/stock-photos/photos/hiking-the-mountains-around-the-lake"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "p",
+                      "children": [
+                        {
+                          "text": "A Small House OverLooking A Misty Lake, by Nathaniel Shuman. "
+                        },
+                        {
+                          "text": "See it on Burst",
+                          "href": "https://www.shopify.com/stock-photos/photos/a-small-house-overlooking-a-misty-lake"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "p",
+                      "children": [
+                        {
+                          "text": "Grey Foggy Beach, by Matthew Henry. "
+                        },
+                        {
+                          "text": "See it on Burst",
+                          "href": "https://www.shopify.com/stock-photos/photos/grey-foggy-beach"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "p",
+                      "children": [
+                        {
+                          "text": "Grassy Pond With A Grey Mountain Behind, by David Varo. "
+                        },
+                        {
+                          "text": "See it on Burst",
+                          "href": "https://www.shopify.com/stock-photos/photos/grassy-pond-with-a-grey-mountain-behind"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "p",
+                      "children": [
+                        {
+                          "text": "Lighthouse At Sea, by Sergei Akulich. "
+                        },
+                        {
+                          "text": "See it on Burst",
+                          "href": "https://www.shopify.com/stock-photos/photos/lighthouse-at-sea"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "p",
+                      "children": [
+                        {
+                          "text": "Cold Lake Waters And Distant Mountains, by Avelino Calvar Martinez. "
+                        },
+                        {
+                          "text": "See it on Burst",
+                          "href": "https://www.shopify.com/stock-photos/photos/cold-lake-waters-and-distant-mountains"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "p",
+                      "children": [
+                        {
+                          "text": "A Cool Grey Tree-Lined Rubble Beach, by Dave Salter. "
+                        },
+                        {
+                          "text": "See it on Burst",
+                          "href": "https://www.shopify.com/stock-photos/photos/a-cool-grey-tree-lined-rubble-beach"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "p",
+                      "children": [
+                        {
+                          "text": "Driving Below Misty Mountains, by Angelique Downing. "
+                        },
+                        {
+                          "text": "See it on Burst",
+                          "href": "https://www.shopify.com/stock-photos/photos/driving-below-misty-mountains"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                "align": "left",
+                "tone": "default"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "type": "LinkedSection",
+        "props": {
+          "id": "photos-linkedsection-5",
+          "section": "made-with-crust"
+        }
+      }
+    ]
+  }
+}

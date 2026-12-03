@@ -1,0 +1,212 @@
+{
+  "path": "/about",
+  "title": "About",
+  "description": "Stillwater is a small company that plans slow walking journeys. How a journey works and the questions people ask first.",
+  "puck": {
+    "root": {
+      "props": {}
+    },
+    "content": [
+      {
+        "type": "Section",
+        "props": {
+          "id": "about-section-6",
+          "background": "background",
+          "paddingY": "xl",
+          "height": "auto",
+          "valign": "center",
+          "imageSrc": "",
+          "tint": "medium",
+          "content": [
+            {
+              "type": "Columns",
+              "props": {
+                "id": "about-columns-5",
+                "count": "2",
+                "gap": "xl",
+                "column1": [
+                  {
+                    "type": "Heading",
+                    "props": {
+                      "id": "about-heading-1",
+                      "text": "A small company for slow journeys",
+                      "level": "h1",
+                      "align": "left",
+                      "size": "display",
+                      "eyebrow": "About"
+                    }
+                  },
+                  {
+                    "type": "Text",
+                    "props": {
+                      "id": "about-text-2",
+                      "text": {
+                        "rich": 1,
+                        "blocks": [
+                          {
+                            "type": "p",
+                            "children": [
+                              {
+                                "text": "Stillwater plans walking journeys for people who would rather see one valley well than five in a hurry. Groups are small, days are short, and every place we stay is one we'd go back to ourselves."
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      "align": "left",
+                      "tone": "muted"
+                    }
+                  },
+                  {
+                    "type": "Text",
+                    "props": {
+                      "id": "about-text-3",
+                      "text": {
+                        "rich": 1,
+                        "blocks": [
+                          {
+                            "type": "p",
+                            "children": [
+                              {
+                                "text": "See the journeys",
+                                "href": "/journeys"
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      "align": "left",
+                      "tone": "default"
+                    }
+                  }
+                ],
+                "column2": [
+                  {
+                    "type": "Image",
+                    "props": {
+                      "id": "about-image-4",
+                      "src": "/media/calm-lake-hills.jpg",
+                      "alt": "Forested hills in soft autumn colour reflected almost perfectly in a calm lake, with one tiny orange boat on the water.",
+                      "caption": ""
+                    }
+                  }
+                ],
+                "column3": [],
+                "column4": [],
+                "widths": {
+                  "desktop": "equal",
+                  "tablet": "equal",
+                  "phone": "stack"
+                },
+                "valign": "middle"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "type": "Section",
+        "props": {
+          "id": "about-section-8",
+          "background": "dark",
+          "paddingY": "lg",
+          "height": "medium",
+          "valign": "bottom",
+          "imageSrc": "/media/stone-outcrop-grey-sea.jpg",
+          "tint": "strong",
+          "bgKind": "photo",
+          "content": [
+            {
+              "type": "Heading",
+              "props": {
+                "id": "about-heading-7",
+                "text": "The fog lifts when it lifts. We plan the day around that.",
+                "level": "h2",
+                "align": "left",
+                "size": "display",
+                "eyebrow": ""
+              }
+            }
+          ]
+        }
+      },
+      {
+        "type": "Section",
+        "props": {
+          "id": "about-section-12",
+          "background": "background",
+          "paddingY": "xl",
+          "height": "auto",
+          "valign": "center",
+          "imageSrc": "",
+          "tint": "medium",
+          "content": [
+            {
+              "type": "Columns",
+              "props": {
+                "id": "about-columns-11",
+                "count": "2",
+                "gap": "xl",
+                "column1": [
+                  {
+                    "type": "Heading",
+                    "props": {
+                      "id": "about-heading-9",
+                      "text": "Questions people ask",
+                      "level": "h2",
+                      "align": "left",
+                      "size": "normal",
+                      "eyebrow": ""
+                    }
+                  }
+                ],
+                "column2": [
+                  {
+                    "type": "Accordion",
+                    "props": {
+                      "id": "about-accordion-10",
+                      "firstOpen": "yes",
+                      "oneAtATime": "no",
+                      "items": [
+                        {
+                          "question": "How fit do I need to be?",
+                          "answer": "If you can walk for three hours with breaks, you can join any journey. The one high day on each trip is always optional."
+                        },
+                        {
+                          "question": "What if the weather is bad?",
+                          "answer": "It often is, a little. We carry spare routes for every day, and some of the best photos happen in the rain."
+                        },
+                        {
+                          "question": "Can I come alone?",
+                          "answer": "Most people do. Rooms are single unless you ask to share."
+                        },
+                        {
+                          "question": "Is Stillwater real?",
+                          "answer": "No. Stillwater is a made-up company, and this is a demo site made with Crust to show what it can do."
+                        }
+                      ]
+                    }
+                  }
+                ],
+                "column3": [],
+                "column4": [],
+                "widths": {
+                  "desktop": "one-two",
+                  "tablet": "one-two",
+                  "phone": "stack"
+                }
+              }
+            }
+          ]
+        }
+      },
+      {
+        "type": "LinkedSection",
+        "props": {
+          "id": "about-linkedsection-13",
+          "section": "made-with-crust"
+        }
+      }
+    ]
+  }
+}

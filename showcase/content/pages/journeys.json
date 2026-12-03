@@ -1,0 +1,347 @@
+{
+  "path": "/journeys",
+  "title": "Journeys",
+  "description": "Eight slow walking journeys on quiet coasts, lakes and islands: where they go, how long they take and when they run.",
+  "puck": {
+    "root": {
+      "props": {}
+    },
+    "content": [
+      {
+        "type": "Section",
+        "props": {
+          "id": "journeys-section-3",
+          "background": "background",
+          "paddingY": "xl",
+          "height": "auto",
+          "valign": "center",
+          "imageSrc": "",
+          "tint": "medium",
+          "content": [
+            {
+              "type": "Heading",
+              "props": {
+                "id": "journeys-heading-1",
+                "text": "Eight journeys, all on foot",
+                "level": "h1",
+                "align": "left",
+                "size": "display",
+                "eyebrow": "Journeys"
+              }
+            },
+            {
+              "type": "Text",
+              "props": {
+                "id": "journeys-text-2",
+                "text": {
+                  "rich": 1,
+                  "blocks": [
+                    {
+                      "type": "p",
+                      "children": [
+                        {
+                          "text": "Each one is planned around water and weather, with short walking days and nights in small, quiet places."
+                        }
+                      ]
+                    }
+                  ]
+                },
+                "align": "left",
+                "tone": "muted"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "type": "Section",
+        "props": {
+          "id": "journeys-section-5",
+          "background": "background",
+          "paddingY": "sm",
+          "height": "auto",
+          "valign": "center",
+          "imageSrc": "",
+          "tint": "medium",
+          "content": [
+            {
+              "type": "ImageOverlay",
+              "props": {
+                "id": "journeys-imageoverlay-4",
+                "imageSrc": "/media/cold-lake-rocks.jpg",
+                "imageAlt": "Rocks, dry grass and patches of snow at the edge of a clear mountain lake reflecting a distant peak.",
+                "title": "Still Lakes",
+                "titleLevel": "h2",
+                "text": "Six days in western Norway, from one mirror-flat lake to the next. Our first journey, and still the one people come back for.",
+                "linkLabel": "",
+                "linkHref": "",
+                "background": "dark",
+                "tint": "medium",
+                "position": "bottom-left",
+                "height": "large"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "type": "Section",
+        "props": {
+          "id": "journeys-section-13",
+          "background": "background",
+          "paddingY": "lg",
+          "height": "auto",
+          "valign": "center",
+          "imageSrc": "",
+          "tint": "medium",
+          "content": [
+            {
+              "type": "Columns",
+              "props": {
+                "id": "journeys-columns-12",
+                "count": "2",
+                "gap": "xl",
+                "column1": [
+                  {
+                    "type": "Image",
+                    "props": {
+                      "id": "journeys-image-6",
+                      "src": "/media/grey-pebble-shore.jpg",
+                      "alt": "A pebbly shore with driftwood and dark evergreen trees beside calm grey water under a cloudy sky.",
+                      "caption": ""
+                    }
+                  },
+                  {
+                    "type": "Heading",
+                    "props": {
+                      "id": "journeys-heading-7",
+                      "text": "The Grey Coast",
+                      "level": "h3",
+                      "align": "left",
+                      "size": "normal",
+                      "eyebrow": ""
+                    }
+                  },
+                  {
+                    "type": "Text",
+                    "props": {
+                      "id": "journeys-text-8",
+                      "text": {
+                        "rich": 1,
+                        "blocks": [
+                          {
+                            "type": "p",
+                            "children": [
+                              {
+                                "text": "Seven days on the Faroe Islands: cliffs, sheep, and lunch wherever the wind drops."
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      "align": "left",
+                      "tone": "muted"
+                    }
+                  }
+                ],
+                "column2": [
+                  {
+                    "type": "Image",
+                    "props": {
+                      "id": "journeys-image-9",
+                      "src": "/media/pond-grey-mountain.jpg",
+                      "alt": "A craggy grey mountain and its reflection above a grassy pond under a soft cloudy sky.",
+                      "caption": ""
+                    }
+                  },
+                  {
+                    "type": "Heading",
+                    "props": {
+                      "id": "journeys-heading-10",
+                      "text": "Two Lakes",
+                      "level": "h3",
+                      "align": "left",
+                      "size": "normal",
+                      "eyebrow": ""
+                    }
+                  },
+                  {
+                    "type": "Text",
+                    "props": {
+                      "id": "journeys-text-11",
+                      "text": {
+                        "rich": 1,
+                        "blocks": [
+                          {
+                            "type": "p",
+                            "children": [
+                              {
+                                "text": "Six days in the Highlands between two lochs, with one high day for anyone who wants it."
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      "align": "left",
+                      "tone": "muted"
+                    }
+                  }
+                ],
+                "column3": [],
+                "column4": [],
+                "widths": {
+                  "desktop": "equal",
+                  "tablet": "equal",
+                  "phone": "stack"
+                }
+              }
+            }
+          ]
+        }
+      },
+      {
+        "type": "Section",
+        "props": {
+          "id": "journeys-section-15",
+          "background": "background",
+          "paddingY": "md",
+          "height": "auto",
+          "valign": "center",
+          "imageSrc": "",
+          "tint": "medium",
+          "width": "full",
+          "content": [
+            {
+              "type": "MovingWords",
+              "props": {
+                "id": "journeys-movingwords-14",
+                "text": "Fjords · Islands · Long tables",
+                "size": "giant",
+                "direction": "right"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "type": "Section",
+        "props": {
+          "id": "journeys-section-20",
+          "background": "background",
+          "paddingY": "xl",
+          "height": "auto",
+          "valign": "center",
+          "imageSrc": "",
+          "tint": "medium",
+          "content": [
+            {
+              "type": "Columns",
+              "props": {
+                "id": "journeys-columns-19",
+                "count": "2",
+                "gap": "xl",
+                "column1": [
+                  {
+                    "type": "Heading",
+                    "props": {
+                      "id": "journeys-heading-16",
+                      "text": "When they run",
+                      "level": "h2",
+                      "align": "left",
+                      "size": "normal",
+                      "eyebrow": ""
+                    }
+                  },
+                  {
+                    "type": "Text",
+                    "props": {
+                      "id": "journeys-text-17",
+                      "text": {
+                        "rich": 1,
+                        "blocks": [
+                          {
+                            "type": "p",
+                            "children": [
+                              {
+                                "text": "Prices include every night, breakfast and dinner, boats and a guide who knows the way. Flights are yours to book."
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      "align": "left",
+                      "tone": "muted"
+                    }
+                  }
+                ],
+                "column2": [
+                  {
+                    "type": "Table",
+                    "props": {
+                      "id": "journeys-table-18",
+                      "caption": "Journeys in 2027",
+                      "rows": [
+                        [
+                          "Journey",
+                          "Days",
+                          "Months",
+                          "From"
+                        ],
+                        [
+                          "Still Lakes",
+                          "6",
+                          "May to September",
+                          "€1,950"
+                        ],
+                        [
+                          "Island Mornings",
+                          "4",
+                          "April to October",
+                          "€1,280"
+                        ],
+                        [
+                          "The Grey Coast",
+                          "7",
+                          "June to August",
+                          "€2,400"
+                        ],
+                        [
+                          "Cliff Paths",
+                          "5",
+                          "April to October",
+                          "€1,600"
+                        ],
+                        [
+                          "High Ridge",
+                          "8",
+                          "November to March",
+                          "€2,900"
+                        ]
+                      ],
+                      "headers": "top",
+                      "look": "lines"
+                    }
+                  }
+                ],
+                "column3": [],
+                "column4": [],
+                "widths": {
+                  "desktop": "one-two",
+                  "tablet": "one-two",
+                  "phone": "stack"
+                }
+              }
+            }
+          ]
+        }
+      },
+      {
+        "type": "LinkedSection",
+        "props": {
+          "id": "journeys-linkedsection-21",
+          "section": "made-with-crust"
+        }
+      }
+    ]
+  }
+}
