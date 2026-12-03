@@ -41,7 +41,7 @@ export const markableFields: Readonly<Record<string, readonly MarkableField[]>> 
   ImageReveal: [photo("src")],
   MovingWords: [text("text", "Words")],
   SidewaysGallery: [list("images", "Photos")],
-  PinnedStory: [photo("src")],
+  PinnedStory: [photo("src"), list("steps", "Steps")],
   Divider: [text("label", "Label")],
   SocialLinks: [list("links", "Profiles")],
   Stats: [list("items", "Figures")],
