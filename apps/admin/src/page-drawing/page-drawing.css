@@ -1,0 +1,40 @@
+/* F108: the page drawn in the sidebar. Sections are boxes, columns sit side by side, elements are smaller boxes inside.
+   Sodium (outline tone) marks what is found or selected; blue stays the keyboard focus ring. Tokens only. */
+.pd { display: grid; gap: 8px; }
+.pd-tree { display: grid; gap: 8px; font-family: var(--app-font); color: var(--app-ink); }
+.pd-item {
+  display: grid; gap: 4px; min-width: 0; border: 1px solid var(--app-line); border-radius: var(--app-r-field, 8px);
+  background: var(--app-panel); transition: border-color 140ms cubic-bezier(0.22, 1, 0.36, 1), background-color 140ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.pd-section { border-color: var(--app-line-strong); border-radius: var(--app-r-card, 12px); padding: 2px 4px 4px; }
+.pd-element { background: var(--app-fill); }
+.pd-column { border-style: dashed; background: transparent; padding: 0 2px 2px; }
+.pd-row { display: flex; align-items: center; gap: 6px; min-width: 0; min-height: 32px; padding: 0 6px; cursor: pointer; font-size: 13px; }
+.pd-column > .pd-row { min-height: 26px; cursor: default; color: var(--app-mute); font-size: 12px; }
+.pd-fold { display: inline-grid; place-items: center; flex: none; width: 24px; height: 24px; border-radius: 6px; color: var(--app-mute); }
+.pd-fold:hover { background: var(--app-hover); color: var(--app-ink); }
+.pd-fold-none { visibility: hidden; }
+.pd-label { flex: none; font-weight: 600; }
+.pd-section > .pd-row .pd-label { font-size: 14px; }
+.pd-hint { flex: 1 1 auto; min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; color: var(--app-mute); }
+.pd-dot { flex: none; width: 8px; height: 8px; margin-left: auto; border-radius: 50%; background: var(--app-acc); }
+.pd-group { display: grid; gap: 4px; padding: 0 2px 2px 8px; }
+.pd-cols { grid-template-columns: repeat(var(--pd-cols, 2), minmax(0, 1fr)); padding-left: 2px; }
+.pd-cols .pd-hint { display: none; }
+.pd-item > .pd-row:hover, .pd-item.is-found > .pd-row { background: var(--app-sun-soft); border-radius: 6px; }
+.pd-item.is-found { border-color: var(--app-sun-line); }
+.pd-item.is-selected { border-color: var(--app-sun-line); box-shadow: inset 0 0 0 1px var(--app-sun-line); }
+.pd-row:focus-visible { outline: 3px solid var(--app-acc); outline-offset: 1px; border-radius: 6px; }
+.pd-keys { margin: 0; color: var(--app-mute); font-size: 12px; line-height: 1.5; }
+.pd-empty { margin: 0; }
+
+/* On the canvas: the block whose box is hovered or focused (the canvas copies the app's styles). */
+[data-crust-find] { outline: 3px solid var(--app-sun-line) !important; outline-offset: -3px; }
+
+@media (pointer: coarse) {
+  .pd-row { min-height: 44px; }
+  .pd-fold { width: 44px; height: 44px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pd-item { transition: none; }
+}
