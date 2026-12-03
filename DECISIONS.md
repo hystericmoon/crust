@@ -4045,3 +4045,19 @@ Visuals the owner saw: options https://claude.ai/artifact/CAdDkEgqo4xrHjJu2BskhE
 - Still version (Motion off, Reduce motion, builder, browsers without scroll-linked animation): a 2-column (3 on wide screens) photo grid, and the photo followed by the steps as a list. Their CSS is part of the Showpieces CSS that only pages using these blocks get; the moving part is in `motionCss`.
 - Accepted: with motion on, gallery photos to the right are off screen until the visitor scrolls (same as any scroll-linked row). Captions are one line while moving (ellipsis), full in the still version.
 - New block props are additive (spec.md "F104"); no migration.
+
+## F105: Flagship template, Showcase (2026-12-03)
+
+- Owner: "do it in Opus". Built on Claude's choices; no design snapshot, because the template only arranges blocks whose looks were already shown and approved (F102 Matte, F103 and F104 snapshots). The owner reviews the finished template (`needs_review`).
+- Business: Northlight, a made-up architectural photography studio (London). Why: the brief is big photography and calm motion; a studio that photographs buildings makes every photo the subject, and suits photographers, architects and design studios who buy this kind of template.
+- Look: Matte · Oat, Motion Lively (the Showpieces show best on Lively; visitors with Reduce motion get the still page).
+- Pages: Home, Work, Studio, Contact, plus Journal with two posts. Home uses every Showpieces block once: the full-screen hero (header over it, parallax eases back), Moving words, Image reveal, Sideways gallery (6 projects), Pinned story (4 steps of a shoot), then cards, a quote, a journal teaser and the contact strip.
+- Photos: CC0 only, 15 architecture photos the Harbour and Signal templates already ship (credited in photos/CREDITS.md), so no new files enter the repository. The Shopify Burst photos the owner chose are for F106's hosted site only, not the downloadable template.
+- Every made-up word and photo is marked to replace, including the new blocks (the starter test's MUST_MARK now lists ImageReveal, MovingWords, SidewaysGallery and PinnedStory). A pinned story's steps can now be marked (F104 follow-up).
+- Not done: the Showcase isn't added to the template store's list (`store/list.json`); the app's Templates screen shows it automatically. Adding it to the store is one entry plus its test; left for the owner to decide with F106.
+- Known: a "Most of the screen" Image reveal crops a wide photo heavily on a tall phone screen, so the browser's chosen copy can look soft on low-density screens. Proposal: let that shape ask for a larger copy (F103 code).
+
+## Design skill: gemini-frontend-design (2026-12-03)
+
+- Owner asked to install https://github.com/google-gemini/demolab/blob/main/skills/gemini-frontend-design/SKILL.md. Copied unchanged into `.claude/skills/gemini-frontend-design/` with its Apache-2.0 LICENSE and a SOURCE.md.
+- Use: guidance for new design work (design snapshots, new screens, the app overhaul the owner asked for on 2026-12-03). It does not rework finished features; where it disagrees with this project's rules (CLAUDE.md, the app theme tokens, WCAG 2.2 AA), the project's rules win.

@@ -48,7 +48,7 @@ function siteFolderFrom(template: string): string {
 }
 
 describe("the app renders what the publish pipeline renders", () => {
-  for (const template of ["harbour", "signal", "corner"]) {
+  for (const template of ["harbour", "signal", "corner", "showcase"]) {
     it(`${template}: same files, same pages`, async () => {
       const site = siteFolderFrom(template);
       // The pipeline's render step, as the publish workflow runs it (npm run render).
