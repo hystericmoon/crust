@@ -4095,3 +4095,12 @@ Visuals the owner saw: options https://claude.ai/artifact/CAdDkEgqo4xrHjJu2BskhE
   page step is the page switcher at the top of the sidebar; the site and element steps come with the site menu (F110) and the
   drawn page (F108), where they have somewhere to lead.
 
+
+## F106 fix: showcase photos checked by size in pixels (2026-12-03)
+
+- The first "Publish showcase" run stopped at the photo download: every photo came back a few per cent smaller or larger
+  than the byte count recorded on 2026-12-03. Burst's image server had re-encoded them (same photo, same 2400 px; the
+  same new sizes arrive from this machine). A byte count can't tell a re-encode from a different photo.
+- Now each download must be a JPEG of the listed width and height (`scripts/showcase/jpeg.ts`, read from the frame
+  header). A missing photo, an error page or a different crop still stops the publish. `bytes` stays in photos.json
+  as information only.
