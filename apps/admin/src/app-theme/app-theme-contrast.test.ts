@@ -70,6 +70,8 @@ const textPairs: [string, string][] = [
   ["warn", "bg"], ["warn", "panel"], ["warn", "warn-soft/panel"], ["warn-fg", "warn"], ["warn-fg", "warn-hover"],
   ["danger", "bg"], ["danger", "panel"], ["danger", "danger-soft/panel"], ["danger-fg", "danger"], ["danger-fg", "danger-hover"],
   ["ok", "bg"], ["ok", "panel"], ["ok", "ok-soft/panel"],
+  // F107: the sodium highlight (Publish, the selected row) always carries dark text.
+  ["sun-fg", "sun"], ["sun-fg", "sun-hover"], ["ink", "sun-soft/panel"], ["ink", "sun-soft/bg"],
 ];
 
 // Boundaries people need to see (field borders, focus ring, selection): at least 3:1.
@@ -78,6 +80,8 @@ const uiPairs: [string, string][] = [
   ["acc", "bg"], ["acc", "panel"], ["acc", "raised"], ["acc", "canvas"],
   ["pri", "bg"], ["pri", "panel"],
   ["warn", "panel"], ["danger", "panel"],
+  // F107: the selection outline on the canvas and in the sidebar drawing.
+  ["sun-line", "bg"], ["sun-line", "panel"], ["sun-line", "raised"], ["sun-line", "canvas"],
 ];
 
 describe("app-theme tokens", () => {
@@ -102,10 +106,10 @@ describe("app-theme tokens", () => {
     });
   }
 
-  it("matches the approved take A colours", () => {
-    // design/f085-app-themes-v1.html, .tA.dark and .tA.light
-    expect([light.bg, light.panel, light.raised, light.ink, light.acc, light.pri, light.canvas]).toEqual(["#ffffff", "#fbfafc", "#efedf3", "#27272a", "#7c3aed", "#18151d", "#f3f1f6"]);
+  it("matches the approved Sidebar studio colours (F107)", () => {
+    // docs/milestone-12.md: marine ink, silver, white panels, sodium highlight
+    expect([light.bg, light.panel, light.raised, light.ink, light.pri, light.canvas, light.sun]).toEqual(["#ffffff", "#ffffff", "#edf0f2", "#0d2b3e", "#0d2b3e", "#edf0f2", "#f0a500"]);
     const d = themes.dark;
-    expect([d.bg, d.panel, d.raised, d.ink, d.mute, d.acc, d.pri, d.canvas, d.warn]).toEqual(["#120f17", "#16121c", "#2a2533", "#f6f4f9", "#a49fae", "#a78bfa", "#f4f2f7", "#0d0b11", "#f5b454"]);
+    expect([d.bg, d.panel, d.raised, d.ink, d.pri, d.canvas, d.sun]).toEqual(["#0e1a22", "#132029", "#1a2b36", "#e6edf2", "#e6edf2", "#0b151c", "#f0a500"]);
   });
 });

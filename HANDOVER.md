@@ -83,6 +83,15 @@ Owner, 2026-11-10: Sonnet and Haiku only ("Keep everything using sonnet and haik
 | F104 Sideways gallery and pinned story | opus (owner allowed) |
 | F105 Flagship template | opus (owner allowed) |
 | F106 Showcase site | opus (owner allowed) |
+| F107 New look and app frame | opus (owner: "your own decisions", 2026-12-03; Sonnet helpers) |
+| F108 Page drawn in the sidebar | opus (owner: "your own decisions", 2026-12-03; Sonnet helpers) |
+| F109 Settings in the sidebar | opus (owner: "your own decisions", 2026-12-03; Sonnet helpers) |
+| F110 Site menu | opus (owner: "your own decisions", 2026-12-03; Sonnet helpers) |
+| F111 Style panel | opus (owner: "your own decisions", 2026-12-03; Sonnet helpers) |
+| F112 Add a section and Publish | opus (owner: "your own decisions", 2026-12-03; Sonnet helpers) |
+| F113 All sites, templates, first run | opus (owner: "your own decisions", 2026-12-03; Sonnet helpers) |
+| F114 Phone sheet | opus (owner: "your own decisions", 2026-12-03; Sonnet helpers) |
+| F115 Crust home page | opus (owner: "your own decisions", 2026-12-03; Sonnet helpers) |
 
 ## Where things stand
 

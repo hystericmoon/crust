@@ -1,5 +1,5 @@
 {
-  "milestone": 9,
+  "milestone": 12,
   "rules": "One feature per session. passes=true only when done_check exits 0. needs_review items also need the owner to set reviewed=true after testing the preview. Only the owner adds or removes features.",
   "features": [
     {
@@ -1142,6 +1142,87 @@
       "depends_on": ["F105"],
       "done_check": "npm test -- home-site && npm run typecheck",
       "passes": true,
+      "needs_review": true
+    },
+    {
+      "id": "F107",
+      "title": "New look and app frame (Milestone 12, stage 1)",
+      "description": "Sidebar studio, docs/milestone-12.md. New app tokens (marine, silver, sodium; light and dark) and Schibsted Grotesk. The editor becomes one left sidebar plus the site at full size: a clickable path at the top of the sidebar, Saved and Publish beside it, the device switch and a hide-sidebar button at the bottom. Today's panels move into the sidebar unchanged. Approved by the owner 2026-12-03 (finish end to end).",
+      "depends_on": [],
+      "done_check": "npm test -- app-theme app-frame && npm run typecheck",
+      "passes": true,
+      "needs_review": true
+    },
+    {
+      "id": "F108",
+      "title": "The page drawn in the sidebar (Milestone 12, stage 2)",
+      "description": "The This page panel draws the page as nested boxes: sections, columns side by side, elements inside. Hovering a box outlines it on the canvas and the other way round; clicking selects it on both. A keyboard tree underneath (arrows move, Enter selects, Alt+Up/Down moves the selected section or element). A dot marks sections changed since the last publish. docs/milestone-12.md.",
+      "depends_on": ["F107"],
+      "done_check": "npm test -- page-drawing && npm run typecheck",
+      "passes": false,
+      "needs_review": true
+    },
+    {
+      "id": "F109",
+      "title": "Settings in the sidebar (Milestone 12, stage 3)",
+      "description": "Selecting a section or element opens its settings in the sidebar under the path, in Content / Style / Advanced tabs; lists of items (cards, photos) edited in place with a keyboard way to reorder. docs/milestone-12.md.",
+      "depends_on": ["F108"],
+      "done_check": "npm test -- sidebar-settings && npm run typecheck",
+      "passes": false,
+      "needs_review": true
+    },
+    {
+      "id": "F110",
+      "title": "The site menu (Milestone 12, stage 4)",
+      "description": "Your site becomes one list in the sidebar: Pages, Blog, Media, Header and menu, Footer, Shared sections, Page designs, Style, Site settings; each opens in the sidebar with the path and a back arrow. docs/milestone-12.md.",
+      "depends_on": ["F107"],
+      "done_check": "npm test -- site-menu && npm run typecheck",
+      "passes": false,
+      "needs_review": true
+    },
+    {
+      "id": "F111",
+      "title": "Style panel (Milestone 12, stage 5)",
+      "description": "Style in the sidebar: a dot and Reset on every changed value, contrast results beside every colour, and a Show every element switch that swaps the canvas for a specimen of headings, text, buttons and section styles. docs/milestone-12.md.",
+      "depends_on": ["F110"],
+      "done_check": "npm test -- style-sidebar && npm run typecheck",
+      "passes": false,
+      "needs_review": true
+    },
+    {
+      "id": "F112",
+      "title": "Add a section and Publish (Milestone 12, stage 6)",
+      "description": "One add-section gallery with filters, Mine and a choice of where it lands (after the selected section, top, bottom). Publish in the sidebar: where it goes, what changed, the checks, and Fix that jumps to the problem. docs/milestone-12.md.",
+      "depends_on": ["F108"],
+      "done_check": "npm test -- publish-sidebar && npm run typecheck",
+      "passes": false,
+      "needs_review": true
+    },
+    {
+      "id": "F113",
+      "title": "All sites, templates and first run (Milestone 12, stage 7)",
+      "description": "Desktop app screens in the same split: pick a site or template in the sidebar and see it full size on the right; first run as three steps beside the templates. docs/milestone-12.md.",
+      "depends_on": ["F107"],
+      "done_check": "npm test -- sites-split && npm run typecheck",
+      "passes": false,
+      "needs_review": true
+    },
+    {
+      "id": "F114",
+      "title": "Phone sheet (Milestone 12, stage 8)",
+      "description": "On a phone the sidebar becomes a bottom sheet (peek, half, full) over the page; pages, quick edits and Publish in it, rows at least 44 px, no dragging needed. docs/milestone-12.md.",
+      "depends_on": ["F110"],
+      "done_check": "npm test -- phone-sheet && npm run typecheck",
+      "passes": false,
+      "needs_review": true
+    },
+    {
+      "id": "F115",
+      "title": "Crust home page (Milestone 12, stage 9)",
+      "description": "The Crust home page (home/content) gets the new headline and shows the app as its picture, in the Sidebar studio look. Content only. docs/milestone-12.md.",
+      "depends_on": ["F107"],
+      "done_check": "npm test -- home && npm run typecheck",
+      "passes": false,
       "needs_review": true
     }
   ]
