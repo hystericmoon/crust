@@ -2,7 +2,7 @@
  * F111: which style values differ from what is saved, by Fine-tune group and by colour, and how to put one group (or
  * one colour) back to its saved value without touching the rest of the draft.
  */
-import { colorRoles, type ColorRole, type SiteTokens, type StyleOptions } from "@crust/blocks";
+import { colorRoles, sectionStylesOf, type ColorRole, type SiteTokens, type StyleOptions } from "@crust/blocks";
 
 export type StyleGroup = "colours" | "type" | "buttons" | "cards" | "links" | "spacing" | "motion" | "section-styles";
 
@@ -24,13 +24,20 @@ const pickStyle = (t: SiteTokens, keys: StyleKey[]) => keys.map((k) => (t.style 
 function part(t: SiteTokens, group: StyleGroup): unknown {
   switch (group) {
     case "colours":
-      return t.colors;
+      // Case alone is not a change (the hex field writes upper case), as in changedColours.
+      return colorRoles.map((role) => t.colors[role].toLowerCase());
     case "type":
       return [t.fonts, pickStyle(t, styleKeys.type!)];
+    case "buttons": {
+      // "Main button" sets the button look of Page and Muted sections (ButtonOptions).
+      const looks = sectionStylesOf(t);
+      return [pickStyle(t, styleKeys.buttons!), looks.background.button, looks.surface.button];
+    }
     case "spacing":
       return [t.spacing, t.radius, t.maxWidth];
     case "section-styles":
-      return t.sectionStyles;
+      // Missing section styles are the defaults; compare what each section actually gets.
+      return sectionStylesOf(t);
     default:
       return pickStyle(t, styleKeys[group] ?? []);
   }
@@ -54,6 +61,14 @@ export function resetGroup(draft: SiteTokens, saved: SiteTokens, group: StyleGro
       return { ...draft, spacing: { ...saved.spacing }, radius: saved.radius, maxWidth: saved.maxWidth };
     case "section-styles":
       return { ...draft, sectionStyles: saved.sectionStyles };
+    case "buttons": {
+      const style = { ...draft.style, buttonShape: saved.style?.buttonShape };
+      const looks = sectionStylesOf(draft);
+      const was = sectionStylesOf(saved);
+      if (looks.background.button === was.background.button && looks.surface.button === was.surface.button) return { ...draft, style };
+      const sectionStyles = { ...looks, background: { ...looks.background, button: was.background.button }, surface: { ...looks.surface, button: was.surface.button } };
+      return { ...draft, style, sectionStyles };
+    }
     default: {
       const style = { ...draft.style };
       for (const k of styleKeys[group] ?? []) (style as Record<string, unknown>)[k] = (saved.style as Record<string, unknown> | undefined)?.[k];

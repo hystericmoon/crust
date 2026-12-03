@@ -1,6 +1,6 @@
 // @vitest-environment happy-dom
 /** F111: the Style panel in the sidebar: changed dots and Reset, contrast beside every colour, "Show every element". */
-import { checkContrast, defaultTokens, migrateChrome, sectionStyleIds, type SiteChrome, type SiteTokens } from "@crust/blocks";
+import { checkContrast, defaultTokens, migrateChrome, sectionStyleIds, sectionStylesOf, type SiteChrome, type SiteTokens } from "@crust/blocks";
 import { renderPage } from "@crust/render";
 import { act, cleanup, fireEvent, render, screen, within } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
@@ -79,6 +79,25 @@ describe("style-sidebar: what changed", () => {
     expect(buttons.style?.buttonShape).toBe(defaultTokens.style?.buttonShape);
     expect((buttons.style as Record<string, unknown>).typeScale).toBe("dramatic");
     expect(resetColour(edited, defaultTokens, "primary").colors).toEqual(defaultTokens.colors);
+  });
+
+  it("counts Main button under Buttons and puts it back with Buttons' Reset", () => {
+    const looks = sectionStylesOf(defaultTokens);
+    const other = looks.background.button === "outline" ? "soft" : "outline";
+    const main: SiteTokens = { ...edited, sectionStyles: { ...looks, background: { ...looks.background, button: other }, surface: { ...looks.surface, button: other } } };
+    expect(groupChanged(main, defaultTokens, "buttons")).toBe(true);
+    const back = resetGroup(main, defaultTokens, "buttons");
+    expect(groupChanged(back, defaultTokens, "buttons")).toBe(false);
+    expect(groupChanged(back, defaultTokens, "section-styles")).toBe(false);
+    expect(back.colors.primary).toBe("#ffee00");
+    // Only the shape changed: Reset leaves the section styles alone.
+    const shaped: SiteTokens = { ...defaultTokens, style: { ...defaultTokens.style, buttonShape: "pill" } };
+    expect(resetGroup(shaped, defaultTokens, "buttons").sectionStyles).toBe(defaultTokens.sectionStyles);
+  });
+
+  it("does not mark Colours as changed for upper case alone", () => {
+    const upper: SiteTokens = { ...defaultTokens, colors: { ...defaultTokens.colors, primary: defaultTokens.colors.primary.toUpperCase() } };
+    expect(groupChanged(upper, defaultTokens, "colours")).toBe(false);
   });
 });
 
