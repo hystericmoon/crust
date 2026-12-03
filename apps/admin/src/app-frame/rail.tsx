@@ -5,7 +5,7 @@
  * Site settings and Help, one panel at a time, each with a back arrow
  * that names where you came from.
  */
-import { blocksPlugin, createUsePuck, Puck, useGetPuck, type Plugin } from "@puckeditor/core";
+import { blocksPlugin, createUsePuck, Puck, type Plugin } from "@puckeditor/core";
 import { formatBytes, type MediaItem } from "@crust/blocks";
 import { openKeyboardHelp } from "../keyboard/KeyboardEditing";
 import { openLayoutGallery } from "../layouts/library";

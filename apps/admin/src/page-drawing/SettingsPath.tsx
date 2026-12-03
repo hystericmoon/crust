@@ -51,7 +51,7 @@ export function SettingsPath() {
     <nav className="pd-path" aria-label="Path">
       <ol>
         <li>
-          <button type="button" className="pd-path-step pd-path-page" onClick={back} aria-label={`Back to ${title || "This page"}`} title="Back to the whole page (Escape)">
+          <button type="button" className="pd-path-step pd-path-page" onClick={back} aria-label={`Back to ${title || "This page"}`} title="Back to the whole page">
             <svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
               <path d="M15 6l-6 6 6 6" />
             </svg>

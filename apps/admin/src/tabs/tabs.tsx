@@ -122,7 +122,7 @@ function useRefreshFields() {
 export const tabHints: Record<Tab, string> = {
   content: "Words, photos, links and lists.",
   style: "How it looks: colours, layout and size.",
-  advanced: "Spacing, hiding on phones, and a name to link to.",
+  advanced: "Spacing, where it shows (phone, computer), and a name to link to.",
 };
 
 export function TabBar() {

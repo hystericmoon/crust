@@ -241,7 +241,8 @@ export function handleKey(e: KeyboardEvent, getPuck: () => PuckApi) {
 
   if (e.key === "Escape" && puck.selectedItem && !target?.closest("dialog")) {
     // F109: from the block's settings in the sidebar, the page drawing comes back with the keyboard on that block's box.
-    if (target?.closest(".af-section-settings")) returnToBox(String(puck.selectedItem.props.id));
+    // Also when focus had fallen to the page body, so it does not stay lost.
+    if (!target || target === document.body || target.closest(".af-section-settings")) returnToBox(String(puck.selectedItem.props.id));
     select(getPuck, null);
     announce("Nothing selected.");
     return;
