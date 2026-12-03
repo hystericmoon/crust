@@ -1150,7 +1150,7 @@
       "description": "Sidebar studio, docs/milestone-12.md. New app tokens (marine, silver, sodium; light and dark) and Schibsted Grotesk. The editor becomes one left sidebar plus the site at full size: a clickable path at the top of the sidebar, Saved and Publish beside it, the device switch and a hide-sidebar button at the bottom. Today's panels move into the sidebar unchanged. Approved by the owner 2026-12-03 (finish end to end).",
       "depends_on": [],
       "done_check": "npm test -- app-theme app-frame && npm run typecheck",
-      "passes": false,
+      "passes": true,
       "needs_review": true
     },
     {
