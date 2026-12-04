@@ -1222,7 +1222,7 @@
       "description": "The Crust home page (home/content) gets the new headline and shows the app as its picture, in the Sidebar studio look. Content only. docs/milestone-12.md.",
       "depends_on": ["F107"],
       "done_check": "npm test -- home && npm run typecheck",
-      "passes": false,
+      "passes": true,
       "needs_review": true
     }
   ]

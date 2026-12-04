@@ -4,16 +4,16 @@
   "language": "en",
   "tokens": {
     "colors": {
-      "background": "#FFFFFF",
-      "surface": "#F3F3F1",
-      "text": "#111214",
-      "muted": "#585C62",
-      "primary": "#111214",
+      "background": "#EDF0F2",
+      "surface": "#FFFFFF",
+      "text": "#0D2B3E",
+      "muted": "#4F6170",
+      "primary": "#0D2B3E",
       "onPrimary": "#FFFFFF"
     },
     "fonts": {
-      "heading": "'Geist', system-ui, -apple-system, 'Segoe UI', sans-serif",
-      "body": "'Geist', system-ui, -apple-system, 'Segoe UI', sans-serif"
+      "heading": "'Schibsted Grotesk', system-ui, -apple-system, 'Segoe UI', sans-serif",
+      "body": "'Schibsted Grotesk', system-ui, -apple-system, 'Segoe UI', sans-serif"
     },
     "spacing": {
       "none": 0,
@@ -23,18 +23,18 @@
       "lg": 4,
       "xl": 6
     },
-    "radius": 4,
+    "radius": 8,
     "maxWidth": 1120,
     "style": {
       "typeScale": "balanced",
-      "headingWeight": 500,
+      "headingWeight": 700,
       "headingTracking": "tighter",
-      "buttonShape": "square",
+      "buttonShape": "rounded",
       "cardStyle": "outline",
       "linkStyle": "underline",
-      "displayWeight": 400,
+      "displayWeight": 800,
       "displayTracking": "tightest",
-      "labelStyle": "mono",
+      "labelStyle": "caps",
       "motion": "subtle"
     },
     "sectionStyles": {
