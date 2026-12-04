@@ -17,8 +17,8 @@ Last updated: 2026-12-04 (Milestone 12, F107 to F115, all merged and passed by h
 
 ## Now: Milestone 12, Sidebar studio (owner, 2026-12-03)
 
-F107 to F115 (`docs/milestone-12.md`) are **built, tested and merged to main** (PRs for F107 to F115, 2026-12-03/04), one PR each; all wait for
-his review (`needs_review`). He chose Sidebar studio and asked for it "from end to end without asking me". Nothing is open or half done.
+F107 to F115 (`docs/milestone-12.md`) are **built, tested and merged to main** (PRs for F107 to F115, 2026-12-03/04), one PR each; **he passed all nine
+on 2026-12-04** (`reviewed: true`). He chose Sidebar studio and asked for it "from end to end without asking me". Nothing is open or half done.
 - Stages: F107 new look + one sidebar, F108 page drawn in the sidebar, F109 settings with a path, F110 one list for the whole site,
   F111 Style panel, F112 Add a section + Publish tab, F113 All sites/templates/first run split, F114 phone sheet, F115 Crust home page.
 - Code: `apps/admin/src/app-frame/` (rail, sidebar), `page-drawing/`, `publish-sidebar/`, `phone-sheet/`, `sites/`; DECISIONS has one entry per feature.
