@@ -18,6 +18,7 @@ import { FrameIcon, type FrameIconName } from "./icons";
 import { NextStepsLink } from "../page-first/PageFirst";
 import { PageDrawing } from "../page-drawing/PageDrawing";
 import { SettingsPath } from "../page-drawing/SettingsPath";
+import { PageDesignsPanel, SharedSectionsPanel } from "./site-places";
 
 export interface RailOptions {
   /** Pages for the Pages panel. */
@@ -32,6 +33,8 @@ export interface RailOptions {
   siteSettings?: () => React.ReactElement;
   /** The post editor has no Pages panel (a post is not a page). */
   hidePages?: boolean;
+  /** F110: the Header and menu, and Footer, panels (they need the styles context). */
+  chromePanel?: (part: "header" | "footer") => React.ReactElement;
 }
 
 function Panel({ title, children }: { title: string; children: React.ReactNode }) {
@@ -230,20 +233,11 @@ export function MediaPanel() {
   );
 }
 
-function BackButton({ to, onClick }: { to: string; onClick: () => void }) {
-  return (
-    <button type="button" className="af-back" onClick={onClick}>
-      <FrameIcon name="back" size={14} />
-      <span>Back to {to}</span>
-    </button>
-  );
-}
-
-type SitePlace = "pages" | "blog" | "media" | "look" | "settings" | "help";
+type SitePlace = "pages" | "blog" | "media" | "header" | "footer" | "shared" | "designs" | "look" | "settings" | "help";
 
 const usePuck = createUsePuck();
 
-export function railPlugins({ pages, hrefFor, quickEdit, pagesPanel, stylesPanel, siteSettings, hidePages }: RailOptions): Plugin[] {
+export function railPlugins({ pages, hrefFor, quickEdit, pagesPanel, stylesPanel, siteSettings, hidePages, chromePanel }: RailOptions): Plugin[] {
   const blocks = blocksPlugin();
   /** F099: a picked block's settings, in plain fields, in the sidebar. F109: under the path (page › its sections › it). */
   function SectionSettings() {
@@ -288,24 +282,47 @@ export function railPlugins({ pages, hrefFor, quickEdit, pagesPanel, stylesPanel
 
   function YourSite() {
     const [place, setPlace] = useState<SitePlace | null>(null);
+    // F110 review: keep keyboard focus when a place opens (its heading) or closes (the row you came from). WCAG 2.4.3.
+    const box = useRef<HTMLElement | null>(null);
+    const left = useRef<SitePlace | null>(null);
+    const opened = useRef(false);
+    useEffect(() => {
+      if (!opened.current) {
+        opened.current = true;
+        return;
+      }
+      const root = box.current;
+      if (!root) return;
+      if (place) {
+        const heading = root.querySelector<HTMLElement>("h2");
+        if (heading) {
+          if (!heading.hasAttribute("tabindex")) heading.setAttribute("tabindex", "-1");
+          heading.focus();
+        } else root.querySelector<HTMLElement>(".pd-path-page")?.focus();
+      } else if (left.current) root.querySelector<HTMLElement>(`[data-place="${left.current}"]`)?.focus();
+    }, [place]);
     const places: { id: SitePlace; label: string; note: string; icon: FrameIconName; skip?: boolean }[] = [
       { id: "pages", label: "Pages", note: "Add, rename and open pages", icon: "pages", skip: hidePages },
       { id: "blog", label: "Blog", note: "Posts and how they look", icon: "blog" },
       { id: "media", label: "Photos", note: "Your photos", icon: "media" },
-      { id: "look", label: "Look", note: "Colours, fonts, buttons, header and footer", icon: "brush" },
+      { id: "header", label: "Header and menu", note: "The top of every page", icon: "header" },
+      { id: "footer", label: "Footer", note: "The bottom of every page", icon: "footer" },
+      { id: "shared", label: "Shared sections", note: "Sections shown on several pages", icon: "layers" },
+      { id: "designs", label: "Page designs", note: "Posts, the blog and “Page not found”", icon: "layout" },
+      { id: "look", label: "Styles", note: "Colours, fonts, buttons and spacing", icon: "brush" },
       { id: "settings", label: "Site settings", note: "Name, language, search, where it publishes", icon: "site" },
       { id: "help", label: "Help", note: "Shortcuts and next steps", icon: "help" },
     ];
     if (!place) {
       return (
-        <section className="af-panel af-place" aria-label="Your site">
+        <section className="af-panel af-place" aria-label="Your site" ref={box}>
           <h2 className="af-panel-title">Your site</h2>
           <ul className="af-places">
             {places
               .filter((p) => !p.skip)
               .map((p) => (
                 <li key={p.id}>
-                  <button type="button" className="af-place-link" onClick={() => setPlace(p.id)}>
+                  <button type="button" className="af-place-link" data-place={p.id} onClick={() => setPlace(p.id)}>
                     <FrameIcon name={p.icon} size={18} />
                     <span>
                       <strong>{p.label}</strong>
@@ -319,15 +336,50 @@ export function railPlugins({ pages, hrefFor, quickEdit, pagesPanel, stylesPanel
         </section>
       );
     }
-    const back = <BackButton to="Your site" onClick={() => setPlace(null)} />;
+    const here = places.find((p) => p.id === place)?.label ?? "";
+    // F110: the path (Your site › the place), like a block's settings; the first step goes back.
+    const back = (
+      <nav className="pd-path" aria-label="Path">
+        <ol>
+          <li>
+            <button type="button" className="pd-path-step pd-path-page" onClick={() => {
+                left.current = place;
+                setPlace(null);
+              }}
+              aria-label="Back to Your site"
+            >
+              <FrameIcon name="back" size={14} />
+              Your site
+            </button>
+          </li>
+          <li>
+            <span className="pd-path-step pd-path-here" aria-current="location">
+              {here}
+            </span>
+          </li>
+        </ol>
+      </nav>
+    );
     let body: React.ReactNode;
     if (place === "pages") body = pagesPanel ? pagesPanel() : <PagesPanel pages={pages()} hrefFor={hrefFor} />;
     else if (place === "media") body = <MediaPanel />;
+    else if (place === "header" || place === "footer")
+      body = chromePanel ? (
+        chromePanel(place)
+      ) : (
+        <Panel title={place === "header" ? "Header and menu" : "Footer"}>
+          <a className="af-panel-link" href={`#/settings?group=${place}`}>
+            Open {place === "header" ? "header and menu" : "footer"} settings
+          </a>
+        </Panel>
+      );
+    else if (place === "shared") body = <SharedSectionsPanel from={location.hash && location.hash !== "#" ? location.hash : "#/edit?path=%2F"} />;
+    else if (place === "designs") body = <PageDesignsPanel />;
     else if (place === "look")
       body = stylesPanel ? (
         stylesPanel()
       ) : (
-        <Panel title="Look">
+        <Panel title="Styles">
           <p className="af-panel-note">Colours, fonts, buttons, spacing and the header and footer, for the whole site.</p>
           <a className="af-panel-link" href="#/settings">
             Open styles
@@ -383,7 +435,7 @@ export function railPlugins({ pages, hrefFor, quickEdit, pagesPanel, stylesPanel
         </Panel>
       );
     return (
-      <div className="af-place">
+      <div className="af-place" ref={(el) => void (box.current = el)}>
         {back}
         {body}
       </div>

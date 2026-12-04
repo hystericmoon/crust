@@ -216,3 +216,30 @@ export function StylesPanel() {
     </section>
   );
 }
+
+/**
+ * F110: Header and menu, or Footer, as a panel of its own in Your site (the same controls as the rows above, so both
+ * places edit one thing). Saved with the same Save bar.
+ */
+export function ChromePanel({ part }: { part: "header" | "footer" }) {
+  const style = useSiteStyle();
+  const panel = useStylesPanel();
+  const { invalid } = useInvalid();
+  const title = part === "header" ? "Header and menu" : "Footer";
+  return (
+    <section className="af-panel sp" aria-label={title}>
+      <h2 className="af-panel-title">{title}</h2>
+      <p className="af-panel-note">
+        {part === "header" ? "Shown at the top of every page. The menu marks the page a visitor is on." : "Shown at the bottom of every page."}
+      </p>
+      <div className="st sp-body">
+        {part === "header" ? (
+          <HeaderOptions chrome={panel.chrome} onChange={panel.onChromeChange} tokens={style.tokens} pages={panel.pages} />
+        ) : (
+          <FooterOptions chrome={panel.chrome} onChange={panel.onChromeChange} tokens={style.tokens} pages={panel.pages} />
+        )}
+      </div>
+      <SaveBar invalid={invalid} />
+    </section>
+  );
+}

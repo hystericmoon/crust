@@ -91,9 +91,13 @@ const screens = [
   // F080: saving a section's style (the name form), and the layout gallery with the new layouts and the "Simple" group.
   ["Section Style tab, saving a style", "/#/edit?path=/", null, '[data-puck-component^="Section"]', [], { then: ['.tb-tab:has-text("Style"):visible', ".es-save:visible"] }],
   // F093: the Styles panel (a group opened) and the Site settings sheet, which the scan did not open before.
-  ["Styles panel", "/#/edit?path=/", null, null, ['[class*="NavItem-link"]:has-text("Your site")', '.af-place-link:has(strong:text-is("Look"))', ".sp-head"]],
-  ["Styles panel, Colours open", "/#/edit?path=/", null, null, ['[class*="NavItem-link"]:has-text("Your site")', '.af-place-link:has(strong:text-is("Look"))', '.sp-row-h button:has-text("Colours")']],
-  ["Styles panel, Header and menu open", "/#/edit?path=/", null, null, ['[class*="NavItem-link"]:has-text("Your site")', '.af-place-link:has(strong:text-is("Look"))', '.sp-row-h button:has-text("Header and menu")']],
+  ["Styles panel", "/#/edit?path=/", null, null, ['[class*="NavItem-link"]:has-text("Your site")', '.af-place-link:has(strong:text-is("Styles"))', ".sp-head"]],
+  ["Styles panel, Colours open", "/#/edit?path=/", null, null, ['[class*="NavItem-link"]:has-text("Your site")', '.af-place-link:has(strong:text-is("Styles"))', '.sp-row-h button:has-text("Colours")']],
+  ["Styles panel, Header and menu open", "/#/edit?path=/", null, null, ['[class*="NavItem-link"]:has-text("Your site")', '.af-place-link:has(strong:text-is("Styles"))', '.sp-row-h button:has-text("Header and menu")']],
+  // F110: the site menu's own panels.
+  ["Your site, Header and menu", "/#/edit?path=/", null, null, ['[class*="NavItem-link"]:has-text("Your site")', '.af-place-link:has(strong:text-is("Header and menu"))', ".pd-path-here"]],
+  ["Your site, Shared sections", "/#/edit?path=/", null, null, ['[class*="NavItem-link"]:has-text("Your site")', '.af-place-link:has(strong:text-is("Shared sections"))', ".pd-path-here"]],
+  ["Your site, Page designs", "/#/edit?path=/", null, null, ['[class*="NavItem-link"]:has-text("Your site")', '.af-place-link:has(strong:text-is("Page designs"))', ".pd-path-here"]],
   ["Site settings sheet", "/#/edit?path=/", null, null, ['[class*="NavItem-link"]:has-text("Your site")', '.af-place-link:has(strong:text-is("Site settings"))', "button.af-panel-link:has-text('Site settings')", "dialog[open]"]],
   // F094: the sheet with Search defaults opened in place.
   ["Site settings sheet, Search defaults open", "/#/edit?path=/", null, null, ['[class*="NavItem-link"]:has-text("Your site")', '.af-place-link:has(strong:text-is("Site settings"))', "button.af-panel-link:has-text('Site settings')", 'dialog[open] button[aria-label="Edit Search defaults"]']],

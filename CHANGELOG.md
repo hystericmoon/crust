@@ -4,6 +4,7 @@ User-visible changes, newest first, in plain language.
 
 ## Unreleased
 
+- **One list for your whole site (2026-12-03, F110).** Your site in the editor's sidebar now lists Pages, Blog, Photos, Header and menu, Footer, Shared sections, Page designs, Styles, Site settings and Help. Each opens right there with a path at the top to go back. Header and Footer have their own panels; Shared sections shows where each one is used; Page designs shows whether each design is yours or the built-in one.
 - **Settings with a path (2026-12-03, F109).** When you pick a part of the page, its settings show a path at the top (Home › Section › Text). Click a step to edit that section instead, or click the page name (or press Escape) to go back to the drawing of the page, right where you were. A line under Content / Style / Advanced says what each tab holds.
 - **The page drawn in the sidebar (2026-12-03, F108).** This page now shows your page as boxes: each section with its parts inside, columns side by side. Point at a box and its part is outlined on the page; point at the page and its box lights up. Click a box (or press Enter) to edit it. With the keyboard: arrows walk the page, Alt+Up or Down moves a part. A small blue dot marks sections you changed since opening the page.
 - **The showcase site publishes again (2026-12-03, F106 fix).** The photo server had re-saved its photos, which stopped the first publish; the check now looks at each photo's size in pixels.

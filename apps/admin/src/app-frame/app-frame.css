@@ -159,6 +159,7 @@
 .af-place-link span { display: grid; gap: 2px; }
 .af-place-link small { color: var(--app-mute); font-size: 12px; line-height: 1.4; }
 .af-place :is(a, button):focus-visible { outline: 3px solid var(--app-acc); outline-offset: 2px; }
+.af-place h2[tabindex="-1"]:focus { outline: none; }
 
 /* F088: Add section, by picture */
 .af-addsec { display: grid; gap: 12px; padding: 12px 16px 16px; }

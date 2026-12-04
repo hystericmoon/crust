@@ -175,11 +175,11 @@ describe("styles-panel: nothing from Site settings is lost", () => {
     expect(groups.map((g) => g.id).sort()).toEqual([...inPanel, ...inSheet].sort());
   });
 
-  it("Your site shows the Look panel and the Site settings sheet button, one at a time", () => {
+  it("Your site shows the Styles panel and the Site settings sheet button, one at a time", () => {
     const plugins = railPlugins({ pages: () => [], hrefFor: () => "#", stylesPanel: () => <p>STYLES</p>, siteSettings: () => <p>SHEET</p> });
     const Site = plugins.find((p) => p.name === "your-site")!.render!;
     render(<Site />);
-    fireEvent.click(screen.getByRole("button", { name: /^Look/ }));
+    fireEvent.click(screen.getByRole("button", { name: /^Styles/ }));
     expect(screen.getByText("STYLES")).toBeTruthy();
     fireEvent.click(screen.getByRole("button", { name: "Back to Your site" }));
     fireEvent.click(screen.getByRole("button", { name: /^Site settings/ }));
