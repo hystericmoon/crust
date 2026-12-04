@@ -31,6 +31,10 @@ on 2026-12-04** (`reviewed: true`). He chose Sidebar studio and asked for it "fr
 
 ## Waiting on the owner
 
+- **Review of F100 to F106 (2026-12-04, option 1 he chose):** page https://claude.ai/artifact/X3puhYhyddNqW68nRD6CHi . Answers: ArtifactData `list`, collection
+  `reviews` (doc id = feature id: `verdict` pass/fix, `note`) and collection `decisions`, doc `settings-lists` (`choice` A, B or C: leave Settings with two lists,
+  one deeper left menu, or use the editor's "Your site" list; C is Claude's recommendation and would be a proposal in DECISIONS, never added to
+  features.json by Claude). Record each `pass` as `reviewed: true`; list each `fix` for him. F101 is effectively replaced by F113.
 - **F100/F101 review** (left menu inside a site; all-sites screen). Open question: Settings still shows its own group list beside
   the menu (two lists on that screen). Final screens: https://claude.ai/artifact/WAudsU5VLCm13PzYRmXt9V . Code: `app-frame/SiteNav.tsx`,
   `SiteShell.tsx`, `media/MediaScreen.tsx`, `sites/AllSitesViews.tsx`, `sites/SitesScreen.tsx`; DECISIONS "F100", "F101".
