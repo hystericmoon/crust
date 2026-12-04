@@ -1204,7 +1204,7 @@
       "description": "Desktop app screens in the same split: pick a site or template in the sidebar and see it full size on the right; first run as three steps beside the templates. docs/milestone-12.md.",
       "depends_on": ["F107"],
       "done_check": "npm test -- sites-split && npm run typecheck",
-      "passes": false,
+      "passes": true,
       "needs_review": true
     },
     {

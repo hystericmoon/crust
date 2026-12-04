@@ -6,8 +6,12 @@
 import { useEffect, useRef, useState } from "react";
 import { ThemeToggle } from "../app-theme/ThemeToggle";
 import { gallerySources, type GallerySource, type Template } from "../templates/sources";
-import { Thumbnail } from "../templates/TemplatesScreen";
+import { templateFacts } from "../templates/start";
+import { TemplatePreview, Thumbnail } from "../templates/TemplatesScreen";
+import { listArrows, useHoverPick } from "./split";
 import { AboutCrust, UpdateBanner } from "../updates/UpdateNotice";
+
+const HOME = { kind: "page", path: "/" } as const;
 
 type Loaded = { id: string; template: Template | null; loading: boolean };
 
@@ -29,27 +33,60 @@ export function TemplatesBrowse({ sources: given }: { sources?: GallerySource[] 
     };
   }, [sources]);
   const ready = cards.filter((c) => c.template);
+  // F113: the template on show on the right. Choosing one only shows it: nothing here changes a site.
+  const [picked, setPicked] = useState<string | null>(null);
+  const hover = useHoverPick(setPicked);
+  const shown = ready.find((c) => c.id === picked) ?? ready[0] ?? null;
   return (
-    <div className="st">
+    <div className="st sx">
       <header className="st-header">
         <h1 className="st-title">Templates</h1>
       </header>
-      <main className="pg sites">
+      <main className="pg sites sx-side" onKeyDown={listArrows}>
         <section className="st-card" aria-labelledby="tpl-h">
           <h2 id="tpl-h">Starting points</h2>
           <p className="st-lede">To use one, open a site and choose Start from a template under Pages. Nothing here changes a site.</p>
           {cards.every((c) => c.loading) ? <p role="status">Loading templates…</p> : null}
           <ul className="as-cards as-templates">
             {ready.map((c) => (
-              <li key={c.id} className="as-card">
-                <Thumbnail template={c.template!} />
-                <h3 className="as-card-name">{c.template!.name}</h3>
-                {c.template!.description ? <p className="st-help as-card-meta">{c.template!.description}</p> : null}
+              <li key={c.id} className={`as-card${c.id === shown?.id ? " sx-on" : ""}`} {...hover(c.id)}>
+                <button
+                  type="button"
+                  className="sx-pick"
+                  data-sx-key=""
+                  aria-current={c.id === shown?.id || undefined}
+                  onFocus={() => setPicked(c.id)}
+                  onClick={() => setPicked(c.id)}
+                >
+                  <Thumbnail template={c.template!} />
+                  <span className="sx-pick-text">
+                    <strong className="as-card-name">{c.template!.name}</strong>
+                    {c.template!.description ? <span className="st-help as-card-meta">{c.template!.description}</span> : null}
+                  </span>
+                </button>
               </li>
             ))}
           </ul>
         </section>
       </main>
+      <section className="sx-view" aria-labelledby={shown?.template ? "sx-tpl-h" : undefined} aria-label="Preview">
+        {shown?.template ? (
+          <>
+            <div className="sx-view-bar">
+              <h2 id="sx-tpl-h">{shown.template.name}</h2>
+              <p>{templateFacts(shown.template)}</p>
+            </div>
+            <TemplatePreview
+              key={shown.id}
+              template={shown.template}
+              target={HOME}
+              width={1280}
+              height={800}
+              title={`${shown.template.name}: Home page, desktop width`}
+            />
+          </>
+        ) : null}
+      </section>
     </div>
   );
 }

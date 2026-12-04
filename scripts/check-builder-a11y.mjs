@@ -135,6 +135,8 @@ const screens = [
   // F081: the media library's photo details with the focal point picker.
   ["media library, focal point", "/#/edit?path=/", null, '[data-puck-component^="Card"]', [], { media: true, then: ['button:has-text("Choose photo"):visible', '.mp-photo[data-file="stage.jpg"]'] }],
   ["app welcome screen, Blank picked", "/", null, null, ['label:has-text("Blank")'], { app: "none", firstRun: true, wait: ".fr-card iframe" }],
+  // F113: the all-sites Templates list in the split, a second template on show.
+  ["app Templates, split", "/#/sites?view=templates", null, null, [".as-templates li:nth-child(2) .sx-pick"], { app: "none", wait: ".sx-view iframe" }],
 ];
 // F093: floating bars on the page (the typing bar, the text toolbar, the block's action bar) and the app's save message.
 const BARS = ".it-bar, .rt-floating .rt-toolbar, .rt-floating .rt-link, [class*='_DraggableComponent-actions_'], .crust-status";
