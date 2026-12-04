@@ -773,3 +773,33 @@ Still waiting on him: F075 (phone test) and F078 (his call) from review
 round two (https://claude.ai/artifact/H27p62B6N3YTjLbLAz8Wxp).
 
 0000. **Audit fix queue (2026-11-25, owner: "keep going", Haiku for research, Sonnet to build).** Merged: A303, A209, A105, A110, A103. **PR #117 (A006) is open**; its merge is automatic. **Five fixes are built but not sent** as patches in `docs/audit/pending-patches/` (1-A309, 2-A206, 3-A004, 4-A307, 5-A308). One per PR, in that order, after the previous merge: `git fetch origin main && git merge --no-edit origin/main`, `git am --3way docs/audit/pending-patches/<file>` (their audit-touch-targets.test.ts shares one file with the A006 commit, resolve if needed; check `npm run typecheck`, the agents' worktrees did not catch a type error), mark the finding fixed in `docs/audit/findings.json`, add a CHANGELOG line, `scripts/verify.sh`, delete the patch file, push, PR, subscribe. Never send them together. Then the rest of the open S3 findings (`status: open` in findings.json: A003, A005, A007, A008, A104, A109, A111, A112, A113, A203, A205, A208, A306, A310 etc.). **Owner's calls, do not build:** A310 (3 options in PROGRESS), A207 (pre-filled Cloudflare token link, untested; Rust change), A100/A106 (wait for his Mac check). Agents' worktrees are in `.claude/worktrees/` (ignored locally); the patches are the durable copy. Sub-agent tip: worktrees have no node_modules, so they ran vitest with a config outside the repo (`server.fs.strict=false`), and they said typecheck was clean when it was not.
+
+## Milestone 11 and the app overhaul notes (archived 2026-12-04)
+
+## Now: Milestone 11, a 2030 look (owner, 2026-11-26)
+
+F102 to F106 are in features.json; stages in `docs/milestone-11.md`. Direction page:
+https://claude.ai/artifact/C93V5H6BpNAWySF4iJRyva.
+- **F102 Matte look**: built, waits for his review (snapshot https://claude.ai/artifact/SbLi5p1HKEUjVGeZNtZQTy, DECISIONS "F102").
+- **F103 Hero and reveal blocks**: built 2026-12-02 (Opus, owner allowed), waits for his review (snapshot
+  https://claude.ai/artifact/2ah2Gng9H9nUER92N36NMx, DECISIONS "F103"). Code: `packages/blocks/src/showpieces.tsx` (ImageReveal,
+  MovingWords, still CSS), the moving parts and the hero ease in `motion.ts`, Showpieces layouts in `layouts-v2.ts`.
+- **F104 Sideways gallery and pinned story**: built 2026-12-03 (Opus, owner allowed), waits for his review (snapshot
+  https://claude.ai/artifact/G63KPfRZa9h8YnGn5qurVU, DECISIONS "F104"). Code: `sideways-pinned.tsx` (blocks), `sideways-pinned-css.ts`
+  (still + moving CSS; no imports, or motion.ts gets an import cycle under tsx), layouts `show-sideways`, `show-story`.
+- **F105 Showcase template**: built 2026-12-03 (Opus), waits for his review (DECISIONS "F105"). Code: `scripts/starter-templates/showcase.ts`,
+  `templates/showcase.crust` (`npm run build:starters`). Not in `store/list.json` yet (his call).
+- **F106 Showcase site**: built 2026-12-03 (Opus), waits for his review (DECISIONS "F106"). Stillwater, hosted at
+  https://crust-showcase.pages.dev via the hand-started "Publish showcase" workflow (dispatch on main after the PR merges).
+  Code: `scripts/showcase/` (site.ts, build.ts → `showcase/content`, fetch-photos.ts), `showcase/photos.json` (17 Burst photos, credited
+  on /photos; downloaded at publish, never committed). Owner, 2026-12-03: "just use the Shopify Burst"; "If the license doesn't
+  allow it, we can replace it in the future."
+- **Milestone 11 is fully built.** Proposals waiting on him: link the showcase from the home page; Showcase in `store/list.json`.
+
+## App overhaul (owner, 2026-12-03, design only, nothing approved yet)
+
+He asked for an end-to-end redesign "without looking at how the app looks now", then "take reference from yootheme page builder".
+**He chose Sidebar studio** ("Go with Sidebar studio, draw the remaining screens"; DECISIONS "App overhaul").
+Core screens https://claude.ai/artifact/GJSowQG4x5KXFmfyi6PzVJ; remaining screens and the nine-stage rollout plan
+https://claude.ai/artifact/L8fx2pEZUjjG5bAWLkfPLb. Waiting for his "add them" before adding the stages to features.json.
+

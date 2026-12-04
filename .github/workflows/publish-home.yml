@@ -111,7 +111,7 @@ jobs:
           HOME_URL: ${{ steps.project.outputs.url }}
         run: |
           for attempt in $(seq 1 12); do
-            if curl -fsSL --max-time 10 "$HOME_URL/" | grep -q 'Design the site. Keep the files.'; then
+            if curl -fsSL --max-time 10 "$HOME_URL/" | grep -q 'Build on the page. Own every file.'; then
               echo "Home page is live: $HOME_URL"
               exit 0
             fi
