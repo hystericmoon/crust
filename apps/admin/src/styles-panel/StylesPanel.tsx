@@ -28,6 +28,8 @@ import { ColorRow, ContrastPanel, FontField, FontPairs, NumberField, StyleLibrar
 import { SiteSettingsButton } from "./SiteSettingsSheet";
 import { SaveBar, useInvalid } from "./useStyleSave";
 import { useStylesPanel } from "./context";
+import { changedColours, groupChanged, resetColour, resetGroup, type StyleGroup } from "./changes";
+import { SpecimenSwitch } from "./Specimen";
 import "./styles-panel.css";
 
 type Tune = "colours" | "type" | "buttons" | "cards" | "links" | "spacing" | "motion" | "section-styles";
@@ -43,17 +45,61 @@ const tuneRows: { id: Tune; label: string }[] = [
   { id: "section-styles", label: "Section styles" },
 ];
 
-/** One row that opens its controls in place. Only one is open at a time. */
-function Disclosure({ id, label, open, onToggle, children }: { id: string; label: string; open: boolean; onToggle: () => void; children: ReactNode }) {
+/** A dot for a value that differs from what is saved. Said as "changed" by screen readers; the colour is not the only cue. */
+function ChangedDot() {
+  return (
+    <>
+      <span className="af-sr">, changed</span>
+      <span className="sp-dot" aria-hidden="true" title="Changed, not saved yet" />
+    </>
+  );
+}
+
+/** Reset beside a changed row: puts that part back to what is saved. Visible "Reset", spoken "Reset <what>" (WCAG 2.5.3). */
+function ResetButton({ what, onReset }: { what: string; onReset: () => void }) {
+  return (
+    <button type="button" className="sp-reset" aria-label={`Reset ${what}`} onClick={onReset}>
+      Reset
+    </button>
+  );
+}
+
+/** One row that opens its controls in place. Only one is open at a time. F111: a dot and Reset when it has changes. */
+function Disclosure({
+  id,
+  label,
+  open,
+  onToggle,
+  changed,
+  onReset,
+  name,
+  children,
+}: {
+  id: string;
+  label: string;
+  open: boolean;
+  onToggle: () => void;
+  changed?: boolean;
+  onReset?: () => void;
+  /** What Reset says, when the label carries extra words ("Colours (2 failing)"). */
+  name?: string;
+  children: ReactNode;
+}) {
   const body = `${id}-body`;
   return (
     <li className="sp-row">
-      <h4 className="sp-row-h">
-        <button type="button" id={id} className="sp-row-button" aria-expanded={open} aria-controls={body} onClick={onToggle}>
-          <span>{label}</span>
-          <span aria-hidden="true" className="sp-chev">{open ? "▾" : "▸"}</span>
-        </button>
-      </h4>
+      <div className="sp-row-line">
+        <h4 className="sp-row-h">
+          <button type="button" id={id} className="sp-row-button" aria-expanded={open} aria-controls={body} onClick={onToggle}>
+            <span className="sp-row-label">
+              {label}
+              {changed ? <ChangedDot /> : null}
+            </span>
+            <span aria-hidden="true" className="sp-chev">{open ? "▾" : "▸"}</span>
+          </button>
+        </h4>
+        {changed && onReset ? <ResetButton what={name ?? label} onReset={onReset} /> : null}
+      </div>
       <div id={body} role="region" aria-labelledby={id} className="sp-row-body" hidden={!open}>
         {open ? children : null}
       </div>
@@ -76,6 +122,15 @@ export function StylesPanel() {
   const toggle = (id: string) => setOpenId((o) => (o === id ? null : id));
   const setColor = (role: ColorRole, value: string) => onChange({ ...draft, colors: { ...draft.colors, [role]: value } });
   const rowId = (id: string) => `${uid}-${id}`;
+  const saved = style.saved;
+  const changedRoles = useMemo(() => changedColours(draft, saved), [draft, saved]);
+  const reset = (group: StyleGroup, label: string) => {
+    if (!saved) return;
+    onChange(resetGroup(draft, saved, group));
+    setStatus(`${label} put back to what is saved.`);
+    // The Reset button goes away; keep focus on the row it belonged to.
+    setTimeout(() => document.getElementById(rowId(group))?.focus(), 0);
+  };
 
   const body = (id: Tune): ReactNode => {
     switch (id) {
@@ -84,9 +139,43 @@ export function StylesPanel() {
           <>
             <p className="st-lede">Each colour has a job. Blocks only use these six, so a change here restyles the whole site.</p>
             <div className="st-rows">
-              {colorRoles.map((role) => (
-                <ColorRow key={role} role={role} value={draft.colors[role]} failing={failing.filter((r) => r.fg === role)} onChange={(v) => setColor(role, v)} onValidity={setValidity} />
-              ))}
+              {colorRoles.map((role) => {
+                const name = colorRoleInfo[role].name;
+                const mine = results.filter((r) => r.fg === role || r.bg === role);
+                const isChanged = changedRoles.includes(role);
+                return (
+                  <div key={role} className="sp-colour">
+                    <ColorRow role={role} value={draft.colors[role]} failing={failing.filter((r) => r.fg === role)} onChange={(v) => setColor(role, v)} onValidity={setValidity} />
+                    <div className="sp-colour-foot">
+                      {mine.length ? (
+                        <ul className="sp-checks" aria-label={`Contrast for ${name}`}>
+                          {mine.map((r) => (
+                            <li key={r.id} className={r.passes ? "sp-check" : "sp-check is-failing"}>
+                              <span className="sp-check-label">{r.label}</span>{" "}
+                              <span className="sp-check-ratio">{r.ratio.toFixed(1)}:1</span>{" "}
+                              <span className="sp-check-word">{r.passes ? "Pass" : "Fails"}</span>
+                            </li>
+                          ))}
+                        </ul>
+                      ) : null}
+                      {isChanged && saved ? (
+                        <p className="sp-colour-changed">
+                          <span className="sp-dot" aria-hidden="true" />
+                          <span>{`Changed from ${saved.colors[role]}`}</span>
+                          <ResetButton
+                            what={name}
+                            onReset={() => {
+                              onChange(resetColour(draft, saved, role));
+                              setStatus(`${name} put back to ${saved.colors[role]}.`);
+                              setTimeout(() => document.getElementById(`color-${role}`)?.focus(), 0);
+                            }}
+                          />
+                        </p>
+                      ) : null}
+                    </div>
+                  </div>
+                );
+              })}
             </div>
             <ContrastPanel
               results={results}
@@ -162,6 +251,9 @@ export function StylesPanel() {
         <SiteSettingsButton label="Open all site settings" />
       </div>
       <p className="af-panel-note">How the whole site looks: pick a complete look below; spacing, page width and your pages stay as they are. To style one section, select it on the page.</p>
+      <div className="sp-specimen-row">
+        <SpecimenSwitch />
+      </div>
       <p className="sp-status" role="status" aria-live="polite">{status}</p>
 
       <div className="st sp-body">
@@ -194,7 +286,16 @@ export function StylesPanel() {
         <h3 className="sp-h">Fine-tune</h3>
         <ul className="sp-list">
           {tuneRows.map((r) => (
-            <Disclosure key={r.id} id={rowId(r.id)} label={r.id === "colours" && failing.length ? `${r.label} (${failing.length} failing)` : r.label} open={openId === r.id} onToggle={() => toggle(r.id)}>
+            <Disclosure
+              key={r.id}
+              id={rowId(r.id)}
+              label={r.id === "colours" && failing.length ? `${r.label} (${failing.length} failing)` : r.label}
+              open={openId === r.id}
+              onToggle={() => toggle(r.id)}
+              changed={groupChanged(draft, saved, r.id)}
+              onReset={() => reset(r.id, r.label)}
+              name={r.label}
+            >
               {body(r.id)}
             </Disclosure>
           ))}

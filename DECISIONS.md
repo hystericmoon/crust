@@ -4155,3 +4155,18 @@ Visuals the owner saw: options https://claude.ai/artifact/CAdDkEgqo4xrHjJu2BskhE
   found" designs with whether each is yours or built in. Nothing was rebuilt: each place leads to what already exists.
 - The 72 px site rail stays for now: it is the way to the full-screen screens (the Pages list, Posts) and the phone bar.
   Folding it into Your site would remove the one way to those screens before the phone sheet (F114) replaces the bar.
+
+## F111: The Style panel (2026-12-03)
+
+- Changes are compared with what is saved, not with the page as opened: style edits are site-wide and stay a draft
+  until Save, so "changed" means "not saved yet". Each Fine-tune group with a change gets a dot (said as "changed",
+  so colour is not the only cue) and a Reset beside it that puts only that group back. Each changed colour says what
+  it was ("Changed from #4338CA") with its own Reset. Reset moves focus back to the row, so the keyboard is not lost.
+- Contrast results sit under every colour: each pair that uses the colour, with the ratio and Pass or Fails in words.
+  The full Contrast checks card (with the suggested fixes) stays below, unchanged.
+- "Show every element" is a toggle button (aria-pressed) under the panel note. It covers the canvas with a specimen:
+  one section per section style, with every heading level, text with a link, muted text, the three button kinds and
+  cards, drawn by the publish renderer with the draft styles in a sandboxed frame (no scripts). "Back to the page"
+  turns it off; leaving the Styles panel turns it off too, so the canvas never stays hidden.
+- Fix found while testing: the page list given to the sidebar was rebuilt on every change, which rebuilt the sidebar
+  and sent you from Styles back to the Your site list after any edit. It is now kept until the pages change.

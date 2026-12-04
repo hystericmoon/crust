@@ -93,6 +93,8 @@ const screens = [
   // F093: the Styles panel (a group opened) and the Site settings sheet, which the scan did not open before.
   ["Styles panel", "/#/edit?path=/", null, null, ['[class*="NavItem-link"]:has-text("Your site")', '.af-place-link:has(strong:text-is("Styles"))', ".sp-head"]],
   ["Styles panel, Colours open", "/#/edit?path=/", null, null, ['[class*="NavItem-link"]:has-text("Your site")', '.af-place-link:has(strong:text-is("Styles"))', '.sp-row-h button:has-text("Colours")']],
+  // F111: "Show every element": the specimen covers the canvas.
+  ["Styles panel, every element", "/#/edit?path=/", null, null, ['[class*="NavItem-link"]:has-text("Your site")', '.af-place-link:has(strong:text-is("Styles"))', ".sp-specimen-switch"]],
   ["Styles panel, Header and menu open", "/#/edit?path=/", null, null, ['[class*="NavItem-link"]:has-text("Your site")', '.af-place-link:has(strong:text-is("Styles"))', '.sp-row-h button:has-text("Header and menu")']],
   // F110: the site menu's own panels.
   ["Your site, Header and menu", "/#/edit?path=/", null, null, ['[class*="NavItem-link"]:has-text("Your site")', '.af-place-link:has(strong:text-is("Header and menu"))', ".pd-path-here"]],
