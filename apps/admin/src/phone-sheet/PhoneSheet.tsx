@@ -89,7 +89,7 @@ export function PhoneSheet({ tab, onTab, size, onSize, children, todo = {} }: Ph
         </div>
       </div>
       {size === "peek" ? null : (
-        <div id={`${base}-panel`} role="tabpanel" className="ps-panel" aria-labelledby={`${base}-${tab}`}>
+        <div id={`${base}-panel`} role="tabpanel" className="ps-panel" tabIndex={0} aria-labelledby={`${base}-${tab}`}>
           {children}
         </div>
       )}

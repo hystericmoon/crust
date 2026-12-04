@@ -104,6 +104,11 @@ describe("the sheet", () => {
     expect(screen.getByRole("tabpanel").textContent).toBe("Panel for pages");
   });
 
+  it("the scrolling panel can take keyboard focus, so it can be scrolled without a pointer", () => {
+    render(<Harness />);
+    expect(screen.getByRole("tabpanel").getAttribute("tabindex")).toBe("0");
+  });
+
   it("Escape folds the sheet to Peek and the keyboard goes back to the tab", async () => {
     render(<Harness start="full" />);
     const panel = screen.getByText("Panel for edit");
