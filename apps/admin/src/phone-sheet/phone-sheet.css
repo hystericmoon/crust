@@ -1,0 +1,109 @@
+/* F114: the phone's bottom sheet (Sidebar studio, stage 8). Quick edit is a column: the top bar, the page (a live
+   picture), and the sheet at the bottom in three heights. Tokens only; sodium (--app-sun) with dark text marks the
+   chosen tab and what needs fixing. Rows and buttons are 44 px or taller. */
+:root { --qe-bar: 64px; --ps-head: 76px; }
+
+/* overflow: clip, not hidden: a hidden box can still be scrolled by scrollIntoView, which slid the sheet up. */
+.qe { height: 100vh; height: 100dvh; min-height: 0; overflow: hidden; overflow: clip; }
+.qe > .qe-bar { position: static; flex: none; min-height: var(--qe-bar); box-sizing: border-box; }
+.qe-name { flex: 1 1 auto; min-width: 0; margin: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 700; font-size: 1rem; text-align: center; }
+.qe-publish {
+  display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 16px; border: 0; border-radius: 10px;
+  background: var(--app-sun); color: var(--app-sun-fg); font: inherit; font-weight: 700; cursor: pointer;
+}
+.qe-publish:hover { background: var(--app-sun-hover); }
+
+/* The editor is a fixed screen: only the page picture and the sheet's panel scroll, never the page behind them. */
+:root[data-phone-sheet], :root[data-phone-sheet] body { overflow: hidden; overscroll-behavior: none; }
+
+.qe-body { flex: 1 1 0; min-height: 0; display: flex; flex-direction: column; }
+.ps-preview { position: relative; flex: 1 1 0; min-height: 0; background: var(--app-canvas); }
+.ps-preview-frame { display: block; width: 100%; height: 100%; border: 0; background: var(--app-panel); }
+
+/* The sheet: Peek is just the head; Half is half the space under the top bar; Full is all of it. */
+.ps {
+  flex: none; display: flex; flex-direction: column; min-height: 0; box-sizing: border-box; margin: 0 auto; width: 100%; max-width: 44rem;
+  background: var(--app-panel); color: var(--app-ink); border: 1px solid var(--app-line); border-bottom: 0;
+  border-radius: 16px 16px 0 0; box-shadow: 0 -10px 30px var(--app-shadow);
+  transition: height 200ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.ps[data-size="peek"] { height: calc(var(--ps-head) + env(safe-area-inset-bottom, 0px)); }
+.ps[data-size="half"] { height: 50%; }
+.ps[data-size="full"] { height: 100%; }
+@media (prefers-reduced-motion: reduce) { .ps { transition: none; } }
+
+.ps-head { flex: none; padding: 6px 8px 6px; }
+.ps-grip { display: block; width: 36px; height: 4px; margin: 0 auto 6px; border-radius: 2px; background: var(--app-line-strong); }
+.ps-row { display: flex; align-items: center; gap: 8px; }
+.ps-tabs { display: flex; flex: 1 1 auto; min-width: 0; }
+.ps-tab {
+  position: relative; flex: 1 1 0; display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 44px; padding: 0 8px;
+  border: 0; border-bottom: 3px solid transparent; background: none; color: var(--app-mute); font: inherit; font-weight: 600; cursor: pointer;
+}
+.ps-tab[aria-selected="true"] { color: var(--app-ink); border-bottom-color: var(--app-sun-line); }
+.ps-badge {
+  display: inline-grid; place-items: center; min-width: 20px; height: 20px; padding: 0 5px; border-radius: 10px;
+  background: var(--app-sun); color: var(--app-sun-fg); font-size: 12px; font-weight: 800; line-height: 1;
+}
+.ps-size { display: flex; gap: 4px; flex: none; }
+.ps-size-button {
+  display: grid; place-items: center; width: 44px; height: 44px; border: 1px solid var(--app-line-strong); border-radius: 10px;
+  background: var(--app-panel); color: var(--app-ink); cursor: pointer;
+}
+.ps-size-button:disabled { opacity: 0.4; cursor: default; }
+.ps :is(a, button, input, textarea, summary, [tabindex]):focus-visible { outline: 3px solid var(--app-acc); outline-offset: 2px; }
+
+.ps-panel { flex: 1 1 0; min-height: 0; overflow: auto; overscroll-behavior: contain; border-top: 1px solid var(--app-line); }
+.ps-tab-body { display: flex; flex-direction: column; gap: 12px; padding: 14px 16px 0; }
+.ps-h { margin: 0; font-size: 1.125rem; font-weight: 700; }
+.ps-note { margin: 0; color: var(--app-mute); font-size: 0.875rem; }
+.ps-status { margin: 0; color: var(--app-mute); font-size: 0.875rem; }
+.ps-status:empty { display: none; }
+.ps-foot {
+  position: sticky; bottom: 0; display: flex; flex-direction: column; gap: 8px; margin: 0 -16px; padding: 10px 16px;
+  padding-bottom: max(10px, env(safe-area-inset-bottom, 0px)); background: var(--app-panel); border-top: 1px solid var(--app-line);
+}
+.ps-primary {
+  min-height: 44px; padding: 0 18px; border: 0; border-radius: 10px; background: var(--app-sun); color: var(--app-sun-fg);
+  font: inherit; font-weight: 700; cursor: pointer;
+}
+.ps-primary:disabled { opacity: 0.55; cursor: default; }
+
+/* Pages */
+.ps-pages { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.ps-page {
+  display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0 10px; align-items: center; min-height: 52px; padding: 8px 12px;
+  border: 1px solid var(--app-line); border-radius: 10px; color: var(--app-ink); text-decoration: none;
+}
+.ps-page[aria-current="page"] { border-color: var(--app-sun-line); background: var(--app-sun-soft); box-shadow: inset 4px 0 0 var(--app-sun-line); }
+.ps-page-title { font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ps-page-path { grid-column: 1; color: var(--app-mute); font-size: 0.8125rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ps-page-here { grid-row: 1 / span 2; grid-column: 2; font-size: 0.8125rem; font-weight: 700; }
+.ps-links { display: flex; flex-wrap: wrap; gap: 8px; padding-bottom: 16px; }
+.ps-link {
+  display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; border: 1px solid var(--app-line-strong); border-radius: 10px;
+  color: var(--app-ink); font-weight: 600; text-decoration: none;
+}
+
+/* Publish: the checks */
+.ps-summary { margin: 0; font-weight: 700; }
+.ps-summary.is-ready { color: var(--app-ok); }
+.ps-checks { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.ps-check { display: grid; grid-template-columns: 22px minmax(0, 1fr) auto; align-items: start; gap: 10px; padding: 10px; border: 1px solid var(--app-line); border-radius: 10px; }
+.ps-check.is-todo { border-color: var(--app-sun-line); background: var(--app-sun-soft); }
+.ps-mark { display: grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; font-size: 13px; font-weight: 800; line-height: 1; }
+.ps-check.is-ok .ps-mark { background: var(--app-ok-soft); color: var(--app-ok); }
+.ps-check.is-todo .ps-mark { background: var(--app-sun); color: var(--app-sun-fg); }
+.ps-check-text { display: grid; gap: 2px; min-width: 0; }
+.ps-check-text strong { font-weight: 600; line-height: 1.35; }
+.ps-check-text small { color: var(--app-mute); font-size: 0.875rem; line-height: 1.45; overflow-wrap: anywhere; }
+.ps-fix {
+  min-width: 44px; min-height: 44px; padding: 0 14px; border: 1px solid var(--app-line-strong); border-radius: 10px;
+  background: var(--app-panel); color: var(--app-ink); font: inherit; font-weight: 600; cursor: pointer;
+}
+
+/* On a phone the sheet is the menu: the bottom bar steps aside. */
+@media (max-width: 700px) {
+  :root[data-phone-sheet] .sn { display: none; }
+  :root[data-phone-sheet] .sn-main { padding-bottom: 0; }
+}

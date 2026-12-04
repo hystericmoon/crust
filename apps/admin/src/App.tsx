@@ -87,6 +87,7 @@ import { BlogContext, withPostEditing } from "./posts/editing";
 import { SeoSiteProvider, withSeoEditing } from "./seo/fields";
 import { PostList } from "./posts/PostList";
 import { QuickEdit } from "./quick/QuickEdit";
+import type { PreviewSite } from "./phone-sheet/PagePreview";
 import { prefersQuickEdit } from "./quick/quick";
 import { fromPuckData as postFromPuckData, loadPost, saveLocalPost, toPuckData as postToPuckData } from "./posts/store";
 
@@ -466,7 +467,14 @@ function AppScreens() {
     if (prefersQuickEdit(window.innerWidth, location.hash)) {
       return (
         <>
-          <QuickEditScreen key={route.path} path={route.path} githubOn={githubOn} />
+          <QuickEditScreen
+            key={route.path}
+            path={route.path}
+            githubOn={githubOn}
+            pages={pageOptions}
+            siteDescription={savedDetails.seo.description ?? ""}
+            preview={{ site: { name: site.name, baseUrl: addressDraft, language: savedDetails.language, header: chromeDraft.header, footer: chromeDraft.footer }, tokens: draft }}
+          />
           <MediaPicker />
         </>
       );
@@ -799,7 +807,7 @@ function PostBuilder({ slug, githubOn, onSaved }: { slug: string; githubOn: bool
 }
 
 /** Quick edit for one page (F038). */
-function QuickEditScreen({ path, githubOn }: { path: string; githubOn: boolean }) {
+function QuickEditScreen({ path, githubOn, pages, preview, siteDescription }: { path: string; githubOn: boolean; pages: { path: string; title: string }[]; preview: PreviewSite; siteDescription: string }) {
   const [page, setPage] = useState<Page | null | undefined>(undefined);
   useEffect(() => {
     void loadPage(path, githubOn).then(setPage);
@@ -817,5 +825,5 @@ function QuickEditScreen({ path, githubOn }: { path: string; githubOn: boolean }
       </div>
     );
   }
-  return <QuickEdit page={page} githubOn={githubOn} saveMessage={saveMessage} />;
+  return <QuickEdit page={page} githubOn={githubOn} saveMessage={saveMessage} pages={pages} preview={preview} siteDescription={siteDescription} />;
 }

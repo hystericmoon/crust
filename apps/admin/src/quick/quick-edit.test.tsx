@@ -98,7 +98,8 @@ describe("Quick edit screen (F038)", () => {
     api.saveContent.mockResolvedValue({ ok: true, path: "content/pages/index.json", commit: "c", url: "u" });
     render(<QuickEdit page={page} githubOn saveMessage={saveMessage} />);
     expect(screen.getByRole("heading", { level: 1, name: "Quick edit" })).toBeTruthy();
-    expect(screen.getByRole("link", { name: "Full builder" }).getAttribute("href")).toBe("#/edit?path=%2F&mode=full");
+    // F114: the way to the full builder is in the sheet (Edit's first lines and the Pages tab).
+    expect(screen.getByRole("link", { name: /full builder/i }).getAttribute("href")).toBe("#/edit?path=%2F&mode=full");
     act(() => fireEvent.change(screen.getByRole("textbox", { name: "Heading, part 1" }), { target: { value: "Warm bread" } }));
     expect(getLocalDraft("/")?.savedToGitHub).toBe(false);
     expect(JSON.stringify(getLocalDraft("/")?.page)).toContain("Warm bread");
