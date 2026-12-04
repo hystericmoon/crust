@@ -13,34 +13,22 @@ message the owner asked for every time). Content JSON: `crust-content-format`.
 The message after every `/clear` stays the same: "Read HANDOVER.md on
 branch <branch> and continue".
 
-Last updated: 2026-12-03 (F104 merged; F105 PR #129; F106 built; app overhaul designs waiting on him); branch `ccr-d50f7e80-weuq18`.
+Last updated: 2026-12-04 (Milestone 12, F107 to F115, all merged; waiting on his review); branch `ccr-d50f7e80-weuq18`.
 
-## Now: Milestone 11, a 2030 look (owner, 2026-11-26)
+## Now: Milestone 12, Sidebar studio (owner, 2026-12-03)
 
-F102 to F106 are in features.json; stages in `docs/milestone-11.md`. Direction page:
-https://claude.ai/artifact/C93V5H6BpNAWySF4iJRyva.
-- **F102 Matte look**: built, waits for his review (snapshot https://claude.ai/artifact/SbLi5p1HKEUjVGeZNtZQTy, DECISIONS "F102").
-- **F103 Hero and reveal blocks**: built 2026-12-02 (Opus, owner allowed), waits for his review (snapshot
-  https://claude.ai/artifact/2ah2Gng9H9nUER92N36NMx, DECISIONS "F103"). Code: `packages/blocks/src/showpieces.tsx` (ImageReveal,
-  MovingWords, still CSS), the moving parts and the hero ease in `motion.ts`, Showpieces layouts in `layouts-v2.ts`.
-- **F104 Sideways gallery and pinned story**: built 2026-12-03 (Opus, owner allowed), waits for his review (snapshot
-  https://claude.ai/artifact/G63KPfRZa9h8YnGn5qurVU, DECISIONS "F104"). Code: `sideways-pinned.tsx` (blocks), `sideways-pinned-css.ts`
-  (still + moving CSS; no imports, or motion.ts gets an import cycle under tsx), layouts `show-sideways`, `show-story`.
-- **F105 Showcase template**: built 2026-12-03 (Opus), waits for his review (DECISIONS "F105"). Code: `scripts/starter-templates/showcase.ts`,
-  `templates/showcase.crust` (`npm run build:starters`). Not in `store/list.json` yet (his call).
-- **F106 Showcase site**: built 2026-12-03 (Opus), waits for his review (DECISIONS "F106"). Stillwater, hosted at
-  https://crust-showcase.pages.dev via the hand-started "Publish showcase" workflow (dispatch on main after the PR merges).
-  Code: `scripts/showcase/` (site.ts, build.ts → `showcase/content`, fetch-photos.ts), `showcase/photos.json` (17 Burst photos, credited
-  on /photos; downloaded at publish, never committed). Owner, 2026-12-03: "just use the Shopify Burst"; "If the license doesn't
-  allow it, we can replace it in the future."
-- **Milestone 11 is fully built.** Proposals waiting on him: link the showcase from the home page; Showcase in `store/list.json`.
-
-## App overhaul (owner, 2026-12-03, design only, nothing approved yet)
-
-He asked for an end-to-end redesign "without looking at how the app looks now", then "take reference from yootheme page builder".
-**He chose Sidebar studio** ("Go with Sidebar studio, draw the remaining screens"; DECISIONS "App overhaul").
-Core screens https://claude.ai/artifact/GJSowQG4x5KXFmfyi6PzVJ; remaining screens and the nine-stage rollout plan
-https://claude.ai/artifact/L8fx2pEZUjjG5bAWLkfPLb. Waiting for his "add them" before adding the stages to features.json.
+F107 to F115 (`docs/milestone-12.md`) are **built, tested and merged to main** (PRs for F107 to F115, 2026-12-03/04), one PR each; all wait for
+his review (`needs_review`). He chose Sidebar studio and asked for it "from end to end without asking me". Nothing is open or half done.
+- Stages: F107 new look + one sidebar, F108 page drawn in the sidebar, F109 settings with a path, F110 one list for the whole site,
+  F111 Style panel, F112 Add a section + Publish tab, F113 All sites/templates/first run split, F114 phone sheet, F115 Crust home page.
+- Code: `apps/admin/src/app-frame/` (rail, sidebar), `page-drawing/`, `publish-sidebar/`, `phone-sheet/`, `sites/`; DECISIONS has one entry per feature.
+- **F114 review fix:** CI's axe check failed on the phone sheet's Publish tab (scrollable region with nothing focusable); the panel now has
+  `tabIndex={0}` (PhoneSheet.tsx) and a test.
+- **F115 is content only:** the new home page goes live only when he (or Claude, with his OK) starts Actions -> **Publish home**.
+- Next for the owner: look at the new editor on his Mac and phone, then Pass / Needs fixing per stage. Claude then records `reviewed: true`.
+  Summary page for him: the Artifact "Sidebar studio" (stages 1 to 9).
+- Earlier milestone 11 (F102 to F106, a 2030 look, showcase site https://crust-showcase.pages.dev) is fully built; its notes moved to
+  docs/archive/handover-history.md. Proposals waiting on him: link the showcase from the home page; Showcase in `store/list.json`.
 
 ## Waiting on the owner
 
@@ -95,7 +83,7 @@ Owner, 2026-11-10: Sonnet and Haiku only ("Keep everything using sonnet and haik
 
 ## Where things stand
 
-- **main** has everything through PR #126 (F102). **One PR per feature**; the session branch is brought up to date from main after each merge.
+- **main** has everything through Milestone 12 (F115). **One PR per feature**; the session branch is brought up to date from main after each merge.
 - **Merge and publish are automatic** since 2026-11-11 (`automerge.yml`; label a PR `hold` to stop it).
 - **Live site** https://crust-site.pages.dev. **Admin** https://crust-admin.pages.dev (main). Preview of the session
   branch: https://ccr-d50f7e80-weuq18.crust-admin.pages.dev (can't save).
@@ -116,7 +104,7 @@ Owner, 2026-11-10: Sonnet and Haiku only ("Keep everything using sonnet and haik
 |---|---|
 | Product, architecture, content format | docs/spec.md (skill `crust-content-format`) |
 | Session routines | .claude/skills/crust-*/SKILL.md |
-| Milestone plans | docs/milestone-11.md (earlier: docs/milestone-*.md) |
+| Milestone plans | docs/milestone-12.md (earlier: docs/milestone-*.md) |
 | Next feature, model, review queue | `npm run next` (scripts/next-feature.ts) |
 | Every feature, its done_check and status | features.json |
 | Current state, what the owner should test | PROGRESS.md |
