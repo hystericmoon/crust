@@ -1151,7 +1151,9 @@
       "depends_on": [],
       "done_check": "npm test -- app-theme app-frame && npm run typecheck",
       "passes": true,
-      "needs_review": true
+      "needs_review": true,
+      "reviewed": true,
+      "review_note": "Passed by the owner (2026-12-04): all nine Milestone 12 stages, no changes asked."
     },
     {
       "id": "F108",
@@ -1160,7 +1162,9 @@
       "depends_on": ["F107"],
       "done_check": "npm test -- page-drawing && npm run typecheck",
       "passes": true,
-      "needs_review": true
+      "needs_review": true,
+      "reviewed": true,
+      "review_note": "Passed by the owner (2026-12-04): all nine Milestone 12 stages, no changes asked."
     },
     {
       "id": "F109",
@@ -1169,7 +1173,9 @@
       "depends_on": ["F108"],
       "done_check": "npm test -- sidebar-settings && npm run typecheck",
       "passes": true,
-      "needs_review": true
+      "needs_review": true,
+      "reviewed": true,
+      "review_note": "Passed by the owner (2026-12-04): all nine Milestone 12 stages, no changes asked."
     },
     {
       "id": "F110",
@@ -1178,7 +1184,9 @@
       "depends_on": ["F107"],
       "done_check": "npm test -- site-menu && npm run typecheck",
       "passes": true,
-      "needs_review": true
+      "needs_review": true,
+      "reviewed": true,
+      "review_note": "Passed by the owner (2026-12-04): all nine Milestone 12 stages, no changes asked."
     },
     {
       "id": "F111",
@@ -1187,7 +1195,9 @@
       "depends_on": ["F110"],
       "done_check": "npm test -- style-sidebar && npm run typecheck",
       "passes": true,
-      "needs_review": true
+      "needs_review": true,
+      "reviewed": true,
+      "review_note": "Passed by the owner (2026-12-04): all nine Milestone 12 stages, no changes asked."
     },
     {
       "id": "F112",
@@ -1196,7 +1206,9 @@
       "depends_on": ["F108"],
       "done_check": "npm test -- publish-sidebar && npm run typecheck",
       "passes": true,
-      "needs_review": true
+      "needs_review": true,
+      "reviewed": true,
+      "review_note": "Passed by the owner (2026-12-04): all nine Milestone 12 stages, no changes asked."
     },
     {
       "id": "F113",
@@ -1205,7 +1217,9 @@
       "depends_on": ["F107"],
       "done_check": "npm test -- sites-split && npm run typecheck",
       "passes": true,
-      "needs_review": true
+      "needs_review": true,
+      "reviewed": true,
+      "review_note": "Passed by the owner (2026-12-04): all nine Milestone 12 stages, no changes asked."
     },
     {
       "id": "F114",
@@ -1214,7 +1228,9 @@
       "depends_on": ["F110"],
       "done_check": "npm test -- phone-sheet && npm run typecheck",
       "passes": true,
-      "needs_review": true
+      "needs_review": true,
+      "reviewed": true,
+      "review_note": "Passed by the owner (2026-12-04): all nine Milestone 12 stages, no changes asked."
     },
     {
       "id": "F115",
@@ -1223,7 +1239,9 @@
       "depends_on": ["F107"],
       "done_check": "npm test -- home && npm run typecheck",
       "passes": true,
-      "needs_review": true
+      "needs_review": true,
+      "reviewed": true,
+      "review_note": "Passed by the owner (2026-12-04): all nine Milestone 12 stages, no changes asked."
     }
   ]
 }

@@ -13,7 +13,7 @@ message the owner asked for every time). Content JSON: `crust-content-format`.
 The message after every `/clear` stays the same: "Read HANDOVER.md on
 branch <branch> and continue".
 
-Last updated: 2026-12-04 (Milestone 12, F107 to F115, all merged; waiting on his review); branch `ccr-d50f7e80-weuq18`.
+Last updated: 2026-12-04 (Milestone 12, F107 to F115, all merged and passed by him); branch `ccr-d50f7e80-weuq18`.
 
 ## Now: Milestone 12, Sidebar studio (owner, 2026-12-03)
 
@@ -25,8 +25,7 @@ his review (`needs_review`). He chose Sidebar studio and asked for it "from end 
 - **F114 review fix:** CI's axe check failed on the phone sheet's Publish tab (scrollable region with nothing focusable); the panel now has
   `tabIndex={0}` (PhoneSheet.tsx) and a test.
 - **F115 is content only:** the new home page goes live only when he (or Claude, with his OK) starts Actions -> **Publish home**.
-- Next for the owner: look at the new editor on his Mac and phone, then Pass / Needs fixing per stage. Claude then records `reviewed: true`.
-  Summary page for him: https://claude.ai/artifact/NTbHiz4szmnQaA1B4gYue2 (stages 1 to 9, screenshots).
+- Review done: "Pass all nine stages" (2026-12-04). Summary page for him: https://claude.ai/artifact/NTbHiz4szmnQaA1B4gYue2 (stages 1 to 9, screenshots).
 - Earlier milestone 11 (F102 to F106, a 2030 look, showcase site https://crust-showcase.pages.dev) is fully built; its notes moved to
   docs/archive/handover-history.md. Proposals waiting on him: link the showcase from the home page; Showcase in `store/list.json`.
 
