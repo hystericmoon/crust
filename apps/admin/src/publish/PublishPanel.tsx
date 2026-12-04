@@ -7,6 +7,9 @@ import { describeChanges, withoutDraftPages } from "./changes";
 import { addressNote, chooseLiveUrl } from "./live-url";
 
 export interface PublishPanelProps {
+  /** F112: the heading, when the panel sits under another one (Publish in the builder's sidebar). */
+  title?: string;
+  level?: 2 | 3;
   /** Publishing runs on GitHub, so it needs the GitHub connection. */
   githubOn: boolean;
   /** site.json's baseUrl; may still be the example placeholder. */
@@ -57,7 +60,8 @@ export function describeRun(run: PublishRun | undefined): { label: string; tone:
 const formatDate = (iso: string) =>
   new Intl.DateTimeFormat(undefined, { dateStyle: "medium", timeStyle: "short" }).format(new Date(iso));
 
-export function PublishPanel({ githubOn, siteUrl, changes = null, titles = new Map(), drafts = [], placeholders = [], onSaveDrafts, onFinished }: PublishPanelProps) {
+export function PublishPanel({ githubOn, siteUrl, changes = null, titles = new Map(), drafts = [], placeholders = [], onSaveDrafts, onFinished, title = "Publish", level = 2 }: PublishPanelProps) {
+  const H = level === 3 ? "h3" : "h2";
   const [runs, setRuns] = useState<PublishRun[] | null>(null);
   const [message, setMessage] = useState("");
   const [failure, setFailure] = useState("");
@@ -161,9 +165,9 @@ export function PublishPanel({ githubOn, siteUrl, changes = null, titles = new M
 
   return (
     <section className="st-card pg-publish" aria-labelledby="publish-h">
-      <h2 id="publish-h" tabIndex={-1}>
-        Publish
-      </h2>
+      <H id="publish-h" tabIndex={-1}>
+        {title}
+      </H>
       {githubOn ? (
         <>
           <p className="st-lede">

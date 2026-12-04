@@ -14,7 +14,8 @@ import {
 } from "./api-client";
 import { KeyboardActionBar, KeyboardCanvas, KeyboardRoot } from "./keyboard/KeyboardEditing";
 import { LayoutPhotoWatcher } from "./layouts/photos";
-import { LayoutGallery, LayoutInserters, LayoutsButton } from "./layouts/LayoutGallery";
+import { LayoutInserters, LayoutsButton } from "./layouts/LayoutGallery";
+import { AddGallery } from "./add-gallery/AddGallery";
 import "./app-frame/app-frame.css";
 import { SiteShell } from "./app-frame/SiteShell";
 import { MediaScreen } from "./media/MediaScreen";
@@ -558,12 +559,32 @@ function Pages({ githubOn, focusPublish = false, menu, onMenuChange }: { githubO
   );
 }
 
-/** overrides.puck: keyboard editing plus the layout gallery (F026). */
+/** F112: Publish in the builder's sidebar: the pages screen's own panel (where it goes, what changed, the button). */
+function BuilderPublish({ githubOn }: { githubOn: boolean }) {
+  const { plainRows: rows, changes, drafts, saveAllDrafts, reload } = usePagesData(githubOn);
+  if (desktopPublisher()) return <DesktopPublishPanel publisher={desktopPublisher()!} siteUrl={loadSavedAddress(site.baseUrl)} hosts={desktopHosts()} title="Where it goes" level={3} />;
+  return (
+    <PublishPanel
+      githubOn={githubOn}
+      siteUrl={loadSavedAddress(site.baseUrl)}
+      changes={changes}
+      titles={new Map((rows ?? []).map((r) => [r.path, r.title]))}
+      drafts={drafts.map((r) => ({ path: r.path, title: r.title }))}
+      placeholders={(rows ?? []).filter((r) => r.placeholders).map((r) => ({ path: r.path, title: r.title, count: r.placeholders! }))}
+      onSaveDrafts={saveAllDrafts}
+      onFinished={reload}
+      title="Where it goes and what changed"
+      level={3}
+    />
+  );
+}
+
+/** overrides.puck: keyboard editing plus the add-section gallery (F026, F112). */
 function BuilderRoot({ children }: { children: ReactNode }) {
   return (
     <KeyboardRoot>
       {children}
-      <LayoutGallery />
+      <AddGallery />
       <PlaceholderWatcher />
       <LayoutPhotoWatcher />
       <PageFirstWatcher />
@@ -614,8 +635,8 @@ function Builder({ path, githubOn, onSaved, pages }: { path: string; githubOn: b
   );
   const autosave = useAutosave<Page>(save, (p) => JSON.stringify(p), page ?? null);
   const plugins = useMemo(
-    () => railPlugins({ pages: () => pages, hrefFor: editHref, quickEdit: `#/edit?path=${encodeURIComponent(path)}&mode=quick`, pagesPanel: () => <PagesRail />, stylesPanel: () => <StylesPanel />, chromePanel: (part) => <ChromePanel part={part} />, siteSettings: () => <SiteSettingsButton className="st-button af-panel-link" /> }),
-    [pages, path],
+    () => railPlugins({ pages: () => pages, hrefFor: editHref, quickEdit: `#/edit?path=${encodeURIComponent(path)}&mode=quick`, pagesPanel: () => <PagesRail />, stylesPanel: () => <StylesPanel />, chromePanel: (part) => <ChromePanel part={part} />, siteSettings: () => <SiteSettingsButton className="st-button af-panel-link" />, publish: { panel: () => <BuilderPublish githubOn={githubOn} />, siteDescription: loadSavedDetails(detailsOf(site)).seo.description ?? "" } }),
+    [pages, path, githubOn],
   );
 
   if (page === undefined) return <Loading />;
@@ -643,7 +664,7 @@ function Builder({ path, githubOn, onSaved, pages }: { path: string; githubOn: b
               <PageSwitcher current={path} pages={pages} hrefFor={editHref} />
               <SettingsButton />
             </>
-          ), heading: `Editing ${page.title || path}`, devices: viewports, phase: githubOn ? autosave.phase : autosave.phase === "saved" ? "local" : autosave.phase }}
+          ), heading: `Editing ${page.title || path}`, devices: viewports, publishHere: true, phase: githubOn ? autosave.phase : autosave.phase === "saved" ? "local" : autosave.phase }}
         >
           <Puck
             config={pageEditorConfig}

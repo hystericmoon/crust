@@ -313,7 +313,7 @@ function MineCard({ item, onPick, picked }: { item: Extract<LayoutItem, { kind: 
 }
 
 /** "Save this page as a layout", at the top of My layouts. */
-function SavePage({ onSaved }: { onSaved: () => void }) {
+export function SavePage({ onSaved }: { onSaved: () => void }) {
   const getPuck = useGetPuck();
   const mine = useMyLayouts();
   const [open, setOpen] = useState(false);
@@ -387,7 +387,7 @@ export function ItemList({
  * under "Simple", so the finished-looking ones are what you meet first
  * (fewer choices up front, Hick's law) and nothing you knew disappears.
  */
-function ItemGrid({ items, kind, onPick, picked }: { items: LayoutItem[]; kind: LayoutKind; onPick: (item: LayoutItem) => void; picked: LayoutItem | null }) {
+export function ItemGrid({ items, kind, onPick, picked }: { items: LayoutItem[]; kind: LayoutKind; onPick: (item: LayoutItem) => void; picked: LayoutItem | null }) {
   const { main, simple } = splitSimple(items);
   if (!simple.length) return <ItemList items={items} kind={kind} onPick={onPick} picked={picked} />;
   return (

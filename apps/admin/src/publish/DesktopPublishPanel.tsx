@@ -10,6 +10,9 @@ import { HostPublish } from "./HostPublish";
 import type { HostsApi } from "./hosts";
 
 export interface DesktopPublishPanelProps {
+  /** F112: the heading, when the panel sits under another one (Publish in the builder's sidebar). */
+  title?: string;
+  level?: 2 | 3;
   publisher: LocalPublisher;
   /** site.json's baseUrl; may still be the example placeholder. */
   siteUrl: string;
@@ -46,7 +49,8 @@ type State =
   | { kind: "exported"; report: BuildReport | null; folder: string }
   | { kind: "failed"; lead: string; items: string[] };
 
-export function DesktopPublishPanel({ publisher, siteUrl, hosts }: DesktopPublishPanelProps) {
+export function DesktopPublishPanel({ publisher, siteUrl, hosts, title = "Publish", level = 2 }: DesktopPublishPanelProps) {
+  const H = level === 3 ? "h3" : "h2";
   const [state, setState] = useState<State>({ kind: "idle" });
   const [replace, setReplace] = useState<{ folder: string; report: BuildReport } | null>(null);
   const exportRef = useRef<HTMLButtonElement>(null);
@@ -100,9 +104,9 @@ export function DesktopPublishPanel({ publisher, siteUrl, hosts }: DesktopPublis
 
   return (
     <section className="st-card pg-publish" aria-labelledby="publish-h">
-      <h2 id="publish-h" tabIndex={-1}>
-        Publish
-      </h2>
+      <H id="publish-h" tabIndex={-1}>
+        {title}
+      </H>
       {hosts ? (
         <>
           <p className="st-lede">Crust turns your saved pages into a finished website on your computer, then puts it online.</p>

@@ -180,9 +180,10 @@
 /* F093: text for screen readers only (the builder's h1). */
 .af-sr { position: absolute; width: 1px; height: 1px; margin: 0; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
 
-/* Puck adds its own Blocks, Outline (first two) and Fields (last) icons to the rail; This page / Your site
-   (items 3 and 4) replace all three, so only those two show. */
-nav[class*="Nav"] > ul > li[class*="NavItem"]:not(:nth-child(3)):not(:nth-child(4)) { display: none; }
+/* Puck adds its own Blocks, Outline (first two) and Fields (last, "mobile only") icons to the rail; This page /
+   Your site (and F112's Publish in the page builder) replace all three, so only ours show. */
+nav[class*="Nav"] > ul > li[class*="NavItem"]:nth-child(-n + 2),
+nav[class*="Nav"] > ul > li[class*="NavItem--mobileOnly"] { display: none; }
 
 /* F100: the site menu (two-level left menu, level 2). Tokens only. */
 .sn-shell { display: grid; grid-template-columns: 196px minmax(0, 1fr); min-height: 100vh; }
