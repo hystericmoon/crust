@@ -7,6 +7,7 @@ import { useCallback, useEffect, useId, useRef, useState, type FormEvent } from 
 import { Dialog, focusAfterDialog } from "../pages/PageActions";
 import { AboutCrust, UpdateBanner } from "../updates/UpdateNotice";
 import { copyName, siteNameProblem, tidyName, type DeletedSite, type SiteSummary, type SitesApi, HOME_HREF } from "./sites";
+import { listArrows, useHoverPick } from "./split";
 
 const formatDate = (ms: number | null) =>
   ms === null ? "Not saved yet" : new Intl.DateTimeFormat(undefined, { dateStyle: "medium", timeStyle: "short" }).format(new Date(ms));
@@ -32,6 +33,9 @@ export function SitesScreen({ api }: SitesScreenProps) {
   const [openError, setOpenError] = useState<string | null>(null);
   const headingRef = useRef<HTMLHeadingElement>(null);
   const newRef = useRef<HTMLButtonElement>(null);
+  // F113: the site on show on the right (the open one to begin with).
+  const [picked, setPicked] = useState<string | null>(null);
+  const hover = useHoverPick(setPicked);
 
   const load = useCallback(async () => {
     try {
@@ -75,8 +79,10 @@ export function SitesScreen({ api }: SitesScreenProps) {
     }
   };
 
+  const shown = sites?.find((s) => s.id === picked) ?? sites?.find((s) => s.open) ?? sites?.[0] ?? null;
+
   return (
-    <div className="st">
+    <div className="st sx">
       <header className="st-header">
         <h1 className="st-title">Your sites</h1>
         <div className="st-actions">
@@ -86,7 +92,7 @@ export function SitesScreen({ api }: SitesScreenProps) {
         </div>
       </header>
 
-      <main className="pg sites">
+      <main className="pg sites sx-side" onKeyDown={listArrows}>
         <p className="pg-sr" role="status">
           {status}
         </p>
@@ -113,9 +119,17 @@ export function SitesScreen({ api }: SitesScreenProps) {
           ) : (
             <ul className="as-cards">
               {sites.map((site) => (
-                <li key={site.id} className="as-card">
+                <li key={site.id} className={`as-card${site.id === shown?.id ? " sx-on" : ""}`} onFocus={() => setPicked(site.id)} {...hover(site.id)}>
                   <h3 className="as-card-name">
-                    <button id={rowLinkId(site.id)} type="button" className="sites-open" onClick={() => void open(site)} aria-disabled={opening !== null || undefined}>
+                    <button
+                      id={rowLinkId(site.id)}
+                      type="button"
+                      className="sites-open"
+                      data-sx-key=""
+                      aria-current={site.id === shown?.id || undefined}
+                      onClick={() => void open(site)}
+                      aria-disabled={opening !== null || undefined}
+                    >
                       {opening === site.id ? `Opening ${site.name}…` : site.name}
                     </button>
                     {site.open ? <span className="sites-here">Open</span> : null}
@@ -154,6 +168,8 @@ export function SitesScreen({ api }: SitesScreenProps) {
 
         <AboutCrust />
       </main>
+
+      <SitePreview site={shown} opening={opening} onOpen={(site) => void open(site)} empty={sites !== null && !sites.length} />
 
       {action?.kind === "new" ? (
         <NameDialog
@@ -226,6 +242,50 @@ export function SitesScreen({ api }: SitesScreenProps) {
         />
       ) : null}
     </div>
+  );
+}
+
+/** F113: the chosen site, large, on the right. A site has no picture of its own yet, so it shows what the card says, bigger. */
+function SitePreview({ site, opening, empty, onOpen }: { site: SiteSummary | null; opening: string | null; empty: boolean; onOpen: (site: SiteSummary) => void }) {
+  return (
+    <section className="sx-view" aria-labelledby="sx-site-h">
+      {site ? (
+        <div className="sx-site">
+          <span className="sx-mono" aria-hidden="true">
+            {[...site.name][0]?.toUpperCase()}
+          </span>
+          <h2 id="sx-site-h" className="sx-site-name">
+            {site.name}
+          </h2>
+          <p className="sx-site-state">{site.open ? "Open in this window. Opening it goes to its Home page." : "Saved on this computer."}</p>
+          <dl className="sx-facts">
+            <div>
+              <dt>Pages</dt>
+              <dd>{pagesLabel(site.pages)}</dd>
+            </div>
+            <div>
+              <dt>Last edited</dt>
+              <dd>{formatDate(site.edited)}</dd>
+            </div>
+            <div>
+              <dt>Kept in</dt>
+              <dd>Documents/Crust/{site.id}</dd>
+            </div>
+          </dl>
+          <button type="button" className="st-button st-button-primary sx-open" onClick={() => onOpen(site)} aria-disabled={opening !== null || undefined}>
+            {opening === site.id ? `Opening ${site.name}…` : `Open ${site.name}`}
+          </button>
+          <p className="st-help">Rename, duplicate or delete it with the buttons under its name on the left.</p>
+        </div>
+      ) : (
+        <div className="sx-site">
+          <h2 id="sx-site-h" className={empty ? "sx-site-name" : "pg-sr"}>
+            {empty ? "No sites yet" : "The chosen site"}
+          </h2>
+          {empty ? <p className="sx-site-state">Choose New site to make one. Each site is saved in its own folder.</p> : null}
+        </div>
+      )}
+    </section>
   );
 }
 

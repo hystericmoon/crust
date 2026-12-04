@@ -19,6 +19,7 @@ import { gallerySources, readTemplateText, type GallerySource, type Template } f
 import { applyLocally, applyOnGitHub, previewHtml, replacePlan, templateFacts, type ApplyStep, type CurrentSite, type PreviewTarget, type ReplacePlan } from "./start";
 import "./templates.css";
 import { ThemeToggle } from "../app-theme/ThemeToggle";
+import { listArrows, useHoverPick } from "../sites/split";
 
 /**
  * F069: each preview has a real screen height too, and the page scrolls
@@ -67,6 +68,9 @@ export function TemplatesScreen({ siteName, githubOn, currentSite, sources: give
   // Back from a template: focus returns to its card (or the file field), which the gallery draws anew.
   const [returnTo, setReturnTo] = useState<string | null>(null);
   const fileId = useId();
+  // F113: the template on show on the right; pointing at a card or moving to it with the arrow keys shows it.
+  const [looked, setLooked] = useState<string | null>(null);
+  const hover = useHoverPick(setLooked);
 
   useEffect(() => {
     if (chosen || premiumChosen || !returnTo) return;
@@ -153,8 +157,10 @@ export function TemplatesScreen({ siteName, githubOn, currentSite, sources: give
   }
 
   const ready = cards.filter((c) => c.template || !c.loading);
+  const usable = cards.filter((c) => c.template);
+  const shown = usable.find((c) => c.id === looked) ?? usable[0] ?? null;
   return (
-    <div className="st">
+    <div className="st sx sx-top">
       {/* F086: the app frame's top bar. */}
       <AppTopBar
         siteName={siteName}
@@ -164,7 +170,7 @@ export function TemplatesScreen({ siteName, githubOn, currentSite, sources: give
           </h1>
         }
       />
-      <main className="pg">
+      <main className="pg sx-side" onKeyDown={listArrows}>
         <p className="st-lede">
           Pick a template to look through its pages. Nothing changes until you choose “Use this template” and confirm; even then your
           previous site can be brought back.
@@ -175,8 +181,16 @@ export function TemplatesScreen({ siteName, githubOn, currentSite, sources: give
         <ul className="tp-grid" aria-label="Templates" aria-busy={ready.length < cards.length || undefined}>
           {cards.map((c) =>
             c.template ? (
-              <li key={c.id}>
-                <button type="button" id={`${fileId}-${c.id}`} className="tp-card" onClick={() => open(c.template!, `${fileId}-${c.id}`)}>
+              <li key={c.id} className={c.id === shown?.id ? "sx-on" : undefined} {...hover(c.id)}>
+                <button
+                  type="button"
+                  id={`${fileId}-${c.id}`}
+                  className="tp-card"
+                  data-sx-key=""
+                  aria-current={c.id === shown?.id || undefined}
+                  onFocus={() => setLooked(c.id)}
+                  onClick={() => open(c.template!, `${fileId}-${c.id}`)}
+                >
                   <Thumbnail template={c.template} />
                   <span className="tp-card-meta">
                     <strong className="tp-card-name">{c.template.name}</strong>
@@ -226,9 +240,32 @@ export function TemplatesScreen({ siteName, githubOn, currentSite, sources: give
           }}
         />
       </main>
+      <section className="sx-view" aria-labelledby={shown?.template ? `${fileId}-shown` : undefined} aria-label="Preview">
+        {shown?.template ? (
+          <>
+            <div className="sx-view-bar">
+              <h2 id={`${fileId}-shown`}>{shown.template.name}</h2>
+              <p>{templateFacts(shown.template)}</p>
+              <button type="button" className="st-button st-button-primary" onClick={() => open(shown.template!, `${fileId}-${shown.id}`)}>
+                Look through its pages<span className="pg-sr">: {shown.template.name}</span>
+              </button>
+            </div>
+            <TemplatePreview
+              key={shown.id}
+              template={shown.template}
+              target={HOME}
+              width={1280}
+              height={800}
+              title={`${shown.template.name}: Home page, desktop width`}
+            />
+          </>
+        ) : null}
+      </section>
     </div>
   );
 }
+
+const HOME: PreviewTarget = { kind: "page", path: "/" };
 
 /** F065: a quiet note (not an alert) when the store has a newer release of the template this site started from. */
 function UpdateNote({ update }: { update: ReturnType<typeof templateUpdate> }) {
@@ -530,7 +567,7 @@ function TemplateDetail({
 }
 
 /** Rendered as publishing renders it, scaled to fit, in a frame where no scripts run. */
-function TemplatePreview({ template, target, width, height, title }: { template: Template; target: PreviewTarget; width: number; height: number; title: string }) {
+export function TemplatePreview({ template, target, width, height, title }: { template: Template; target: PreviewTarget; width: number; height: number; title: string }) {
   const html = useMemo(() => previewHtml(template, target, baseCss), [template, target]);
   const paneRef = useRef<HTMLDivElement>(null);
   const [paneWidth, setPaneWidth] = useState(0);

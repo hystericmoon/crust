@@ -4199,3 +4199,26 @@ Visuals the owner saw: options https://claude.ai/artifact/CAdDkEgqo4xrHjJu2BskhE
 - Keyboard and screen readers: checks are a named list; pass/fail is said in words ("passes", "to fix"), not only by
   colour or the mark; Fix buttons are 32 px tall and 44 px wide at least. The new screens are in the builder's axe scan
   (gallery after a section, Publish in the sidebar), light and dark.
+
+## F113: All sites, templates and first run in the split (2026-12-03)
+
+- **One split for three screens.** All sites (#/sites), Templates (#/sites?view=templates and the in-site gallery
+  #/templates) and the welcome screen share one layout (`apps/admin/src/sites/split.css`): a left column as wide as the
+  editor's sidebar (`var(--st-side, 380px)`) holding the list, and the chosen site or template on the right in a
+  sticky, full-height area. Below 900 px it is one column with the list first, like the editor keeps its earlier frame there.
+- **Point or arrow to look; click or Enter to open.** Existing behaviour is kept: a click on a site's name still opens
+  it, and a click on a template card still opens its pages. Showing an item on the right happens when it gets focus
+  (Tab or the arrow keys) or when the pointer rests on it for 140 ms (the pause stops the preview flickering while the
+  pointer crosses the list). Up/Down/Home/End move between items; the items stay plain buttons in the Tab order, so no
+  roving tabindex was needed. On the all-sites Templates list (browsing only) a click just shows the template.
+- **A site has no picture yet, so its card is shown large.** The right side for a site shows its name, pages, last
+  edited, the folder it is kept in, and a big "Open <name>" button. Rendering each site's Home page would need a new
+  read of every site's files through the app; that is left for later rather than built here.
+- **Row actions stay on the rows.** Open site, Rename, Duplicate and Delete keep their buttons on each site's row (not
+  only on the right), so nothing moved and the keyboard path to each is unchanged.
+- **The welcome screen's three steps are the form itself.** "1 Start from" (the starts as compact rows with a small
+  picture), "2 Your site's name" (with Make my site) and a new "3 Start editing" line, each with a number in a circle;
+  the chosen start is shown full size on the right (Blank shows an empty-page outline). The numbers are drawn by CSS,
+  and screen readers still hear "1.", "2.", "3.".
+- **The choice is marked twice:** sodium background plus a 4 px bar on the left edge, and `aria-current` on the item's
+  button, never colour alone.

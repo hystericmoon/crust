@@ -6,7 +6,7 @@ import { useEffect, useId, useRef, useState, type FormEvent } from "react";
 import { siteNameProblem, MAX_NAME } from "../sites/sites";
 import { gallerySources, SAMPLE_ID, type GallerySource, type Template } from "../templates/sources";
 import { templateFacts } from "../templates/start";
-import { Thumbnail } from "../templates/TemplatesScreen";
+import { TemplatePreview, Thumbnail } from "../templates/TemplatesScreen";
 import { BLANK, BLANK_NAME, landInBuilder, makeFirstSite, starterOrder, stepText, suggestedName, type FirstRunContext, type MakeStep } from "./first-run";
 import "../templates/templates.css";
 import "./first-run.css";
@@ -93,8 +93,8 @@ export function FirstRun({ context, sources: given, onDone = landInBuilder }: Fi
   };
 
   return (
-    <div className="st fr">
-      <main className="pg fr-main">
+    <div className="st fr sx">
+      <main className="pg fr-main sx-side">
         <h1 className="st-title fr-title" ref={headingRef} tabIndex={-1}>
           Welcome to Crust
         </h1>
@@ -103,7 +103,10 @@ export function FirstRun({ context, sources: given, onDone = landInBuilder }: Fi
         </p>
         <form className="fr-form" onSubmit={submit} noValidate aria-busy={working || undefined}>
           <fieldset className="fr-starts" disabled={working}>
-            <legend className="fr-legend">1. Start from</legend>
+            <legend className="fr-legend">
+              <span className="fr-num" data-n="1" aria-hidden="true" />
+              <span className="pg-sr">1. </span>Start from
+            </legend>
             <ul className="fr-grid" aria-busy={starts.some((s) => s.loading) || undefined}>
               {options.map((s) => (
                 <li key={s.id}>
@@ -150,7 +153,8 @@ export function FirstRun({ context, sources: given, onDone = landInBuilder }: Fi
           </fieldset>
           <div className="fr-name">
             <label className="fr-legend" htmlFor={`${ids}-name`}>
-              2. Your site’s name
+              <span className="fr-num" data-n="2" aria-hidden="true" />
+              <span className="pg-sr">2. </span>Your site’s name
             </label>
             <div className="fr-row">
               <input
@@ -183,6 +187,14 @@ export function FirstRun({ context, sources: given, onDone = landInBuilder }: Fi
               </p>
             )}
           </div>
+          {/* F113: the third step says what happens next. */}
+          <div className="fr-next">
+            <h2 className="fr-legend">
+              <span className="fr-num" data-n="3" aria-hidden="true" />
+              <span className="pg-sr">3. </span>Start editing
+            </h2>
+            <p className="fr-hint">Crust opens your Home page, with everything to replace marked. Publish when you’re ready.</p>
+          </div>
           <p className="fr-status" role="status">
             {step ? stepText(step) : waiting ? "Loading the template…" : ""}
           </p>
@@ -193,9 +205,38 @@ export function FirstRun({ context, sources: given, onDone = landInBuilder }: Fi
           ) : null}
         </form>
       </main>
+      <section className="sx-view" aria-labelledby={chosen === BLANK || chosenStart?.template ? `${ids}-shown` : undefined} aria-label="Preview">
+        {chosen !== BLANK && chosenStart?.template ? (
+          <>
+            <div className="sx-view-bar">
+              <h2 id={`${ids}-shown`}>{chosenStart.template.name}</h2>
+              <p>{templateFacts(chosenStart.template)}</p>
+            </div>
+            <TemplatePreview
+              key={chosen}
+              template={chosenStart.template}
+              target={HOME}
+              width={1280}
+              height={800}
+              title={`${chosenStart.template.name}: Home page, desktop width`}
+            />
+          </>
+        ) : chosen === BLANK ? (
+          <>
+            <div className="sx-view-bar">
+              <h2 id={`${ids}-shown`}>Blank</h2>
+            </div>
+            <div className="fr-blank-view">
+              <p>An empty page to fill with sections of your own.</p>
+            </div>
+          </>
+        ) : null}
+      </section>
     </div>
   );
 }
+
+const HOME = { kind: "page", path: "/" } as const;
 
 /** F060: the welcome card shows one plain line; the gallery keeps the full text. */
 export function oneLine(text: string, max = 80): string {
