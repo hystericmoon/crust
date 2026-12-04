@@ -26,7 +26,7 @@ his review (`needs_review`). He chose Sidebar studio and asked for it "from end 
   `tabIndex={0}` (PhoneSheet.tsx) and a test.
 - **F115 is content only:** the new home page goes live only when he (or Claude, with his OK) starts Actions -> **Publish home**.
 - Next for the owner: look at the new editor on his Mac and phone, then Pass / Needs fixing per stage. Claude then records `reviewed: true`.
-  Summary page for him: the Artifact "Sidebar studio" (stages 1 to 9).
+  Summary page for him: https://claude.ai/artifact/NTbHiz4szmnQaA1B4gYue2 (stages 1 to 9, screenshots).
 - Earlier milestone 11 (F102 to F106, a 2030 look, showcase site https://crust-showcase.pages.dev) is fully built; its notes moved to
   docs/archive/handover-history.md. Proposals waiting on him: link the showcase from the home page; Showcase in `store/list.json`.
 
