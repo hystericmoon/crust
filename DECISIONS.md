@@ -4222,3 +4222,30 @@ Visuals the owner saw: options https://claude.ai/artifact/CAdDkEgqo4xrHjJu2BskhE
   and screen readers still hear "1.", "2.", "3.".
 - **The choice is marked twice:** sodium background plus a 4 px bar on the left edge, and `aria-current` on the item's
   button, never colour alone.
+
+## F114: The phone sheet (2026-12-03)
+
+- On a phone, the editor is Quick edit (words and photos; the full builder stays "best on a computer"), now drawn as
+  the studio draws it: the page fills the screen, and the tools are a bottom sheet over it. The top bar is the way back
+  (Pages), the page's name, a sodium Publish button (with the number of things to fix) and light/dark. The sheet has
+  three tabs (Edit, Pages, Publish) that are always visible, even folded.
+- Three heights, no dragging: two 44 px buttons, "Show more" and "Show less" (WCAG 2.5.7 asks for a way that needs no
+  dragging; a drag handle can be added later as a shortcut, not as the only way). Peek is just the tabs, Half is half
+  the space under the top bar, Full is all of it. Choosing a tab or the top Publish button from Peek opens to Half.
+  Escape folds the sheet to Peek and puts the keyboard back on the tab. At Peek no panel is drawn at all, so nothing
+  hidden can be reached with Tab and no aria-controls points at nothing.
+- The bottom bar (Pages, Posts, Layout, Styles, More) steps aside while the sheet is up: the sheet is the phone's menu
+  here, as the sidebar is on a computer, and the Pages tab has "All pages and settings". This also fixes a bug found
+  while building: the old Save button sat under the bottom bar and could not be pressed.
+- The page behind the sheet is the publish renderer's picture of the page being edited, in a frame that can run no
+  scripts (sandbox allows the same origin only, so the scroll place can be kept while words change; links and buttons in
+  it are inert, so touching it only scrolls). It updates as you type. Where the site's details aren't known there is no
+  picture, only the sheet.
+- Publish in the sheet reuses F112's checks (summary for search, photo descriptions, sample content), each with Fix
+  that goes back to Edit with the keyboard in the field. With things to fix, the button says "Go to the first fix"
+  instead of starting a publish that would stop; with none it is "Save and publish". With publishing off it says so.
+  The tab and the top button say "Publish, 2 to fix" (the dot alone would not be heard).
+- The window behind is fixed (only the picture and the sheet's panel scroll), so a focus jump can't slide the sheet
+  off screen; Fix scrolls the panel itself rather than calling scrollIntoView.
+- Sizes: rows, tabs and buttons are 44 px or taller (Pages rows 52). Colours are --app-* tokens. Axe scan: Edit,
+  Publish, Pages, Peek and Full at 390 × 844, light and dark.

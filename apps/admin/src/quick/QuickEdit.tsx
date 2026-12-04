@@ -1,9 +1,10 @@
 /**
  * Phone quick edit (F038): the page's words, button labels and photos as a
  * simple form, then Save, or Save and publish. No layout editing; a link
- * opens the full builder.
+ * opens the full builder. F114: the form lives in a bottom sheet over a live
+ * picture of the page, beside a Pages tab and a Publish tab with this page's checks.
  */
-import type { Page, RichText } from "@crust/blocks";
+import { blockName, findPlaceholders, type Page, type RichText } from "@crust/blocks";
 import type { Data } from "@puckeditor/core";
 import { useEffect, useId, useMemo, useState } from "react";
 import { saveContent, startPublish, type ApiResult } from "../api-client";
@@ -12,6 +13,11 @@ import { fromPuckData, saveLocalDraft, toPuckData } from "../pages/store";
 import { RichTextEditor } from "../rich-text/RichTextEditor";
 import { applyQuickEdit, quickGroups, type QuickField } from "./quick";
 import { ThemeToggle } from "../app-theme/ThemeToggle";
+import { PagePreview, type PreviewSite } from "../phone-sheet/PagePreview";
+import { PhoneSheet } from "../phone-sheet/PhoneSheet";
+import { sizeForTab, type SheetSize, type SheetTab } from "../phone-sheet/sheet";
+import { PagesTab, PublishTab } from "../phone-sheet/Tabs";
+import { pageChecks, type Check } from "../publish-sidebar/checks";
 
 export const fullBuilderHref = (path: string) => `#/edit?path=${encodeURIComponent(path)}&mode=full`;
 /** A205: the page as visitors will see it, in the builder's Preview (opens already in preview). */
@@ -22,6 +28,11 @@ interface Props {
   githubOn: boolean;
   /** Same wording as the builder's Save draft (App.saveMessage). */
   saveMessage: (result: ApiResult<unknown>, savedLocally: boolean, what: string) => string;
+  /** F114: the pages for the Pages tab, and what draws the page behind the sheet (both optional: without them the tab lists only this page and there is no picture). */
+  pages?: { path: string; title: string }[];
+  preview?: PreviewSite;
+  /** The site's default summary for search (F094), which fills in for a page with none. */
+  siteDescription?: string;
 }
 
 /** `part` tells same-named fields apart for screen readers ("Heading, part 4"). */
@@ -43,12 +54,14 @@ function TextInput({ field, part, onChange }: { field: QuickField; part: number;
   );
 }
 
-export function QuickEdit({ page: initial, githubOn, saveMessage }: Props) {
+export function QuickEdit({ page: initial, githubOn, saveMessage, pages, preview, siteDescription = "" }: Props) {
   const [data, setData] = useState<Data>(() => toPuckData(initial));
   const [dirty, setDirty] = useState(false);
   const [busy, setBusy] = useState(false);
   const [saved, setSaved] = useState(false);
   const [status, setStatus] = useState("");
+  const [tab, setTab] = useState<SheetTab>("edit");
+  const [size, setSize] = useState<SheetSize>("half");
   const groups = useMemo(() => quickGroups(data), [data]);
   const page = fromPuckData(initial.path, data);
   const root = (data.root.props ?? {}) as { title?: string; description?: string };
@@ -102,76 +115,97 @@ export function QuickEdit({ page: initial, githubOn, saveMessage }: Props) {
     setBusy(false);
   };
 
-  return (
-    <div className="qe">
-      <header className="qe-bar">
-        <a className="qe-back" href="#/">
-          <span aria-hidden="true">← </span>Pages
-        </a>
-        <h1 className="qe-title">Quick edit</h1>
-        <a className="qe-full" href={fullBuilderHref(initial.path)}>
-          Full builder
-        </a>
-        <ThemeToggle />
-      </header>
+  const checks = useMemo(
+    () => pageChecks({ content: data.content, description: root.description ?? "", siteDescription, nameOf: blockName, placeholders: findPlaceholders(data.content) }),
+    [data.content, root.description, siteDescription],
+  );
+  const todo = checks.filter((c) => !c.ok).length;
 
-      <main className="qe-main">
-        <p className="qe-intro">
-          Change the words and photos on <strong>{page.title || initial.path}</strong> ({initial.path}). To move, add or remove blocks, use the{" "}
-          <a href={fullBuilderHref(initial.path)}>full builder</a>, best on a computer.
-        </p>
+  /** Fix: back to Edit, with the keyboard in the field the check is about. */
+  const fix = (check: Check) => {
+    const to = check.fix;
+    if (!to) return;
+    setTab("edit");
+    setSize((s) => sizeForTab(s));
+    const find = (): HTMLElement | null => {
+      if (to.kind === "page") return document.getElementById("qe-description");
+      for (const [gi, g] of groups.entries()) {
+        if (g.blockId !== to.id) continue;
+        const box = document.getElementById(`qe-g${gi}`)?.parentElement;
+        const empty = [...(box?.querySelectorAll<HTMLInputElement>("input, textarea") ?? [])].find((el) => !el.value && /alt/i.test(el.getAttribute("aria-label") ?? el.labels?.[0]?.textContent ?? ""));
+        return empty ?? box?.querySelector<HTMLElement>("input, textarea, button") ?? null;
+      }
+      return null;
+    };
+    let tries = 0;
+    const go = () => {
+      const el = find();
+      if (el) {
+        // Scroll the sheet's own panel, not the window behind it (which is a fixed screen).
+        el.focus({ preventScroll: true });
+        const panel = el.closest<HTMLElement>(".ps-panel");
+        if (panel) panel.scrollTop += el.getBoundingClientRect().top - panel.getBoundingClientRect().top - panel.clientHeight / 3;
+      } else if (++tries < 20) requestAnimationFrame(go);
+    };
+    requestAnimationFrame(go);
+  };
 
-        <section className="qe-group" aria-labelledby="qe-page-h">
-          <h2 id="qe-page-h" className="qe-group-title">
-            Page
+  const statusText = status || (dirty ? "Changes are kept in this browser. Save to keep them for good." : "");
+  const editPanel = (
+    <div className="ps-tab-body qe-main">
+      <p className="qe-intro">
+        Change the words and photos on <strong>{page.title || initial.path}</strong> ({initial.path}). To move, add or remove blocks, use the{" "}
+        <a href={fullBuilderHref(initial.path)}>full builder</a>, best on a computer.
+      </p>
+      <section className="qe-group" aria-labelledby="qe-page-h">
+        <h2 id="qe-page-h" className="qe-group-title">
+          Page
+        </h2>
+        <div className="qe-field">
+          <label className="qe-label" htmlFor="qe-title">
+            Page title
+          </label>
+          <input id="qe-title" className="qe-input" value={root.title ?? ""} onChange={(e) => setRoot("title", e.target.value)} />
+        </div>
+        <div className="qe-field">
+          <label className="qe-label" htmlFor="qe-description">
+            Description (shown in search results)
+          </label>
+          <textarea id="qe-description" className="qe-input" rows={3} value={root.description ?? ""} onChange={(e) => setRoot("description", e.target.value)} />
+        </div>
+      </section>
+
+      {groups.length === 0 ? <p className="qe-intro">This page has no words or photos to change yet.</p> : null}
+      {groups.map((g, gi) => (
+        <section key={`${g.blockId}-${gi}`} className="qe-group" aria-labelledby={`qe-g${gi}`}>
+          <h2 id={`qe-g${gi}`} className="qe-group-title">
+            <span className="qe-part">{gi + 1}</span> {g.title}
+            {g.hint ? <span className="qe-hint"> · “{g.hint}”</span> : null}
           </h2>
-          <div className="qe-field">
-            <label className="qe-label" htmlFor="qe-title">
-              Page title
-            </label>
-            <input id="qe-title" className="qe-input" value={root.title ?? ""} onChange={(e) => setRoot("title", e.target.value)} />
-          </div>
-          <div className="qe-field">
-            <label className="qe-label" htmlFor="qe-description">
-              Description (shown in search results)
-            </label>
-            <textarea id="qe-description" className="qe-input" rows={3} value={root.description ?? ""} onChange={(e) => setRoot("description", e.target.value)} />
-          </div>
+          {g.fields.map((f) =>
+            f.kind === "image" ? (
+              <ImageField
+                key={f.id}
+                label={f.label}
+                // F069: the picker names the block ("For: Photo, Gallery, section 6"), not "part 6".
+                context={`${g.title}, section ${gi + 1}`}
+                value={f.value}
+                onChange={(v) => change(f, v)}
+                onPick={(src, alt) => change(f, src, f.altKey ? { [f.altKey]: alt } : undefined)}
+              />
+            ) : f.kind === "rich" ? (
+              <div key={f.id} className="qe-field">
+                <RichTextEditor label={f.label} labelSuffix={`, part ${gi + 1}`} value={f.rich} onChange={(v) => change(f, v)} />
+              </div>
+            ) : (
+              <TextInput key={f.id} field={f} part={gi + 1} onChange={(v) => change(f, v)} />
+            ),
+          )}
         </section>
-
-        {groups.length === 0 ? <p className="qe-intro">This page has no words or photos to change yet.</p> : null}
-        {groups.map((g, gi) => (
-          <section key={`${g.blockId}-${gi}`} className="qe-group" aria-labelledby={`qe-g${gi}`}>
-            <h2 id={`qe-g${gi}`} className="qe-group-title">
-              <span className="qe-part">{gi + 1}</span> {g.title}
-              {g.hint ? <span className="qe-hint"> · “{g.hint}”</span> : null}
-            </h2>
-            {g.fields.map((f) =>
-              f.kind === "image" ? (
-                <ImageField
-                  key={f.id}
-                  label={f.label}
-                  // F069: the picker names the block ("For: Photo, Gallery, section 6"), not "part 6".
-                  context={`${g.title}, section ${gi + 1}`}
-                  value={f.value}
-                  onChange={(v) => change(f, v)}
-                  onPick={(src, alt) => change(f, src, f.altKey ? { [f.altKey]: alt } : undefined)}
-                />
-              ) : f.kind === "rich" ? (
-                <div key={f.id} className="qe-field">
-                  <RichTextEditor label={f.label} labelSuffix={`, part ${gi + 1}`} value={f.rich} onChange={(v) => change(f, v)} />
-                </div>
-              ) : (
-                <TextInput key={f.id} field={f} part={gi + 1} onChange={(v) => change(f, v)} />
-              ),
-            )}
-          </section>
-        ))}
-      </main>
-
-      <footer className="qe-foot">
-        <p className="qe-status" role="status" aria-live="polite">
-          {status || (dirty ? "Changes are kept in this browser. Save to keep them for good." : "")}
+      ))}
+      <div className="ps-foot">
+        <p className="ps-status qe-status" role="status" aria-live="polite">
+          {statusText}
         </p>
         <div className="qe-actions">
           {saved ? (
@@ -188,7 +222,52 @@ export function QuickEdit({ page: initial, githubOn, saveMessage }: Props) {
             </button>
           ) : null}
         </div>
-      </footer>
+      </div>
+    </div>
+  );
+
+  return (
+    <div className="qe">
+      <header className="qe-bar">
+        <a className="qe-back" href="#/">
+          <span aria-hidden="true">← </span>Pages
+        </a>
+        <h1 className="af-sr">Quick edit</h1>
+        <p className="qe-name" aria-hidden="true">
+          {page.title || initial.path}
+        </p>
+        <button
+          type="button"
+          className="qe-publish"
+          aria-label={todo ? `Publish, ${todo} to fix` : undefined}
+          onClick={() => {
+            setTab("publish");
+            setSize((s) => sizeForTab(s));
+          }}
+        >
+          Publish
+          {todo ? (
+            <span className="ps-badge" aria-hidden="true">
+              {todo}
+            </span>
+          ) : null}
+        </button>
+        <ThemeToggle />
+      </header>
+
+      <main className="qe-body">
+        {preview ? <PagePreview preview={preview} page={page} /> : <div className="ps-preview" />}
+
+        <PhoneSheet tab={tab} onTab={setTab} size={size} onSize={setSize} todo={{ publish: todo }}>
+          {tab === "edit" ? (
+            editPanel
+          ) : tab === "pages" ? (
+            <PagesTab pages={pages && pages.length ? pages : [{ path: initial.path, title: page.title }]} current={initial.path} fullBuilder={fullBuilderHref(initial.path)} />
+          ) : (
+            <PublishTab checks={checks} githubOn={githubOn} busy={busy} onPublish={() => void saveAndPublish()} onFix={fix} status={statusText} />
+          )}
+        </PhoneSheet>
+      </main>
     </div>
   );
 }

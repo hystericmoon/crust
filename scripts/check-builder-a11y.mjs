@@ -94,6 +94,12 @@ const screens = [
   ["Styles panel", "/#/edit?path=/", null, null, ['[class*="NavItem-link"]:has-text("Your site")', '.af-place-link:has(strong:text-is("Styles"))', ".sp-head"]],
   ["Styles panel, Colours open", "/#/edit?path=/", null, null, ['[class*="NavItem-link"]:has-text("Your site")', '.af-place-link:has(strong:text-is("Styles"))', '.sp-row-h button:has-text("Colours")']],
   // F111: "Show every element": the specimen covers the canvas.
+  // F114: the phone's bottom sheet: Edit (half), Publish, Pages, folded to Peek, and Full.
+  ["phone sheet, Edit", "/#/edit?path=/", null, null, [], { phone: true, wait: ".ps" }],
+  ["phone sheet, Publish", "/#/edit?path=/", null, null, ['.ps-tab:has-text("Publish")'], { phone: true, wait: ".ps" }],
+  ["phone sheet, Pages", "/#/edit?path=/", null, null, ['.ps-tab:has-text("Pages")'], { phone: true, wait: ".ps" }],
+  ["phone sheet, Peek", "/#/edit?path=/", null, null, ['.ps-size-button[aria-label="Show less"]'], { phone: true, wait: ".ps" }],
+  ["phone sheet, Full", "/#/edit?path=/", null, null, ['.ps-size-button[aria-label="Show more"]'], { phone: true, wait: ".ps" }],
   ["Styles panel, every element", "/#/edit?path=/", null, null, ['[class*="NavItem-link"]:has-text("Your site")', '.af-place-link:has(strong:text-is("Styles"))', ".sp-specimen-switch"]],
   ["Styles panel, Header and menu open", "/#/edit?path=/", null, null, ['[class*="NavItem-link"]:has-text("Your site")', '.af-place-link:has(strong:text-is("Styles"))', '.sp-row-h button:has-text("Header and menu")']],
   // F110: the site menu's own panels.
@@ -151,10 +157,11 @@ let failures = 0;
 try {
   // F085: every screen in the app's light look and in its dark look (the computer's setting, which the app follows).
   for (const scheme of ["light", "dark"])
-  for (const [name, hash, post, select, clicks = [], { app, wait, firstRun, update, media, then = [] } = {}] of screens) {
+  for (const [name, hash, post, select, clicks = [], { app, wait, firstRun, update, media, then = [], phone } = {}] of screens) {
     const label = `${name} (${scheme})`;
     if (process.env.CHECK_ONLY && !new RegExp(process.env.CHECK_ONLY).test(name)) continue;
-    const page = await browser.newPage({ viewport: { width: 1440, height: 900 }, colorScheme: scheme });
+    // F114: a phone entry is drawn at 390 × 844 (the page editor is the bottom-sheet quick edit there).
+    const page = await browser.newPage({ viewport: phone ? { width: 390, height: 844 } : { width: 1440, height: 900 }, colorScheme: scheme, ...(phone ? { hasTouch: true, isMobile: true } : {}) });
     if (media) {
       const items = [
         { file: "stage.jpg", alt: "The band on stage", width: 1920, height: 1200, bytes: 400000, uploadedAt: "2026-11-02T10:00:00Z", focus: { x: 18, y: 45 } },

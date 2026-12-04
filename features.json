@@ -1213,7 +1213,7 @@
       "description": "On a phone the sidebar becomes a bottom sheet (peek, half, full) over the page; pages, quick edits and Publish in it, rows at least 44 px, no dragging needed. docs/milestone-12.md.",
       "depends_on": ["F110"],
       "done_check": "npm test -- phone-sheet && npm run typecheck",
-      "passes": false,
+      "passes": true,
       "needs_review": true
     },
     {
