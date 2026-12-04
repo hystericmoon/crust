@@ -1,5 +1,17 @@
 [
   {
+    "file": "crust-editor-desktop.jpg",
+    "alt": "The Crust editor: one sidebar on the left with the page's sections and the Publish button, and the site being edited filling the rest of the window",
+    "width": 1920,
+    "height": 1200,
+    "bytes": 160900,
+    "uploadedAt": "2026-12-03T00:00:00.000Z",
+    "focus": {
+      "x": 50,
+      "y": 50
+    }
+  },
+  {
     "file": "harbour-home-desktop.jpg",
     "alt": "The Harbour template's Home page on a computer screen",
     "width": 1280,

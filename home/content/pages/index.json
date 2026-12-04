@@ -1,7 +1,7 @@
 {
   "path": "/",
   "title": "Crust, a free website builder for Mac and Windows",
-  "description": "Crust is a free website builder for Mac and Windows. Design pages with blocks, then publish plain, fast pages to the host you choose.",
+  "description": "Crust is a free visual website builder for Mac and Windows. One sidebar holds every tool, your site fills the window, and it publishes plain, fast pages to the host you choose.",
   "puck": {
     "root": {
       "props": {}
@@ -22,7 +22,7 @@
               "type": "Heading",
               "props": {
                 "id": "home-heading-1",
-                "text": "Design the site. Keep the files.",
+                "text": "Build on the page. Own every file.",
                 "level": "h1",
                 "align": "left",
                 "size": "display",
@@ -40,7 +40,7 @@
                       "type": "p",
                       "children": [
                         {
-                          "text": "Crust is a website builder that runs on your computer. Build pages from blocks, then publish plain, fast pages to the host you choose. No account and no monthly fee."
+                          "text": "Crust is a visual website builder. One sidebar holds every tool, and your site fills the rest of the window at full size. When you are ready, it publishes plain, fast pages to the host you choose."
                         }
                       ]
                     }
@@ -85,9 +85,24 @@
                 "variant": "secondary",
                 "align": "left"
               }
+            },
+            {
+              "type": "Spacer",
+              "props": {
+                "id": "home-spacer-32",
+                "size": "md"
+              }
+            },
+            {
+              "type": "Image",
+              "props": {
+                "id": "home-image-33",
+                "src": "/media/crust-editor-desktop.jpg",
+                "alt": "The Crust editor: one sidebar on the left with the page's sections and the Publish button, and the site being edited filling the rest of the window",
+                "caption": ""
+              }
             }
-          ],
-          "width": "narrow"
+          ]
         }
       },
       {
@@ -183,7 +198,7 @@
                     "type": "Heading",
                     "props": {
                       "id": "home-heading-12",
-                      "text": "Blocks you can move",
+                      "text": "Every tool in one sidebar",
                       "level": "h3",
                       "align": "left",
                       "size": "normal",
@@ -201,7 +216,7 @@
                             "type": "p",
                             "children": [
                               {
-                                "text": "Drag a section, or move it with the keyboard. Colours, fonts and spacing are set once and every page follows."
+                                "text": "Pages, style, settings and Publish all sit in one sidebar on the left. Your site fills the rest of the window, so you always see it the way visitors will."
                               }
                             ]
                           }
@@ -383,7 +398,7 @@
                     "text": "Download Crust and open it. On a Mac, choose Open Anyway once."
                   },
                   {
-                    "text": "Pick a template or start blank, then replace the words and photos with your own."
+                    "text": "Pick a template or start blank, then change the words and photos from the sidebar."
                   },
                   {
                     "text": "Publish. Crust checks the site and sends it to your host."

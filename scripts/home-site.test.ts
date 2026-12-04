@@ -3,7 +3,7 @@
  * that publishes it to its own free Pages project.
  */
 import { spawnSync } from "node:child_process";
-import { existsSync, mkdtempSync, readFileSync } from "node:fs";
+import { existsSync, mkdtempSync, readFileSync, statSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
@@ -14,7 +14,7 @@ const DOWNLOADS = "https://crust-downloads.pages.dev";
 
 const site = JSON.parse(readFileSync("home/content/site.json", "utf8"));
 const page = JSON.parse(readFileSync("home/content/pages/index.json", "utf8"));
-const media = JSON.parse(readFileSync("home/content/media.json", "utf8")) as { file: string; alt: string }[];
+const media = JSON.parse(readFileSync("home/content/media.json", "utf8")) as { file: string; alt: string; width: number; height: number; bytes: number }[];
 
 /** Every value of a given key anywhere in the page. */
 const collect = (node: unknown, key: string, out: string[] = []): string[] => {
@@ -52,6 +52,27 @@ describe("home page: content", () => {
     }
     for (const alt of collect(page, "imageAlt")) expect(alt.length).toBeGreaterThan(10);
   });
+
+  // F115: the app is the picture: the Sidebar studio editor under the headline, described for people who can't see it.
+  it("shows the editor itself under the headline, with a description and the size it really has", () => {
+    const shot = "/media/crust-editor-desktop.jpg";
+    expect(collect(page, "src")).toContain(shot);
+    const entry = media.find((m) => `/media/${m.file}` === shot)!;
+    expect(entry.alt).toMatch(/sidebar/i);
+    expect(collect(page, "alt").filter((a) => a === entry.alt)).toHaveLength(1);
+    expect(entry.width).toBe(1920);
+    expect(entry.height).toBe(1200);
+    expect(statSync(join("home/content", shot)).size).toBe(entry.bytes);
+    // The headline comes first: the picture follows the buttons in the first section.
+    const text = JSON.stringify(page);
+    expect(text.indexOf("Build on the page. Own every file.")).toBeLessThan(text.indexOf(shot));
+  });
+
+  it("wears the Sidebar studio look: marine ink, silver, sodium and Schibsted Grotesk", () => {
+    expect(site.tokens.colors.text).toBe("#0D2B3E");
+    expect(site.tokens.colors.background).toBe("#EDF0F2");
+    expect(site.tokens.fonts.heading).toContain("Schibsted Grotesk");
+  });
 });
 
 describe("home page: published as a site", () => {
@@ -60,7 +81,7 @@ describe("home page: published as a site", () => {
     const run = spawnSync("npx", ["tsx", "packages/render/src/cli.ts", "home/content", out], { encoding: "utf8", env: { ...process.env, BASE_URL: "https://crust-home.pages.dev" } });
     expect(run.status, run.stderr).toBe(0);
     const html = readFileSync(join(out, "index.html"), "utf8");
-    expect(html).toContain("Design the site. Keep the files.");
+    expect(html).toContain("Build on the page. Own every file.");
     expect(html).toContain(`href="${DOWNLOADS}"`);
     expect(html).toContain(`href="${STORE}/templates/corner"`);
   }, 30_000);

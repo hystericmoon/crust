@@ -4249,3 +4249,18 @@ Visuals the owner saw: options https://claude.ai/artifact/CAdDkEgqo4xrHjJu2BskhE
   off screen; Fix scrolls the panel itself rather than calling scrollIntoView.
 - Sizes: rows, tabs and buttons are 44 px or taller (Pages rows 52). Colours are --app-* tokens. Axe scan: Edit,
   Publish, Pages, Peek and Full at 390 × 844, light and dark.
+
+## F115: The Crust home page (2026-12-03)
+
+- Content only, as the plan says (home/content, no app code, no format change). The headline is now "Build on the page.
+  Own every file.": it says what the new editor is (you build on the page itself) and what stays true (plain files you
+  keep). The first paragraph names the one-sidebar editor; the feature card "Blocks you can move" became "Every tool in
+  one sidebar", and step 2 of "How it works" says words and photos are changed from the sidebar.
+- The app is the picture: a real screenshot of the Sidebar studio editor (1920 × 1200, the page drawn in the sidebar
+  beside the Publish tab, the site filling the window) sits under the buttons in the first section. It is taken from
+  the built app, not drawn, so it can't promise anything the app doesn't do. Its description names the sidebar, the
+  Publish button and the site filling the window. The section is no longer "narrow", so the picture can be wide.
+- The page wears the new look: marine ink #0D2B3E on silver #EDF0F2 with white surfaces, 8 px corners, rounded buttons,
+  Schibsted Grotesk (the same font the app uses, already bundled with the publisher). Contrast is the same as the app's
+  (muted text #4F6170 on silver passes AA); the home page's own accessibility check passes at desktop and phone.
+- To show it live: start "Publish home" by hand (it is hand-started only, like the showcase).
