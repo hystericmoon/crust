@@ -31,6 +31,8 @@ on 2026-12-04** (`reviewed: true`). He chose Sidebar studio and asked for it "fr
 
 ## Waiting on the owner
 
+- **2026-12-09 check of the review page:** no verdicts yet for F100 to F106; `settings-lists` = C (recorded in DECISIONS
+  "Settings lists, owner chose C", as a proposal). Check again next session.
 - **Review of F100 to F106 (2026-12-04, option 1 he chose):** page https://claude.ai/artifact/X3puhYhyddNqW68nRD6CHi . Answers: ArtifactData `list`, collection
   `reviews` (doc id = feature id: `verdict` pass/fix, `note`) and collection `decisions`, doc `settings-lists` (`choice` A, B or C: leave Settings with two lists,
   one deeper left menu, or use the editor's "Your site" list; C is Claude's recommendation and would be a proposal in DECISIONS, never added to

@@ -4264,3 +4264,13 @@ Visuals the owner saw: options https://claude.ai/artifact/CAdDkEgqo4xrHjJu2BskhE
   Schibsted Grotesk (the same font the app uses, already bundled with the publisher). Contrast is the same as the app's
   (muted text #4F6170 on silver passes AA); the home page's own accessibility check passes at desktop and phone.
 - To show it live: start "Publish home" by hand (it is hand-started only, like the showcase).
+
+## 2026-12-09: Settings lists, owner chose C (recorded from the F100 to F106 review page)
+
+- On the review page (2026-12-04) he chose **C: use the editor's "Your site" list** for the open F100 question
+  (Settings showed its own group list beside the menu, two lists on one screen).
+- F110 (built and passed 2026-12-04) already made "Your site" the one list, with Site settings as one of its rows. What C
+  still asks for, if anything is left: the standalone Settings screen dropping its own group list in favour of that one list.
+  That would rework a finished feature, so per CLAUDE.md it is a **proposal**, not added to features.json: he confirms
+  whether the two-list screen still bothers him after Milestone 12 and asks for the rework.
+- No pass/fix verdicts for F100 to F106 were on the page yet; they stay in the review queue.
