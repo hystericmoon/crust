@@ -33,7 +33,12 @@ on 2026-12-04** (`reviewed: true`). He chose Sidebar studio and asked for it "fr
 
 Crust stays in cloud sessions (he considered a local Mac or Windows session and chose to stay on the cloud).
 ISI side work (not Crust): repo `hystericmoon/isi`, content editor + contact form merged 2026-12-09, live at
-isi-indonesia.vercel.app; owner logins still needed (docs/content-editor.md section 3, docs/contact-form.md).
+isi-indonesia.vercel.app. Switch-on status (2026-12-09):
+- Part A, staff editing: GitHub App `isi-content` (Client ID `Iv23li8vDtohyuybjtpU`, not secret) installed; 5 Vercel env vars set.
+  The first Client ID value was wrong (a secret pasted in its slot); fixed, KEYSTATIC_SECRET and client secret renewed, redeployed.
+  Verified: /api/keystatic/github/login redirects to GitHub with the right client_id and callback.
+  **Next:** he signs in at /keystatic and saves a small Team bio edit; Claude checks the commit reached `hystericmoon/isi` main and Vercel rebuilt.
+- Part B, contact-form email (Resend + Turnstile + Wix DNS + Vercel env, docs/contact-form.md): not started; do after part A.
 
 ## Waiting on the owner
 
