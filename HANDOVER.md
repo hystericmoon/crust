@@ -13,7 +13,7 @@ message the owner asked for every time). Content JSON: `crust-content-format`.
 The message after every `/clear` stays the same: "Read HANDOVER.md on
 branch <branch> and continue".
 
-Last updated: 2026-12-09 (moving to a local session; Milestone 12 done); branch `ccr-d50f7e80-weuq18`.
+Last updated: 2026-12-09 (Milestone 12 done; ISI side work noted); branch `ccr-d50f7e80-weuq18`.
 
 ## Now: Milestone 12, Sidebar studio (owner, 2026-12-03)
 
@@ -29,20 +29,11 @@ on 2026-12-04** (`reviewed: true`). He chose Sidebar studio and asked for it "fr
 - Earlier milestone 11 (F102 to F106, a 2030 look, showcase site https://crust-showcase.pages.dev) is fully built; its notes moved to
   docs/archive/handover-history.md. Proposals waiting on him: link the showcase from the home page; Showcase in `store/list.json`.
 
-## Working locally (owner, 2026-12-09)
+## Where Crust runs (owner, 2026-12-09)
 
-He is moving Crust to a local session on his Mac (Claude desktop app, Code tab, folder = his clone of
-`hystericmoon/crust`, made with GitHub Desktop). He still never types commands: the session runs them and says what to click.
-- **Needs on the Mac** (the start hook runs `scripts/init.sh`: `npm ci` + `cargo build`, and fails without them): Node.js LTS
-  (nodejs.org installer), Xcode Command Line Tools (macOS asks on first use; Rust needs its linker), Rust via rustup
-  (the session runs the rustup install for him). Check each with `node -v`, `cargo -V` before anything else.
-- **Branch:** keep `ccr-d50f7e80-weuq18` (`git checkout ccr-d50f7e80-weuq18 && git pull`); the "Read HANDOVER.md on branch ..."
-  message stays the same. PRs, CI, previews, automerge and Publish work exactly as before (they run on GitHub/Cloudflare).
-- **Not available locally:** the cloud-only tools (artifact watches, `send_later`, PR activity events). Check PRs with
-  `gh` or the GitHub page instead of waiting for events; publish review pages as before if the Artifact tool is there.
-- `.env` files stay unread (settings.json deny rules); secrets stay in GitHub/Cloudflare settings.
-- ISI side work (not Crust): repo `hystericmoon/isi`, content editor + contact form merged 2026-12-09, live at
-  isi-indonesia.vercel.app; owner logins still needed (docs/content-editor.md section 3, docs/contact-form.md).
+Crust stays in cloud sessions (he considered a local Mac or Windows session and chose to stay on the cloud).
+ISI side work (not Crust): repo `hystericmoon/isi`, content editor + contact form merged 2026-12-09, live at
+isi-indonesia.vercel.app; owner logins still needed (docs/content-editor.md section 3, docs/contact-form.md).
 
 ## Waiting on the owner
 
