@@ -13,7 +13,7 @@ message the owner asked for every time). Content JSON: `crust-content-format`.
 The message after every `/clear` stays the same: "Read HANDOVER.md on
 branch <branch> and continue".
 
-Last updated: 2026-12-04 (Milestone 12, F107 to F115, all merged and passed by him); branch `ccr-d50f7e80-weuq18`.
+Last updated: 2026-12-09 (Milestone 12 done; ISI side work noted); branch `ccr-d50f7e80-weuq18`.
 
 ## Now: Milestone 12, Sidebar studio (owner, 2026-12-03)
 
@@ -28,6 +28,12 @@ on 2026-12-04** (`reviewed: true`). He chose Sidebar studio and asked for it "fr
 - Review done: "Pass all nine stages" (2026-12-04). Summary page for him: https://claude.ai/artifact/NTbHiz4szmnQaA1B4gYue2 (stages 1 to 9, screenshots).
 - Earlier milestone 11 (F102 to F106, a 2030 look, showcase site https://crust-showcase.pages.dev) is fully built; its notes moved to
   docs/archive/handover-history.md. Proposals waiting on him: link the showcase from the home page; Showcase in `store/list.json`.
+
+## Where Crust runs (owner, 2026-12-09)
+
+Crust stays in cloud sessions (he considered a local Mac or Windows session and chose to stay on the cloud).
+ISI side work (not Crust): repo `hystericmoon/isi`, content editor + contact form merged 2026-12-09, live at
+isi-indonesia.vercel.app; owner logins still needed (docs/content-editor.md section 3, docs/contact-form.md).
 
 ## Waiting on the owner
 
