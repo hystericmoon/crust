@@ -4300,3 +4300,10 @@ Visuals the owner saw: options https://claude.ai/artifact/CAdDkEgqo4xrHjJu2BskhE
   Home page (its other pages are not needed for the card). Its three pictures come from `npm run store:pictures`.
 - The home test's link allow-list now also accepts the showcase address.
 - Reversible: delete the section and the list entry (and its three pictures).
+## F117: Settings uses the editor's one list (2026-12-10, owner chose C)
+
+- What changed: Layout, Styles and Settings in the site menu (desktop sidebar, editor rail and the phone bottom bar) no longer open the standalone Site settings screen with its second list of groups. They open the editor with "Your site" in the sidebar on the matching place: Layout → Header and menu, Styles → Styles (the F111 panel), Settings → Site settings (the F092 sheet: address, search, publishing, theme pack, template). One list, everywhere.
+- Routes: `#/edit?path=%2F&mode=full&place=header|look|settings` (any place of the list works: pages, blog, media, header, footer, shared, designs, look, settings, help). `mode=full` keeps a phone in the editor instead of quick edit. The menu marks Layout, Styles or Settings from `place`.
+- Old addresses keep working: `#/settings?group=header|footer` go to that place, `address` and `template` to Site settings, every other group (and plain `#/settings`) to Styles. The address is rewritten in place (no extra history entry). The route "settings" no longer exists in `App.tsx`.
+- Focus: opening on a place puts the focus on that place's heading (same as F110 opening a row).
+- Left in place: the `SiteSettings` component and its many tests are not reachable from the app any more, but several of its parts (ColorRow, FontField, ContrastPanel) are shared with the Styles panel and its tests cover them. Removing it is a separate clean-up, not done here to keep this rework small. No content format change.

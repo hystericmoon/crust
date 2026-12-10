@@ -189,7 +189,7 @@ describe("F108 wiring and look", () => {
   });
 
   it("opens both editors on This page", () => {
-    expect(app.match(/plugin: \{ current: "this-page" \}/g)).toHaveLength(2);
+    expect(app.match(/plugin: \{ current: [^}]*"this-page"/g)).toHaveLength(2);
   });
 
   it("outlines the found block on the canvas and the box in sodium, and keeps the blue focus ring", () => {

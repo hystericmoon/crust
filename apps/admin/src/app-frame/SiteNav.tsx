@@ -25,13 +25,38 @@ interface Item {
   more?: boolean;
 }
 
+/** F117: the places of the editor's "Your site" list that Layout, Styles and Settings open (one list, everywhere). */
+export const SITE_PLACES = ["pages", "blog", "media", "header", "footer", "shared", "designs", "look", "settings", "help"] as const;
+export type SitePlaceId = (typeof SITE_PLACES)[number];
+
+/** The editor with "Your site" open on a place. `mode=full` keeps phones in the editor (they get quick edit otherwise). */
+export function placeHref(place: SitePlaceId, path = "/"): string {
+  return `#/edit?path=${encodeURIComponent(path)}&mode=full&place=${place}`;
+}
+
+/** The place named in an editor address, or null. */
+export function placeFromHash(hash: string): SitePlaceId | null {
+  if (!hash.startsWith("#/edit")) return null;
+  const p = new URLSearchParams(hash.split("?")[1] ?? "").get("place");
+  return SITE_PLACES.find((x) => x === p) ?? null;
+}
+
+/** F117: the old standalone Site settings address (#/settings?group=x) and where it leads now; null for any other address. */
+export function legacySettingsHash(hash: string): string | null {
+  if (!hash.startsWith("#/settings")) return null;
+  const group = new URLSearchParams(hash.split("?")[1] ?? "").get("group");
+  const place: SitePlaceId =
+    group === "header" || group === "footer" ? group : group === "address" || group === "template" ? "settings" : "look";
+  return placeHref(place);
+}
+
 export const NAV_ITEMS: Item[] = [
   { id: "pages", label: "Pages", href: "#/", icon: "pages" },
   { id: "posts", label: "Posts", href: "#/posts", icon: "blog" },
-  { id: "layout", label: "Layout", href: "#/settings?group=header", icon: "layout" },
-  { id: "styles", label: "Styles", href: "#/settings?group=presets", icon: "brush" },
+  { id: "layout", label: "Layout", href: placeHref("header"), icon: "layout" },
+  { id: "styles", label: "Styles", href: placeHref("look"), icon: "brush" },
   { id: "media", label: "Media", href: "#/media", icon: "media", more: true },
-  { id: "settings", label: "Settings", href: "#/settings?group=address", icon: "site", more: true },
+  { id: "settings", label: "Settings", href: placeHref("settings"), icon: "site", more: true },
 ];
 
 /** Which menu item a screen belongs to (null: none, like the all-sites screen). */
@@ -44,6 +69,8 @@ export function navCurrent(hash: string): NavId | null {
     const kind = new URLSearchParams(h.split("?")[1] ?? "").get("kind");
     return kind === "notFound" ? "pages" : "posts";
   }
+  const place = placeFromHash(h);
+  if (place) return place === "header" || place === "footer" ? "layout" : place === "look" ? "styles" : place === "settings" ? "settings" : "pages";
   if (h.startsWith("#/settings")) {
     const group = new URLSearchParams(h.split("?")[1] ?? "").get("group") ?? "presets";
     if (group === "header" || group === "footer") return "layout";

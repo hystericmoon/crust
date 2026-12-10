@@ -57,7 +57,7 @@ import { PlaceholderChecklist, PlaceholderWatcher } from "./placeholders/Checkli
 import { withSectionEditing } from "./sections/editing";
 import { withSettingsTabs } from "./tabs/tabs";
 import { SiteStyleContext, type SiteStyle } from "./sections/site-style";
-import { SiteSettings } from "./settings/SiteSettings";
+import { legacySettingsHash, placeFromHash } from "./app-frame/SiteNav";
 import { bundledLoader, githubLoader } from "./templates/collect";
 import { currentSiteNow } from "./templates/current";
 import { TemplateBanner } from "./templates/TemplateBanner";
@@ -125,8 +125,7 @@ import { saveFailed, saveMessage } from "./save-messages";
 
 export type Route =
   | { name: "pages"; focus?: "publish" }
-  | { name: "edit"; path: string }
-  | { name: "settings" }
+  | { name: "edit"; path: string; place?: string }
   // F035: the Posts screen and one post in the builder.
   | { name: "posts" }
   | { name: "post"; slug: string }
@@ -142,7 +141,8 @@ export type Route =
   | { name: "media" };
 
 export function parseRoute(hash: string): Route {
-  if (hash.startsWith("#/settings")) return { name: "settings" };
+  // F117: the old Site settings screen is gone; its address leads into the editor's "Your site" list.
+  hash = legacySettingsHash(hash) ?? hash;
   if (hash.startsWith("#/templates")) return { name: "templates" };
   if (hash.startsWith("#/sites")) return { name: "sites" };
   if (hash.startsWith("#/media")) return { name: "media" };
@@ -164,7 +164,7 @@ export function parseRoute(hash: string): Route {
   }
   if (hash.startsWith("#/edit")) {
     const path = new URLSearchParams(hash.split("?")[1] ?? "").get("path");
-    if (path) return { name: "edit", path };
+    if (path) return { name: "edit", path, place: placeFromHash(hash) ?? undefined };
   }
   // F087: page first: with no address, the site opens on its Home page in the editor.
   if (hash === "" || hash === "#") return { name: "edit", path: "/" };
@@ -176,7 +176,13 @@ export function parseRoute(hash: string): Route {
 function useRoute(): Route {
   const [route, setRoute] = useState(() => parseRoute(location.hash));
   useEffect(() => {
-    const onChange = () => setRoute(parseRoute(location.hash));
+    const onChange = () => {
+      // F117: an old settings address becomes the new one in place (no extra history entry, Back still works).
+      const next = legacySettingsHash(location.hash);
+      if (next) history.replaceState(null, "", next);
+      setRoute(parseRoute(location.hash));
+    };
+    onChange();
     window.addEventListener("hashchange", onChange);
     return () => window.removeEventListener("hashchange", onChange);
   }, []);
@@ -244,8 +250,6 @@ function AppScreens() {
     document.title =
       route.name === "media"
         ? "Media · Crust"
-        : route.name === "settings"
-        ? "Site settings · Crust"
         : route.name === "edit"
           ? `Editing ${route.path} · Crust`
           : route.name === "posts"
@@ -281,7 +285,7 @@ function AppScreens() {
     }
     return saveMessage(result, local, "Site settings");
   };
-  const pageOptions = usePageOptions(githubOn, route.name === "settings" || route.name === "edit" || route.name === "pages");
+  const pageOptions = usePageOptions(githubOn,  route.name === "edit" || route.name === "pages");
   // F091: the pages panel's "In the menu" is the header menu. A site whose header was never edited gets its menu
   // from its pages at publish time, so until then every page counts as in the menu.
   const menuIsAutomatic = site.header === undefined && sameChrome(savedChrome, defaultChrome);
@@ -348,40 +352,6 @@ function AppScreens() {
   const onSaved = useCallback(() => setSaves((n) => n + 1), []);
   const pendingCount = usePendingCount(githubOn, `${route.name}:${saves}`);
   useEffect(() => setAppFrame({ siteName: site.name, desktop: desktopContent() !== null, pending: pendingCount }), [pendingCount]);
-
-  if (route.name === "settings") {
-    return (
-      // My layouts are here too: a theme pack can carry them (F033).
-      <MyLayoutsProvider githubOn={!!githubOn}>
-        {/* F076: a footer built from blocks is a linked section. */}
-        <LinkedSectionsProvider githubOn={!!githubOn}>
-        <SiteSettings
-          site={site}
-          page={getLocalDraft("/")?.page ?? bundledPages().find((p) => p.path === "/") ?? bundledPages()[0]!}
-          saved={saved}
-          draft={draft}
-          onChange={setDraft}
-          onSave={saveSiteTokens}
-          onDiscard={() => {
-            setDraft(saved);
-            setChromeDraft(savedChrome);
-            setAddressDraft(savedAddress);
-          }}
-          chrome={chromeDraft}
-          onChromeChange={setChromeDraft}
-          chromeDirty={!sameChrome(savedChrome, chromeDraft)}
-          pages={pageOptions}
-          address={addressDraft}
-          onAddressChange={setAddressDraft}
-          addressDirty={savedAddress !== addressDraft}
-          templateLoader={githubOn ? githubLoader : bundledLoader}
-          githubOn={githubOn === true}
-        />
-        </LinkedSectionsProvider>
-        <MediaPicker />
-      </MyLayoutsProvider>
-    );
-  }
 
   if (route.name === "sites") {
     const invoke = sitesInvoke();
@@ -484,7 +454,7 @@ function AppScreens() {
         <SiteChromeContext.Provider value={{ chrome: chromeDraft, siteName: site.name, path: route.path }}>
           <PagesMenuContext.Provider value={{ menu: panelMenu, onMenuChange: saveMenu, githubOn, currentPath: route.path }}>
             <StylesPanelContext.Provider value={stylesPanelState(githubOn)}>
-              <Builder key={route.path} path={route.path} githubOn={githubOn} onSaved={onSaved} pages={pageOptions} />
+              <Builder key={`${route.path}|${route.place ?? ""}`} path={route.path} githubOn={githubOn} onSaved={onSaved} pages={pageOptions} />
             </StylesPanelContext.Provider>
           </PagesMenuContext.Provider>
           <MediaPicker />
@@ -678,7 +648,7 @@ function Builder({ path, githubOn, onSaved, pages }: { path: string; githubOn: b
             config={pageEditorConfig}
             data={toPuckData(page)}
             viewports={viewports}
-            ui={{ rightSideBarVisible: false, plugin: { current: "this-page" }, previewMode: new URLSearchParams(location.hash.split("?")[1] ?? "").get("view") === "1" ? "interactive" : "edit" }}
+            ui={{ rightSideBarVisible: false, plugin: { current: placeFromHash(location.hash) ? "your-site" : "this-page" }, previewMode: new URLSearchParams(location.hash.split("?")[1] ?? "").get("view") === "1" ? "interactive" : "edit" }}
             headerTitle={page.title || path}
             plugins={plugins}
             overrides={{
