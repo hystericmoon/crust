@@ -1305,6 +1305,78 @@
       "done_check": "npm test -- link-style && npm run typecheck",
       "passes": false,
       "needs_review": true
+    },
+    {
+      "id": "F123",
+      "title": "Redesign the four starter templates with Taste Skill",
+      "description": "Harbour, Signal, Corner and Showcase (Stillwater) redesigned with the Taste Skill redesign route, informed by the 2 a.m. first-round template audit; keep each template's pages and content, before and after screenshots. Photos only from the owner's approved sources (DECISIONS: Wikimedia CC0, NegativeSpace, Skitterphoto, Pexels, StockSnap links he sends), logged in CREDITS.md; built only from existing Crust sections, anything more goes to Proposals. Design with the Taste Skill (design-taste-frontend); design snapshot first. Approved by the owner on 2026-12-10 (template plan https://claude.ai/artifact/GXUzXthWY6NSW3HK4rEuaL).",
+      "depends_on": ["F122"],
+      "done_check": "npm run check:template && npm test -- store && npm run check:a11y",
+      "passes": false,
+      "needs_review": true
+    },
+    {
+      "id": "F124",
+      "title": "Personal portfolio template",
+      "description": "For freelance designers, developers, illustrators and writers: Home, Work, About, Contact. New template in templates/, listed free in store/list.json. Photos only from the owner's approved sources (DECISIONS: Wikimedia CC0, NegativeSpace, Skitterphoto, Pexels, StockSnap links he sends), logged in CREDITS.md; built only from existing Crust sections, anything more goes to Proposals. Design with the Taste Skill (design-taste-frontend); design snapshot first. Approved by the owner on 2026-12-10 (template plan https://claude.ai/artifact/GXUzXthWY6NSW3HK4rEuaL).",
+      "depends_on": ["F123"],
+      "done_check": "npm run check:template && npm test -- store && npm run check:a11y",
+      "passes": false,
+      "needs_review": true
+    },
+    {
+      "id": "F125",
+      "title": "Clinic and wellness template",
+      "description": "For dentists, physios, therapists, yoga and pilates studios: Home, Treatments, Team, Book. New template in templates/, listed free in store/list.json. Photos only from the owner's approved sources (DECISIONS: Wikimedia CC0, NegativeSpace, Skitterphoto, Pexels, StockSnap links he sends), logged in CREDITS.md; built only from existing Crust sections, anything more goes to Proposals. Design with the Taste Skill (design-taste-frontend); design snapshot first. Approved by the owner on 2026-12-10 (template plan https://claude.ai/artifact/GXUzXthWY6NSW3HK4rEuaL).",
+      "depends_on": ["F123"],
+      "done_check": "npm run check:template && npm test -- store && npm run check:a11y",
+      "passes": false,
+      "needs_review": true
+    },
+    {
+      "id": "F126",
+      "title": "Local trades template",
+      "description": "For plumbers, electricians, cleaners, gardeners and movers: Home, Services, Areas, Get a quote. New template in templates/, listed free in store/list.json. Photos only from the owner's approved sources (DECISIONS: Wikimedia CC0, NegativeSpace, Skitterphoto, Pexels, StockSnap links he sends), logged in CREDITS.md; built only from existing Crust sections, anything more goes to Proposals. Design with the Taste Skill (design-taste-frontend); design snapshot first. Approved by the owner on 2026-12-10 (template plan https://claude.ai/artifact/GXUzXthWY6NSW3HK4rEuaL).",
+      "depends_on": ["F123"],
+      "done_check": "npm run check:template && npm test -- store && npm run check:a11y",
+      "passes": false,
+      "needs_review": true
+    },
+    {
+      "id": "F127",
+      "title": "Non-profit and community template",
+      "description": "For charities, clubs, schools and places of worship: Home, Our work, Get involved, News. New template in templates/, listed free in store/list.json. Photos only from the owner's approved sources (DECISIONS: Wikimedia CC0, NegativeSpace, Skitterphoto, Pexels, StockSnap links he sends), logged in CREDITS.md; built only from existing Crust sections, anything more goes to Proposals. Design with the Taste Skill (design-taste-frontend); design snapshot first. Approved by the owner on 2026-12-10 (template plan https://claude.ai/artifact/GXUzXthWY6NSW3HK4rEuaL).",
+      "depends_on": ["F123"],
+      "done_check": "npm run check:template && npm test -- store && npm run check:a11y",
+      "passes": false,
+      "needs_review": true
+    },
+    {
+      "id": "F128",
+      "title": "App or software launch template",
+      "description": "For small software makers and side projects: Home, Features, Pricing, Changelog. New template in templates/, listed free in store/list.json. Photos only from the owner's approved sources (DECISIONS: Wikimedia CC0, NegativeSpace, Skitterphoto, Pexels, StockSnap links he sends), logged in CREDITS.md; built only from existing Crust sections, anything more goes to Proposals. Design with the Taste Skill (design-taste-frontend); design snapshot first. Approved by the owner on 2026-12-10 (template plan https://claude.ai/artifact/GXUzXthWY6NSW3HK4rEuaL).",
+      "depends_on": ["F123"],
+      "done_check": "npm run check:template && npm test -- store && npm run check:a11y",
+      "passes": false,
+      "needs_review": true
+    },
+    {
+      "id": "F129",
+      "title": "Writer and newsletter template",
+      "description": "For writers, journalists and newsletters, posts first (uses the Latest posts block): Home, Posts, About, Subscribe. New template in templates/, listed free in store/list.json. Photos only from the owner's approved sources (DECISIONS: Wikimedia CC0, NegativeSpace, Skitterphoto, Pexels, StockSnap links he sends), logged in CREDITS.md; built only from existing Crust sections, anything more goes to Proposals. Design with the Taste Skill (design-taste-frontend); design snapshot first. Approved by the owner on 2026-12-10 (template plan https://claude.ai/artifact/GXUzXthWY6NSW3HK4rEuaL).",
+      "depends_on": ["F119", "F123"],
+      "done_check": "npm run check:template && npm test -- store && npm run check:a11y",
+      "passes": false,
+      "needs_review": true
+    },
+    {
+      "id": "F130",
+      "title": "UI/UX audit of all ten templates",
+      "description": "Audit the four redesigned and six new templates with Anthropic's Design plugin (accessibility review, design critique, UX copy), fix what it finds, and make the owner's review page with a screenshot per template. Approved by the owner on 2026-12-10 (template plan https://claude.ai/artifact/GXUzXthWY6NSW3HK4rEuaL).",
+      "depends_on": ["F124", "F125", "F126", "F127", "F128", "F129"],
+      "done_check": "npm run check:template && npm run check:a11y",
+      "passes": false,
+      "needs_review": true
     }
   ]
 }
