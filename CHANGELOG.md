@@ -4,6 +4,7 @@ User-visible changes, newest first, in plain language.
 
 ## Unreleased
 
+- **Sign out from the editor, and footer uses counted (2026-12-10, F118).** The editor's Your site → Help panel now has Sign out. A shared section shown in the site footer now appears in that section's list of uses as "Site footer".
 - **Settings live in one place (2026-12-10, F117).** Layout, Styles and Settings in the site menu now open the editor's "Your site" list at Header and menu, Styles or Site settings, instead of a separate settings screen with its own list. Old links to the settings screen still work.
 - **Showcase in the store, and on the home page (2026-12-10, F116).** The template store now lists Showcase (free) with its own page and pictures, and every template page's "other templates" row includes it. The Crust home page links to the Stillwater showcase site.
 - **A new Crust home page (2026-12-03, F115).** The headline now reads "Build on the page. Own every file." with a picture of the editor itself under it: the sidebar with your page drawn in it, and your site filling the window. The page uses the editor's new look (marine ink, silver, Schibsted Grotesk) and says "every tool in one sidebar". It goes live when "Publish home" is started.

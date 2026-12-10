@@ -13,7 +13,14 @@ message the owner asked for every time). Content JSON: `crust-content-format`.
 The message after every `/clear` stays the same: "Read HANDOVER.md on
 branch <branch> and continue".
 
-Last updated: 2026-12-10 (F116 merged as PR #150; F117 integrated; F118 to F121 patches still in docs/archive/pending-patches/); branch `ccr-d50f7e80-weuq18`.
+Last updated: 2026-12-10 (F117 merged as PR #151; F118 in its PR; F119 to F122 and F124 saved as patches in docs/archive/pending-patches/; F123 directions page https://claude.ai/artifact/1mqe4gU1zjKiaFfPhZ6tjc, owner chose B); branch `ccr-d50f7e80-weuq18`.
+
+## Tonight's queue (2026-12-10/11)
+
+- One PR at a time: F118 (this PR) → F119, F120, F121, F122 (patches in `docs/archive/pending-patches/`; F119 also rebased in worktree branch `worktree-agent-aa13848350d9bcdaa`, unchecked) → F123 → F124 (patch saved) → F125–F128 → F129 (after F119) → F130.
+- F123 is Direction B "Framed" (owner, 2026-12-10). Helper brief: content plans in `design/template-content/`; template helpers' partial work sits in worktree branches (F123 Opus, F125 clinic, F128 launch: stopped at the weekly limit).
+- Owner: **one helper at a time**; Opus plans/reviews, Sonnet builds (2026-12-11).
+- Photos: `desk-light.jpg` (ASUS mark) and `notebooks-stack.jpg` (WordPress logo) in portfolio/ break the no-logos rule: remove them and their ASSET_LICENSES rows. Wikimedia/Openverse refused downloads on 2026-12-10; PENDING.md lists the picks.
 
 ## Now: Milestone 12, Sidebar studio (owner, 2026-12-03)
 

@@ -102,6 +102,16 @@ export function linkedSectionIds(data: unknown): Set<string> {
   return ids;
 }
 
+/** F118: the linked section the site footer shows (F076), or null when it shows none. Counts as one use. */
+export function footerSectionId(site: unknown): string | null {
+  const footer = isObject(site) && isObject(site.footer) ? site.footer : null;
+  if (!footer || footer.kind !== "blocks" || footer.show === false || typeof footer.section !== "string" || !footer.section) return null;
+  return footer.section;
+}
+
+/** How the footer's use reads next to page uses ("Site footer (every page)"). */
+export const FOOTER_USE = { path: "every page", title: "Site footer" } as const;
+
 export class MissingLinkedSection extends Error {
   constructor(readonly section: string) {
     super(`A page uses the linked section "${section}", which doesn't exist any more. Open the page and remove or replace it.`);

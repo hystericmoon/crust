@@ -9,7 +9,6 @@ delete each line once it's saved.
 | --- | --- | --- | --- |
 | launch | feature 3, cables 4:3 | wikimedia | File:EthernetSwitch2.jpg |
 | writer | post cover 4, 3:2 | wikimedia | File:Coffee Cup on Modern Table.jpg |
-| writer | post cover 4 (alt), 3:2 | openverse | 84eb1f62-4080-488b-aba1-4086c8eeb56e |
 | community | hero 16:9 | wikimedia | File:Mullumbimby Community Garden 18.jpg |
 | community | news cover 3:2 | wikimedia | File:Mullumbimby Community Garden 04.jpg |
 | community | programme 4:3 | wikimedia | File:Mullumbimby Community Garden 09.jpg |
@@ -22,3 +21,7 @@ delete each line once it's saved.
 Still unfilled (nothing good found yet): clinic hero 16:9 and one treatment
 image (massage table, yoga mats, towels); trades cleaning, gardening and
 moving images; community get-involved image.
+
+Retry 2026-12-10: upload.wikimedia.org still returned 429 on every download
+(4 tries each); Openverse search then gave 429/504. Only the writer alt cover
+was saved. The clinic texture title needs the exact file name (search by title found no match).

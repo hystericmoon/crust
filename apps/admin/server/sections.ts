@@ -4,9 +4,11 @@
  * deleted. Checked here, whatever the browser sent.
  */
 import {
+  FOOTER_USE,
   SECTIONS_FOLDER,
   checkSectionContent,
   checkSectionName,
+  footerSectionId,
   isValidSectionId,
   linkedSectionIds,
   parseLinkedSection,
@@ -46,11 +48,18 @@ async function readUsage(cfg: Repo, fetchFn: typeof fetch): Promise<Record<strin
   const add = (ids: Set<string>, use: SectionUse) => {
     for (const id of ids) (usage[id] ??= []).push(use);
   };
-  const [pages, postFiles] = await Promise.all([readPages(cfg, fetchFn), listFolder(cfg, POSTS_FOLDER, fetchFn)]);
+  const [pages, postFiles, siteText] = await Promise.all([readPages(cfg, fetchFn), listFolder(cfg, POSTS_FOLDER, fetchFn), readFile(cfg, "content/site.json", fetchFn)]);
   for (const { page } of pages) add(linkedSectionIds(page.puck), { path: page.path, title: page.title });
   const posts = await Promise.all(postFiles.filter((f) => slugForFile(f.path)).map(async (f) => parsePost(await readFile(cfg, f.path, fetchFn))));
   for (const post of posts) if (post) add(linkedSectionIds(post.puck), { path: postPath(post.slug), title: post.title });
   for (const list of Object.values(usage)) list.sort((a, b) => a.path.localeCompare(b.path));
+  // F118: the footer shows a linked section on every page, so it counts as a use (listed last).
+  try {
+    const footer = footerSectionId(siteText ? JSON.parse(siteText) : null);
+    if (footer) (usage[footer] ??= []).push({ ...FOOTER_USE });
+  } catch {
+    // A damaged site.json has no footer to count.
+  }
   return usage;
 }
 
@@ -122,7 +131,11 @@ export async function handleSections(request: Request, env: Env, fetchFn: typeof
       const usedOn = (await readUsage(cfg, fetchFn))[id] ?? [];
       if (usedOn.length) {
         const names = usedOn.map((u) => `${u.title} (${u.path})`).join(", ");
-        return json(409, { ok: false, error: `“${current.name}” is still on ${usedOn.length === 1 ? "a page" : `${usedOn.length} pages`}: ${names}. Unlink or remove it there first.`, usedOn });
+        // F118: the footer is a use too; it's undone in Site settings → Footer, not on a page.
+        const inFooter = usedOn.some((u) => u.title === FOOTER_USE.title);
+        const where = usedOn.length === 1 ? (inFooter ? "your site footer" : "a page") : `${usedOn.length} places`;
+        const fix = inFooter ? "Unlink or remove it there first (the footer: Site settings → Footer)." : "Unlink or remove it there first.";
+        return json(409, { ok: false, error: `“${current.name}” is still on ${where}: ${names}. ${fix}`, usedOn });
       }
       const result = await commitFiles(cfg, [{ path: sectionFileFor(id), content: null }], `Delete linked section "${current.name}" from the builder\n\nDeleted by ${user.email}`, fetchFn);
       return json(200, { ok: true, commit: result.commit });
