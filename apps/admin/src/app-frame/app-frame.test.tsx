@@ -193,6 +193,10 @@ describe("app frame: the top bar", () => {
     expect(navCurrent("#/settings?group=colours")).toBe("styles");
     expect(navCurrent("#/settings")).toBe("styles");
     expect(navCurrent("#/settings?group=address")).toBe("settings");
+    expect(navCurrent("#/edit?path=%2F&mode=full&place=header")).toBe("layout");
+    expect(navCurrent("#/edit?path=%2F&mode=full&place=look")).toBe("styles");
+    expect(navCurrent("#/edit?path=%2F&mode=full&place=settings")).toBe("settings");
+    expect(navCurrent("#/edit?path=%2F&mode=full&place=blog")).toBe("pages");
     expect(navCurrent("#/sites")).toBeNull();
     expect(navMode("#/edit?path=/")).toBe("rail");
     expect(navMode("#/posts")).toBe("list");
@@ -207,8 +211,8 @@ describe("app frame: the top bar", () => {
     expect(css).toMatch(/@media \(max-width: 700px\)[\s\S]*position: fixed/);
   });
 
-  it("is on the Pages, Posts, Site settings and Templates screens", () => {
-    for (const file of ["pages/PageList.tsx", "posts/PostList.tsx", "settings/SiteSettings.tsx", "templates/TemplatesScreen.tsx"]) {
+  it("is on the Pages, Posts and Templates screens", () => {
+    for (const file of ["pages/PageList.tsx", "posts/PostList.tsx", "templates/TemplatesScreen.tsx"]) {
       expect(readFileSync(`apps/admin/src/${file}`, "utf8"), file).toContain("<AppTopBar");
     }
   });

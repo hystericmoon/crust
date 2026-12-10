@@ -13,7 +13,7 @@ message the owner asked for every time). Content JSON: `crust-content-format`.
 The message after every `/clear` stays the same: "Read HANDOVER.md on
 branch <branch> and continue".
 
-Last updated: 2026-12-10 (F116 integrated from the saved patch; F117 to F121 patches still in docs/archive/pending-patches/); branch `ccr-d50f7e80-weuq18`.
+Last updated: 2026-12-10 (F116 merged as PR #150; F117 integrated; F118 to F121 patches still in docs/archive/pending-patches/); branch `ccr-d50f7e80-weuq18`.
 
 ## Now: Milestone 12, Sidebar studio (owner, 2026-12-03)
 

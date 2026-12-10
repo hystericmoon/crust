@@ -15,6 +15,7 @@ import { PhotoGrid } from "../media/PhotoGrid";
 import { ACCEPT } from "../media/shrink";
 import { addPhoto, loadMedia, removePhoto, useMedia } from "../media/store";
 import { FrameIcon, type FrameIconName } from "./icons";
+import { placeFromHash } from "./SiteNav";
 import { NextStepsLink } from "../page-first/PageFirst";
 import { PageDrawing } from "../page-drawing/PageDrawing";
 import { SettingsPath } from "../page-drawing/SettingsPath";
@@ -285,11 +286,12 @@ export function railPlugins({ pages, hrefFor, quickEdit, pagesPanel, stylesPanel
   }
 
   function YourSite() {
-    const [place, setPlace] = useState<SitePlace | null>(null);
+    // F117: Layout, Styles and Settings in the site menu open the editor with this list already on their place.
+    const [place, setPlace] = useState<SitePlace | null>(() => (typeof location === "undefined" ? null : (placeFromHash(location.hash) as SitePlace | null)));
     // F110 review: keep keyboard focus when a place opens (its heading) or closes (the row you came from). WCAG 2.4.3.
     const box = useRef<HTMLElement | null>(null);
     const left = useRef<SitePlace | null>(null);
-    const opened = useRef(false);
+    const opened = useRef(place === null);
     useEffect(() => {
       if (!opened.current) {
         opened.current = true;

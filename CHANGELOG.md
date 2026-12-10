@@ -4,6 +4,7 @@ User-visible changes, newest first, in plain language.
 
 ## Unreleased
 
+- **Settings live in one place (2026-12-10, F117).** Layout, Styles and Settings in the site menu now open the editor's "Your site" list at Header and menu, Styles or Site settings, instead of a separate settings screen with its own list. Old links to the settings screen still work.
 - **Showcase in the store, and on the home page (2026-12-10, F116).** The template store now lists Showcase (free) with its own page and pictures, and every template page's "other templates" row includes it. The Crust home page links to the Stillwater showcase site.
 - **A new Crust home page (2026-12-03, F115).** The headline now reads "Build on the page. Own every file." with a picture of the editor itself under it: the sidebar with your page drawn in it, and your site filling the window. The page uses the editor's new look (marine ink, silver, Schibsted Grotesk) and says "every tool in one sidebar". It goes live when "Publish home" is started.
 - **The phone gets a bottom sheet (2026-12-03, F114).** On a phone the editor now shows your page filling the screen, with a sheet at the bottom: **Edit** (the words and photos), **Pages** and **Publish** tabs, and two buttons to make the sheet taller or shorter (no dragging needed; Escape folds it away). The page behind updates as you type. Publish shows this page's checks with a Fix button for each problem. Fixed: the Save button used to hide under the bottom bar on a phone.
