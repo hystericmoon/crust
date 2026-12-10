@@ -4337,3 +4337,12 @@ Owner approved 2026-12-10. Three small fixes, each checked first against the Mil
 - **Conflict case is now said out loud.** The restore answer lists old addresses that were *not* added back (a page uses them now, or they redirect elsewhere), and the Pages message says so in plain words, next to the old links that work again. No duplicates, no loops (a redirect away from the restored address is removed).
 - **No shape change.** `redirects.json` is untouched; the restore response gained an optional `skipped` list.
 - **Tests:** `apps/admin/server/redirects-restore.test.ts` (rename, delete, restore; conflict; no duplicate; message) and the API test in `save-api.test.ts`.
+## F121: Gradient check at publish (2026-12-10)
+
+Closes the F073 proposal for publishing (F083 already covered the template check with a one-line "gradient to X" note).
+
+- **One check, three places.** `gradientProblem` (packages/blocks, `sections-v2.ts`) finds the worst spot along a Section gradient: text, smaller text and links need 4.5:1, a solid button 3:1, sampled at five points between the style's colour and the end colour. `gradientReads` (the builder's "no longer reads well here" warning and the gradient picker) is now just "no problem found", so the editor, the template check and publishing always agree. `gradientFindings` / `assertGradientsRead` (`gradient-check.ts`) turn it into plain messages.
+- **Where it runs.** `renderPage` and `renderPost` (packages/render) throw before building the page, so `npm run render`, `publish:local` and the desktop app's publish (all go through `renderSite`) stop with the message and nothing is published. All gradients on the page are listed. Rust is not involved: it only sees finished HTML, and it can't know the theme's colours. `npm run check:template` (the gradients group) lists the same messages.
+- **Message.** e.g. `Page "About", section 3 (Gradient): white text on the light end of the gradient is 2.8:1; it needs 4.5:1. Pick a darker gradient or dark text in Section → Background.` Ratios are rounded down so a near miss never reads as the target.
+- **No large-text rule, no overlay.** The code has no large-text exception and a Section gradient has no veil, so there is nothing more to check; buttons keep their existing 3:1.
+- **No shape change.** No migration. Gradients inside linked sections are checked as part of the page that uses them; the unused linked section itself is only covered by the template check.

@@ -10,7 +10,7 @@
  *
  * (Filler text lives in template-check.ts next to the older filler check.)
  */
-import { blockName, gradientReads, mediaFileOf, sectionStyleIds, type SectionStyleId, type Template } from "@crust/blocks";
+import { blockName, gradientFindings, mediaFileOf, sectionStyleIds, type Template } from "@crust/blocks";
 import type { CheckGroup, CheckItem } from "./template-check";
 
 type Json = Record<string, unknown>;
@@ -228,8 +228,10 @@ export function gradientGroup(t: Template): CheckGroup {
       count++;
       const style = String(b.props.background);
       const to = String(b.props.gradient.to);
-      if (!(sectionStyleIds as readonly string[]).includes(style) || !(to in t.tokens.colors) || !gradientReads(t.tokens, style as SectionStyleId, to as keyof Template["tokens"]["colors"])) bad.push(`${where}: a ${style} section's gradient to ${to}`);
+      if (!(sectionStyleIds as readonly string[]).includes(style) || !(to in t.tokens.colors)) bad.push(`${where}: a ${style} section's gradient to ${to} is not a valid style or site colour. Pick another in Section → Background.`);
     });
+    // F121: the same check publishing runs, with its plain message (page, section number, contrast, fix).
+    for (const f of gradientFindings(t.tokens, blocks, where)) bad.push(f.message);
   }
   const items: CheckItem[] = bad.length
     ? [{ status: "fail", text: `${bad.length} gradient${bad.length === 1 ? "" : "s"} no longer keep${bad.length === 1 ? "s" : ""} the text readable. Pick another end colour.`, detail: bad }]
