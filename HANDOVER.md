@@ -13,7 +13,7 @@ message the owner asked for every time). Content JSON: `crust-content-format`.
 The message after every `/clear` stays the same: "Read HANDOVER.md on
 branch <branch> and continue".
 
-Last updated: 2026-12-10 (review page for F100 to F106 refreshed); branch `ccr-d50f7e80-weuq18`.
+Last updated: 2026-12-10 (F116 integrated from the saved patch; F117 to F121 patches still in docs/archive/pending-patches/); branch `ccr-d50f7e80-weuq18`.
 
 ## Now: Milestone 12, Sidebar studio (owner, 2026-12-03)
 
@@ -30,7 +30,7 @@ on 2026-12-04** (`reviewed: true`). He chose Sidebar studio and asked for it "fr
   (source `design/review-2026-12-10.html`, rebuilt by `node design/review-2026-12-10/build.cjs <shots-dir>`). No push alert for answers: he says
   "done", then read collection `reviews` and record each pass (crust-start step 6). The preview admin needs a Cloudflare Access login.
 - Earlier milestone 11 (F102 to F106, a 2030 look, showcase site https://crust-showcase.pages.dev) is fully built; its notes moved to
-  docs/archive/handover-history.md. Proposals waiting on him: link the showcase from the home page; Showcase in `store/list.json`.
+  docs/archive/handover-history.md. Both F106 proposals (showcase link on the home page, Showcase in the store) are built as F116 (2026-12-10); the store and home go live with Publish store / Publish home.
 
 ## Where Crust runs (owner, 2026-12-09)
 

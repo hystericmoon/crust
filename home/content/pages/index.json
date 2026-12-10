@@ -168,6 +168,69 @@
       {
         "type": "Section",
         "props": {
+          "id": "home-section-40",
+          "background": "background",
+          "paddingY": "xl",
+          "height": "auto",
+          "valign": "center",
+          "imageSrc": "",
+          "tint": "medium",
+          "content": [
+            {
+              "type": "Heading",
+              "props": {
+                "id": "home-heading-41",
+                "text": "See a site made with Crust",
+                "level": "h2",
+                "align": "left",
+                "size": "normal",
+                "eyebrow": "Showcase"
+              }
+            },
+            {
+              "type": "Text",
+              "props": {
+                "id": "home-text-42",
+                "text": {
+                  "rich": 1,
+                  "blocks": [
+                    {
+                      "type": "p",
+                      "children": [
+                        {
+                          "text": "Stillwater is a photography studio site built entirely in Crust. Open it to see how a finished site looks and feels."
+                        }
+                      ]
+                    }
+                  ]
+                },
+                "align": "left",
+                "tone": "default"
+              }
+            },
+            {
+              "type": "Spacer",
+              "props": {
+                "id": "home-spacer-43",
+                "size": "xs"
+              }
+            },
+            {
+              "type": "Button",
+              "props": {
+                "id": "home-button-44",
+                "label": "Visit Stillwater",
+                "href": "https://crust-showcase.pages.dev",
+                "variant": "secondary",
+                "align": "left"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "type": "Section",
+        "props": {
           "id": "home-section-23",
           "background": "surface",
           "paddingY": "xl",

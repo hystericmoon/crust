@@ -420,7 +420,7 @@
               "type": "Grid",
               "props": {
                 "id": "t-corner-grid-28",
-                "columns": "2",
+                "columns": "3",
                 "titleLevel": "h3",
                 "background": "background",
                 "items": [
@@ -439,6 +439,14 @@
                     "imageAlt": "The Signal template's Home page on a computer screen",
                     "linkLabel": "See Signal",
                     "linkHref": "/templates/signal"
+                  },
+                  {
+                    "title": "Showcase",
+                    "text": "Photographers, studios and portfolios. Free with Crust.",
+                    "imageSrc": "/media/showcase-home-desktop.jpg",
+                    "imageAlt": "The Showcase template's Home page on a computer screen",
+                    "linkLabel": "See Showcase",
+                    "linkHref": "/templates/showcase"
                   }
                 ]
               }

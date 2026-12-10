@@ -11,6 +11,7 @@ import { parse } from "yaml";
 
 const STORE = "https://crust-store.pages.dev";
 const DOWNLOADS = "https://crust-downloads.pages.dev";
+const SHOWCASE = "https://crust-showcase.pages.dev";
 
 const site = JSON.parse(readFileSync("home/content/site.json", "utf8"));
 const page = JSON.parse(readFileSync("home/content/pages/index.json", "utf8"));
@@ -37,10 +38,10 @@ describe("home page: content", () => {
     expect(collect(page, "href")).toContain(DOWNLOADS);
   });
 
-  it("only links to the store, the downloads site and its own pictures", () => {
+  it("only links to the store, the downloads site, the showcase site and its own pictures", () => {
     const links = [...collect(page, "href"), ...collect(page, "linkHref"), ...collect(site, "href")];
     expect(links.length).toBeGreaterThan(8);
-    for (const href of links) expect(href.startsWith(STORE) || href.startsWith(DOWNLOADS), href).toBe(true);
+    for (const href of links) expect(href.startsWith(STORE) || href.startsWith(DOWNLOADS) || href === SHOWCASE, href).toBe(true);
   });
 
   it("has every picture it shows, with the text that describes it", () => {
@@ -51,6 +52,14 @@ describe("home page: content", () => {
       expect(media.find((m) => `/media/${m.file}` === src)?.alt.length, src).toBeGreaterThan(10);
     }
     for (const alt of collect(page, "imageAlt")) expect(alt.length).toBeGreaterThan(10);
+  });
+
+  // F116: a link to the Stillwater showcase site, after the templates.
+  it("links to the Stillwater showcase site, after the three templates", () => {
+    expect(collect(page, "href")).toContain(SHOWCASE);
+    const text = JSON.stringify(page);
+    expect(text.indexOf("See a site made with Crust")).toBeGreaterThan(text.indexOf("Three sites to start from"));
+    expect(text.indexOf(SHOWCASE)).toBeGreaterThan(text.indexOf("See a site made with Crust"));
   });
 
   // F115: the app is the picture: the Sidebar studio editor under the headline, described for people who can't see it.

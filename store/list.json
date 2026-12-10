@@ -23,6 +23,13 @@
       "kind": "Bakeries, cafés, shops and makers",
       "price": "Free",
       "show": ["/", "/menu", "/visit"]
+    },
+    {
+      "id": "showcase",
+      "file": "templates/showcase.crust",
+      "kind": "Photographers, studios and portfolios",
+      "price": "Free",
+      "show": ["/"]
     }
   ]
 }

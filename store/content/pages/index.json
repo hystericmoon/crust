@@ -155,7 +155,7 @@
               "type": "Grid",
               "props": {
                 "id": "home-grid-11",
-                "columns": "3",
+                "columns": "2",
                 "titleLevel": "h3",
                 "background": "background",
                 "items": [
@@ -182,6 +182,14 @@
                     "imageAlt": "The Corner template's Home page on a computer screen",
                     "linkLabel": "See Corner",
                     "linkHref": "/templates/corner"
+                  },
+                  {
+                    "title": "Showcase",
+                    "text": "Photographers, studios and portfolios. Free with Crust.",
+                    "imageSrc": "/media/showcase-home-desktop.jpg",
+                    "imageAlt": "The Showcase template's Home page on a computer screen",
+                    "linkLabel": "See Showcase",
+                    "linkHref": "/templates/showcase"
                   }
                 ]
               }

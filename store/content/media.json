@@ -322,5 +322,41 @@
       "x": 50,
       "y": 0
     }
+  },
+  {
+    "file": "showcase-home-desktop.jpg",
+    "alt": "The Showcase template's Home page on a computer screen",
+    "width": 1280,
+    "height": 1600,
+    "bytes": 98860,
+    "uploadedAt": "2026-11-03T00:00:00.000Z",
+    "focus": {
+      "x": 50,
+      "y": 0
+    }
+  },
+  {
+    "file": "showcase-home-tablet.jpg",
+    "alt": "The Showcase template's Home page on a tablet",
+    "width": 768,
+    "height": 1536,
+    "bytes": 58346,
+    "uploadedAt": "2026-11-03T00:00:00.000Z",
+    "focus": {
+      "x": 50,
+      "y": 0
+    }
+  },
+  {
+    "file": "showcase-home-phone.jpg",
+    "alt": "The Showcase template's Home page on a phone",
+    "width": 780,
+    "height": 2340,
+    "bytes": 107343,
+    "uploadedAt": "2026-11-03T00:00:00.000Z",
+    "focus": {
+      "x": 50,
+      "y": 0
+    }
   }
 ]

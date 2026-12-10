@@ -116,6 +116,10 @@
           {
             "label": "Corner",
             "href": "/templates/corner"
+          },
+          {
+            "label": "Showcase",
+            "href": "/templates/showcase"
           }
         ]
       },

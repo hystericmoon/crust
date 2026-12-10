@@ -53,10 +53,10 @@ const list = (templatesJson: unknown[]) => JSON.stringify({ format: "crust-store
 const entry = { id: "olive", file: "templates/olive.crust", kind: "Restaurants", price: "Free", show: ["/"] };
 
 describe("the list of templates for sale", () => {
-  it("reads store/list.json: Harbour, Signal and Corner, free", () => {
+  it("reads store/list.json: Harbour, Signal, Corner and Showcase, free", () => {
     const { list: l, problems } = readStoreList(listText);
     expect(problems).toEqual([]);
-    expect(l!.templates.map((t) => [t.id, t.price])).toEqual([["harbour", "Free"], ["signal", "Free"], ["corner", "Free"]]);
+    expect(l!.templates.map((t) => [t.id, t.price])).toEqual([["harbour", "Free"], ["signal", "Free"], ["corner", "Free"], ["showcase", "Free"]]);
   });
 
   it("refuses the whole list with plain reasons", () => {
@@ -122,7 +122,7 @@ describe("what's included, counted from the template file", () => {
 
 describe("the store's pages", () => {
   it("has Home, All templates, a page per template, Download and Help", () => {
-    expect(pages.map((p) => p.path)).toEqual(["/", "/templates", "/templates/harbour", "/templates/signal", "/templates/corner", "/download", "/help", "/licence"]);
+    expect(pages.map((p) => p.path)).toEqual(["/", "/templates", "/templates/harbour", "/templates/signal", "/templates/corner", "/templates/showcase", "/download", "/help", "/licence"]);
     for (const p of pages) {
       expect(p.title.length).toBeGreaterThan(0);
       expect(p.description.length).toBeGreaterThan(20);
@@ -190,7 +190,7 @@ describe("the store's pages", () => {
     const site = JSON.parse(readFileSync(join(ROOT, "store/content/site.json"), "utf8"));
     expect(site.tokens.colors).toMatchObject({ background: "#FFFFFF", text: "#111214" });
     expect(site.header.cta).toEqual({ label: "Download Crust", href: "/download" });
-    expect(site.footer.columns[1].links.map((l: { label: string }) => l.label)).toEqual(["Harbour", "Signal", "Corner"]);
+    expect(site.footer.columns[1].links.map((l: { label: string }) => l.label)).toEqual(["Harbour", "Signal", "Corner", "Showcase"]);
     expect(site.baseUrl).toBe(STORE_URL);
   });
 
@@ -238,7 +238,7 @@ describe("the pictures", () => {
     expect(index.map((m) => m.file).sort()).toEqual(needed.map((m) => m.file).sort());
     for (const m of index) {
       expect(existsSync(join(ROOT, "store/content/media", m.file)), m.file).toBe(true);
-      expect(m.alt).toMatch(/^The (Harbour|Signal|Corner) template's .+ page on a (computer screen|tablet|phone)$/);
+      expect(m.alt).toMatch(/^The (Harbour|Signal|Corner|Showcase) template's .+ page on a (computer screen|tablet|phone)$/);
       expect(m.focus).toEqual({ x: 50, y: 0 });
       expect(Math.max(m.width, m.height)).toBeLessThanOrEqual(2400);
       expect(jpegSize(readFileSync(join(ROOT, "store/content/media", m.file))), m.file).toEqual([m.width, m.height]);
