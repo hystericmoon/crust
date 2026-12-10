@@ -43,7 +43,7 @@ export interface PagesPanelProps {
   onSaveDraft?: (row: PageRow) => PageAction;
   onDuplicate?: (row: PageRow) => PageAction;
   deleted?: DeletedPage[] | null;
-  onRestore?: (page: DeletedPage) => PageAction;
+  onRestore?: (page: DeletedPage) => Promise<string | null | { redirectNote: string }>;
   /** With a create handler the panel has its own "New page" button (the editor's panel). */
   onCreate?: (page: Page) => void;
 }
@@ -563,7 +563,17 @@ export function PagesPanel({
       {deleted?.length && onRestore ? (
         <RecentlyDeleted
           pages={deleted}
-          onRestore={(d) => after(onRestore(d), `Restored “${d.title}” at ${d.path}. It goes live again the next time you publish.`)}
+          onRestore={(d) => {
+            let note = "";
+            const action = onRestore(d).then((r) => {
+              if (r && typeof r === "object") {
+                note = r.redirectNote;
+                return null;
+              }
+              return r;
+            });
+            return after(action, () => `Restored “${d.title}” at ${d.path}. It goes live again the next time you publish.${note}`);
+          }}
         />
       ) : null}
       {dialog?.kind === "rename" ? (

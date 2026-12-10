@@ -667,7 +667,9 @@ describe("save-api: restoring deleted pages (F019)", () => {
     files.set("content/pages/team.json", pageFile("/team", "Team"));
     const res = await handleRestore(await post("/api/restore", { path: "/about", commit: "aaa1111" }), env, fakeFetch);
     expect(res.status).toBe(200);
-    expect((await res.json()).redirects).toEqual(["/about-us"]);
+    const body = await res.json();
+    expect(body.redirects).toEqual(["/about-us"]);
+    expect(body.skipped).toEqual(["/team"]); // /team is a page now: not added back, and the user is told
     expect(redirectsIn()).toEqual([
       { from: "/about-us", to: "/about" },
       { from: "/old", to: "/contact" },
