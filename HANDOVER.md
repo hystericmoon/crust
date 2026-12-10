@@ -15,12 +15,16 @@ branch <branch> and continue".
 
 Last updated: 2026-12-10 (F117 merged as PR #151; F118 in its PR; F119 to F122 and F124 saved as patches in docs/archive/pending-patches/; F123 directions page https://claude.ai/artifact/1mqe4gU1zjKiaFfPhZ6tjc, owner chose B); branch `ccr-d50f7e80-weuq18`.
 
-## Tonight's queue (2026-12-10/11)
+## Paused by the owner (2026-12-11, ~5:25 a.m. Jakarta) — resume on "continue"
 
-- One PR at a time: F118 (this PR) → F119, F120, F121, F122 (patches in `docs/archive/pending-patches/`; F119 also rebased in worktree branch `worktree-agent-aa13848350d9bcdaa`, unchecked) → F123 → F124 (patch saved) → F125–F128 → F129 (after F119) → F130.
-- F123 is Direction B "Framed" (owner, 2026-12-10). Helper brief: content plans in `design/template-content/`; template helpers' partial work sits in worktree branches (F123 Opus, F125 clinic, F128 launch: stopped at the weekly limit).
-- Owner: **one helper at a time**; Opus plans/reviews, Sonnet builds (2026-12-11).
-- Photos: `desk-light.jpg` (ASUS mark) and `notebooks-stack.jpg` (WordPress logo) in portfolio/ break the no-logos rule: remove them and their ASSET_LICENSES rows. Wikimedia/Openverse refused downloads on 2026-12-10; PENDING.md lists the picks.
+- PR #152 (F118) was open and auto-merges when green. Next, one PR at a time: F119 → F120 → F121 → F122 → F123 → F124 → F125–F128 → F129 (after F119) → F130.
+- Everything is saved in `docs/archive/pending-patches/`:
+  - `F119.patch` (rebased on main after F117; done_check not yet re-run), `F120.patch`, `F121.patch` (old main: expect a DECISIONS.md conflict, keep both sides), `F122.patch`, `F124.patch` (portfolio, done; re-run check:a11y).
+  - `WIP-F123.patch`, `WIP-F125.patch`, `WIP-F128.patch`: unfinished helper work (no commit; apply with `git apply --binary` on main, then finish).
+- F123 = Direction B "Framed" (owner chose it; page https://claude.ai/artifact/1mqe4gU1zjKiaFfPhZ6tjc). Content plans for new templates in `design/template-content/`; Image needs optional frame shape + focus point props (owner OK'd by choosing B).
+- Owner: **one helper at a time**; Opus plans/reviews, Sonnet builds (2026-12-11). Weekly usage limit was hit once on 2026-12-10.
+- Lessons: run `npm run build` before `check:builder` (it tests the built app; a stale build passed F117 locally but CI failed). A `node_modules` symlink to main breaks tsx JSX in worktrees: use a directory of per-entry symlinks. The pre-push verify times out tests if helpers are building at the same time.
+- Photos: `desk-light.jpg` (ASUS mark) and `notebooks-stack.jpg` (WordPress logo) in photos/portfolio break the no-logos rule: remove them and their ASSET_LICENSES rows. Wikimedia/Openverse refused downloads on 2026-12-10; PENDING.md lists the picks.
 
 ## Now: Milestone 12, Sidebar studio (owner, 2026-12-03)
 
