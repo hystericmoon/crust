@@ -1,0 +1,24 @@
+# Photo picks waiting for a download (2026-12-10)
+
+Chosen and previewed (CC0 / public domain, no faces or logos), but the
+download was refused (429) because Openverse's daily limit was used up and
+upload.wikimedia.org kept rate-limiting. Retry with `scripts/photos/source.py get`;
+delete each line once it's saved.
+
+| Template | Slot | Source | ID |
+| --- | --- | --- | --- |
+| launch | feature 3, cables 4:3 | wikimedia | File:EthernetSwitch2.jpg |
+| writer | post cover 4, 3:2 | wikimedia | File:Coffee Cup on Modern Table.jpg |
+| writer | post cover 4 (alt), 3:2 | openverse | 84eb1f62-4080-488b-aba1-4086c8eeb56e |
+| community | hero 16:9 | wikimedia | File:Mullumbimby Community Garden 18.jpg |
+| community | news cover 3:2 | wikimedia | File:Mullumbimby Community Garden 04.jpg |
+| community | programme 4:3 | wikimedia | File:Mullumbimby Community Garden 09.jpg |
+| community | programme, sports field 4:3 | wikimedia | File:Football pitch, Meadowbank Recreation Ground, Dorking (search this title) |
+| community | programme, books 4:3 | wikimedia | File:Demark Public Library, September 2026 07 (search this title) |
+| trades | hero 16:9 | wikimedia | File:Werkstatt eines Schiffszimmerers (search this title) |
+| trades | service, electrical 4:3 | wikimedia | File:Exposed Wall Wiring and Breaker Box (search this title) |
+| clinic | texture 16:9 | wikimedia | File:Tan smooth coat finish seamless wall texture (search this title) |
+
+Still unfilled (nothing good found yet): clinic hero 16:9 and one treatment
+image (massage table, yoga mats, towels); trades cleaning, gardening and
+moving images; community get-involved image.
