@@ -14,6 +14,8 @@ import { filterMedia } from "../media/MediaPicker";
 import { PhotoGrid } from "../media/PhotoGrid";
 import { ACCEPT } from "../media/shrink";
 import { addPhoto, loadMedia, removePhoto, useMedia } from "../media/store";
+import { desktopContent } from "../desktop/content";
+import { SIGN_OUT_URL } from "../sign-out";
 import { FrameIcon, type FrameIconName } from "./icons";
 import { placeFromHash } from "./SiteNav";
 import { NextStepsLink } from "../page-first/PageFirst";
@@ -438,6 +440,12 @@ export function railPlugins({ pages, hrefFor, quickEdit, pagesPanel, stylesPanel
             </a>
           ) : null}
           <p className="af-panel-note">Changes save on their own. Visitors see them after you press Publish.</p>
+          {/* F118: the editor's menu is a narrow rail with no room for Sign out; web only, like the list screens. */}
+          {desktopContent() ? null : (
+            <a className="af-panel-link" href={SIGN_OUT_URL}>
+              Sign out
+            </a>
+          )}
         </Panel>
       );
     return (

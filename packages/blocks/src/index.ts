@@ -285,6 +285,8 @@ export {
   SECTIONS_FOLDER,
   checkSectionContent,
   checkSectionName,
+  FOOTER_USE,
+  footerSectionId,
   isValidSectionId,
   linkedBlock,
   linkedSectionIds,

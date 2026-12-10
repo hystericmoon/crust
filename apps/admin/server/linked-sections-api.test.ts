@@ -145,6 +145,22 @@ describe("linked-sections API (F043)", () => {
     expect(files.has("content/sections/contact-strip.json")).toBe(false);
   });
 
+  it("counts the footer as a use (F118): listed, and blocks delete until the footer lets go", async () => {
+    await post({ action: "create", name: "Footer", content: section() });
+    files.set("content/site.json", JSON.stringify({ footer: { show: true, kind: "blocks", section: "footer" } }));
+    files.set("content/pages/about.json", pageWith("/about", "About", [linkedBlock("footer")]));
+    expect((await (await get()).json()).usage.footer).toEqual([
+      { path: "/about", title: "About" },
+      { path: "every page", title: "Site footer" },
+    ]);
+    files.delete("content/pages/about.json");
+    const res = await post({ action: "delete", id: "footer" });
+    expect(res.status).toBe(409);
+    expect((await res.json()).error).toBe("“Footer” is still on your site footer: Site footer (every page). Unlink or remove it there first (the footer: Site settings → Footer).");
+    files.set("content/site.json", JSON.stringify({ footer: { show: true, kind: "simple" } }));
+    expect((await post({ action: "delete", id: "footer" })).status).toBe(200);
+  });
+
   it("renames, and refuses ids that aren't one of yours", async () => {
     await post({ action: "create", name: "Contact strip", content: section() });
     expect((await (await post({ action: "rename", id: "contact-strip", name: "Call us" })).json()).section.name).toBe("Call us");

@@ -6,7 +6,9 @@
  */
 import {
   LinkedSectionsContext,
+  FOOTER_USE,
   checkSectionName,
+  footerSectionId,
   linkedSectionIds,
   migrateRichTextBlocks,
   sectionContentFor,
@@ -17,6 +19,7 @@ import { renderPreview } from "@crust/render";
 import type { ComponentData } from "@puckeditor/core";
 import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from "react";
 import { createSection, deleteSection, listSections, renameSection, updateSection, type SectionUse } from "../api-client";
+import { CHROME_KEY } from "../chrome-store";
 import { localDrafts } from "../pages/store";
 import "./linked.css";
 
@@ -43,6 +46,13 @@ function writeLocalSections(list: LinkedSectionFile[]): boolean {
 function localUsage(): Record<string, SectionUse[]> {
   const usage: Record<string, SectionUse[]> = {};
   for (const d of localDrafts()) for (const id of linkedSectionIds(d.page.puck)) (usage[id] ??= []).push({ path: d.page.path, title: d.page.title });
+  // F118: the footer shows a linked section on every page, so it counts as a use too.
+  try {
+    const footer = footerSectionId(JSON.parse(localStorage.getItem(CHROME_KEY) ?? "null"));
+    if (footer) (usage[footer] ??= []).push({ ...FOOTER_USE });
+  } catch {
+    // No saved footer in this browser.
+  }
   return usage;
 }
 
