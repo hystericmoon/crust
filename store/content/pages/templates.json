@@ -40,7 +40,7 @@
                       "type": "p",
                       "children": [
                         {
-                          "text": "3 templates, each written for one kind of business. Free ones come with Crust; more are on the way."
+                          "text": "4 templates, each written for one kind of business. Free ones come with Crust; more are on the way."
                         }
                       ]
                     }
@@ -61,7 +61,7 @@
               "type": "Grid",
               "props": {
                 "id": "all-grid-4",
-                "columns": "3",
+                "columns": "2",
                 "titleLevel": "h2",
                 "background": "background",
                 "items": [
@@ -88,6 +88,14 @@
                     "imageAlt": "The Corner template's Home page on a computer screen",
                     "linkLabel": "See Corner",
                     "linkHref": "/templates/corner"
+                  },
+                  {
+                    "title": "Showcase",
+                    "text": "Photographers, studios and portfolios. Free with Crust.",
+                    "imageSrc": "/media/showcase-home-desktop.jpg",
+                    "imageAlt": "The Showcase template's Home page on a computer screen",
+                    "linkLabel": "See Showcase",
+                    "linkHref": "/templates/showcase"
                   }
                 ]
               }

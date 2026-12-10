@@ -4290,3 +4290,13 @@ Visuals the owner saw: options https://claude.ai/artifact/CAdDkEgqo4xrHjJu2BskhE
   few show people. They are legal, but against the new rule's spirit, so F123
   replaces them while redesigning.
 - Pexels is no longer allowed (it was allowed on 2026-11-01).
+## F116: Home page links to the showcase; Showcase in the store (2026-12-10)
+
+- Owner approved on 2026-12-10. The home page gets one new section after "Three sites to start from": "See a site made
+  with Crust", two plain sentences about Stillwater and a secondary button "Visit Stillwater" to
+  https://crust-showcase.pages.dev. Existing blocks only (Section, Heading, Text, Spacer, Button); no shape change.
+- It sits after the three templates so the first screen is still the download, then the templates, then a finished site.
+- The Showcase template is the fourth store entry, free, kind "Photographers, studios and portfolios", showing only its
+  Home page (its other pages are not needed for the card). Its three pictures come from `npm run store:pictures`.
+- The home test's link allow-list now also accepts the showcase address.
+- Reversible: delete the section and the list entry (and its three pictures).

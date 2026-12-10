@@ -1249,7 +1249,7 @@
       "description": "Two proposals from F106: the Crust home page (home/content) links to the Stillwater showcase site (https://crust-showcase.pages.dev), and the Showcase template is listed in the template store (store/list.json, free). Approved by the owner on 2026-12-10 (chose it from the pending list).",
       "depends_on": ["F115"],
       "done_check": "npm test -- home store && npm run typecheck",
-      "passes": false,
+      "passes": true,
       "needs_review": true
     },
     {
