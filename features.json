@@ -1269,6 +1269,42 @@
       "done_check": "npm test -- linked-sections sign-out && npm run typecheck && npm run check:builder",
       "passes": false,
       "needs_review": false
+    },
+    {
+      "id": "F119",
+      "title": "Latest posts block",
+      "description": "A block that shows the newest 3 posts (title, date, cover) on any page, filled in at publish time; keyboard and screen-reader friendly, empty state when there are no posts. From the F052 proposal. Approved by the owner on 2026-12-10 (chose it from the open proposals in DECISIONS.md).",
+      "depends_on": ["F115"],
+      "done_check": "npm test -- latest-posts && npm run typecheck && npm run check:builder && cargo test",
+      "passes": false,
+      "needs_review": true
+    },
+    {
+      "id": "F120",
+      "title": "Redirect comes back when a renamed page is restored",
+      "description": "Deleting a renamed page removes its old-address redirect; restoring it now adds the redirect back, so old links and bookmarks keep working. Approved by the owner on 2026-12-10 (chose it from the open proposals in DECISIONS.md).",
+      "depends_on": ["F115"],
+      "done_check": "npm test -- redirects && npm run typecheck",
+      "passes": false,
+      "needs_review": false
+    },
+    {
+      "id": "F121",
+      "title": "Gradient check at publish",
+      "description": "Publishing (and the template check) stops with a clear message, naming the section and how to fix it, when a Section gradient no longer keeps its text readable (WCAG AA) after a colour change. From the F073 proposal. Approved by the owner on 2026-12-10 (chose it from the open proposals in DECISIONS.md).",
+      "depends_on": ["F115"],
+      "done_check": "npm test -- gradient && npm run typecheck && cargo test",
+      "passes": false,
+      "needs_review": false
+    },
+    {
+      "id": "F122",
+      "title": "Highlight links on tinted cards",
+      "description": "The 'highlight' link style takes its tint from the card's own background instead of a grey-beige block (seen on Corner's yellow cards), keeping AA contrast. From the F051 proposal. Approved by the owner on 2026-12-10 (chose it from the open proposals in DECISIONS.md).",
+      "depends_on": ["F115"],
+      "done_check": "npm test -- link-style && npm run typecheck",
+      "passes": false,
+      "needs_review": true
     }
   ]
 }
