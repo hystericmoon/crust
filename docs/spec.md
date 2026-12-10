@@ -418,6 +418,12 @@ design needs a `PostList`. A damaged design stops the publish. Template
 files may carry `designs` [{ kind, title?, content }], one per kind;
 starting from a template replaces the site's designs.
 
+`LatestPosts` (F119, additive: a new block type, no migration) goes on any
+page or post: props `heading` (optional text), `headingLevel` (`h2`/`h3`),
+`count` (1 to 6, default 3), `cover` (`yes`/`no`) and `linkLabel` (the words
+of the link to `/blog/`, empty for none). Filled in at publish time with the
+newest posts; with no posts it renders nothing.
+
 `content/sections/<id>.json` (optional, added with F043): a linked section,
 shown on many pages and edited once.
 ```json

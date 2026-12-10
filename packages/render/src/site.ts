@@ -123,7 +123,7 @@ export function renderSite(content: SiteContent, baseCss: string, opts: RenderSi
   const { site, pages, posts, blog, media, linkedSections, designs } = content;
   const baseUrl = opts.baseUrl || site.baseUrl;
   // Sites saved before F031 have no menu yet: it's made from these pages.
-  const options: RenderOptions = { pages: pages.map(({ page }) => ({ path: page.path, title: page.title })), media, baseUrl, forms: opts.forms, linkedSections, designs };
+  const options: RenderOptions = { pages: pages.map(({ page }) => ({ path: page.path, title: page.title })), media, baseUrl, forms: opts.forms, linkedSections, designs, posts };
   const files: RenderedFile[] = [];
   const seen = new Map<string, string>();
   for (const { file, page } of pages) {

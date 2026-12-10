@@ -4,7 +4,7 @@
  */
 import { BLOG_PATH, BlogListView, PostHeaderView, heroStyle, postPath, sortPosts, type BlogSettings, type DesignPost, type Page, type Post, type Site } from "@crust/blocks";
 import { renderToStaticMarkup } from "react-dom/server";
-import { escapeHtml, formsFor, renderBody, renderDesignBody, renderDocument, turnstileTag, videoTag, withLinkedSections, withMedia, type RenderOptions } from "./render";
+import { escapeHtml, formsFor, latestFor, renderBody, renderDesignBody, renderDocument, turnstileTag, videoTag, withLinkedSections, withMedia, type RenderOptions } from "./render";
 
 const FEED = `${BLOG_PATH}/feed.xml`;
 
@@ -26,7 +26,7 @@ export function renderPost(site: Site, input: Post, blog: BlogSettings, baseCss:
   const design = options.designs?.post;
   if (design) return renderDesignedPost(site, post, blog, baseCss, options, design.content);
   const top = renderToStaticMarkup(withMedia(<PostHeaderView post={post} blog={blog} language={site.language} />, options.media));
-  const body = `<article class="cr-post">${top}${renderBody(post.puck, options.media, formsFor(options, postPath(post.slug)))}</article>`;
+  const body = `<article class="cr-post">${top}${renderBody(post.puck, options.media, formsFor(options, postPath(post.slug)), latestFor(site, options))}</article>`;
   // F036: a shared post shows its cover.
   const share = { image: post.cover || undefined, imageAlt: post.coverAlt, type: "article" as const };
   return renderDocument(site, { path: postPath(post.slug), title: post.title, description: post.description || post.title, body, head: feedLink(site, blog) + turnstileTag(options, post.puck) + videoTag(post.puck), share }, baseCss, options);

@@ -393,5 +393,6 @@ export {
   parseDesign,
 } from "./page-designs";
 export type { DesignKind, DesignLayout, PageDesign, PageDesigns } from "./page-designs";
+export { LatestPosts, LatestPostsView, latestCount, latestPostsDefaults, type LatestPostsProps } from "./latest-posts";
 export { PageDesignContext, coverRatios, pageDesignBlocks, postListLooks } from "./page-design-blocks";
 export type { DesignPost, PageDesignData } from "./page-design-blocks";
