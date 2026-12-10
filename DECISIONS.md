@@ -4274,3 +4274,19 @@ Visuals the owner saw: options https://claude.ai/artifact/CAdDkEgqo4xrHjJu2BskhE
   That would rework a finished feature, so per CLAUDE.md it is a **proposal**, not added to features.json: he confirms
   whether the two-list screen still bothers him after Milestone 12 and asks for the rework.
 - No pass/fix verdicts for F100 to F106 were on the page yet; they stay in the review queue.
+
+## Photo rules for resold templates (owner, 2026-12-10)
+
+- The owner's brief replaces the earlier source list: only CC0 / public domain;
+  no Pexels, Unsplash or Pixabay, no stock-page scraping; files stored locally;
+  every file in `ASSET_LICENSES.md`; no faces, logos or trademarks.
+  How-to: `docs/photo-sourcing.md`.
+- Sources: Openverse (first), Wikimedia Commons, NASA, Art Institute of Chicago.
+  `scripts/photos/source.py` (Python with Pillow, dev-only, like a design tool:
+  not part of the build) searches, re-checks the licence, crops, resizes and
+  writes the ledger row.
+- 23 photos already in Harbour, Signal and Corner first came from Unsplash
+  before June 2017 (CC0 then, and a CC0 dedication can't be withdrawn), and a
+  few show people. They are legal, but against the new rule's spirit, so F123
+  replaces them while redesigning.
+- Pexels is no longer allowed (it was allowed on 2026-11-01).

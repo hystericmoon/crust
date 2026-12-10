@@ -1,0 +1,146 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Crust Review Seven</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+/* Layout: seven features, each with a picture of what was built, each with what to try and Pass / Needs fixing. Answers save to the page's shared store. */
+:root{--bg:#f3f5f7;--card:#fff;--fg:#14202b;--mute:#566370;--line:#d5dbe1;--accent:#1b4f72;--ok:#1d7a4a;--okbg:#e3f3ea;--warn:#8a5a00;--warnbg:#fff1cf;--focus:#1b4f72;--wf-line:#b9c3cc;--wf-fill:#e8edf1;--wf-hi:#cfe0ec;--rec:#f2a900}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f161c;--card:#18222b;--fg:#e8eef3;--mute:#a0adb8;--line:#2c3a46;--accent:#8fc3e6;--ok:#5fcf93;--okbg:#173326;--warn:#f3c969;--warnbg:#3a2f12;--focus:#8fc3e6;--wf-line:#3b4a57;--wf-fill:#1f2c37;--wf-hi:#2a4558;--rec:#f2b830;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0f161c;--card:#18222b;--fg:#e8eef3;--mute:#a0adb8;--line:#2c3a46;--accent:#8fc3e6;--ok:#5fcf93;--okbg:#173326;--warn:#f3c969;--warnbg:#3a2f12;--focus:#8fc3e6;--wf-line:#3b4a57;--wf-fill:#1f2c37;--wf-hi:#2a4558;--rec:#f2b830;color-scheme:dark}
+body{background:var(--bg);color:var(--fg);font:15px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;padding-block:28px 56px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+main{max-width:920px;margin:auto;display:grid;gap:28px}
+h1{font-size:26px;margin:0;text-wrap:balance}h2{font-size:20px;margin:0;text-wrap:balance}h3{font-size:16px;margin:0}
+p{margin:0;max-width:68ch}.mute{color:var(--mute)}
+a{color:var(--accent)}
+a:focus-visible,button:focus-visible,textarea:focus-visible,input:focus-visible+label{outline:3px solid var(--focus);outline-offset:2px}
+.top{display:grid;gap:10px}
+.meter{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.track{flex:1 1 200px;height:10px;background:var(--line);border-radius:99px;overflow:hidden}
+.fill{height:100%;background:var(--ok);width:0;transition:width .3s}
+@media (prefers-reduced-motion:reduce){.fill{transition:none}}
+.count{font-variant-numeric:tabular-nums;font-weight:600}
+.status{font-size:13px;color:var(--mute)}
+.callout{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 14px;display:grid;gap:4px;font-size:14px}
+.decide{display:grid;gap:14px}
+.decide header{display:grid;gap:4px}
+.today{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px;display:grid;gap:8px}
+.today img{width:100%;height:auto;border-radius:6px;border:1px solid var(--line);display:block}
+.today figcaption{font-size:13px;color:var(--mute)}
+.opts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+@media (max-width:760px){.opts{grid-template-columns:1fr}}
+.opt{position:relative;min-width:0}
+.opt input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+.opt label{display:grid;gap:8px;background:var(--card);border:2px solid var(--line);border-radius:10px;padding:12px;height:100%;box-sizing:border-box;cursor:pointer}
+.opt input:checked+label{border-color:var(--ok);background:var(--okbg)}
+.oh{font-size:16px}
+.opt .name{display:flex;gap:8px;align-items:baseline;justify-content:space-between;flex-wrap:wrap}
+.badge{font-size:12px;font-weight:700;background:var(--rec);color:#1a1300;border-radius:99px;padding:2px 9px}
+.wf{display:grid;grid-template-columns:22% 1fr;gap:4px;height:118px;border:1px solid var(--wf-line);border-radius:6px;padding:4px;background:var(--bg)}
+.wf .rail{background:var(--wf-fill);border-radius:3px;display:grid;align-content:start;gap:3px;padding:3px}
+.wf .rail i{display:block;height:7px;border-radius:2px;background:var(--wf-line)}
+.wf .rail i.on{background:var(--accent)}
+.wf .rail i.sub{margin-left:6px;height:5px;background:var(--wf-hi)}
+.wf .body{display:grid;gap:4px;grid-template-columns:1fr}
+.wf .body.two{grid-template-columns:30% 1fr}
+.wf .list{background:var(--wf-hi);border-radius:3px;display:grid;align-content:start;gap:3px;padding:3px}
+.wf .list i{display:block;height:6px;border-radius:2px;background:var(--wf-line)}
+.wf .list i.on{background:var(--accent)}
+.wf .main{background:var(--wf-fill);border-radius:3px}
+.wf .tag{font-size:10px;line-height:1;color:var(--mute);padding:2px}
+.opt dl{margin:0;display:grid;gap:3px;font-size:13px}
+.opt dt{font-weight:700}.opt dd{margin:0;color:var(--mute)}
+.sitting{display:grid;gap:10px}
+.sitting header{display:grid;gap:2px}
+.item{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px;display:grid;gap:10px;min-width:0}
+.item[data-v="pass"]{border-color:var(--ok)}
+.item[data-v="fix"]{border-color:var(--warn)}
+.head{display:flex;justify-content:space-between;gap:10px;align-items:baseline;flex-wrap:wrap}
+.id{font:600 12px ui-monospace,monospace;color:var(--mute);margin-right:6px}
+.tell{font-size:14px;color:var(--mute)}
+ol{margin:0;padding-left:20px;font-size:14px;display:grid;gap:3px}
+.links{font-size:13px;display:flex;gap:14px;flex-wrap:wrap}
+.acts{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+button{font:600 14px system-ui;border-radius:8px;padding:9px 14px;min-height:44px;border:1px solid var(--line);background:var(--card);color:var(--fg);cursor:pointer}
+button[aria-pressed="true"].pass{background:var(--okbg);border-color:var(--ok);color:var(--ok)}
+button[aria-pressed="true"].fix{background:var(--warnbg);border-color:var(--warn);color:var(--warn)}
+.note{display:grid;gap:4px}
+.note label{font-size:13px;color:var(--mute)}
+textarea{font:14px/1.4 system-ui;border:1px solid var(--line);border-radius:8px;padding:8px;background:var(--bg);color:var(--fg);min-height:60px;resize:vertical;width:100%;box-sizing:border-box}
+.saved{font-size:12px;color:var(--mute)}
+.shots{display:flex;gap:10px;align-items:flex-start;margin:0;flex-wrap:wrap}
+.shots figure{margin:0;flex:1 1 300px;min-width:0;display:grid;gap:4px}
+.shots figure.narrow{flex:0 1 180px}
+.shots img{width:100%;height:auto;display:block;border:1px solid var(--line);border-radius:6px}
+.shots figcaption{font-size:12px;color:var(--mute)}
+</style>
+<main>
+<section class="top">
+<h1>Review round: seven features</h1>
+<p class="mute">Your nine editor stages are done. These seven are the older ones still waiting. Each one has a picture of what was built and a couple of things to try. Press <b>Pass</b> or <b>Needs fixing</b>; answers save as you go and I read them from here.</p>
+<div class="meter"><div class="track" aria-hidden="true"><div class="fill" id="fill"></div></div><span class="count" id="count" aria-live="polite">0 of 7 checked</span></div>
+<p class="status" id="status">Connecting…</p>
+<div class="callout"><b>Where to try things</b><span>Use the preview admin: <a href="https://ccr-d50f7e80-weuq18.crust-admin.pages.dev">ccr-d50f7e80-weuq18.crust-admin.pages.dev</a>. It has everything that is merged, and it can't save, so nothing you try reaches a real site.</span></div>
+</section>
+
+<div class="callout"><b>Already settled</b><span>The Settings question from the first version of this page: you chose <b>C, use the editor's list</b>. It is written up as a proposal; nothing more to do here.</span></div>
+
+<div id="list"></div>
+</main>
+<script>
+const P="https://ccr-d50f7e80-weuq18.crust-admin.pages.dev";
+const A=id=>"https://claude.ai/artifact/"+id;
+const SHOTS=/*SHOTS*/{};
+const ITEMS=[
+{id:"F100",t:"Left menu inside a site",tell:"The menu inside a site: Pages, Posts, Layout, Styles, Media and Settings. In the page builder it has since become the Sidebar studio you passed; this menu remains on the other screens, like Posts.",steps:["Open "+P+" and press Posts, then Media, then Settings: each opens, and the menu marks where you are.","On a phone width (narrow the window), the menu becomes a bar along the bottom."],links:[["Final screens",A("WAudsU5VLCm13PzYRmXt9V")]]},
+{id:"F101",t:"All-sites screen in the desktop app",tell:"Built first as cards. Stage 7 of the editor work (which you passed) turned it into the list-and-detail split, so this one is effectively replaced.",steps:["Nothing new to try: it is the All sites screen from stage 7.","If you are happy with that screen, Pass this one too."],links:[["Stage 7 pictures",A("NTbHiz4szmnQaA1B4gYue2")]]},
+{id:"F102",t:"Matte look",tell:"A new look for your sites: tight grotesk type, flat colour, and a fade that keeps text readable over photos.",steps:["Styles, press Matte and watch the page preview change.","Check a photo section: is the text clear over the picture?"],links:[["Design snapshot",A("SbLi5p1HKEUjVGeZNtZQTy")]]},
+{id:"F103",t:"Hero and reveal blocks",tell:"New “Showpieces”: a full-screen hero, an image that opens as you scroll, and words that drift sideways. All move only with your scrolling.",steps:["Add section → Showpieces: add the Full-screen hero, Image reveal and Moving words.","Scroll the preview slowly, then set Motion to Off (Site settings → Motion): the page should stay still and complete."],links:[["Design snapshot",A("2ah2Gng9H9nUER92N36NMx")]]},
+{id:"F104",t:"Sideways gallery and pinned story",tell:"A gallery that slides sideways while you scroll down, and a story where words rise over a full-screen photo.",steps:["Add section → Showpieces: add the Sideways gallery and the Pinned story. Scroll the preview.","The editor shows them still; to see them move, scroll the live showcase site (F106).","Check on a phone width, and with Motion Off (a plain grid and a list)."],links:[["Design snapshot",A("G63KPfRZa9h8YnGn5qurVU")]]},
+{id:"F105",t:"Showcase template",tell:"A starting site for photographers and studios (the made-up studio Northlight) that uses every showpiece block.",steps:["In the desktop app or the preview: Templates → Showcase, look through its pages (four, plus a blog).","Does it read as a starting point you could replace with your own photos and words?"],links:[]},
+{id:"F106",t:"Showcase site",tell:"The same idea as a real hosted site with real photos: Stillwater, a made-up slow-walking company.",steps:["Open the live site and scroll Home, then Journeys, About and Photos (credits).","On your phone too. Anything that feels slow or breaks?"],links:[["Open the showcase","https://crust-showcase.pages.dev"]]}
+];
+const ALL=ITEMS.map(i=>i.id);
+let state={},db=null,col=null;
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+function render(){
+  document.getElementById("list").innerHTML=`<section class="sitting"><header><h2>The seven features</h2><span class="mute" style="font-size:14px">about 30 minutes, Mac and phone</span></header>${ITEMS.map(i=>`
+<article class="item" id="i-${i.id}"><div class="head"><h3><span class="id">${i.id}</span>${esc(i.t)}</h3><span class="links">${i.links.map(([n,u])=>`<a href="${esc(u)}">${esc(n)}</a>`).join("")}</span></div>
+<p class="tell">${esc(i.tell)}</p>
+${(SHOTS[i.id]||[]).length?`<div class="shots">${SHOTS[i.id].map(s=>`<figure class="${s.narrow?"narrow":""}"><img src="${s.src}" alt="${esc(s.alt)}" loading="lazy"><figcaption>${esc(s.cap)}</figcaption></figure>`).join("")}</div>`:""}
+<ol>${i.steps.map(s=>`<li>${esc(s)}</li>`).join("")}</ol>
+<div class="acts" role="group" aria-label="${i.id} verdict"><button class="pass" data-id="${i.id}" data-v="pass" aria-pressed="false">Pass</button><button class="fix" data-id="${i.id}" data-v="fix" aria-pressed="false">Needs fixing</button><span class="saved" id="s-${i.id}"></span></div>
+<div class="note"><label for="n-${i.id}">What needs fixing (optional for Pass)</label><textarea id="n-${i.id}" data-id="${i.id}"></textarea></div></article>`).join("")}</section>`;
+  paint();
+}
+function paint(){
+  let n=0;
+  for(const id of ALL){
+    const r=state[id]||{};const el=document.getElementById("i-"+id);if(!el)continue;
+    el.dataset.v=r.verdict||"";if(r.verdict)n++;
+    el.querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.v===r.verdict)));
+    const ta=document.getElementById("n-"+id);if(document.activeElement!==ta)ta.value=r.note||"";
+  }
+  document.getElementById("count").textContent=`${n} of ${ALL.length} checked`;
+  document.getElementById("fill").style.width=(100*n/ALL.length)+"%";
+}
+async function save(id,patch){
+  state[id]={...(state[id]||{}),...patch,updatedAt:new Date().toISOString()};paint();
+  const s=document.getElementById("s-"+id);
+  if(col){try{await col.doc(id).set(state[id]);s.textContent="Saved";}catch(e){s.textContent="Not saved: "+(e&&e.message||"try again");}}
+  else{try{localStorage.setItem("crust-review7",JSON.stringify({state}));}catch{}s.textContent="Saved in this browser only";}
+}
+document.addEventListener("click",e=>{const b=e.target.closest("button[data-v]");if(!b)return;const id=b.dataset.id;const cur=(state[id]||{}).verdict;save(id,{verdict:cur===b.dataset.v?null:b.dataset.v});});
+const timers={};
+document.addEventListener("input",e=>{const t=e.target;if(t.tagName!=="TEXTAREA")return;clearTimeout(timers[t.id]);timers[t.id]=setTimeout(()=>save(t.dataset.id,{note:t.value.slice(0,1000)}),700);});
+try{const o=JSON.parse(localStorage.getItem("crust-review7")||"{}")||{};state=o.state||{};}catch{state={};}
+render();
+(async()=>{
+  const st=document.getElementById("status");
+  const timer=setTimeout(()=>{st.textContent="Couldn't reach the saved answers. Your choices stay in this browser; tell me in chat if that keeps happening.";},10000);
+  db=window.claude?await window.claude.use("db"):null;
+  if(!db){clearTimeout(timer);st.textContent="Answers save in this browser only here. Open the page on claude.ai, signed in, so I can read them.";return;}
+  col=db.collection("reviews");
+  col.onSnapshot(snap=>{clearTimeout(timer);for(const d of snap.docs){const v=d.data();if(v&&ALL.includes(d.id))state[d.id]=v;}paint();st.textContent="Answers save as you go, and Claude can read them.";},()=>{clearTimeout(timer);st.textContent="Couldn't reach the saved answers just now; reload the page to try again.";});
+})();
+</script>
+
+</body></html>

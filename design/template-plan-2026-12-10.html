@@ -1,0 +1,132 @@
+<title>Template Plan</title>
+<meta name="claude:search" content="A plan for Crust's starter templates: redesign the four existing templates with Taste Skill, build six new templates for new kinds of business, then audit them all. Shows a five-step route and twelve template categories drawn as small website wireframes, with six marked as recommended.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a plan shown to the owner, decision first
+   IDEA a transit line: stations from today to a reviewed set of templates
+   PICTURE the route across the first screen, then each category as a tiny home page
+   COLOUR deep green ground up top, white below, lime-white marks the recommended pick
+   TYPE Inter Tight 700 + Inter
+   LAYOUT title and ask across the top, route full width beneath; stacked stations on a phone */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d1513);--ink:light-dark(#0e1a17,#e8efec);--mute:light-dark(#4b5b56,#a3b3ad);--line:light-dark(#d9e2df,#2a3632);--card:light-dark(#f5f8f7,#15201d);--deep:#00463c;--lime:#e6f5c8;--limeInk:#24420a;--wire:light-dark(#c9d4d0,#3a4843);--wire2:light-dark(#e3eae7,#253230)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Inter Tight",Inter,sans-serif;letter-spacing:-.02em;line-height:1.1;margin:0}
+.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+.top{background:var(--deep);color:#fff;margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 2.5rem)}
+.top h1{font-size:clamp(32px,4.4vw,48px);max-width:18ch}
+.ask{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:32px;align-items:end}
+.ask p{margin:14px 0 0;color:#d7e8e2;max-width:60ch}
+.answer{background:var(--lime);color:var(--limeInk);border-radius:12px;padding:16px 18px;font-weight:500}
+.answer b{display:block;font-family:"Inter Tight";font-size:20px;margin-bottom:4px}
+.route{list-style:none;margin:36px 0 0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));position:relative}
+.route::before{content:"";position:absolute;left:10%;right:10%;top:15px;height:6px;border-radius:3px;background:linear-gradient(90deg,var(--lime) 0 20%,#5f9c8b 20%)}
+.route li{position:relative;text-align:center;padding:0 8px}
+.dot{width:36px;height:36px;border-radius:50%;margin:0 auto 12px;background:var(--deep);border:6px solid #5f9c8b;position:relative}
+.route li.now .dot{border-color:var(--lime);background:var(--lime)}
+.route b{display:block;font-family:"Inter Tight";font-size:17px}
+.route span{display:block;font-size:14px;color:#cfe3dc;margin-top:4px}
+.sec h2{font-size:clamp(24px,2.6vw,32px);max-width:28ch}
+.sec .lead{color:var(--mute);margin:8px 0 22px;max-width:70ch}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:18px}
+.cat{border:1px solid var(--line);border-radius:14px;padding:14px;background:var(--bg);display:flex;flex-direction:column;gap:10px}
+.cat.rec{border:2px solid var(--deep);background:var(--card)}
+:root[data-theme=dark] .cat.rec{border-color:#5f9c8b}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .cat.rec{border-color:#5f9c8b}}
+.tag{align-self:flex-start;font-size:13px;font-weight:600;border-radius:99px;padding:2px 10px;background:var(--lime);color:var(--limeInk)}
+.tag.later{background:var(--wire2);color:var(--mute)}
+.cat h3{font-size:19px}
+.cat p{margin:0;font-size:14px;color:var(--mute)}
+.cat .pages{font-size:13px;color:var(--ink)}
+.mini{border:1px solid var(--wire);border-radius:8px;overflow:hidden;height:150px;display:flex;flex-direction:column;background:var(--bg)}
+.bar{height:14px;background:var(--wire2);display:flex;gap:4px;align-items:center;padding:0 6px}
+.bar i{width:5px;height:5px;border-radius:50%;background:var(--wire)}
+.m{flex:1;padding:8px;display:grid;gap:6px}
+.b{background:var(--wire2);border-radius:3px}
+.k{background:var(--wire);border-radius:3px}
+.a{background:var(--deep);border-radius:3px}
+:root[data-theme=dark] .a{background:#5f9c8b}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .a{background:#5f9c8b}}
+.note{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.note div{border-top:3px solid var(--deep);padding-top:12px}
+.note h3{font-size:18px;margin-bottom:6px}
+.note p{margin:0;color:var(--mute);font-size:15px}
+.foot{color:var(--mute);font-size:14px;border-top:1px solid var(--line)}
+@media(max-width:820px){.ask{grid-template-columns:1fr}.note{grid-template-columns:1fr}}
+@media(max-width:600px){.route{grid-template-columns:1fr;gap:14px}.route::before{left:15px;right:auto;top:10px;bottom:10px;width:6px;height:auto;background:#5f9c8b}.route li{display:grid;grid-template-columns:36px 1fr;gap:12px;text-align:left;padding:0}.dot{margin:0}}
+</style>
+
+<header class="band top">
+  <div class="wrap">
+    <div class="ask">
+      <div>
+        <h1>New and redesigned templates, in five steps</h1>
+        <p>Taste Skill (free, MIT licence) is installed for this session. Its redesign route is part of the main skill now. The plan: redesign the four templates we have, add six new ones for kinds of business we don't cover yet, then audit all ten.</p>
+      </div>
+      <div class="answer"><b>What I need from you</b>Say "go" to build the six marked templates, or swap any of them for one from the "Later" list.</div>
+    </div>
+    <ol class="route">
+      <li class="now"><div class="dot"></div><div><b>1. Finish F116 to F122</b><span>Under way now: three done or building, four to go</span></div></li>
+      <li><div class="dot"></div><div><b>2. Redesign the 4</b><span>Harbour, Signal, Corner, Stillwater; before and after shots</span></div></li>
+      <li><div class="dot"></div><div><b>3. Build 6 new</b><span>One template per change, each with its own pages and photos</span></div></li>
+      <li><div class="dot"></div><div><b>4. Audit all 10</b><span>Anthropic's Design plugin: accessibility and design critique, then fixes</span></div></li>
+      <li><div class="dot"></div><div><b>5. Your review page</b><span>A screenshot per template, Pass or Needs fixing</span></div></li>
+    </ol>
+  </div>
+</header>
+
+<section class="band sec">
+  <div class="wrap">
+    <h2>Twelve kinds of site people ask for; I recommend six</h2>
+    <p class="lead">We cover studios, agencies, cafés and photographers today. The six marked below fill the biggest gaps: one-person businesses, local services and organisations. Each sketch is that template's home page.</p>
+    <div class="grid" id="cats"></div>
+  </div>
+</section>
+
+<section class="band sec" style="padding-top:0">
+  <div class="wrap">
+    <h2>How Taste Skill fits Crust</h2>
+    <p class="lead">Taste Skill is written for hand-coded websites. Crust templates are built from Crust's own sections, so people can edit everything after they pick one.</p>
+    <div class="note">
+      <div><h3>It guides the choices</h3><p>Type pairing, colour, section order, copy voice and photo choice come from Taste Skill's rules. Its browser checks run on the published template.</p></div>
+      <div><h3>Crust's sections stay the parts</h3><p>If a design needs something no section can do, I'll write it up as a proposal for you instead of adding it quietly.</p></div>
+      <div><h3>Photos from your list</h3><p>Only the sources you approved: Wikimedia Commons (CC0, incl. pre-2017 Unsplash), NegativeSpace, Skitterphoto, Pexels, and StockSnap photos you link. Each one is logged in CREDITS.md. No artworks or recognisable faces.</p></div>
+    </div>
+  </div>
+</section>
+
+<footer class="band foot"><div class="wrap">Plan written 2026-12-10. Each template becomes its own feature with tests, and goes on your review page before it counts as finished.</div></footer>
+
+<script>
+{
+const W={
+portfolio:'<div class="k" style="height:22px;width:70%"></div><div style="display:grid;grid-template-columns:repeat(3,1fr);gap:5px;flex:1"><div class="b"></div><div class="b"></div><div class="b"></div><div class="b"></div><div class="b"></div><div class="b"></div></div>',
+clinic:'<div style="display:grid;grid-template-columns:1.2fr 1fr;gap:6px"><div style="display:grid;gap:5px"><div class="k" style="height:14px"></div><div class="b" style="height:8px"></div><div class="a" style="height:14px;width:60%"></div></div><div class="b" style="height:48px"></div></div><div style="display:grid;grid-template-columns:repeat(3,1fr);gap:5px"><div class="b" style="height:36px"></div><div class="b" style="height:36px"></div><div class="b" style="height:36px"></div></div>',
+trades:'<div class="b" style="height:56px;display:grid;place-items:center"><div class="a" style="height:14px;width:46%"></div></div><div style="display:grid;grid-template-columns:repeat(4,1fr);gap:5px"><div class="k" style="height:20px"></div><div class="k" style="height:20px"></div><div class="k" style="height:20px"></div><div class="k" style="height:20px"></div></div><div class="b" style="height:16px;width:80%"></div>',
+nonprofit:'<div class="b" style="height:44px"></div><div style="display:grid;grid-template-columns:repeat(3,1fr);gap:5px"><div class="k" style="height:24px"></div><div class="k" style="height:24px"></div><div class="k" style="height:24px"></div></div><div class="a" style="height:16px;width:40%;justify-self:center"></div>',
+app:'<div style="display:grid;grid-template-columns:1fr 1fr;gap:6px"><div style="display:grid;gap:5px;align-content:center"><div class="k" style="height:14px"></div><div class="a" style="height:12px;width:55%"></div></div><div class="b" style="height:50px;border:3px solid var(--wire)"></div></div><div style="display:grid;grid-template-columns:repeat(3,1fr);gap:5px"><div class="b" style="height:38px"></div><div class="k" style="height:38px"></div><div class="b" style="height:38px"></div></div>',
+writer:'<div class="k" style="height:18px;width:55%"></div><div class="b" style="height:8px;width:80%"></div><div style="display:grid;gap:5px"><div style="display:grid;grid-template-columns:28px 1fr;gap:5px"><div class="b" style="height:18px"></div><div class="k" style="height:8px;align-self:center"></div></div><div style="display:grid;grid-template-columns:28px 1fr;gap:5px"><div class="b" style="height:18px"></div><div class="k" style="height:8px;align-self:center"></div></div><div style="display:grid;grid-template-columns:28px 1fr;gap:5px"><div class="b" style="height:18px"></div><div class="k" style="height:8px;align-self:center"></div></div></div><div class="a" style="height:12px;width:35%"></div>',
+plain:'<div class="b" style="height:54px"></div><div style="display:grid;grid-template-columns:1fr 1fr;gap:5px"><div class="k" style="height:24px"></div><div class="k" style="height:24px"></div></div>'
+};
+const cats=[
+{rec:1,w:'portfolio',t:'Personal portfolio',who:'Freelance designers, developers, illustrators, writers',pages:'Home · Work · About · Contact'},
+{rec:1,w:'clinic',t:'Clinic and wellness',who:'Dentists, physios, therapists, yoga and pilates studios',pages:'Home · Treatments · Team · Book'},
+{rec:1,w:'trades',t:'Local trades',who:'Plumbers, electricians, cleaners, gardeners, movers',pages:'Home · Services · Areas · Get a quote'},
+{rec:1,w:'nonprofit',t:'Non-profit and community',who:'Charities, clubs, schools, places of worship',pages:'Home · Our work · Get involved · News'},
+{rec:1,w:'app',t:'App or software launch',who:'Small software makers, side projects, apps',pages:'Home · Features · Pricing · Changelog'},
+{rec:1,w:'writer',t:'Writer and newsletter',who:'Writers, journalists, newsletters; posts come first',pages:'Home · Posts · About · Subscribe'},
+{w:'plain',t:'Restaurant and bar',who:'Close to Corner (cafés); adds reservations',pages:'Home · Menu · Book · Visit'},
+{w:'plain',t:'Wedding or event',who:'One date, one place: schedule, travel, RSVP',pages:'Home · Schedule · Travel · RSVP'},
+{w:'plain',t:'Gym and coach',who:'Personal trainers, gyms, sports clubs',pages:'Home · Classes · Prices · Join'},
+{w:'plain',t:'Musician or band',who:'Tour dates, releases, press kit',pages:'Home · Shows · Music · Press'},
+{w:'plain',t:'Property and rentals',who:'Holiday lets, small agencies',pages:'Home · Homes · Area · Enquire'},
+{w:'plain',t:'Law and accounting',who:'Small professional firms',pages:'Home · Services · People · Contact'}
+];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+document.getElementById('cats').innerHTML=cats.map(c=>`<article class="cat${c.rec?' rec':''}"><span class="tag${c.rec?'':' later'}">${c.rec?'Recommended':'Later'}</span><div class="mini" aria-hidden="true"><div class="bar"><i></i><i></i><i></i></div><div class="m">${W[c.w]}</div></div><h3>${esc(c.t)}</h3><p>${esc(c.who)}</p><div class="pages">${esc(c.pages)}</div></article>`).join('');
+}
+</script>
