@@ -13,7 +13,7 @@ message the owner asked for every time). Content JSON: `crust-content-format`.
 The message after every `/clear` stays the same: "Read HANDOVER.md on
 branch <branch> and continue".
 
-Last updated: 2026-12-09 (Milestone 12 done; ISI side work noted); branch `ccr-d50f7e80-weuq18`.
+Last updated: 2026-12-10 (review page for F100 to F106 refreshed); branch `ccr-d50f7e80-weuq18`.
 
 ## Now: Milestone 12, Sidebar studio (owner, 2026-12-03)
 
@@ -26,6 +26,9 @@ on 2026-12-04** (`reviewed: true`). He chose Sidebar studio and asked for it "fr
   `tabIndex={0}` (PhoneSheet.tsx) and a test.
 - **F115 is content only:** the new home page goes live only when he (or Claude, with his OK) starts Actions -> **Publish home**.
 - Review done: "Pass all nine stages" (2026-12-04). Summary page for him: https://claude.ai/artifact/NTbHiz4szmnQaA1B4gYue2 (stages 1 to 9, screenshots).
+- **Review page for F100 to F106 (2026-12-10):** https://claude.ai/artifact/X3puhYhyddNqW68nRD6CHi, a screenshot per feature, Pass / Needs fixing
+  (source `design/review-2026-12-10.html`, rebuilt by `node design/review-2026-12-10/build.cjs <shots-dir>`). No push alert for answers: he says
+  "done", then read collection `reviews` and record each pass (crust-start step 6). The preview admin needs a Cloudflare Access login.
 - Earlier milestone 11 (F102 to F106, a 2030 look, showcase site https://crust-showcase.pages.dev) is fully built; its notes moved to
   docs/archive/handover-history.md. Proposals waiting on him: link the showcase from the home page; Showcase in `store/list.json`.
 
