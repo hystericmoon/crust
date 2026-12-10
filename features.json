@@ -1242,6 +1242,33 @@
       "needs_review": true,
       "reviewed": true,
       "review_note": "Passed by the owner (2026-12-04): all nine Milestone 12 stages, no changes asked."
+    },
+    {
+      "id": "F116",
+      "title": "Showcase on the home page and in the store",
+      "description": "Two proposals from F106: the Crust home page (home/content) links to the Stillwater showcase site (https://crust-showcase.pages.dev), and the Showcase template is listed in the template store (store/list.json, free). Approved by the owner on 2026-12-10 (chose it from the pending list).",
+      "depends_on": ["F115"],
+      "done_check": "npm test -- home store && npm run typecheck",
+      "passes": false,
+      "needs_review": true
+    },
+    {
+      "id": "F117",
+      "title": "Settings uses the editor's one list (option C)",
+      "description": "Rework asked by the owner: he chose C on the F100 to F106 review page (2026-12-04). The standalone Site settings screen drops its own group list and uses the editor's 'Your site' list (F110), so settings are reached one way everywhere. Approved by the owner on 2026-12-10 (chose it from the pending list).",
+      "depends_on": ["F110"],
+      "done_check": "npm test -- settings && npm run typecheck && npm run check:builder",
+      "passes": false,
+      "needs_review": true
+    },
+    {
+      "id": "F118",
+      "title": "Small fixes: sign out, footer in use, builder accessibility",
+      "description": "Three small proposals from DECISIONS: a Sign out item where people expect it in the builder (if it isn't there already); the footer counts as a use of its linked section so Layouts → Linked sections won't delete it; and the 4 axe issues in Puck's builder chrome (canvas iframe title, zoom menu label, low-contrast block-list headings, spinner aria-label), each fixed or confirmed gone after Milestone 12. Approved by the owner on 2026-12-10 (chose it from the pending list).",
+      "depends_on": ["F115"],
+      "done_check": "npm test -- linked-sections sign-out && npm run typecheck && npm run check:builder",
+      "passes": false,
+      "needs_review": false
     }
   ]
 }
