@@ -1,0 +1,350 @@
+From ebb0525f7382b6df7f0d7b0b1c0d99702fd503a9 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Thu, 10 Dec 2026 16:00:06 +0000
+Subject: [PATCH] F121: stop publishing on a Section gradient that no longer
+ keeps text readable
+
+One shared check (gradientProblem) now backs the builder warning, the
+template check and publishing, with a plain message naming the page and
+section and how to fix it.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01W2ZFMtn2DmfEPD1sHQAr19
+---
+ DECISIONS.md                                 | 10 +++
+ packages/blocks/src/gradient-check.ts        | 72 +++++++++++++++++++
+ packages/blocks/src/index.ts                 |  4 ++
+ packages/blocks/src/sections-v2.ts           | 43 +++++++++---
+ packages/render/src/blog.tsx                 |  3 +-
+ packages/render/src/gradient-publish.test.ts | 73 ++++++++++++++++++++
+ packages/render/src/render.tsx               |  4 +-
+ packages/render/src/template-strict.ts       |  6 +-
+ 8 files changed, 202 insertions(+), 13 deletions(-)
+ create mode 100644 packages/blocks/src/gradient-check.ts
+ create mode 100644 packages/render/src/gradient-publish.test.ts
+
+diff --git a/DECISIONS.md b/DECISIONS.md
+index bf2d1c6..15f399e 100644
+--- a/DECISIONS.md
++++ b/DECISIONS.md
+@@ -4274,3 +4274,13 @@ Visuals the owner saw: options https://claude.ai/artifact/CAdDkEgqo4xrHjJu2BskhE
+   That would rework a finished feature, so per CLAUDE.md it is a **proposal**, not added to features.json: he confirms
+   whether the two-list screen still bothers him after Milestone 12 and asks for the rework.
+ - No pass/fix verdicts for F100 to F106 were on the page yet; they stay in the review queue.
++
++## F121: Gradient check at publish (2026-12-10)
++
++Closes the F073 proposal for publishing (F083 already covered the template check with a one-line "gradient to X" note).
++
++- **One check, three places.** `gradientProblem` (packages/blocks, `sections-v2.ts`) finds the worst spot along a Section gradient: text, smaller text and links need 4.5:1, a solid button 3:1, sampled at five points between the style's colour and the end colour. `gradientReads` (the builder's "no longer reads well here" warning and the gradient picker) is now just "no problem found", so the editor, the template check and publishing always agree. `gradientFindings` / `assertGradientsRead` (`gradient-check.ts`) turn it into plain messages.
++- **Where it runs.** `renderPage` and `renderPost` (packages/render) throw before building the page, so `npm run render`, `publish:local` and the desktop app's publish (all go through `renderSite`) stop with the message and nothing is published. All gradients on the page are listed. Rust is not involved: it only sees finished HTML, and it can't know the theme's colours. `npm run check:template` (the gradients group) lists the same messages.
++- **Message.** e.g. `Page "About", section 3 (Gradient): white text on the light end of the gradient is 2.8:1; it needs 4.5:1. Pick a darker gradient or dark text in Section → Background.` Ratios are rounded down so a near miss never reads as the target.
++- **No large-text rule, no overlay.** The code has no large-text exception and a Section gradient has no veil, so there is nothing more to check; buttons keep their existing 3:1.
++- **No shape change.** No migration. Gradients inside linked sections are checked as part of the page that uses them; the unused linked section itself is only covered by the template check.
+diff --git a/packages/blocks/src/gradient-check.ts b/packages/blocks/src/gradient-check.ts
+new file mode 100644
+index 0000000..df0ee43
+--- /dev/null
++++ b/packages/blocks/src/gradient-check.ts
+@@ -0,0 +1,72 @@
++/**
++ * F121: the publish-time check for Section gradients. A gradient's end colour
++ * is a site colour, so changing a colour in Site settings can leave a
++ * section's words unreadable. Publishing and the template check stop on it
++ * with a message that names the page and section and says how to fix it.
++ * It uses the same `gradientProblem` as the builder's own warning.
++ */
++import { gradientProblem, type GradientProblem } from "./sections-v2";
++import { sectionStyleIds, type SectionStyleId } from "./section-styles";
++import { colorRoles, type ColorRole, type SiteTokens } from "./tokens";
++
++type Json = Record<string, unknown>;
++const isObject = (v: unknown): v is Json => typeof v === "object" && v !== null && !Array.isArray(v);
++
++export interface GradientFinding {
++  /** Where it is, in the owner's words: `Page "About", section 3 (Gradient)`. */
++  where: string;
++  problem: GradientProblem;
++  message: string;
++}
++
++/** Rounded down, so "4.5:1" is never shown for 4.46. */
++const ratioText = (n: number) => `${(Math.floor(n * 10) / 10).toFixed(1)}:1`;
++
++/** The plain-language message for one problem. */
++export function gradientMessage(where: string, p: GradientProblem): string {
++  const words = p.what === "text" ? (p.ink === "light" ? "white text" : "dark text") : `${p.ink === "light" ? "light " : "dark "}${p.what}`;
++  // Light words fail on the light end, dark words on the dark end.
++  const place = p.where === "middle" ? "in the middle of the gradient" : `on the ${p.ink === "light" ? "light" : "dark"} end of the gradient`;
++  const fix =
++    p.what === "buttons"
++      ? "Pick another gradient colour, or another button style, in Section → Background."
++      : p.ink === "light"
++        ? "Pick a darker gradient or dark text in Section → Background."
++        : "Pick a lighter gradient or light text in Section → Background.";
++  return `${where}: ${words} ${place} is ${ratioText(p.ratio)}; it needs ${p.needed}:1. ${fix}`;
++}
++
++/**
++ * Every Section gradient in `blocks` (a page's, post's or section's content) that no longer reads.
++ * `label` is `Page "About"`; sections are numbered from 1 down the page, nested ones under their parent's number.
++ */
++export function gradientFindings(tokens: SiteTokens, blocks: unknown, label: string): GradientFinding[] {
++  const out: GradientFinding[] = [];
++  const visit = (list: unknown, number: number) => {
++    if (!Array.isArray(list)) return;
++    for (const b of list) {
++      if (!isObject(b) || typeof b.type !== "string" || !isObject(b.props)) continue;
++      const props = b.props;
++      if (b.type === "Section" && props.bgKind === "gradient" && isObject(props.gradient)) {
++        const style = String(props.background);
++        const to = String(props.gradient.to);
++        if ((sectionStyleIds as readonly string[]).includes(style) && (colorRoles as readonly string[]).includes(to)) {
++          const problem = gradientProblem(tokens, style as SectionStyleId, to as ColorRole);
++          if (problem) {
++            const where = `${label}, section ${number} (Gradient)`;
++            out.push({ where, problem, message: gradientMessage(where, problem) });
++          }
++        }
++      }
++      for (const v of Object.values(props)) if (Array.isArray(v)) visit(v, number);
++    }
++  };
++  if (Array.isArray(blocks)) blocks.forEach((b, i) => visit([b], i + 1));
++  return out;
++}
++
++/** Throws one error listing every gradient that no longer reads; does nothing when all read. */
++export function assertGradientsRead(tokens: SiteTokens, blocks: unknown, label: string): void {
++  const found = gradientFindings(tokens, blocks, label);
++  if (found.length) throw new Error(found.map((f) => f.message).join("\n"));
++}
+diff --git a/packages/blocks/src/index.ts b/packages/blocks/src/index.ts
+index 1edbb7e..daa5b92 100644
+--- a/packages/blocks/src/index.ts
++++ b/packages/blocks/src/index.ts
+@@ -340,7 +340,9 @@ export {
+   gradientCss,
+   gradientDirectionNames,
+   gradientDirections,
++  gradientProblem,
+   gradientReads,
++  type GradientProblem,
+   hasBackgroundVideo,
+   headerOverStyle,
+   heroStyle,
+@@ -353,6 +355,8 @@ export {
+   VIDEO_SCRIPT,
+   videoAddress,
+ } from "./sections-v2";
++export { assertGradientsRead, gradientFindings, gradientMessage } from "./gradient-check";
++export type { GradientFinding } from "./gradient-check";
+ export type { BackgroundKind, FocalPoint, GradientDirection, OverlapSize, SectionGradient, SectionWidth } from "./sections-v2";
+ export {
+   boxPaddingNames,
+diff --git a/packages/blocks/src/sections-v2.ts b/packages/blocks/src/sections-v2.ts
+index c7fcce2..d8d0b98 100644
+--- a/packages/blocks/src/sections-v2.ts
++++ b/packages/blocks/src/sections-v2.ts
+@@ -58,20 +58,45 @@ export interface SectionGradient {
+ /** Points along the gradient where text must still read: the two ends and the colours between. */
+ const SAMPLES = [0, 0.25, 0.5, 0.75, 1];
+ 
++/** What stops a gradient reading: which words, where along it, the contrast found and the contrast needed. */
++export interface GradientProblem {
++  what: "text" | "smaller text" | "links" | "buttons";
++  /** The words' colour is light (white-ish) or dark. */
++  ink: "light" | "dark";
++  /** Where along the gradient it fails: the style's colour end, the end colour, or between. */
++  where: "start" | "end" | "middle";
++  ratio: number;
++  needed: number;
++}
++
++const isLight = (hex: string) => contrastRatio(hex, "#000000") > contrastRatio(hex, "#FFFFFF");
++
+ /**
+- * Whether the section's text, muted text and links keep AA contrast all
+- * along a gradient from the style's colour to `to`, and a solid button stays
+- * visible (3:1). Mixing two colours can be darker or lighter in the middle
+- * than at either end, so the colours between are checked too.
++ * The worst place where the section's text, muted text and links lose AA
++ * contrast along a gradient from the style's colour to `to`, or a solid
++ * button loses 3:1; null when it reads everywhere. Mixing two colours can be
++ * darker or lighter in the middle than at either end, so the colours between
++ * are checked too. The builder and the publish check share this.
+  */
+-export function gradientReads(tokens: SiteTokens, style: SectionStyleId, to: ColorRole): boolean {
++export function gradientProblem(tokens: SiteTokens, style: SectionStyleId, to: ColorRole): GradientProblem | null {
+   const s = resolveSectionStyle(tokens, style);
+   const end = tokens.colors[to];
+-  return SAMPLES.every((t) => {
++  let worst: GradientProblem | null = null;
++  for (const t of SAMPLES) {
+     const c = mixHex(end, s.bg, t);
+-    if (contrastRatio(s.ink, c) < AA || contrastRatio(s.muted, c) < AA || contrastRatio(s.accent, c) < AA) return false;
+-    return s.button.look !== "solid" || contrastRatio(s.button.bg, c) >= 3;
+-  });
++    const checks: [GradientProblem["what"], string, number][] = [["text", s.ink, AA], ["smaller text", s.muted, AA], ["links", s.accent, AA]];
++    if (s.button.look === "solid") checks.push(["buttons", s.button.bg, 3]);
++    for (const [what, colour, needed] of checks) {
++      const ratio = contrastRatio(colour, c);
++      if (ratio < needed && (!worst || ratio < worst.ratio)) worst = { what, ink: isLight(colour) ? "light" : "dark", where: t === 0 ? "start" : t === 1 ? "end" : "middle", ratio, needed };
++    }
++  }
++  return worst;
++}
++
++/** Whether text, muted text, links and a solid button all stay readable along the gradient. */
++export function gradientReads(tokens: SiteTokens, style: SectionStyleId, to: ColorRole): boolean {
++  return gradientProblem(tokens, style, to) === null;
+ }
+ 
+ /** Site colours a gradient may end in: those that differ from the style's colour and keep the text readable. */
+diff --git a/packages/render/src/blog.tsx b/packages/render/src/blog.tsx
+index 12cfa08..ef2b32c 100644
+--- a/packages/render/src/blog.tsx
++++ b/packages/render/src/blog.tsx
+@@ -2,7 +2,7 @@
+  * Blog pages (F035): each post at /blog/<slug>/, the list at /blog/, and an
+  * RSS feed at /blog/feed.xml. Same page shell as every other page.
+  */
+-import { BLOG_PATH, BlogListView, PostHeaderView, heroStyle, postPath, sortPosts, type BlogSettings, type DesignPost, type Page, type Post, type Site } from "@crust/blocks";
++import { assertGradientsRead, BLOG_PATH, BlogListView, PostHeaderView, heroStyle, postPath, sortPosts, type BlogSettings, type DesignPost, type Page, type Post, type Site } from "@crust/blocks";
+ import { renderToStaticMarkup } from "react-dom/server";
+ import { escapeHtml, formsFor, renderBody, renderDesignBody, renderDocument, turnstileTag, videoTag, withLinkedSections, withMedia, type RenderOptions } from "./render";
+ 
+@@ -23,6 +23,7 @@ export interface BlogRenderOptions extends RenderOptions {
+ 
+ export function renderPost(site: Site, input: Post, blog: BlogSettings, baseCss: string, options: BlogRenderOptions = {}): string {
+   const post = { ...input, puck: withLinkedSections(input.puck, options, `Post ${postPath(input.slug)}`) };
++  assertGradientsRead(site.tokens, post.puck.content, `Post "${post.title}"`);
+   const design = options.designs?.post;
+   if (design) return renderDesignedPost(site, post, blog, baseCss, options, design.content);
+   const top = renderToStaticMarkup(withMedia(<PostHeaderView post={post} blog={blog} language={site.language} />, options.media));
+diff --git a/packages/render/src/gradient-publish.test.ts b/packages/render/src/gradient-publish.test.ts
+new file mode 100644
+index 0000000..6525ac9
+--- /dev/null
++++ b/packages/render/src/gradient-publish.test.ts
+@@ -0,0 +1,73 @@
++import { assertGradientsRead, defaultTokens, gradientFindings, gradientProblem, gradientReads, resolveSectionStyle, sectionStyleIds, colorRoles, type SiteTokens } from "@crust/blocks";
++import { describe, expect, it } from "vitest";
++import { readdir, readFile } from "node:fs/promises";
++import { join } from "node:path";
++import { readSiteContent, renderSite, type ContentSource } from "./site";
++import { gradientGroup } from "./template-strict";
++import { templateFromContent } from "./content-template";
++
++const folder: ContentSource = { read: (p) => readFile(join("content", p), "utf8").catch(() => null), list: (sub) => readdir(join("content", sub)).catch(() => [] as string[]) };
++const block = (type: string, props: Record<string, unknown>) => ({ type, props: { id: type.toLowerCase(), ...props } });
++const gradientSection = (background: string, to: string) => block("Section", { background, paddingY: "lg", bgKind: "gradient", gradient: { to, direction: "down" }, content: [block("Heading", { text: "Hi", level: "h1" })] });
++
++/** A (style, end colour) pair that reads and one that doesn't, for the default colours. */
++const pairs = sectionStyleIds.flatMap((s) => colorRoles.map((to) => ({ s, to, reads: gradientReads(defaultTokens, s, to) })));
++const good = pairs.find((p) => p.reads)!;
++const bad = pairs.find((p) => !p.reads)!;
++
++describe("gradient check at publish (F121)", () => {
++  it("has both a reading and a failing gradient to test with", () => {
++    expect(good).toBeTruthy();
++    expect(bad).toBeTruthy();
++  });
++
++  it("finds nothing when the gradient reads", () => {
++    expect(gradientFindings(defaultTokens, [gradientSection(good.s, good.to)], 'Page "Home"')).toEqual([]);
++    expect(() => assertGradientsRead(defaultTokens, [gradientSection(good.s, good.to)], 'Page "Home"')).not.toThrow();
++  });
++
++  it("names the page and section, the contrast and how to fix it", () => {
++    const content = [block("Section", { background: "background", content: [] }), block("Section", { background: "background", content: [] }), gradientSection(bad.s, bad.to)];
++    const [f] = gradientFindings(defaultTokens, content, 'Page "About"');
++    expect(f!.message).toMatch(/^Page "About", section 3 \(Gradient\): .+ is \d\.\d:1; it needs (4\.5|3):1\. Pick .+ in Section → Background\.$/);
++    expect(f!.problem).toEqual(gradientProblem(defaultTokens, bad.s as never, bad.to as never));
++  });
++
++  it("agrees with the builder's own check (gradientReads)", () => {
++    for (const p of pairs) expect(gradientFindings(defaultTokens, [gradientSection(p.s, p.to)], "x").length > 0).toBe(!p.reads);
++  });
++
++  it("finds a gradient inside a column and numbers it by its top-level section", () => {
++    const nested = block("Section", { background: "background", content: [block("Columns", { columns: [gradientSection(bad.s, bad.to)] })] });
++    expect(gradientFindings(defaultTokens, [nested], 'Page "Home"')[0]!.where).toBe('Page "Home", section 1 (Gradient)');
++  });
++
++  it("catches a colour change: the same gradient reads before and fails after", () => {
++    const style = "dark";
++    const to = colorRoles.find((r) => gradientReads(defaultTokens, style, r) && defaultTokens.colors[r].toUpperCase() !== resolveSectionStyle(defaultTokens, style).bg.toUpperCase())!;
++    expect(to).toBeTruthy();
++    const content = [gradientSection(style, to)];
++    expect(gradientFindings(defaultTokens, content, "p")).toEqual([]);
++    // The owner changes that site colour to the colour of the section's own words.
++    const changed: SiteTokens = { ...defaultTokens, colors: { ...defaultTokens.colors, [to]: resolveSectionStyle(defaultTokens, style).ink } };
++    expect(gradientFindings(changed, content, "p").length).toBe(1);
++  });
++
++  it("stops renderSite with the message, and the template check shows the same message", async () => {
++    const content = await readSiteContent(folder);
++    const first = content.pages[0]!;
++    const broken = { ...content, pages: [{ ...first, page: { ...first.page, puck: { ...first.page.puck, content: [...first.page.puck.content, gradientSection(bad.s, bad.to)] } } }, ...content.pages.slice(1)] };
++    const n = first.page.puck.content.length + 1;
++    expect(() => renderSite(broken as never, "")).toThrow(new RegExp(`Page "${first.page.title}", section ${n} \\(Gradient\\): .* Section → Background\\.`));
++    const { template } = await templateFromContent("content");
++    const t = { ...template, pages: broken.pages.map(({ page }) => page) } as never;
++    const item = gradientGroup(t).items[0]!;
++    expect(item.status).toBe("fail");
++    expect(item.detail![0]).toMatch(/section \d+ \(Gradient\)/);
++  });
++
++  it("content/ renders (every gradient in it reads)", async () => {
++    const content = await readSiteContent(folder);
++    expect(() => renderSite(content, "")).not.toThrow();
++  });
++});
+diff --git a/packages/render/src/render.tsx b/packages/render/src/render.tsx
+index fbe08b0..274ce14 100644
+--- a/packages/render/src/render.tsx
++++ b/packages/render/src/render.tsx
+@@ -1,4 +1,4 @@
+-import { config, HEADER_V2_CSS, needsHeaderV2Css, ICONS_CSS, needsIconCss, BLOCKS_V3_CSS, needsBlocksV3Css, SHOWPIECES_CSS, needsShowpiecesCss, hasVideoEmbed, VIDEO_EMBED_SCRIPT, INTERACTIVE_CSS, needsInteractiveCss, hasMapEmbed, interactiveTags, motionCss, heroStyle, hasDropdowns, DROPDOWN_SCRIPT, layoutOf, CONTACT_FORM_SCRIPT, hasBackgroundVideo, headerOverStyle, onlyFirstHeaderOver, VIDEO_SCRIPT, type SectionStyleId, fontPreloads, FormsContext, MissingLinkedSection, resolveLinkedSections, type LinkedSectionFile, hasContactForm, MediaContext, mediaFileOf, migrateChrome, variantFile, PageDesignContext, NOT_FOUND_TITLE, type PageDesignData, type PageDesigns, type FormsSetup, SiteFooterView, SiteHeaderView, tokensToCss, type MediaItem, type Page, type Site } from "@crust/blocks";
++import { assertGradientsRead, config, HEADER_V2_CSS, needsHeaderV2Css, ICONS_CSS, needsIconCss, BLOCKS_V3_CSS, needsBlocksV3Css, SHOWPIECES_CSS, needsShowpiecesCss, hasVideoEmbed, VIDEO_EMBED_SCRIPT, INTERACTIVE_CSS, needsInteractiveCss, hasMapEmbed, interactiveTags, motionCss, heroStyle, hasDropdowns, DROPDOWN_SCRIPT, layoutOf, CONTACT_FORM_SCRIPT, hasBackgroundVideo, headerOverStyle, onlyFirstHeaderOver, VIDEO_SCRIPT, type SectionStyleId, fontPreloads, FormsContext, MissingLinkedSection, resolveLinkedSections, type LinkedSectionFile, hasContactForm, MediaContext, mediaFileOf, migrateChrome, variantFile, PageDesignContext, NOT_FOUND_TITLE, type PageDesignData, type PageDesigns, type FormsSetup, SiteFooterView, SiteHeaderView, tokensToCss, type MediaItem, type Page, type Site } from "@crust/blocks";
+ import type { ComponentData, Data } from "@puckeditor/core";
+ import type { ReactNode } from "react";
+ import { renderToStaticMarkup } from "react-dom/server";
+@@ -146,6 +146,8 @@ export function withLinkedSections<D extends Page["puck"]>(puck: D, options: Ren
+ /** Full HTML document for one page. `baseCss` is packages/blocks/src/styles.css. */
+ export function renderPage(site: Site, input: Page, baseCss: string, options: RenderOptions = {}): string {
+   const page = { ...input, puck: withLinkedSections(input.puck, options, `Page ${input.path}`) };
++  // F121: a gradient that no longer keeps its text readable stops publishing, naming the page and section.
++  assertGradientsRead(site.tokens, page.puck.content, `Page "${page.title}"`);
+   const searchable = page.path !== "/404";
+   const seo = page.seo ?? {};
+   return renderDocument(
+diff --git a/packages/render/src/template-strict.ts b/packages/render/src/template-strict.ts
+index 57fb020..11f5e83 100644
+--- a/packages/render/src/template-strict.ts
++++ b/packages/render/src/template-strict.ts
+@@ -10,7 +10,7 @@
+  *
+  * (Filler text lives in template-check.ts next to the older filler check.)
+  */
+-import { blockName, gradientReads, mediaFileOf, sectionStyleIds, type SectionStyleId, type Template } from "@crust/blocks";
++import { blockName, gradientFindings, mediaFileOf, sectionStyleIds, type Template } from "@crust/blocks";
+ import type { CheckGroup, CheckItem } from "./template-check";
+ 
+ type Json = Record<string, unknown>;
+@@ -228,8 +228,10 @@ export function gradientGroup(t: Template): CheckGroup {
+       count++;
+       const style = String(b.props.background);
+       const to = String(b.props.gradient.to);
+-      if (!(sectionStyleIds as readonly string[]).includes(style) || !(to in t.tokens.colors) || !gradientReads(t.tokens, style as SectionStyleId, to as keyof Template["tokens"]["colors"])) bad.push(`${where}: a ${style} section's gradient to ${to}`);
++      if (!(sectionStyleIds as readonly string[]).includes(style) || !(to in t.tokens.colors)) bad.push(`${where}: a ${style} section's gradient to ${to} is not a valid style or site colour. Pick another in Section → Background.`);
+     });
++    // F121: the same check publishing runs, with its plain message (page, section number, contrast, fix).
++    for (const f of gradientFindings(t.tokens, blocks, where)) bad.push(f.message);
+   }
+   const items: CheckItem[] = bad.length
+     ? [{ status: "fail", text: `${bad.length} gradient${bad.length === 1 ? "" : "s"} no longer keep${bad.length === 1 ? "s" : ""} the text readable. Pick another end colour.`, detail: bad }]
+-- 
+2.43.0
+

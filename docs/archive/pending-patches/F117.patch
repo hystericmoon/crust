@@ -1,0 +1,391 @@
+From e94dfc9a701a8ab25bb063e3a4a2593388cc7067 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Thu, 10 Dec 2026 15:13:45 +0000
+Subject: [PATCH] F117: Settings uses the editor's one list (Layout, Styles,
+ Settings open Your site)
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01W2ZFMtn2DmfEPD1sHQAr19
+---
+ DECISIONS.md                                  |  8 +++
+ apps/admin/src/App.tsx                        | 60 +++++--------------
+ apps/admin/src/app-frame/SiteNav.tsx          | 33 +++++++++-
+ apps/admin/src/app-frame/app-frame.test.tsx   |  8 ++-
+ apps/admin/src/app-frame/rail.tsx             |  6 +-
+ apps/admin/src/app-frame/site-menu.test.tsx   | 58 +++++++++++++-----
+ .../src/page-drawing/page-drawing.test.tsx    |  2 +-
+ apps/admin/src/pages/pages.test.tsx           |  3 +-
+ 8 files changed, 108 insertions(+), 70 deletions(-)
+
+diff --git a/DECISIONS.md b/DECISIONS.md
+index bf2d1c6..6d375e6 100644
+--- a/DECISIONS.md
++++ b/DECISIONS.md
+@@ -4274,3 +4274,11 @@ Visuals the owner saw: options https://claude.ai/artifact/CAdDkEgqo4xrHjJu2BskhE
+   That would rework a finished feature, so per CLAUDE.md it is a **proposal**, not added to features.json: he confirms
+   whether the two-list screen still bothers him after Milestone 12 and asks for the rework.
+ - No pass/fix verdicts for F100 to F106 were on the page yet; they stay in the review queue.
++
++## F117: Settings uses the editor's one list (2026-12-10, owner chose C)
++
++- What changed: Layout, Styles and Settings in the site menu (desktop sidebar, editor rail and the phone bottom bar) no longer open the standalone Site settings screen with its second list of groups. They open the editor with "Your site" in the sidebar on the matching place: Layout → Header and menu, Styles → Styles (the F111 panel), Settings → Site settings (the F092 sheet: address, search, publishing, theme pack, template). One list, everywhere.
++- Routes: `#/edit?path=%2F&mode=full&place=header|look|settings` (any place of the list works: pages, blog, media, header, footer, shared, designs, look, settings, help). `mode=full` keeps a phone in the editor instead of quick edit. The menu marks Layout, Styles or Settings from `place`.
++- Old addresses keep working: `#/settings?group=header|footer` go to that place, `address` and `template` to Site settings, every other group (and plain `#/settings`) to Styles. The address is rewritten in place (no extra history entry). The route "settings" no longer exists in `App.tsx`.
++- Focus: opening on a place puts the focus on that place's heading (same as F110 opening a row).
++- Left in place: the `SiteSettings` component and its many tests are not reachable from the app any more, but several of its parts (ColorRow, FontField, ContrastPanel) are shared with the Styles panel and its tests cover them. Removing it is a separate clean-up, not done here to keep this rework small. No content format change.
+diff --git a/apps/admin/src/App.tsx b/apps/admin/src/App.tsx
+index 2359312..5c731ef 100644
+--- a/apps/admin/src/App.tsx
++++ b/apps/admin/src/App.tsx
+@@ -57,7 +57,7 @@ import { PlaceholderChecklist, PlaceholderWatcher } from "./placeholders/Checkli
+ import { withSectionEditing } from "./sections/editing";
+ import { withSettingsTabs } from "./tabs/tabs";
+ import { SiteStyleContext, type SiteStyle } from "./sections/site-style";
+-import { SiteSettings } from "./settings/SiteSettings";
++import { legacySettingsHash, placeFromHash } from "./app-frame/SiteNav";
+ import { bundledLoader, githubLoader } from "./templates/collect";
+ import { currentSiteNow } from "./templates/current";
+ import { TemplateBanner } from "./templates/TemplateBanner";
+@@ -125,8 +125,7 @@ import { saveFailed, saveMessage } from "./save-messages";
+ 
+ export type Route =
+   | { name: "pages"; focus?: "publish" }
+-  | { name: "edit"; path: string }
+-  | { name: "settings" }
++  | { name: "edit"; path: string; place?: string }
+   // F035: the Posts screen and one post in the builder.
+   | { name: "posts" }
+   | { name: "post"; slug: string }
+@@ -142,7 +141,8 @@ export type Route =
+   | { name: "media" };
+ 
+ export function parseRoute(hash: string): Route {
+-  if (hash.startsWith("#/settings")) return { name: "settings" };
++  // F117: the old Site settings screen is gone; its address leads into the editor's "Your site" list.
++  hash = legacySettingsHash(hash) ?? hash;
+   if (hash.startsWith("#/templates")) return { name: "templates" };
+   if (hash.startsWith("#/sites")) return { name: "sites" };
+   if (hash.startsWith("#/media")) return { name: "media" };
+@@ -164,7 +164,7 @@ export function parseRoute(hash: string): Route {
+   }
+   if (hash.startsWith("#/edit")) {
+     const path = new URLSearchParams(hash.split("?")[1] ?? "").get("path");
+-    if (path) return { name: "edit", path };
++    if (path) return { name: "edit", path, place: placeFromHash(hash) ?? undefined };
+   }
+   // F087: page first: with no address, the site opens on its Home page in the editor.
+   if (hash === "" || hash === "#") return { name: "edit", path: "/" };
+@@ -176,7 +176,13 @@ export function parseRoute(hash: string): Route {
+ function useRoute(): Route {
+   const [route, setRoute] = useState(() => parseRoute(location.hash));
+   useEffect(() => {
+-    const onChange = () => setRoute(parseRoute(location.hash));
++    const onChange = () => {
++      // F117: an old settings address becomes the new one in place (no extra history entry, Back still works).
++      const next = legacySettingsHash(location.hash);
++      if (next) history.replaceState(null, "", next);
++      setRoute(parseRoute(location.hash));
++    };
++    onChange();
+     window.addEventListener("hashchange", onChange);
+     return () => window.removeEventListener("hashchange", onChange);
+   }, []);
+@@ -244,8 +250,6 @@ function AppScreens() {
+     document.title =
+       route.name === "media"
+         ? "Media · Crust"
+-        : route.name === "settings"
+-        ? "Site settings · Crust"
+         : route.name === "edit"
+           ? `Editing ${route.path} · Crust`
+           : route.name === "posts"
+@@ -281,7 +285,7 @@ function AppScreens() {
+     }
+     return saveMessage(result, local, "Site settings");
+   };
+-  const pageOptions = usePageOptions(githubOn, route.name === "settings" || route.name === "edit" || route.name === "pages");
++  const pageOptions = usePageOptions(githubOn,  route.name === "edit" || route.name === "pages");
+   // F091: the pages panel's "In the menu" is the header menu. A site whose header was never edited gets its menu
+   // from its pages at publish time, so until then every page counts as in the menu.
+   const menuIsAutomatic = site.header === undefined && sameChrome(savedChrome, defaultChrome);
+@@ -349,40 +353,6 @@ function AppScreens() {
+   const pendingCount = usePendingCount(githubOn, `${route.name}:${saves}`);
+   useEffect(() => setAppFrame({ siteName: site.name, desktop: desktopContent() !== null, pending: pendingCount }), [pendingCount]);
+ 
+-  if (route.name === "settings") {
+-    return (
+-      // My layouts are here too: a theme pack can carry them (F033).
+-      <MyLayoutsProvider githubOn={!!githubOn}>
+-        {/* F076: a footer built from blocks is a linked section. */}
+-        <LinkedSectionsProvider githubOn={!!githubOn}>
+-        <SiteSettings
+-          site={site}
+-          page={getLocalDraft("/")?.page ?? bundledPages().find((p) => p.path === "/") ?? bundledPages()[0]!}
+-          saved={saved}
+-          draft={draft}
+-          onChange={setDraft}
+-          onSave={saveSiteTokens}
+-          onDiscard={() => {
+-            setDraft(saved);
+-            setChromeDraft(savedChrome);
+-            setAddressDraft(savedAddress);
+-          }}
+-          chrome={chromeDraft}
+-          onChromeChange={setChromeDraft}
+-          chromeDirty={!sameChrome(savedChrome, chromeDraft)}
+-          pages={pageOptions}
+-          address={addressDraft}
+-          onAddressChange={setAddressDraft}
+-          addressDirty={savedAddress !== addressDraft}
+-          templateLoader={githubOn ? githubLoader : bundledLoader}
+-          githubOn={githubOn === true}
+-        />
+-        </LinkedSectionsProvider>
+-        <MediaPicker />
+-      </MyLayoutsProvider>
+-    );
+-  }
+-
+   if (route.name === "sites") {
+     const invoke = sitesInvoke();
+     // Only the desktop app keeps several sites; the web admin is one site.
+@@ -484,7 +454,7 @@ function AppScreens() {
+         <SiteChromeContext.Provider value={{ chrome: chromeDraft, siteName: site.name, path: route.path }}>
+           <PagesMenuContext.Provider value={{ menu: panelMenu, onMenuChange: saveMenu, githubOn, currentPath: route.path }}>
+             <StylesPanelContext.Provider value={stylesPanelState(githubOn)}>
+-              <Builder key={route.path} path={route.path} githubOn={githubOn} onSaved={onSaved} pages={pageOptions} />
++              <Builder key={`${route.path}|${route.place ?? ""}`} path={route.path} githubOn={githubOn} onSaved={onSaved} pages={pageOptions} />
+             </StylesPanelContext.Provider>
+           </PagesMenuContext.Provider>
+           <MediaPicker />
+@@ -678,7 +648,7 @@ function Builder({ path, githubOn, onSaved, pages }: { path: string; githubOn: b
+             config={pageEditorConfig}
+             data={toPuckData(page)}
+             viewports={viewports}
+-            ui={{ rightSideBarVisible: false, plugin: { current: "this-page" }, previewMode: new URLSearchParams(location.hash.split("?")[1] ?? "").get("view") === "1" ? "interactive" : "edit" }}
++            ui={{ rightSideBarVisible: false, plugin: { current: placeFromHash(location.hash) ? "your-site" : "this-page" }, previewMode: new URLSearchParams(location.hash.split("?")[1] ?? "").get("view") === "1" ? "interactive" : "edit" }}
+             headerTitle={page.title || path}
+             plugins={plugins}
+             overrides={{
+diff --git a/apps/admin/src/app-frame/SiteNav.tsx b/apps/admin/src/app-frame/SiteNav.tsx
+index 319085f..ba3063c 100644
+--- a/apps/admin/src/app-frame/SiteNav.tsx
++++ b/apps/admin/src/app-frame/SiteNav.tsx
+@@ -25,13 +25,38 @@ interface Item {
+   more?: boolean;
+ }
+ 
++/** F117: the places of the editor's "Your site" list that Layout, Styles and Settings open (one list, everywhere). */
++export const SITE_PLACES = ["pages", "blog", "media", "header", "footer", "shared", "designs", "look", "settings", "help"] as const;
++export type SitePlaceId = (typeof SITE_PLACES)[number];
++
++/** The editor with "Your site" open on a place. `mode=full` keeps phones in the editor (they get quick edit otherwise). */
++export function placeHref(place: SitePlaceId, path = "/"): string {
++  return `#/edit?path=${encodeURIComponent(path)}&mode=full&place=${place}`;
++}
++
++/** The place named in an editor address, or null. */
++export function placeFromHash(hash: string): SitePlaceId | null {
++  if (!hash.startsWith("#/edit")) return null;
++  const p = new URLSearchParams(hash.split("?")[1] ?? "").get("place");
++  return SITE_PLACES.find((x) => x === p) ?? null;
++}
++
++/** F117: the old standalone Site settings address (#/settings?group=x) and where it leads now; null for any other address. */
++export function legacySettingsHash(hash: string): string | null {
++  if (!hash.startsWith("#/settings")) return null;
++  const group = new URLSearchParams(hash.split("?")[1] ?? "").get("group");
++  const place: SitePlaceId =
++    group === "header" || group === "footer" ? group : group === "address" || group === "template" ? "settings" : "look";
++  return placeHref(place);
++}
++
+ export const NAV_ITEMS: Item[] = [
+   { id: "pages", label: "Pages", href: "#/", icon: "pages" },
+   { id: "posts", label: "Posts", href: "#/posts", icon: "blog" },
+-  { id: "layout", label: "Layout", href: "#/settings?group=header", icon: "layout" },
+-  { id: "styles", label: "Styles", href: "#/settings?group=presets", icon: "brush" },
++  { id: "layout", label: "Layout", href: placeHref("header"), icon: "layout" },
++  { id: "styles", label: "Styles", href: placeHref("look"), icon: "brush" },
+   { id: "media", label: "Media", href: "#/media", icon: "media", more: true },
+-  { id: "settings", label: "Settings", href: "#/settings?group=address", icon: "site", more: true },
++  { id: "settings", label: "Settings", href: placeHref("settings"), icon: "site", more: true },
+ ];
+ 
+ /** Which menu item a screen belongs to (null: none, like the all-sites screen). */
+@@ -44,6 +69,8 @@ export function navCurrent(hash: string): NavId | null {
+     const kind = new URLSearchParams(h.split("?")[1] ?? "").get("kind");
+     return kind === "notFound" ? "pages" : "posts";
+   }
++  const place = placeFromHash(h);
++  if (place) return place === "header" || place === "footer" ? "layout" : place === "look" ? "styles" : place === "settings" ? "settings" : "pages";
+   if (h.startsWith("#/settings")) {
+     const group = new URLSearchParams(h.split("?")[1] ?? "").get("group") ?? "presets";
+     if (group === "header" || group === "footer") return "layout";
+diff --git a/apps/admin/src/app-frame/app-frame.test.tsx b/apps/admin/src/app-frame/app-frame.test.tsx
+index 93d856e..d47706d 100644
+--- a/apps/admin/src/app-frame/app-frame.test.tsx
++++ b/apps/admin/src/app-frame/app-frame.test.tsx
+@@ -193,6 +193,10 @@ describe("app frame: the top bar", () => {
+     expect(navCurrent("#/settings?group=colours")).toBe("styles");
+     expect(navCurrent("#/settings")).toBe("styles");
+     expect(navCurrent("#/settings?group=address")).toBe("settings");
++    expect(navCurrent("#/edit?path=%2F&mode=full&place=header")).toBe("layout");
++    expect(navCurrent("#/edit?path=%2F&mode=full&place=look")).toBe("styles");
++    expect(navCurrent("#/edit?path=%2F&mode=full&place=settings")).toBe("settings");
++    expect(navCurrent("#/edit?path=%2F&mode=full&place=blog")).toBe("pages");
+     expect(navCurrent("#/sites")).toBeNull();
+     expect(navMode("#/edit?path=/")).toBe("rail");
+     expect(navMode("#/posts")).toBe("list");
+@@ -207,8 +211,8 @@ describe("app frame: the top bar", () => {
+     expect(css).toMatch(/@media \(max-width: 700px\)[\s\S]*position: fixed/);
+   });
+ 
+-  it("is on the Pages, Posts, Site settings and Templates screens", () => {
+-    for (const file of ["pages/PageList.tsx", "posts/PostList.tsx", "settings/SiteSettings.tsx", "templates/TemplatesScreen.tsx"]) {
++  it("is on the Pages, Posts and Templates screens", () => {
++    for (const file of ["pages/PageList.tsx", "posts/PostList.tsx", "templates/TemplatesScreen.tsx"]) {
+       expect(readFileSync(`apps/admin/src/${file}`, "utf8"), file).toContain("<AppTopBar");
+     }
+   });
+diff --git a/apps/admin/src/app-frame/rail.tsx b/apps/admin/src/app-frame/rail.tsx
+index a8dcc19..c948492 100644
+--- a/apps/admin/src/app-frame/rail.tsx
++++ b/apps/admin/src/app-frame/rail.tsx
+@@ -15,6 +15,7 @@ import { PhotoGrid } from "../media/PhotoGrid";
+ import { ACCEPT } from "../media/shrink";
+ import { addPhoto, loadMedia, removePhoto, useMedia } from "../media/store";
+ import { FrameIcon, type FrameIconName } from "./icons";
++import { placeFromHash } from "./SiteNav";
+ import { NextStepsLink } from "../page-first/PageFirst";
+ import { PageDrawing } from "../page-drawing/PageDrawing";
+ import { SettingsPath } from "../page-drawing/SettingsPath";
+@@ -285,11 +286,12 @@ export function railPlugins({ pages, hrefFor, quickEdit, pagesPanel, stylesPanel
+   }
+ 
+   function YourSite() {
+-    const [place, setPlace] = useState<SitePlace | null>(null);
++    // F117: Layout, Styles and Settings in the site menu open the editor with this list already on their place.
++    const [place, setPlace] = useState<SitePlace | null>(() => (typeof location === "undefined" ? null : (placeFromHash(location.hash) as SitePlace | null)));
+     // F110 review: keep keyboard focus when a place opens (its heading) or closes (the row you came from). WCAG 2.4.3.
+     const box = useRef<HTMLElement | null>(null);
+     const left = useRef<SitePlace | null>(null);
+-    const opened = useRef(false);
++    const opened = useRef(place === null);
+     useEffect(() => {
+       if (!opened.current) {
+         opened.current = true;
+diff --git a/apps/admin/src/app-frame/site-menu.test.tsx b/apps/admin/src/app-frame/site-menu.test.tsx
+index 177e6f3..eec56f1 100644
+--- a/apps/admin/src/app-frame/site-menu.test.tsx
++++ b/apps/admin/src/app-frame/site-menu.test.tsx
+@@ -2,8 +2,9 @@
+ // F100: the left menu inside a site, on real screens.
+ import { cleanup, fireEvent, render, screen, within } from "@testing-library/react";
+ import { afterEach, describe, expect, it } from "vitest";
+-import { App } from "../App";
+-import { groupFromHash } from "../settings/SiteSettings";
++import { App, parseRoute } from "../App";
++import { prefersQuickEdit } from "../quick/quick";
++import { NAV_ITEMS, legacySettingsHash, placeFromHash, placeHref } from "./SiteNav";
+ import { setAppFrame } from "./AppTopBar";
+ 
+ afterEach(() => {
+@@ -28,17 +29,48 @@ describe("F100: the site menu on screens", () => {
+     expect(within(screen.getByRole("navigation", { name: "Site" })).getByRole("link", { name: "Media" }).getAttribute("aria-current")).toBe("page");
+   });
+ 
+-  it("Layout opens Site settings on the header group, Styles on Styles", async () => {
++  it("F117: the old settings address leads into the editor's Your site list, with no second list of groups", async () => {
+     location.hash = "#/settings?group=header";
+     render(<App />);
+-    const nav = await screen.findByRole("navigation", { name: "Site" });
+-    expect(within(nav).getByRole("link", { name: "Layout" }).getAttribute("aria-current")).toBe("page");
+-    expect(screen.getByRole("heading", { name: "Header & menu" }).closest("section")?.hasAttribute("hidden")).toBe(false);
+-    fireEvent.click(screen.getByRole("button", { name: "Footer" }));
+-    expect(location.hash).toBe("#/settings?group=footer");
++    await screen.findByRole("button", { name: "Undo" }, { timeout: 5000 });
++    expect(location.hash).toBe("#/edit?path=%2F&mode=full&place=header");
++    const nav = screen.getByRole("navigation", { name: "Site" });
+     expect(within(nav).getByRole("link", { name: "Layout" }).getAttribute("aria-current")).toBe("page");
+-    fireEvent.click(screen.getByRole("button", { name: "Colours" }));
+-    expect(within(nav).getByRole("link", { name: "Styles" }).getAttribute("aria-current")).toBe("page");
++    // One list: no "Style groups" nav, no Typography / Site address group buttons, the sidebar shows the Header place.
++    expect(screen.queryByRole("navigation", { name: "Style groups" })).toBeNull();
++    expect(screen.queryByRole("button", { name: "Typography" })).toBeNull();
++    expect(screen.getByRole("navigation", { name: "Path" })).toBeTruthy();
++    expect(screen.getByRole("button", { name: "Back to Your site" })).toBeTruthy();
++  });
++
++  it("F117: Styles and Settings addresses open the Styles and Site settings places", () => {
++    expect(legacySettingsHash("#/settings")).toBe("#/edit?path=%2F&mode=full&place=look");
++    expect(legacySettingsHash("#/settings?group=colours")).toBe("#/edit?path=%2F&mode=full&place=look");
++    expect(legacySettingsHash("#/settings?group=footer")).toBe("#/edit?path=%2F&mode=full&place=footer");
++    expect(legacySettingsHash("#/settings?group=address")).toBe("#/edit?path=%2F&mode=full&place=settings");
++    expect(legacySettingsHash("#/settings?group=template")).toBe("#/edit?path=%2F&mode=full&place=settings");
++    expect(legacySettingsHash("#/posts")).toBeNull();
++    expect(parseRoute("#/settings?group=address")).toEqual({ name: "edit", path: "/", place: "settings" });
++  });
++
++  it("F117: Layout, Styles and Settings in the menu are links into the editor's list (phone bar too)", () => {
++    const hrefs: Record<string, string> = Object.fromEntries(NAV_ITEMS.map((i) => [i.label, i.href]));
++    expect(hrefs["Layout"]!).toBe("#/edit?path=%2F&mode=full&place=header");
++    expect(hrefs["Styles"]!).toBe("#/edit?path=%2F&mode=full&place=look");
++    expect(hrefs["Settings"]!).toBe("#/edit?path=%2F&mode=full&place=settings");
++    // mode=full keeps a phone in the editor instead of quick edit.
++    expect(prefersQuickEdit(390, hrefs["Settings"]!)).toBe(false);
++    expect(placeFromHash(hrefs["Styles"]!)).toBe("look");
++    expect(placeFromHash("#/edit?path=%2F&place=nope")).toBeNull();
++  });
++
++  it("F117: the editor opens on Your site at Site settings from the Settings link", async () => {
++    location.hash = placeHref("settings");
++    render(<App />);
++    await screen.findByRole("button", { name: "Undo" }, { timeout: 5000 });
++    const nav = screen.getByRole("navigation", { name: "Site" });
++    expect(within(nav).getByRole("link", { name: "Settings" }).getAttribute("aria-current")).toBe("page");
++    expect(screen.getByRole("heading", { name: "Site settings" })).toBeTruthy();
+   });
+ 
+   it("the editor gets the narrow rail", async () => {
+@@ -47,10 +79,4 @@ describe("F100: the site menu on screens", () => {
+     await screen.findByRole("button", { name: "Undo" }, { timeout: 5000 });
+     expect(document.querySelector(".sn-shell-rail .sn-mode-rail")).not.toBeNull();
+   });
+-
+-  it("reads a group from the address", () => {
+-    expect(groupFromHash("#/settings?group=footer")).toBe("footer");
+-    expect(groupFromHash("#/settings?group=nope")).toBeNull();
+-    expect(groupFromHash("#/settings")).toBeNull();
+-  });
+ });
+diff --git a/apps/admin/src/page-drawing/page-drawing.test.tsx b/apps/admin/src/page-drawing/page-drawing.test.tsx
+index cd9a4cc..102eeb2 100644
+--- a/apps/admin/src/page-drawing/page-drawing.test.tsx
++++ b/apps/admin/src/page-drawing/page-drawing.test.tsx
+@@ -189,7 +189,7 @@ describe("F108 wiring and look", () => {
+   });
+ 
+   it("opens both editors on This page", () => {
+-    expect(app.match(/plugin: \{ current: "this-page" \}/g)).toHaveLength(2);
++    expect(app.match(/plugin: \{ current: [^}]*"this-page"/g)).toHaveLength(2);
+   });
+ 
+   it("outlines the found block on the canvas and the box in sodium, and keeps the blue focus ring", () => {
+diff --git a/apps/admin/src/pages/pages.test.tsx b/apps/admin/src/pages/pages.test.tsx
+index fd22295..7838bc8 100644
+--- a/apps/admin/src/pages/pages.test.tsx
++++ b/apps/admin/src/pages/pages.test.tsx
+@@ -100,7 +100,8 @@ describe("pages: routes", () => {
+   it("parses the admin's addresses", () => {
+     expect(parseRoute("")).toEqual({ name: "edit", path: "/" });
+     expect(parseRoute("#/")).toEqual({ name: "pages" });
+-    expect(parseRoute("#/settings/contrast")).toEqual({ name: "settings" });
++    // F117: the old settings address leads into the editor's Your site list.
++    expect(parseRoute("#/settings/contrast")).toEqual({ name: "edit", path: "/", place: "look" });
+     expect(parseRoute("#/edit?path=%2Fabout")).toEqual({ name: "edit", path: "/about" });
+     expect(parseRoute("#/edit")).toEqual({ name: "pages" });
+   });
+-- 
+2.43.0
+
