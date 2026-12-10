@@ -1258,7 +1258,7 @@
       "description": "Rework asked by the owner: he chose C on the F100 to F106 review page (2026-12-04). The standalone Site settings screen drops its own group list and uses the editor's 'Your site' list (F110), so settings are reached one way everywhere. Approved by the owner on 2026-12-10 (chose it from the pending list).",
       "depends_on": ["F110"],
       "done_check": "npm test -- settings && npm run typecheck && npm run check:builder",
-      "passes": false,
+      "passes": true,
       "needs_review": true
     },
     {
