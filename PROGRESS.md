@@ -16,7 +16,7 @@ later session must know; keep the newest 3 entries here.
 - **Review round (2026-12-10):** 7 built features wait for `reviewed: true`: F100, F101 (left menu, all sites; both since
   replaced by Sidebar studio, which he passed) and F102 to F106 (Milestone 11). One page with a picture of each, what to
   try and Pass / Needs fixing: https://claude.ai/artifact/X3puhYhyddNqW68nRD6CHi (`design/review-2026-12-10.html`, built by
-  `design/review-2026-12-10/build.js`). Answers are in the page's database, collection `reviews` (doc id = feature id:
+  `design/review-2026-12-10/build.cjs`). Answers are in the page's database, collection `reviews` (doc id = feature id:
   `verdict` `pass`/`fix`, `note`); read them with ArtifactData `list`. Claude records a `pass` as `reviewed: true`; a `fix`
   becomes a rework item only when the owner asks (CLAUDE.md). The older page (C3czUd4fpf5Qz6t2WqAkwZ) is finished.
 - **Accounts and decisions:** BLOCKED.md.

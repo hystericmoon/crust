@@ -1,5 +1,5 @@
 // Builds review-2026-12-10.html: template.html + screenshots (shots.json) as data URIs.
-// Usage: node design/review-2026-12-10/build.js <shots-dir>
+// Usage: node design/review-2026-12-10/build.cjs <shots-dir>
 const fs = require("fs");
 const path = require("path");
 const here = __dirname;

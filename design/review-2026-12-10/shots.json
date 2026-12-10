@@ -1,5 +1,64 @@
 [
- {"id":"F106","file":"F106.jpg","cap":"Home, on a Mac","alt":"Stillwater home page: a dim, cloudy green hillside above a fjord, the headline 'Walk slowly. Stay longer by the water.', a 'See the journeys' button, and a menu with Journeys, About and Photos."},
- {"id":"F106","file":"F106-mid.jpg","cap":"Further down: the sideways gallery","alt":"A gallery on a beige background sliding sideways: a misty lake island, a forested lake captioned 'Two Lakes, Highlands, 6 days', and a mountain ridge captioned 'High Ridge, South Island, 8 days'."},
- {"id":"F106","file":"F106-phone.jpg","cap":"On a phone","narrow":true,"alt":"Phone view of the Stillwater home page with the same headline and button, a Menu button at the top right and a 'Made with Crust' link."}
+ {
+  "id": "F100",
+  "file": "F100.jpg",
+  "cap": "On a Mac: the menu at the left, Posts open",
+  "alt": "The Posts screen: a left menu with Pages, Posts (marked as current), Layout, Styles, Media and Settings, beside two posts and the Blog page form."
+ },
+ {
+  "id": "F100",
+  "file": "F100-phone.jpg",
+  "cap": "On a phone: a bar along the bottom",
+  "narrow": true,
+  "alt": "The Posts screen at phone width, with a bottom bar of Pages, Posts (marked), Layout, Styles and More."
+ },
+ {
+  "id": "F101",
+  "file": "F101.jpg",
+  "cap": "All sites (desktop app), as it is now after stage 7",
+  "alt": "The All sites screen: a 'Your sites' list with one site, Harbour Studio, and its details on the right."
+ },
+ {
+  "id": "F102",
+  "file": "F102.jpg",
+  "cap": "Styles with Matte chosen, and the home page preview",
+  "alt": "The Styles list with Matte selected; the home page preview beside it turns oat-beige with dark buttons."
+ },
+ {
+  "id": "F103",
+  "file": "F103.jpg",
+  "cap": "Full-screen hero, Image reveal, Moving words",
+  "alt": "Three blocks side by side: a full-screen photo hero with 'Walk the long ridge', a large terrace-and-pool photo, and huge white words 'Slow travel, Open ridges, Good company' on black."
+ },
+ {
+  "id": "F104",
+  "file": "F104.jpg",
+  "cap": "In the editor both sit still; the movement shows on the live site",
+  "alt": "Two blocks in the editor preview: the Sideways gallery as a grid of five photos, and the Pinned story with Day one, two and three text stacked."
+ },
+ {
+  "id": "F105",
+  "file": "F105.jpg",
+  "cap": "Templates, Showcase chosen",
+  "alt": "Templates with the Showcase card chosen; the right side shows its home page, 'Northlight, Buildings, in the light they were made for', over a concrete building photo, and '4 pages, blog (2 posts), 15 photos'."
+ },
+ {
+  "id": "F106",
+  "file": "F106.jpg",
+  "cap": "Home, on a Mac",
+  "alt": "Stillwater home page: a dim, cloudy green hillside above a fjord, the headline 'Walk slowly. Stay longer by the water.', a 'See the journeys' button, and a menu with Journeys, About and Photos."
+ },
+ {
+  "id": "F106",
+  "file": "F106-mid.jpg",
+  "cap": "Further down: the sideways gallery",
+  "alt": "A gallery on a beige background sliding sideways: a misty lake island, a forested lake captioned 'Two Lakes, Highlands, 6 days', and a mountain ridge captioned 'High Ridge, South Island, 8 days'."
+ },
+ {
+  "id": "F106",
+  "file": "F106-phone.jpg",
+  "cap": "On a phone",
+  "narrow": true,
+  "alt": "Phone view of the Stillwater home page with the same headline and button, a Menu button at the top right and a 'Made with Crust' link."
+ }
 ]
