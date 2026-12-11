@@ -1,4 +1,4 @@
-From f0029da9d3f6f8bd35af4c1024ce78a2e3621fce Mon Sep 17 00:00:00 2001
+From 0aced9e30f9ca0139fcb07ef322b4dc16f1fca8d Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Thu, 10 Dec 2026 15:37:21 +0000
 Subject: [PATCH] F119: Latest posts block
@@ -6,7 +6,7 @@ Subject: [PATCH] F119: Latest posts block
 Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_01W2ZFMtn2DmfEPD1sHQAr19
 ---
- DECISIONS.md                                  |  17 +++
+ DECISIONS.md                                  |  16 +++
  docs/spec.md                                  |   6 +
  packages/blocks/src/config.tsx                |   6 +-
  packages/blocks/src/index.ts                  |   1 +
@@ -17,20 +17,19 @@ Claude-Session: https://claude.ai/code/session_01W2ZFMtn2DmfEPD1sHQAr19
  .../render/src/latest-posts-render.test.tsx   |  36 ++++++
  packages/render/src/render.tsx                |  22 +++-
  packages/render/src/site.ts                   |   2 +-
- 11 files changed, 289 insertions(+), 8 deletions(-)
+ 11 files changed, 288 insertions(+), 8 deletions(-)
  create mode 100644 packages/blocks/src/latest-posts.test.tsx
  create mode 100644 packages/blocks/src/latest-posts.tsx
  create mode 100644 packages/render/src/latest-posts-render.test.tsx
 
 diff --git a/DECISIONS.md b/DECISIONS.md
-index bf2d1c6..0467a0a 100644
+index 3832395..42457bf 100644
 --- a/DECISIONS.md
 +++ b/DECISIONS.md
-@@ -4274,3 +4274,20 @@ Visuals the owner saw: options https://claude.ai/artifact/CAdDkEgqo4xrHjJu2BskhE
-   That would rework a finished feature, so per CLAUDE.md it is a **proposal**, not added to features.json: he confirms
-   whether the two-list screen still bothers him after Milestone 12 and asks for the rework.
- - No pass/fix verdicts for F100 to F106 were on the page yet; they stay in the review queue.
-+
+@@ -4314,3 +4314,19 @@ Owner approved 2026-12-10. Three small fixes, each checked first against the Mil
+ - **a) Sign out.** List screens already had it (site menu, bottom of the sidebar; phone More sheet). The editor's narrow rail hides it (no room), so the page editor and the post, section and design editors had no way out on the web. Added a "Sign out" link at the bottom of the editor's **Your site → Help** panel. Same web-versus-app rule as the existing link: it is not shown in the desktop app (`desktopContent()` is set; there is no account to leave). The phone layout (More sheet of the bottom bar) already had it. Tests: `app-frame/sign-out.test.tsx`.
+ - **b) Footer in use.** A footer that shows a linked section (`footer.kind: "blocks"`, shown) now counts as one use of that section: `footerSectionId()` in `packages/blocks/src/linked-sections.ts`, used by the server's usage count (`server/sections.ts`, reads `content/site.json`) and by this browser's draft mode (`linked/store.tsx`, saved footer). It appears in the usage list as "Site footer (every page)", is counted in "On N pages", and blocks Delete with a message that points to Site settings → Footer. It counts as one use, not one per page. No content shape change. Tests: `server/linked-sections-api.test.ts`, `linked/linked-sections.test.tsx`.
+ - **c) Builder accessibility.** Already fixed, nothing to change: the canvas title, the zoom label and the spinner role/label are set by `keyboard/puck-chrome.ts` (F040), and the "Layout"/"Content" heading contrast by `keyboard/keyboard.css` (`--app-mute`). `npm run check:builder` (page builder, post builder, phone sheet, light and dark) reports no serious issues; only the minor "content not in landmarks" notes remain, which are not blocking.
 +## F119: Latest posts block (2026-12-10)
 +
 +- **New block `LatestPosts`** (Content category, beside Quote and Accordion). Props: `heading`, `headingLevel`, `count` (1 to 6,
@@ -103,10 +102,10 @@ index 75ecd9b..da6ac21 100644
    },
  };
 diff --git a/packages/blocks/src/index.ts b/packages/blocks/src/index.ts
-index 1edbb7e..a79e992 100644
+index 017a1be..2d8521b 100644
 --- a/packages/blocks/src/index.ts
 +++ b/packages/blocks/src/index.ts
-@@ -391,5 +391,6 @@ export {
+@@ -393,5 +393,6 @@ export {
    parseDesign,
  } from "./page-designs";
  export type { DesignKind, DesignLayout, PageDesign, PageDesigns } from "./page-designs";
