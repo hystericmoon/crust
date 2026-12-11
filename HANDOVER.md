@@ -13,16 +13,17 @@ message the owner asked for every time). Content JSON: `crust-content-format`.
 The message after every `/clear` stays the same: "Read HANDOVER.md on
 branch <branch> and continue".
 
-Last updated: 2026-12-10 (F117 merged as PR #151; F118 in its PR; F119 to F122 and F124 saved as patches in docs/archive/pending-patches/; F123 directions page https://claude.ai/artifact/1mqe4gU1zjKiaFfPhZ6tjc, owner chose B); branch `ccr-d50f7e80-weuq18`.
+Last updated: 2026-12-11 (F119 applied from its patch, checked and in its PR; F120 next); branch `ccr-d50f7e80-weuq18`.
 
-## Paused by the owner (2026-12-11, ~5:25 a.m. Jakarta) — resume on "continue"
+## Resumed 2026-12-11: applying the saved patches one PR at a time
 
-- F118 merged (PR #152, 2026-12-10). This save is PR #153 (patches + handover only). Next, one PR at a time: F119 → F120 → F121 → F122 → F123 → F124 → F125–F128 → F129 (after F119) → F130.
+- F118 merged (PR #152); save merged (PR #153). F119 applied with `git am`, done_check passed, in its PR. Next, one PR at a time: F120 → F121 → F122 → F123 → F124 → F125–F128 → F129 (after F119) → F130.
 - Everything is saved in `docs/archive/pending-patches/`:
-  - `F119.patch` (rebased on main after F117; done_check not yet re-run), `F120.patch`, `F121.patch` (old main: expect a DECISIONS.md conflict, keep both sides), `F122.patch`, `F124.patch` (portfolio, done; re-run check:a11y).
+  - `F120.patch`, `F121.patch` (old main: expect a DECISIONS.md conflict, keep both sides), `F122.patch`, `F124.patch` (portfolio, done; re-run check:a11y).
   - `WIP-F123.patch`, `WIP-F125.patch`, `WIP-F128.patch`: unfinished helper work (no commit; apply with `git apply --binary` on main, then finish).
 - F123 = Direction B "Framed" (owner chose it; page https://claude.ai/artifact/1mqe4gU1zjKiaFfPhZ6tjc). Content plans for new templates in `design/template-content/`; Image needs optional frame shape + focus point props (owner OK'd by choosing B).
 - Owner: **one helper at a time**; Opus plans/reviews, Sonnet builds (2026-12-11). Weekly usage limit was hit once on 2026-12-10.
+- A resumed container can lose system packages: if `scripts/init.sh` fails on `gdk-3.0`, install the apt list from `.github/workflows/ci.yml` (line 36).
 - Lessons: run `npm run build` before `check:builder` (it tests the built app; a stale build passed F117 locally but CI failed). A `node_modules` symlink to main breaks tsx JSX in worktrees: use a directory of per-entry symlinks. The pre-push verify times out tests if helpers are building at the same time.
 - Photos: `desk-light.jpg` (ASUS mark) and `notebooks-stack.jpg` (WordPress logo) in photos/portfolio break the no-logos rule: remove them and their ASSET_LICENSES rows. Wikimedia/Openverse refused downloads on 2026-12-10; PENDING.md lists the picks.
 
