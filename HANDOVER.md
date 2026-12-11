@@ -17,7 +17,7 @@ Last updated: 2026-12-10 (F117 merged as PR #151; F118 in its PR; F119 to F122 a
 
 ## Paused by the owner (2026-12-11, ~5:25 a.m. Jakarta) — resume on "continue"
 
-- PR #152 (F118) was open and auto-merges when green. Next, one PR at a time: F119 → F120 → F121 → F122 → F123 → F124 → F125–F128 → F129 (after F119) → F130.
+- F118 merged (PR #152, 2026-12-10). This save is PR #153 (patches + handover only). Next, one PR at a time: F119 → F120 → F121 → F122 → F123 → F124 → F125–F128 → F129 (after F119) → F130.
 - Everything is saved in `docs/archive/pending-patches/`:
   - `F119.patch` (rebased on main after F117; done_check not yet re-run), `F120.patch`, `F121.patch` (old main: expect a DECISIONS.md conflict, keep both sides), `F122.patch`, `F124.patch` (portfolio, done; re-run check:a11y).
   - `WIP-F123.patch`, `WIP-F125.patch`, `WIP-F128.patch`: unfinished helper work (no commit; apply with `git apply --binary` on main, then finish).
