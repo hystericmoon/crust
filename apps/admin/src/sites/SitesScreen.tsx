@@ -57,10 +57,20 @@ export function SitesScreen({ api }: SitesScreenProps) {
   const names = (except?: SiteSummary) => (sites ?? []).filter((s) => s.id !== except?.id).map((s) => s.name);
 
   /** After a change: reload the list, say what happened, and move focus to the site's row (or the heading). */
+  // Focus waits for the reloaded list to be drawn (a timer could fire first
+  // and miss the new row, landing on the heading instead).
+  const focusNext = useRef<{ id?: string } | null>(null);
+  useEffect(() => {
+    const next = focusNext.current;
+    if (!next) return;
+    focusNext.current = null;
+    ((next.id ? document.getElementById(rowLinkId(next.id)) : null) ?? headingRef.current)?.focus();
+  }, [sites, loadError]);
+
   const after = async (said: string, focusId?: string) => {
+    focusNext.current = { id: focusId };
     await load();
     setStatus(said);
-    focusAfterDialog(() => (focusId ? document.getElementById(rowLinkId(focusId)) : null) ?? headingRef.current);
   };
 
   const open = async (site: SiteSummary) => {
