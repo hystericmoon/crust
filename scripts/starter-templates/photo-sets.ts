@@ -18,7 +18,7 @@ export interface Photo {
  * Harbour's photos (F052): CC0, credited in photos/CREDITS.md. The
  * descriptions are real; every use is still marked Replace me.
  */
-/** The F052 architecture set at the top of photos/: Showcase still uses it until F123 gives Showcase its own. */
+/** The F052 architecture set at the top of photos/. Since F123 no template ships it (Showcase has its own set), but the files are still in the repository. */
 const rootArchitecture: Photo[] = ([
   { file: "terraces.jpg", alt: "White concrete terraces and an open stair under a blue sky, one small figure on the walkway", width: 1920, height: 1280 },
   { file: "balconies.jpg", alt: "White apartment tower with curving balconies, seen from below", width: 1280, height: 1600 },
@@ -74,7 +74,7 @@ export const signalPhotos: Photo[] = inDir("signal", [
 /**
  * F123: the Signal photos the Framed template uses. Dropped by eye: stage-crowd.jpg (readable on-screen
  * lyrics), guitarist.jpg (a performer is the subject), studio-lounge.jpg (a person and a shop sign),
- * dark-desk.jpg (a visible brand mark). The files stay in signalPhotos because Showcase still draws on them.
+ * dark-desk.jpg (a visible brand mark). The files stay in photos/signal/ and in signalPhotos.
  */
 const SIGNAL_DROPPED = ["stage-crowd.jpg", "guitarist.jpg", "studio-lounge.jpg", "dark-desk.jpg"];
 export const signalFramedPhotos: Photo[] = signalPhotos.filter((p) => !SIGNAL_DROPPED.includes(p.file));
@@ -110,18 +110,21 @@ export const signalLogos: Photo[] = inDir("signal", [
   { file: "logo-orbit.png", alt: "Orbit", width: 315, height: 82 },
 ]);
 
-/**
- * Showcase's photos (F105): the quiet architecture the other starters already ship (CC0, credited),
- * chosen for the Matte look. Same files, so no new photos enter the repository.
- */
-const SHOWCASE_FILES = [
-  "terraces.jpg", "pool-house.jpg", "angles.jpg", "wood-spiral.jpg", "grid.jpg", "window-tree.jpg", "white-stair.jpg", "balconies.jpg", "shadows.jpg", "home-office.jpg",
-  "copper-stair.jpg", "stair-lights.jpg", "spiral-amber.jpg", "concrete-tower.jpg", "atrium.jpg",
-];
-export const showcasePhotos: Photo[] = SHOWCASE_FILES.map((f) => {
-  const p = [...rootArchitecture, ...signalPhotos].find((x) => x.file === f);
-  if (!p) throw new Error(`No photo called ${f}`);
-  return p;
-});
+/** Showcase's photos (F123, Direction B): CC0 / public domain from Wikimedia Commons, each in ASSET_LICENSES.md. */
+export const showcasePhotos: Photo[] = inDir("showcase", [
+  { file: "concrete-light-shaft.jpg", alt: "Raw concrete walls folding around a narrow shaft, a blade of daylight running down between them", width: 1536, height: 1920, focus: { x: 55, y: 50 } },
+  { file: "congress-bowls.jpg", alt: "Two tall slab towers between a white dome and an upturned white bowl, on a long glass-fronted base above a reflecting pool", width: 1920, height: 1080 },
+  { file: "library-enclosure.jpg", alt: "A polygonal library room of dark oak shelves and stained-glass windows, a reading desk in the foreground and a red rug on a parquet floor", width: 1728, height: 1152 },
+  { file: "timber-kitchen.jpg", alt: "A pine-lined room with a white kitchen along one wall, a wood stove, and glazed doors opening onto trees", width: 1920, height: 1280 },
+  { file: "breeze-blocks.jpg", alt: "A veranda with a low screen wall of diamond-patterned concrete blocks, sunlight casting a dotted pattern of shadows across the walls", width: 1912, height: 1275 },
+  { file: "brick-library.jpg", alt: "A dark red brick university library with tall narrow windows, seen from below past leafy branches and a pale sky", width: 1728, height: 1152 },
+  { file: "concrete-wall.jpg", alt: "A board-marked concrete wall rising to a sharp corner against a clear blue sky", width: 1920, height: 1280 },
+  { file: "white-wall-tree.jpg", alt: "A young tree in leaf in front of a plain white wall with one tall white-framed window", width: 1920, height: 1280 },
+  { file: "stairwell-lamp.jpg", alt: "Looking up a stairwell of curved white landings that narrow toward a point, a round lamp glowing on the dark wall beside it", width: 1620, height: 1080 },
+  { file: "brick-windows.jpg", alt: "A dark red brick wall with a row of tall narrow windows, leaves hanging in from the top of the frame", width: 1228, height: 1536 },
+  { file: "brick-corner-sky.jpg", alt: "The corner of a red brick building with a tall glazed stair tower, seen from below against a blue sky streaked with cloud", width: 1536, height: 1920, focus: { x: 55, y: 60 } },
+  { file: "patterned-corner.jpg", alt: "The corner of a building clad in a mosaic of grey and cream tiles with round windows, against a pale sky", width: 1920, height: 1280 },
+  { file: "odense-brick.jpg", alt: "The front of an old red brick manor with small-paned windows, a lamp over an arched door and a stone stair up to it, on a cobbled yard", width: 1536, height: 1024 },
+]);
 
-export const allPhotos: Photo[] = [...rootArchitecture, ...harbourFramed, ...signalPhotos, ...signalLogos, ...cornerPhotos];
+export const allPhotos: Photo[] = [...rootArchitecture, ...harbourFramed, ...signalPhotos, ...signalLogos, ...cornerPhotos, ...showcasePhotos];

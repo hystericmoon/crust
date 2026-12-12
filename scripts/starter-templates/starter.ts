@@ -80,13 +80,13 @@ export const corner: StarterSpec = {
   parts: cornerParts,
 };
 
-/** F105: the flagship template, on the Matte look with the Showpieces blocks. */
+/** F105: the flagship template; F123: Direction B "Framed", on the Journal look in Bone with its own photos. */
 export const showcase: StarterSpec = {
   id: "showcase",
   name: "Showcase",
-  description: "Big photos and calm motion, for photographers, architects and studios: a full-screen opening, moving words, a photo that opens as you scroll, a sideways gallery and a pinned story. Matte look, Oat.",
+  description: "Quiet and exact, for photographers, architects and studios: a headline with one framed photo, three hard facts, work as one large photo and two small, one photograph that opens as you scroll, and a clear price. Newsreader and Inter Tight on bone, in black.",
   siteName: "Northlight",
-  look: { id: "matte", variation: "oat" },
+  look: { id: "journal", variation: "bone" },
   motion: "lively",
   photos: showcasePhotos,
   parts: showcaseParts,

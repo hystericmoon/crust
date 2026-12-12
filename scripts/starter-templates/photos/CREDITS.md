@@ -129,3 +129,23 @@ Direction B "Framed". CC0 from Wikimedia Commons; the full record is in ASSET_LI
 | latte-pour.jpg | Home, coffee | Latte art 3.jpg | Kim Sanso | CC0 | https://commons.wikimedia.org/wiki/File:Latte_art_3.jpg |
 | lemon-slice.jpg | Home, lemon loaf | Lemon Cake - Olea 2025-08-17.jpg | Andy Li | CC0 | https://commons.wikimedia.org/wiki/File:Lemon_Cake_-_Olea_2025-08-17.jpg |
 | sourdough-sliced.jpg | Home, country sourdough | Sliced loaf of sourdough bread.jpg | Nutrition, Food Safety & Health | CC0 | https://commons.wikimedia.org/wiki/File:Sliced_loaf_of_sourdough_bread.jpg |
+
+## Showcase photos (F123)
+
+Direction B "Framed". CC0 / public domain from Wikimedia Commons; the full record is in ASSET_LICENSES.md. Stored in `photos/showcase/`. Some are resized or recompressed to stay under 400 KB.
+
+| File | Used for | Original title | Author | Licence | Source |
+|---|---|---|---|---|---|
+| concrete-light-shaft.jpg | Home opening, tall frame | Modern architecture (Unsplash).jpg | Mihail Ribkin mihail_ribkin | CC0 | https://commons.wikimedia.org/wiki/File:Modern_architecture_(Unsplash).jpg |
+| congress-bowls.jpg | Home image reveal | Brasilia Congresso Nacional 05 2007 221.jpg | Mario Roberto Duran Ortiz | Public domain | https://commons.wikimedia.org/wiki/File:Brasilia_Congresso_Nacional_05_2007_221.jpg |
+| timber-kitchen.jpg | Pine House | Timber lined house interior - Tasmanian House II.jpg | PhotoArch1 | CC0 | https://commons.wikimedia.org/wiki/File:Timber_lined_house_interior_-_Tasmanian_House_II.jpg |
+| library-enclosure.jpg | The Reading Room | The John Rylands Library Reading Room Enclosure.jpg | Michael D Beckwith | CC0 | https://commons.wikimedia.org/wiki/File:The_John_Rylands_Library_Reading_Room_Enclosure.jpg |
+| concrete-wall.jpg | Cast House | Concrete architecture (Unsplash).jpg | Lance Anderson lanceanderson | CC0 | https://commons.wikimedia.org/wiki/File:Concrete_architecture_(Unsplash).jpg |
+| stairwell-lamp.jpg | Home journal, post cover | Staircase of the BGK Building (26620981474).jpg | Bart Lumber | CC0 | https://commons.wikimedia.org/wiki/File:Staircase_of_the_BGK_Building_(26620981474).jpg |
+| brick-library.jpg | Hafen Library, post cover | University Library TUHH exterior brick facade trees.jpg | Jonas Muth | CC0 | https://commons.wikimedia.org/wiki/File:University_Library_TUHH_exterior_brick_facade_trees.jpg |
+| breeze-blocks.jpg | Screen House | Light and shadow patterns from breeze blocks on a house facade in Salmiya, Kuwait (1970s).jpg | Salwa Farwaneh Dameh | CC0 | https://commons.wikimedia.org/wiki/File:Light_and_shadow_patterns_from_breeze_blocks_on_a_house_facade_in_Salmiya,_Kuwait_(1970s).jpg |
+| white-wall-tree.jpg | Orchard Studio | Imani-bahati-green-leafed-tree-beside-white-concrete-building-with-glass-window.jpg | Imani Bahati  https://www.imani-bht.com/ | CC0 | https://commons.wikimedia.org/wiki/File:Imani-bahati-green-leafed-tree-beside-white-concrete-building-with-glass-window.jpg |
+| patterned-corner.jpg | Studio band | Geometric pattern on a facade (Unsplash).jpg | Adam Birkett abrkett | CC0 | https://commons.wikimedia.org/wiki/File:Geometric_pattern_on_a_facade_(Unsplash).jpg |
+| brick-corner-sky.jpg | Studio opening | University Library TUHH exterior brick facade corner glazing.jpg | Jonas Muth | CC0 | https://commons.wikimedia.org/wiki/File:University_Library_TUHH_exterior_brick_facade_corner_glazing.jpg |
+| brick-windows.jpg | Home, how a shoot goes | University Library TUHH exterior brick facade windows.jpg | Jonas Muth | CC0 | https://commons.wikimedia.org/wiki/File:University_Library_TUHH_exterior_brick_facade_windows.jpg |
+| odense-brick.jpg | Contact | Brick Facade Odense Denmark.jpg | Jebulon | CC0 | https://commons.wikimedia.org/wiki/File:Brick_Facade_Odense_Denmark.jpg |

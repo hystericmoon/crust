@@ -6,7 +6,7 @@ import { describe, expect, it } from "vitest";
 import { gallerySources } from "../../apps/admin/src/templates/sources";
 import { findFiller } from "../../packages/render/src/template-check";
 import { cropsGroup, gradientGroup, sectionKind, slotsGroup, varietyGroup } from "../../packages/render/src/template-strict";
-import { buildStarter, corner, harbour, signal, starters } from "./starter";
+import { buildStarter, corner, harbour, showcase, signal, starters } from "./starter";
 import { png, standIn } from "./standins";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "../..");
@@ -239,6 +239,42 @@ describe.each(starters)("starter template $name (F049–F053, rebuilt in F084)",
     expect(tables.map((t) => t.props.caption)).toEqual(["Bread", "Pastry and cake", "Coffee", "Breakfast, until 11:30"]);
     for (const t of tables) for (const row of (t.props.rows as string[][]).slice(1)) expect(row[1]).toMatch(/^€\d/);
     expect(allBlocks(template.pages.find((p) => p.path === "/visit")!.puck.content).some((b) => b.type === "Table" && b.props.caption === "Opening hours")).toBe(true);
+  });
+
+  it.runIf(spec === showcase)("opens on a type-led split with a framed photo and three facts, has one image reveal as its moment, shows work as one large photo and two small, and closes on the one dark band (F123)", () => {
+    const home = template.pages[0]!.puck.content as Block[];
+    expect(home[0]!.props).toMatchObject({ background: "background", height: "full", entrance: "rise" });
+    expect(home[0]!.props.imageSrc).toBe("");
+    const opening = allBlocks([home[0]!]);
+    expect(opening.find((b) => b.type === "Heading" && b.props.level === "h1")).toBeTruthy();
+    expect(opening.find((b) => b.type === "Image")!.props).toMatchObject({ shape: "tall" });
+    expect(opening.find((b) => b.type === "Stats")!.props).toMatchObject({ look: "lines" });
+    expect(template.header.overHero).toBeFalsy();
+    // No carousels, tabs or scroll-driven galleries; the one moment is the image reveal.
+    for (const page of template.pages) {
+      expect(allBlocks(page.puck.content).some((b) => ["CardSlider", "Slideshow", "Tabs", "SidewaysGallery", "PinnedStory", "MovingWords", "ImageOverlay"].includes(b.type)), page.path).toBe(false);
+    }
+    const all = allBlocks(home);
+    expect(all.filter((b) => b.type === "ImageReveal")).toHaveLength(1);
+    expect(all.find((b) => b.type === "ImageReveal")!.props).toMatchObject({ shape: "screen" });
+    for (const page of template.pages.slice(1)) expect(allBlocks(page.puck.content).some((b) => b.type === "ImageReveal"), page.path).toBe(false);
+    // Work is "one large photo, two smaller": two to three columns at 2/3 + 1/3, each with a visible text link.
+    const work = allBlocks(template.pages.find((p) => p.path === "/work")!.puck.content);
+    expect(work.filter((b) => b.type === "Columns" && (b.props.widths as { desktop: string }).desktop === "two-one" && b.props.count === "2")).toHaveLength(2);
+    // One dark band per page: the closing strip.
+    const strip = template.sections.find((x) => x.id === "contact-strip")!;
+    expect((strip.content as Block[]).map((b) => b.props.background)).toEqual(["dark"]);
+    for (const page of template.pages) expect((page.puck.content as Block[]).filter((b) => b.type === "Section" && b.props.background === "dark"), page.path).toEqual([]);
+    expect(template.footer.style).not.toBe("primary");
+    // The Journal look, Bone: Newsreader over Inter Tight, 2px corners.
+    expect(template.tokens.radius).toBe(2);
+    expect(template.tokens.fonts.heading).toMatch(/Newsreader/);
+    expect(template.tokens.fonts.body).toMatch(/Inter Tight/);
+    // Contacts: city and yard only, no phone number, an @northlight.example email.
+    const words = JSON.stringify([template.pages, template.sections, template.header, template.footer, template.posts]);
+    expect(words).not.toMatch(/\+44|PHONE|Unit 4|\b\d+ Coal/);
+    expect(words).toContain("hello@northlight.example");
+    expect(words).not.toMatch(/@(?!northlight\.example)[a-z]+\.(com|co\.uk|org)/);
   });
 
   it("shows up in the Start from a template gallery", () => {
