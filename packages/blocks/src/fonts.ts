@@ -205,7 +205,8 @@ export const fontPairs: FontPair[] = [
   { id: "newsroom", name: "Newsroom", heading: "newsreader", body: "public-sans" },
   { id: "modern", name: "Modern", heading: "schibsted-grotesk", body: "schibsted-grotesk" },
   { id: "tech", name: "Tech", heading: "space-grotesk", body: "inter-tight" },
-  { id: "bistro", name: "Bistro", heading: "young-serif", body: "work-sans" },
+  // F123: Corner's Framed look draws Fraunces (a 600 weight) for headings; the pair was Young Serif.
+  { id: "bistro", name: "Bistro", heading: "fraunces", body: "work-sans" },
   { id: "boutique", name: "Boutique", heading: "playfair-display", body: "manrope" },
   // F102: the Matte look.
   { id: "matte", name: "Matte", heading: "hanken-grotesk", body: "inter-tight" },

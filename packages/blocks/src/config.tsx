@@ -98,7 +98,16 @@ export type SectionProps = {
 export type HeadingProps = { text: string; level: "h1" | "h2" | "h3" | "h4"; align: Align; size?: "normal" | "display"; eyebrow?: string };
 /** `text` is rich text (F042); pages saved before F042 hold a plain string. */
 export type TextProps = { text: RichText | string; align: Align; tone: "default" | "muted" };
-export type ImageProps = { src: string; alt: string; caption: string };
+/**
+ * F123: `shape` (a frame the photo is cropped to) and `focus` (the point kept in view, as
+ * `object-position`) are optional; an Image without them shows the whole photo as before.
+ * With a shape and no focus, a library photo's own focal point (media.json) is used.
+ */
+export type ImageProps = { src: string; alt: string; caption: string; shape?: ImageShape; focus?: FocalPoint };
+export const imageShapes = ["original", "tall", "portrait", "square", "wide"] as const;
+export type ImageShape = (typeof imageShapes)[number];
+export const imageShapeNames: Record<ImageShape, string> = { original: "Whole photo", tall: "Tall (3:4)", portrait: "Portrait (4:5)", square: "Square", wide: "Wide (3:2)" };
+export const isImageShape = (v: unknown): v is ImageShape => typeof v === "string" && (imageShapes as readonly string[]).includes(v);
 /** `align` was added in F012; pages saved before it have none and stay left-aligned. */
 /** F071 added "soft" and "arrow". */
 /** `icon` and `iconAt` were added in F077 (missing: no icon). */
@@ -434,15 +443,19 @@ const blocks: Config<Components> = {
         src: { type: "text", label: "Image URL" },
         alt: { type: "text", label: "Alt text (describe the image)" },
         caption: { type: "text", label: "Caption (optional)" },
+        // F123: a frame for the photo; the editor adds the focal point when a shape is set.
+        shape: { type: "radio", label: "Shape", options: imageShapes.map((value) => ({ label: imageShapeNames[value], value })) },
       },
       defaultProps: { src: "", alt: "", caption: "" },
-      render: ({ src, alt, caption }) => {
+      render: ({ src, alt, caption, shape, focus }) => {
         // Missing alt is left out on purpose so the publish engine can flag it.
         const altAttr = alt.trim() ? { alt: alt.trim() } : {};
+        const framed = isImageShape(shape) && shape !== "original";
+        const position = framed ? focusPosition(focus) : undefined;
         return (
-          <figure className="cr-image">
+          <figure className={framed ? `cr-image cr-image-${shape}` : "cr-image"}>
             {src ? (
-              <Img src={src} {...altAttr} loading="lazy" decoding="async" />
+              <Img src={src} {...altAttr} {...(position ? { style: { objectPosition: position } } : {})} loading="lazy" decoding="async" />
             ) : (
               <div className="cr-image-empty">Add an image URL</div>
             )}

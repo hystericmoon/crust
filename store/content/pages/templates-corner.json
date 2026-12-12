@@ -1,7 +1,7 @@
 {
   "path": "/templates/corner",
   "title": "Corner template",
-  "description": "Corner: Warm and local, for bakeries, cafés, shops and makers: a menu with prices, workshops, opening hours and ordering ahead. Young Serif, navy on cream.",
+  "description": "Corner: Warm and local, for bakeries, cafés, shops and makers: a headline with one framed photo, three hard facts, the menu as one large photo and two small, workshops with prices, and the address set large. Fraunces on cream, terracotta.",
   "puck": {
     "root": {
       "props": {}
@@ -40,7 +40,7 @@
                       "type": "p",
                       "children": [
                         {
-                          "text": "Warm and local, for bakeries, cafés, shops and makers: a menu with prices, workshops, opening hours and ordering ahead. Young Serif, navy on cream."
+                          "text": "Warm and local, for bakeries, cafés, shops and makers: a headline with one framed photo, three hard facts, the menu as one large photo and two small, workshops with prices, and the address set large. Fraunces on cream, terracotta."
                         }
                       ]
                     }
@@ -252,10 +252,10 @@
                           "text": "Designs for the post page, blog page and “Page not found”"
                         },
                         {
-                          "text": "Fonts: Young Serif and Work Sans, included with Crust"
+                          "text": "Fonts: Fraunces and Work Sans, included with Crust"
                         },
                         {
-                          "text": "11 photos to swap for your own"
+                          "text": "13 photos to swap for your own"
                         },
                         {
                           "text": "1 shared section, edited once for every page"

@@ -128,7 +128,9 @@ export function kit(prefix: string) {
   const button = (label: string, href: string, variant: "primary" | "secondary" | "soft" | "arrow" = "primary", o: { align?: Align; icon?: string } = {}): Block =>
     block("Button", { label, href, variant, align: o.align ?? "left", ...(o.icon ? { icon: o.icon, iconAt: "after" } : {}) });
   const spacer = (size: Step = "sm"): Block => block("Spacer", { size });
-  const image = (file: string, caption = ""): Block => block("Image", { src: img(file), alt: altOf(file), caption, placeholder: ["src"] });
+  /** F123: `shape` frames the photo (cropped around its focal point from the photo set). */
+  const image = (file: string, caption = "", shape?: "tall" | "portrait" | "square" | "wide", focus?: { x: number; y: number }): Block =>
+    block("Image", { src: img(file), alt: altOf(file), caption, ...(shape ? { shape } : {}), ...(focus ? { focus } : {}), placeholder: ["src"] });
   const divider = (kind: "line" | "accent" | "label" | "dots" = "line", o: { label?: string; width?: "short" | "medium" | "full"; align?: Align; space?: Step } = {}): Block =>
     block("Divider", { kind, label: o.label ?? "", width: o.width ?? "full", space: o.space ?? "sm", align: o.align ?? "left" });
   const icon = (name: string, look: "plain" | "circle" | "square" = "circle", o: { size?: "sm" | "md" | "lg"; align?: Align } = {}): Block =>
@@ -251,6 +253,43 @@ export function kit(prefix: string) {
   const linkedSection = (section: string): Block => block("LinkedSection", { section });
   const raw = block;
 
-  return { id, section, heading, h1, text, link, button, spacer, image, divider, icon, columns, grid, cardSlider, slideshow, gallery, overlay, quote, stats, iconList, steps, accordion, tabs, table, pricing, logos, form, linkedSection, raw };
+  /**
+   * F123, Direction B "Framed": the opening. A big headline, one line, two
+   * buttons and three hard facts on a hairline row, on a plain ground; one
+   * photo in a tall frame beside it. Text never sits on the photo.
+   */
+  const framedHero = (o: {
+    eyebrow: string;
+    title: string;
+    line: string;
+    buttons: [[string, string], [string, string]];
+    facts: [string, string][];
+    photo: string;
+    shape?: "tall" | "portrait" | "square";
+    widths?: "two-one" | "equal";
+    background?: Style;
+  }): Block =>
+    section(o.background ?? "background", [
+      columns([
+        [
+          h1(o.title, { eyebrow: o.eyebrow }),
+          text(o.line, { tone: "default" }),
+          spacer("xs"),
+          columns([[button(o.buttons[0][0], o.buttons[0][1])], [button(o.buttons[1][0], o.buttons[1][1], "secondary")]], { gap: "sm", widths: "one-two", valign: "middle" }),
+          spacer("sm"),
+          stats(o.facts, { look: "lines", size: "md", align: "left" }),
+        ],
+        [image(o.photo, "", o.shape ?? "tall")],
+      ], { widths: o.widths ?? "two-one", valign: "middle", gap: "xl" }),
+    ], { paddingY: "xl", height: "full", entrance: "rise" });
+
+  /** F123: "one large photo and two smaller ones" (Columns 2/3 + 1/3), each with a visible text link. */
+  const largeAndTwo = (items: { title: string; line: string; photo: string; link: [string, string] }[], level: Level = "h3"): Block => {
+    const [a, b, c] = items as [typeof items[0], typeof items[0], typeof items[0]];
+    const card = (x: typeof a, shape: "wide" | "square") => [image(x.photo, "", shape), heading(x.title, { level }), text(x.line), link(x.link[0], x.link[1])];
+    return columns([card(a, "wide"), [...card(b, "wide"), spacer("sm"), ...card(c, "wide")]], { widths: "two-one", gap: "lg", valign: "top" });
+  };
+
+  return { id, section, framedHero, largeAndTwo, heading, h1, text, link, button, spacer, image, divider, icon, columns, grid, cardSlider, slideshow, gallery, overlay, quote, stats, iconList, steps, accordion, tabs, table, pricing, logos, form, linkedSection, raw };
 }
 export type Kit = ReturnType<typeof kit>;

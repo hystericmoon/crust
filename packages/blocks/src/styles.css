@@ -146,6 +146,12 @@
 
 .cr-image { margin: 0 0 var(--cr-space-sm); }
 .cr-image img { display: block; width: 100%; height: auto; border-radius: var(--cr-radius); }
+/* F123: a frame shape crops the photo around its focal point (object-position). */
+.cr-image-tall img, .cr-image-portrait img, .cr-image-square img, .cr-image-wide img { height: auto; object-fit: cover; }
+.cr-image-tall img { aspect-ratio: 3 / 4; }
+.cr-image-portrait img { aspect-ratio: 4 / 5; }
+.cr-image-square img { aspect-ratio: 1 / 1; }
+.cr-image-wide img { aspect-ratio: 3 / 2; }
 .cr-image figcaption { margin-top: var(--cr-space-xs); font-size: 0.875rem; color: var(--cr-sec-muted, var(--cr-color-muted)); }
 .cr-image-empty {
   display: grid; place-items: center; min-height: 160px;

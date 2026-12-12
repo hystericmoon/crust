@@ -5,7 +5,10 @@
  */
 import {
   backgroundKindOf,
+  isImageShape,
+  mediaFileOf,
   sectionStyleNames,
+  type FocalPoint,
   type Components,
   type SectionHeight,
   type SectionProps,
@@ -20,6 +23,7 @@ import { useInSectionEditor } from "../linked/store";
 import { HeightPicker, SectionStyleEditor, StyleSwatch, StyleTiles, TintPicker, RadioGroup } from "./controls";
 import { countSectionStyles, useSiteStyle } from "./site-style";
 import { ImageField } from "../media/ImageField";
+import { findMedia } from "../media/store";
 import { FocusPicker, MovingField, sectionV2Fields } from "./sections-v2-fields";
 import { columnsV2Fields } from "./columns-v2-fields";
 
@@ -156,8 +160,25 @@ function TintField({ value, onChange }: { value: TintLevel; onChange: (v: TintLe
 }
 
 /** The builder's config: the same blocks, with visual Section fields. */
+/**
+ * F123: the Image block's focal point, shown once a shape crops the photo. It starts at the
+ * photo's own focal point from the media library; the sliders work by keyboard.
+ */
+export function imageFocusFor(props: { src?: unknown; shape?: unknown; focus?: FocalPoint } | null): { src: string; start: FocalPoint | undefined } | null {
+  const src = typeof props?.src === "string" ? props.src.trim() : "";
+  if (!src || !isImageShape(props?.shape) || props.shape === "original") return null;
+  return { src, start: props.focus ?? findMedia(mediaFileOf(src))?.focus ?? undefined };
+}
+
+function ImageFocusField({ value, onChange }: { value: FocalPoint | undefined; onChange: (f: FocalPoint) => void }) {
+  const item = usePuckSelector((s) => s.selectedItem);
+  const shown = imageFocusFor(item?.type === "Image" ? { ...(item.props as { src?: string; shape?: string }), focus: value } : null);
+  return shown ? <FocusPicker src={shown.src} value={shown.start} onChange={onChange} /> : null;
+}
+
 export function withSectionEditing(config: Config<Components>): Config<Components> {
   const section = config.components.Section;
+  const image = config.components.Image;
   const columns = config.components.Columns;
   const logos = config.components.LogoRow;
   return {
@@ -191,6 +212,13 @@ export function withSectionEditing(config: Config<Components>): Config<Component
         fields: {
           ...logos.fields,
           moving: { type: "custom", label: "Scroll slowly", render: ({ value, onChange }) => <MovingField value={value} onChange={onChange} /> },
+        },
+      },
+      Image: {
+        ...image,
+        fields: {
+          ...image.fields,
+          focus: { type: "custom", label: "Focal point", render: ({ value, onChange }) => <ImageFocusField value={value} onChange={onChange} /> },
         },
       },
       Columns: { ...columns, fields: { count: columns.fields?.count, widths: { type: "custom", label: "Widths", render: () => <></> }, ...columns.fields, ...columnsV2Fields } },

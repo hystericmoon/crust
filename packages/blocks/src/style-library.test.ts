@@ -9,12 +9,14 @@ import { defaultTokens, validateTokens } from "./tokens";
 const every = styleLooks.flatMap((l) => l.variations.map((v) => [`${l.name} ${v.name}`, l, v] as const));
 
 describe("style-library: the looks", () => {
-  it("has 13 looks with 3 variations each, unique names", () => {
+  it("has 13 looks with 3 variations each (4 where F123 added a Framed one), unique names", () => {
+    const framed: Record<string, string> = { gallery: "moss", nordic: "flare", bistro: "crust", journal: "bone" };
     expect(styleLooks).toHaveLength(13);
-    for (const l of styleLooks) expect(l.variations, l.id).toHaveLength(3);
+    for (const l of styleLooks) expect(l.variations, l.id).toHaveLength(framed[l.id] ? 4 : 3);
+    for (const [look, v] of Object.entries(framed)) expect(styleLooks.find((l) => l.id === look)!.variations[3]!.id).toBe(v);
     expect(new Set(styleLooks.map((l) => l.id)).size).toBe(13);
     expect(new Set(styleLooks.map((l) => l.name)).size).toBe(13);
-    for (const l of styleLooks) expect(new Set(l.variations.map((v) => v.id)).size, l.id).toBe(3);
+    for (const l of styleLooks) expect(new Set(l.variations.map((v) => v.id)).size, l.id).toBe(l.variations.length);
   });
 
   it("uses each tested font pair once", () => {

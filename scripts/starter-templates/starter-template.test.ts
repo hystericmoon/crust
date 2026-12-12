@@ -163,40 +163,82 @@ describe.each(starters)("starter template $name (F049–F053, rebuilt in F084)",
     }
   });
 
-  it.runIf(spec === harbour)("opens on a full photo with the header over it, and shows projects in a slider (F084)", () => {
+  it.runIf(spec === harbour)("opens on a type-led split with a framed photo and three facts, and shows projects as one large photo and two small (F123)", () => {
     const home = template.pages[0]!.puck.content as Block[];
-    expect(home[0]!.props).toMatchObject({ imageSrc: "/media/terraces.jpg", bgKind: "photo", height: "full", valign: "bottom" });
-    expect(template.header).toMatchObject({ layout: "classic", overHero: true });
-    expect(allBlocks(home).some((b) => b.type === "CardSlider")).toBe(true);
+    expect(home[0]!.props).toMatchObject({ background: "background", height: "full", entrance: "rise" });
+    expect(home[0]!.props.imageSrc).toBe("");
+    const opening = allBlocks([home[0]!]);
+    expect(opening.find((b) => b.type === "Heading" && b.props.level === "h1")).toBeTruthy();
+    expect(opening.find((b) => b.type === "Image")!.props).toMatchObject({ shape: "tall" });
+    expect(opening.find((b) => b.type === "Stats")!.props).toMatchObject({ look: "lines" });
+    expect(template.header.overHero).toBeFalsy();
+    const all = allBlocks(home);
+    expect(all.some((b) => b.type === "CardSlider" || b.type === "Slideshow" || b.type === "Tabs")).toBe(false);
+    expect(all.some((b) => b.type === "ImageReveal")).toBe(true);
+    expect(template.tokens.radius).toBe(2);
     expect(allBlocks(template.pages.find((p) => p.path === "/services")!.puck.content).some((b) => b.type === "Pricing")).toBe(true);
   });
 
-  it.runIf(spec === signal)("is dark, with a top bar, client logos, named work tiles and a footer made of blocks (F084)", () => {
+  it.runIf(spec === signal)("opens on a type-led split with a framed photo and three facts, keeps logos still, lists services in columns and closes on one big line (F123)", () => {
     const home = template.pages[0]!.puck.content as Block[];
-    expect(home[0]!.props).toMatchObject({ imageSrc: "/media/stage-crowd.jpg", tint: "strong" });
-    expect(template.header.topBar?.show).toBe(true);
-    expect(template.header.cta.label).toBe("Start a project");
+    expect(home[0]!.props).toMatchObject({ background: "background", height: "full", entrance: "rise" });
+    expect(home[0]!.props.imageSrc).toBe("");
+    const opening = allBlocks([home[0]!]);
+    expect(opening.find((b) => b.type === "Heading" && b.props.level === "h1")).toBeTruthy();
+    expect(opening.find((b) => b.type === "Image")!.props).toMatchObject({ shape: "tall" });
+    expect(opening.find((b) => b.type === "Stats")!.props).toMatchObject({ look: "lines" });
+    expect(template.header.overHero).toBeFalsy();
     expect(template.footer).toMatchObject({ kind: "blocks", section: "site-footer" });
     expect(template.sections.map((s) => s.id)).toContain("site-footer");
-    const tiles = allBlocks(home).filter((b) => b.type === "ImageOverlay");
-    expect(tiles).toHaveLength(4);
-    for (const t of tiles) expect(String(t.props.imageAlt).length).toBeGreaterThan(20);
-    const logos = allBlocks(home).find((b) => b.type === "LogoRow")!;
-    expect(logos.props.moving).toBe("yes");
+    const all = allBlocks(home);
+    expect(all.some((b) => ["CardSlider", "Slideshow", "Tabs", "ImageReveal", "ImageOverlay"].includes(b.type))).toBe(false);
+    const logos = all.find((b) => b.type === "LogoRow")!;
+    expect(logos.props.moving).toBeUndefined();
     expect((logos.props.logos as { src: string }[]).every((l) => l.src.endsWith(".png"))).toBe(true);
+    const strip = template.sections.find((s) => s.id === "contact-strip")!;
+    const band = strip.content[0] as Block;
+    expect(band.props.background).toBe("dark");
+    expect(allBlocks([band]).find((b) => b.type === "Heading")!.props).toMatchObject({ size: "display" });
+    expect(template.tokens.radius).toBe(2);
+    expect(JSON.stringify([template.pages, template.sections, template.header, template.footer, template.posts])).not.toMatch(/\+44|PHONE|Unit 4/);
   });
 
-  it.runIf(spec === corner)("opens split with the shop's photo, and has a menu with prices and opening hours (F084)", () => {
+  it.runIf(spec === corner)("opens on a type-led split with a framed photo and three facts, sets the address very large, closes on the one dark band and keeps its menu and hours (F123)", () => {
     const home = template.pages[0]!.puck.content as Block[];
-    const split = (home[0]!.props.content as Block[])[0]!;
-    expect(split.type).toBe("Columns");
-    expect((split.props.column2 as Block[]).map((b) => b.type)).toEqual(["Image"]);
+    expect(home[0]!.props).toMatchObject({ background: "background", height: "full", entrance: "rise" });
+    expect(home[0]!.props.imageSrc).toBe("");
+    const opening = allBlocks([home[0]!]);
+    expect(opening.find((b) => b.type === "Heading" && b.props.level === "h1")!.props.text).toBe("Bakery, coffee and Saturday workshops on Mill Lane");
+    expect(opening.find((b) => b.type === "Image")!.props).toMatchObject({ shape: "tall" });
+    expect(opening.find((b) => b.type === "Stats")!.props).toMatchObject({ look: "lines" });
     expect(template.header).toMatchObject({ layout: "stacked" });
+    expect(template.header.overHero).toBeFalsy();
     expect(template.header.topBar?.text).toMatch(/7:00/);
+    const all = allBlocks(home);
+    expect(all.some((b) => ["CardSlider", "Slideshow", "Tabs", "ImageReveal", "ImageOverlay"].includes(b.type))).toBe(false);
+    // The moment: the address set as a display heading, on its own flat section, before the closing band.
+    const moment = home.findIndex((b) => b.type === "Section" && allBlocks([b]).some((x) => x.type === "Heading" && x.props.level === "h2" && x.props.size === "display" && /Mill Lane/.test(String(x.props.text))));
+    expect(moment).toBeGreaterThan(1);
+    expect(moment).toBe(home.length - 2);
+    expect(home[moment]!.props.imageSrc).toBe("");
+    expect(home[home.length - 1]!.type).toBe("LinkedSection");
+    // One dark band per page: the closing strip.
+    const strip = template.sections.find((x) => x.id === "contact-strip")!;
+    expect((strip.content as Block[]).map((b) => b.props.background)).toEqual(["dark"]);
+    for (const page of template.pages) expect((page.puck.content as Block[]).filter((b) => b.type === "Section" && b.props.background === "dark"), page.path).toEqual([]);
+    expect(template.footer.style).not.toBe("primary");
+    expect(template.tokens.radius).toBe(2);
+    expect(template.tokens.fonts.heading).toMatch(/Fraunces/);
+    expect(template.tokens.fonts.body).toMatch(/Work Sans/);
+    expect(template.tokens.style).toMatchObject({ headingWeight: 600 });
+    // Contacts: street and town only, no phone number, an @corner.example email.
+    const words = JSON.stringify([template.pages, template.sections, template.header, template.footer, template.posts]);
+    expect(words).not.toMatch(/\+353|PHONE|14 Mill/);
+    expect(words).toContain("hello@corner.example");
     const tables = allBlocks(template.pages.find((p) => p.path === "/menu")!.puck.content).filter((b) => b.type === "Table");
     expect(tables.map((t) => t.props.caption)).toEqual(["Bread", "Pastry and cake", "Coffee", "Breakfast, until 11:30"]);
     for (const t of tables) for (const row of (t.props.rows as string[][]).slice(1)) expect(row[1]).toMatch(/^€\d/);
-    expect(allBlocks(home).some((b) => b.type === "Table" && b.props.caption === "Opening hours")).toBe(true);
+    expect(allBlocks(template.pages.find((p) => p.path === "/visit")!.puck.content).some((b) => b.type === "Table" && b.props.caption === "Opening hours")).toBe(true);
   });
 
   it("shows up in the Start from a template gallery", () => {

@@ -16,6 +16,8 @@ export interface LookVariation {
   id: string;
   name: string;
   colors: SiteTokens["colors"];
+  /** F123: a corner radius (px) for this variation when it differs from its look's. */
+  radius?: number;
 }
 
 export interface StyleLook {
@@ -66,6 +68,8 @@ export const styleLooks: StyleLook[] = [
       { id: "white", name: "White", colors: c("#FFFFFF", "#F4F4F2", "#141414", "#5C5C5A", "#141414", "#FFFFFF") },
       { id: "linen", name: "Linen", colors: c("#F3EFE7", "#E8E1D4", "#1E1B17", "#5F584E", "#1E1B17", "#F3EFE7") },
       { id: "black", name: "Black", colors: c("#0B0B0B", "#171717", "#EDEDEA", "#A2A29E", "#EDEDEA", "#0B0B0B") },
+      // F123: the Framed starter looks (light grounds, one accent).
+      { id: "moss", name: "Moss", colors: c("#F3EFE7", "#E7E0D3", "#1B1A17", "#5B554B", "#2F4A3A", "#FFFFFF"), radius: 2 },
     ],
   },
   {
@@ -116,6 +120,7 @@ export const styleLooks: StyleLook[] = [
       { id: "newsprint", name: "Newsprint", colors: c("#FBFAF7", "#F0EEE8", "#161616", "#555450", "#B3261E", "#FFFFFF") },
       { id: "ink", name: "Ink", colors: c("#FFFFFF", "#F2F4F7", "#0E1726", "#4E5868", "#1D3F8F", "#FFFFFF") },
       { id: "midnight", name: "Midnight", colors: c("#111317", "#1B1E24", "#ECEDEF", "#A6AAB2", "#F2A490", "#111317") },
+      { id: "bone", name: "Bone", colors: c("#EDEBE6", "#E2DFD8", "#1A1A18", "#57554F", "#1A1A18", "#EDEBE6") },
     ],
   },
   {
@@ -126,6 +131,7 @@ export const styleLooks: StyleLook[] = [
       { id: "fjord", name: "Fjord", colors: c("#F7F9FA", "#E8EEF1", "#132029", "#4D5C66", "#1F5F7A", "#FFFFFF") },
       { id: "birch", name: "Birch", colors: c("#FAFAF7", "#EFEEE7", "#1C1D1A", "#575851", "#2E2F2A", "#FFFFFF") },
       { id: "polar", name: "Polar", colors: c("#0F161B", "#18222A", "#EAF0F3", "#A2B0B9", "#8CCBE6", "#0F161B") },
+      { id: "flare", name: "Flare", colors: c("#F4F3EF", "#E9E7E1", "#111214", "#55585E", "#C0300B", "#FFFFFF"), radius: 2 },
     ],
   },
   {
@@ -140,12 +146,13 @@ export const styleLooks: StyleLook[] = [
   },
   {
     id: "bistro", name: "Bistro", suits: "Restaurants, cafés, bakeries", pair: "bistro",
-    style: style({ typeScale: "bold", headingWeight: 400, headingTracking: "snug", displayWeight: 400, displayTracking: "tight", labelStyle: "caps", buttonShape: "pill", cardStyle: "flat", linkStyle: "underline" }),
+    style: style({ typeScale: "bold", headingWeight: 600, headingTracking: "snug", displayWeight: 600, displayTracking: "tight", labelStyle: "caps", buttonShape: "pill", cardStyle: "flat", linkStyle: "underline" }),
     buttonLook: "solid", radius: 10,
     variations: [
       { id: "cream", name: "Cream", colors: c("#FBF4E4", "#F3E7CC", "#1F2340", "#575A70", "#1F2340", "#FBF4E4") },
       { id: "tomato", name: "Tomato", colors: c("#FFF6EF", "#FBE5D6", "#2B1A14", "#6B5248", "#B8341B", "#FFFFFF") },
       { id: "espresso", name: "Espresso", colors: c("#1B1411", "#271D18", "#F6EDE2", "#BCAA98", "#E9B872", "#1B1411") },
+      { id: "crust", name: "Crust", colors: c("#FBF6EC", "#F2E6CF", "#1F2140", "#5A5466", "#A8431C", "#FFFFFF"), radius: 2 },
     ],
   },
   {
@@ -188,7 +195,7 @@ export function applyLook(tokens: SiteTokens, look: StyleLook, variation: LookVa
     ...tokens,
     colors: { ...variation.colors },
     fonts: lookFonts(look),
-    radius: look.radius,
+    radius: variation.radius ?? look.radius,
     // F075: motion is its own setting; a look keeps it.
     style: { ...stored(look.style), ...(tokens.style?.motion ? { motion: tokens.style.motion } : {}) },
     sectionStyles: {
@@ -204,9 +211,9 @@ export function matchingLook(tokens: SiteTokens): { look: StyleLook; variation: 
   const pair = findFontPair(tokens.fonts);
   const looks = sectionStylesOf(tokens);
   for (const look of styleLooks) {
-    if (pair?.id !== look.pair || tokens.radius !== look.radius || !sameStyle(look.style, styleOptionsOf(tokens))) continue;
+    if (pair?.id !== look.pair || !sameStyle(look.style, styleOptionsOf(tokens))) continue;
     if (looks.background.button !== look.buttonLook || looks.surface.button !== look.buttonLook) continue;
-    const variation = look.variations.find((v) => (Object.keys(v.colors) as (keyof SiteTokens["colors"])[]).every((k) => same(v.colors[k], tokens.colors[k])));
+    const variation = look.variations.find((v) => tokens.radius === (v.radius ?? look.radius) && (Object.keys(v.colors) as (keyof SiteTokens["colors"])[]).every((k) => same(v.colors[k], tokens.colors[k])));
     if (variation) return { look, variation };
   }
   return undefined;

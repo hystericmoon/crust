@@ -20,7 +20,7 @@ import { fileURLToPath } from "node:url";
 import { cornerParts } from "./corner";
 import { harbourParts } from "./harbour";
 import type { StarterParts } from "./parts";
-import { cornerPhotos, harbourPhotos, showcasePhotos, signalLogos, signalPhotos, type Photo } from "./photo-sets";
+import { cornerPhotos, harbourPhotos, showcasePhotos, signalFramedPhotos, signalLogos, type Photo } from "./photo-sets";
 import { showcaseParts } from "./showcase";
 import { signalParts } from "./signal";
 import { toBase64 } from "./standins";
@@ -50,9 +50,9 @@ export function lookTokens(s: Pick<StarterSpec, "look" | "motion">): SiteTokens 
 export const harbour: StarterSpec = {
   id: "harbour",
   name: "Harbour",
-  description: "Calm and editorial, for architects, interior designers and studios: a photo opening, a project slider, prices and a journal. Fraunces on warm stone, deep green.",
+  description: "Calm and editorial, for architects, interior designers and studios: a headline with one framed photo, three hard facts, projects as one large photo and two small, prices and a journal. Instrument Serif on warm stone, deep green.",
   siteName: "Harbour Studio",
-  look: { id: "atelier", variation: "stone" },
+  look: { id: "gallery", variation: "moss" },
   motion: "subtle",
   photos: harbourPhotos,
   parts: harbourParts,
@@ -61,20 +61,20 @@ export const harbour: StarterSpec = {
 export const signal: StarterSpec = {
   id: "signal",
   name: "Signal",
-  description: "Dark and confident, for agencies, product studios and events: a stage photo, client logos, named work tiles, services as tabs and fixed prices. Geist with mono labels and one hot accent.",
+  description: "Bold and confident, for agencies, product studios and events: a big headline beside one framed photo, client logos, named work, services in three columns and fixed prices. Paper and signal orange, Schibsted Grotesk with mono labels.",
   siteName: "Signal & Co",
-  look: { id: "studio", variation: "signal" },
+  look: { id: "nordic", variation: "flare" },
   motion: "lively",
-  photos: [...signalPhotos, ...signalLogos],
+  photos: [...signalFramedPhotos, ...signalLogos],
   parts: signalParts,
 };
 
 export const corner: StarterSpec = {
   id: "corner",
   name: "Corner",
-  description: "Warm and local, for bakeries, cafés, shops and makers: a menu with prices, workshops, opening hours and ordering ahead. Young Serif, navy on cream.",
+  description: "Warm and local, for bakeries, cafés, shops and makers: a headline with one framed photo, three hard facts, the menu as one large photo and two small, workshops with prices, and the address set large. Fraunces on cream, terracotta.",
   siteName: "Corner Workshop",
-  look: { id: "bistro", variation: "cream" },
+  look: { id: "bistro", variation: "crust" },
   motion: "subtle",
   photos: cornerPhotos,
   parts: cornerParts,

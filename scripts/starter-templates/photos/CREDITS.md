@@ -98,3 +98,26 @@ for Crust (the layout library's `sample-logo-*.png`), so no licence applies.
 | logo-atlas.png | Signal, logo row | Atlas (made up) | Drawn for Crust | Ours | apps/admin/public/layout-photos/sample-logo-atlas.png |
 | logo-kestrel.png | Signal, logo row | Kestrel (made up) | Drawn for Crust | Ours | apps/admin/public/layout-photos/sample-logo-kestrel.png |
 | logo-orbit.png | Signal, logo row | Orbit (made up) | Drawn for Crust | Ours | apps/admin/public/layout-photos/sample-logo-orbit.png |
+
+
+## Harbour photos (F123)
+
+Direction B "Framed". CC0 / public domain from Wikimedia Commons; the full record is in ASSET_LICENSES.md.
+
+| File | Used for | Original title | Author | Licence | Source |
+|---|---|---|---|---|---|
+| balconies-orebro.jpg | Home opening, tall frame | Apartment balconies, Kanalvägen and Floragatan, Örebro.jpg | DimiTalen | CC0 | https://commons.wikimedia.org/wiki/File:Apartment_balconies,_Kanalv%C3%A4gen_and_Floragatan,_%C3%96rebro.jpg |
+| midcentury-house.jpg | Valley House | Midcentury Modern Danbury CT.jpg | CityLimitsJunction | CC0 | https://commons.wikimedia.org/wiki/File:Midcentury_Modern_Danbury_CT.jpg |
+| library-interior.jpg | The Long Room | Laukaa Main Library interior 1.jpg | Gebinam | CC0 | https://commons.wikimedia.org/wiki/File:Laukaa_Main_Library_interior_1.jpg |
+| dining-window.jpg | Orchard Studio | Dining Room Window, Kilkenny Castle, Cill Chainnigh, Éire (46594913201).jpg | Warren LeMay from Chicago, | CC0 | https://commons.wikimedia.org/wiki/File:Dining_Room_Window,_Kilkenny_Castle,_Cill_Chainnigh,_%C3%89ire_(46594913201).jpg |
+| curved-apartments.jpg | Quay Apartments | Curved modern apartment building with glass stairwell tower.jpg | Wiki.cullin | CC0 | https://commons.wikimedia.org/wiki/File:Curved_modern_apartment_building_with_glass_stairwell_tower.jpg |
+
+## Corner photos (F123)
+
+Direction B "Framed". CC0 from Wikimedia Commons; the full record is in ASSET_LICENSES.md. Stored in `photos/corner/`. `sourdough-sliced.jpg` is resized to 1600 x 1200.
+
+| File | Used for | Original title | Author | Licence | Source |
+|---|---|---|---|---|---|
+| latte-pour.jpg | Home, coffee | Latte art 3.jpg | Kim Sanso | CC0 | https://commons.wikimedia.org/wiki/File:Latte_art_3.jpg |
+| lemon-slice.jpg | Home, lemon loaf | Lemon Cake - Olea 2025-08-17.jpg | Andy Li | CC0 | https://commons.wikimedia.org/wiki/File:Lemon_Cake_-_Olea_2025-08-17.jpg |
+| sourdough-sliced.jpg | Home, country sourdough | Sliced loaf of sourdough bread.jpg | Nutrition, Food Safety & Health | CC0 | https://commons.wikimedia.org/wiki/File:Sliced_loaf_of_sourdough_bread.jpg |
