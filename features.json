@@ -1294,7 +1294,7 @@
       "description": "Publishing (and the template check) stops with a clear message, naming the section and how to fix it, when a Section gradient no longer keeps its text readable (WCAG AA) after a colour change. From the F073 proposal. Approved by the owner on 2026-12-10 (chose it from the open proposals in DECISIONS.md).",
       "depends_on": ["F115"],
       "done_check": "npm test -- gradient && npm run typecheck && cargo test",
-      "passes": false,
+      "passes": true,
       "needs_review": false
     },
     {

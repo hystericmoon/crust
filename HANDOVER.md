@@ -13,13 +13,13 @@ message the owner asked for every time). Content JSON: `crust-content-format`.
 The message after every `/clear` stays the same: "Read HANDOVER.md on
 branch <branch> and continue".
 
-Last updated: 2026-12-12 (F119 merged as PR #154; F120 in its PR; F121 next); branch `ccr-d50f7e80-weuq18`.
+Last updated: 2026-12-12 (F120 merged as PR #155; F121 in its PR; F122 next); branch `ccr-d50f7e80-weuq18`.
 
 ## Resumed 2026-12-11: applying the saved patches one PR at a time
 
-- F118 merged (PR #152); save merged (PR #153). F119 merged (PR #154). F120 in its PR (it already worked since F040; F120 adds the message about which old links came back). Next, one PR at a time: F121 → F122 → F123 → F124 → F125–F128 → F129 (after F119) → F130.
+- F118 merged (PR #152); save merged (PR #153). F119 merged (PR #154). F120 merged (PR #155). F121 in its PR (patch applied; DECISIONS conflict resolved). Next, one PR at a time: F122 → F123 → F124 → F125–F128 → F129 (after F119) → F130.
 - Everything is saved in `docs/archive/pending-patches/`:
-  - `F121.patch` (old main: expect a DECISIONS.md conflict, keep both sides), `F122.patch`, `F124.patch` (portfolio, done; re-run check:a11y).
+  - `F122.patch`, `F124.patch` (portfolio, done; re-run check:a11y).
   - `WIP-F123.patch`, `WIP-F125.patch`, `WIP-F128.patch`: unfinished helper work (no commit; apply with `git apply --binary` on main, then finish).
 - F123 = Direction B "Framed" (owner chose it; page https://claude.ai/artifact/1mqe4gU1zjKiaFfPhZ6tjc). Content plans for new templates in `design/template-content/`; Image needs optional frame shape + focus point props (owner OK'd by choosing B).
 - **F130 template audit** uses Anthropic's **Design plugin** (skills accessibility-review, design-critique, ux-copy). Not enabled yet on 2026-12-11: an install card was shown to the owner; check with ListPlugins before F130. Owner may want an early baseline audit of the four current templates: ask.

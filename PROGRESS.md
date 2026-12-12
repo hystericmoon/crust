@@ -7,8 +7,8 @@ later session must know; keep the newest 3 entries here.
 
 ## Current
 
+- **2026-12-12: F121 built: publishing stops on an unreadable gradient.** If a colour change makes a Section gradient too light or too dark for its text (below the WCAG AA contrast of 4.5:1, or 3:1 for a button), publishing now stops before anything goes live, with a message that names the page, the section number and the fix ("Pick a darker gradient or dark text in Section → Background"). The editor warning, the template check and publishing now use the same rule, so they always agree. **To try:** give a section a gradient, then change the site's colours in Styles to a very light one and publish: the message tells you which section to fix.
 - **2026-12-12: F120 built: restoring a page tells you about its old links.** Restoring a deleted page already brought back its old web addresses (since F040); now the Pages message says so: it lists the old links that work again and, in plain words, any that could not come back because another page uses that address now or it already points elsewhere. **To try:** rename a page, delete it, then restore it from Pages: the message names the old address that works again.
-- **2026-12-11: F119 built: Latest posts block.** A new block in Add a section → Content shows your newest posts (title, date and cover photo, 3 by default, up to 6) on any page, with an "All posts" link. It is filled in when the site is published. If the site has no posts yet, the block shows nothing on the live site (no heading over an empty space); in the editor it shows sample posts with a note. **To try:** add Latest posts to the home page, preview, then publish and see your newest posts. Accessibility: one link per post (its title), dates read as dates, headings follow the block's heading; the builder's check passes light and dark.
 
 ## Waiting on the owner
 
