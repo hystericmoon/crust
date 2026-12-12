@@ -7,8 +7,8 @@ later session must know; keep the newest 3 entries here.
 
 ## Current
 
+- **2026-12-12: F122 built: highlighted links blend into their card.** With the "Highlight" link style (Styles), a link's soft background used to show as a grey-beige block on coloured cards, such as Corner's yellow ones. It is now a slightly darker shade of the card's own colour, so it looks like part of the card. If that shade would make the link hard to read, the highlight gets lighter on its own, down to none, so the link always keeps AA contrast (4.5:1). **To try:** in Styles, set Links to Highlight on a site with coloured cards (Corner is a good one), and look at a link inside a yellow card.
 - **2026-12-12: F121 built: publishing stops on an unreadable gradient.** If a colour change makes a Section gradient too light or too dark for its text (below the WCAG AA contrast of 4.5:1, or 3:1 for a button), publishing now stops before anything goes live, with a message that names the page, the section number and the fix ("Pick a darker gradient or dark text in Section → Background"). The editor warning, the template check and publishing now use the same rule, so they always agree. **To try:** give a section a gradient, then change the site's colours in Styles to a very light one and publish: the message tells you which section to fix.
-- **2026-12-12: F120 built: restoring a page tells you about its old links.** Restoring a deleted page already brought back its old web addresses (since F040); now the Pages message says so: it lists the old links that work again and, in plain words, any that could not come back because another page uses that address now or it already points elsewhere. **To try:** rename a page, delete it, then restore it from Pages: the message names the old address that works again.
 
 ## Waiting on the owner
 
