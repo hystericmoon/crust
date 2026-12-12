@@ -40,7 +40,7 @@
                       "type": "p",
                       "children": [
                         {
-                          "text": "4 templates, each written for one kind of business. Free ones come with Crust; more are on the way."
+                          "text": "5 templates, each written for one kind of business. Free ones come with Crust; more are on the way."
                         }
                       ]
                     }
@@ -61,7 +61,7 @@
               "type": "Grid",
               "props": {
                 "id": "all-grid-4",
-                "columns": "2",
+                "columns": "3",
                 "titleLevel": "h2",
                 "background": "background",
                 "items": [
@@ -96,6 +96,14 @@
                     "imageAlt": "The Showcase template's Home page on a computer screen",
                     "linkLabel": "See Showcase",
                     "linkHref": "/templates/showcase"
+                  },
+                  {
+                    "title": "Portfolio",
+                    "text": "Freelance designers, developers and writers. Free with Crust.",
+                    "imageSrc": "/media/portfolio-home-desktop.jpg",
+                    "imageAlt": "The Portfolio template's Home page on a computer screen",
+                    "linkLabel": "See Portfolio",
+                    "linkHref": "/templates/portfolio"
                   }
                 ]
               }

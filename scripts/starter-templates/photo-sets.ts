@@ -99,4 +99,13 @@ export const showcasePhotos: Photo[] = inDir("showcase", [
   { file: "odense-brick.jpg", alt: "The front of an old red brick manor with small-paned windows, a lamp over an arched door and a stone stair up to it, on a cobbled yard", width: 1536, height: 1024 },
 ]);
 
-export const allPhotos: Photo[] = [...harbourFramed, ...signalFramedPhotos, ...signalLogos, ...cornerPhotos, ...showcasePhotos];
+/** Portfolio's photos (F124): public domain, listed in ASSET_LICENSES.md. */
+export const portfolioPhotos: Photo[] = inDir("portfolio", [
+  { file: "amber-bowl.jpg", alt: "A warm amber glazed bowl on a plain grey surface, lit from the side", width: 1920, height: 1440 },
+  { file: "celadon-bowl.jpg", alt: "A pale green celadon bowl on a plain background", width: 1920, height: 1440 },
+  { file: "dark-bowl.jpg", alt: "A dark glazed bowl with a soft highlight on its rim", width: 1920, height: 1440 },
+  { file: "paper-bamboo.jpg", alt: "A sheet of handwritten paper with a painted green bamboo stem", width: 1920, height: 1080 },
+  { file: "studio-plant.jpg", alt: "A potted plant in a woven basket on a desk, with notebooks and more plants behind", width: 1280, height: 1600 },
+]);
+
+export const allPhotos: Photo[] = [...harbourFramed, ...signalFramedPhotos, ...signalLogos, ...cornerPhotos, ...showcasePhotos, ...portfolioPhotos];

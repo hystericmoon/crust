@@ -59,6 +59,7 @@ const PAGES: Record<string, { paths: string[]; menu: string[]; contact: string; 
   harbour: { paths: ["/", "/about", "/services", "/work", "/contact"], menu: ["Studio", "Services", "Projects", "Journal", "Contact"], contact: "/contact", blog: "Journal" },
   signal: { paths: ["/", "/work", "/services", "/about", "/contact"], menu: ["Work", "Services", "Studio", "Notes", "Contact"], contact: "/contact", blog: "Notes" },
   corner: { paths: ["/", "/menu", "/workshops", "/about", "/visit"], menu: ["Menu", "Workshops", "Our story", "News", "Visit us"], contact: "/visit", blog: "News" },
+  portfolio: { paths: ["/", "/work", "/about", "/contact"], menu: ["Work", "About", "Contact"], contact: "/contact", blog: "Notes" },
   showcase: { paths: ["/", "/work", "/studio", "/contact"], menu: ["Work", "Studio", "Journal", "Contact"], contact: "/contact", blog: "Journal" },
 };
 

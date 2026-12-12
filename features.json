@@ -1321,7 +1321,7 @@
       "description": "For freelance designers, developers, illustrators and writers: Home, Work, About, Contact. New template in templates/, listed free in store/list.json. Photos only from the owner's approved sources (DECISIONS: Wikimedia CC0, NegativeSpace, Skitterphoto, Pexels, StockSnap links he sends), logged in CREDITS.md; built only from existing Crust sections, anything more goes to Proposals. Design with the Taste Skill (design-taste-frontend); design snapshot first. Approved by the owner on 2026-12-10 (template plan https://claude.ai/artifact/GXUzXthWY6NSW3HK4rEuaL).",
       "depends_on": ["F123"],
       "done_check": "npm run check:template && npm test -- store && npm run check:a11y",
-      "passes": false,
+      "passes": true,
       "needs_review": true
     },
     {

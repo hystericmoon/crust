@@ -7,8 +7,8 @@ later session must know; keep the newest 3 entries here.
 
 ## Current
 
-- **2026-12-12: F123 built: the four starter templates in "Framed".** Harbour (architects), Signal (events studio), Corner (bakery) and Showcase/Northlight (architectural photographers) are rebuilt in the Direction B you chose: a type-led opening with one tall photo and three facts, projects as one large card and two small, calm light pages, one dark closing band and one full-width "moment". Every photo is new, free to use (CC0 or public domain, from Wikimedia Commons), with no faces, logos or readable text; the Unsplash-origin photos are gone. The Image section can now crop a photo to a shape (tall, portrait, square, wide) and keep a chosen point in view. Fonts changed for two pairs: Bistro headings are Fraunces (bold), Newsroom's body is Inter Tight. **To try:** start a new site from each template (All sites → New site), look at the home page on your Mac and your phone, and change an Image section's Shape. Preview: https://claude.ai/artifact/3PqrEfx487DtetTo8A57pN
-- Next: F124.
+- **2026-12-12, F124: new Portfolio template.** A fifth free template, for a freelance designer ("Tavi Marsh Design"): Home, Work, About and Contact, plus a two-post Notes blog. Same "Framed" style as the four others (a headline-led opening with one tall photo and three facts, no text on photos, one dark closing band), on the Maison look (Bordeaux: Bodoni Moda headings, warm light ground, square corners). Photos are public domain or CC0 (glazed bowls, a bamboo print, a studio plant); two picks with brand logos were removed. **To try:** All sites -> New site -> Portfolio; look at Home and About on your Mac and phone. **Your call:** the Work page's "studio notes" photo is an old Japanese print with handwritten poem text: OK, or should it go (the no-readable-text rule)?
+- Next: F125.
 
 ## Waiting on the owner
 

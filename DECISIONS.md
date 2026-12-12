@@ -4372,3 +4372,20 @@ The owner chose Direction B on 2026-12-10 (https://claude.ai/artifact/1mqe4gU1zj
   home page, the cinema wall moves to About's tall band. Five runs now score 98-100. Tried and dropped: loading the first photo eagerly
   with high priority (on phones the headline is the largest thing on screen, so the photo only slowed its font) and smoothing the photo
   (lost the carved lattice).
+
+## F124: Personal portfolio template (2026-12-10)
+
+- New template `templates/portfolio.crust` (Tavi Marsh Design, a freelance brand and packaging designer): Home, Work,
+  About, Contact, a two-post "Notes" blog, linked section `contact-strip`. Fifth store entry, free, showing Home, Work
+  and About. Built only from existing blocks; no content-format change, no migration.
+- Direction B "Framed" (F123): headline, buttons and three facts on a plain ground with one photo beside them; no text on
+  photos; one dark band per page (the closing strip). Look: Maison · Bordeaux (Bodoni Moda + Hanken Grotesk, square
+  corners), chosen because it is light, warm and unlike Harbour, Signal, Corner and Showcase. No new look needed.
+- Photos: five of the seven planned. `desk-light.jpg` (a laptop brand mark is readable) and `notebooks-stack.jpg` (embossed
+  brand logo on the covers) are left out under the no-logos rule and their files deleted
+  (with their ASSET_LICENSES rows). `studio-plant.jpg` was resized to 1280 px to fit the 400 KB limit.
+- The "Studio notes" gallery became a photo beside a short note, and the About dark photo band became a plain surface
+  statement (nothing on a photo).
+- Gap: the tall frame in the opening is a normal Image (landscape bowl). Once F123's frame and focus props exist, the
+  hero and About photo can use a tall crop; that is a content edit, not a format change.
+- Reversible: remove the list entry, the template file, `portfolio.ts` and its store pictures.

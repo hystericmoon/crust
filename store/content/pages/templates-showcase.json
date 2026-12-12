@@ -378,7 +378,7 @@
               "type": "Grid",
               "props": {
                 "id": "t-showcase-grid-24",
-                "columns": "3",
+                "columns": "2",
                 "titleLevel": "h3",
                 "background": "background",
                 "items": [
@@ -405,6 +405,14 @@
                     "imageAlt": "The Corner template's Home page on a computer screen",
                     "linkLabel": "See Corner",
                     "linkHref": "/templates/corner"
+                  },
+                  {
+                    "title": "Portfolio",
+                    "text": "Freelance designers, developers and writers. Free with Crust.",
+                    "imageSrc": "/media/portfolio-home-desktop.jpg",
+                    "imageAlt": "The Portfolio template's Home page on a computer screen",
+                    "linkLabel": "See Portfolio",
+                    "linkHref": "/templates/portfolio"
                   }
                 ]
               }

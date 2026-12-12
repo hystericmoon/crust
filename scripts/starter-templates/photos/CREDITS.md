@@ -133,3 +133,15 @@ Direction B "Framed". CC0 / public domain from Wikimedia Commons; the full recor
 | tower-shadows.jpg | Cast House | CCviewup1973.jpg | Hmvh | CC0 | https://commons.wikimedia.org/wiki/File:CCviewup1973.jpg |
 | white-village.jpg | Orchard Studio | Tiles and white wall, Alhama de Granada, Andalusia, Spain.jpg | Jebulon | CC0 | https://commons.wikimedia.org/wiki/File:Tiles_and_white_wall,_Alhama_de_Granada,_Andalusia,_Spain.jpg |
 | campus-roof.jpg | Studio band | Brutalist Building Section at SFU.jpg | Ash-M-Bishop | CC0 | https://commons.wikimedia.org/wiki/File:Brutalist_Building_Section_at_SFU.jpg |
+
+## Portfolio (F124)
+
+Public domain (Art Institute of Chicago) or CC0 (WordPress Photo Directory via Openverse). Full ledger with source files: ASSET_LICENSES.md. Two more picks (a desk with a laptop brand mark, notebooks with an embossed logo) were removed under the no-logos rule.
+
+| File | Used for | Original title | Author | Licence | Source |
+|---|---|---|---|---|---|
+| amber-bowl.jpg | Home, framed photo; Work | Conical Bowl | Art Institute of Chicago | Public domain | https://www.artic.edu/artworks/21511 |
+| celadon-bowl.jpg | Home slider; Work; Contact | Bowl | Art Institute of Chicago | Public domain | https://www.artic.edu/artworks/130107 |
+| dark-bowl.jpg | Home slider; Work | Bowl | Art Institute of Chicago | Public domain | https://www.artic.edu/artworks/21467 |
+| paper-bamboo.jpg | Work, studio notes | Bamboo Poetry Sheet | Shibata Zeshin | Public domain | https://www.artic.edu/artworks/43735 |
+| studio-plant.jpg | About, framed photo | Potted plant in a woven basket | Tawhid Sadman | CC0 | https://wordpress.org/photos/photo/5693822c92/ |

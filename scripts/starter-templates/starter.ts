@@ -20,7 +20,8 @@ import { fileURLToPath } from "node:url";
 import { cornerParts } from "./corner";
 import { harbourParts } from "./harbour";
 import type { StarterParts } from "./parts";
-import { cornerPhotos, harbourPhotos, showcasePhotos, signalFramedPhotos, signalLogos, type Photo } from "./photo-sets";
+import { portfolioParts } from "./portfolio";
+import { cornerPhotos, harbourPhotos, portfolioPhotos, showcasePhotos, signalFramedPhotos, signalLogos, type Photo } from "./photo-sets";
 import { showcaseParts } from "./showcase";
 import { signalParts } from "./signal";
 import { toBase64 } from "./standins";
@@ -92,7 +93,19 @@ export const showcase: StarterSpec = {
   parts: showcaseParts,
 };
 
-export const starters: StarterSpec[] = [harbour, signal, corner, showcase];
+/** F124: a freelance designer's portfolio, Direction B "Framed" on the Maison look. */
+export const portfolio: StarterSpec = {
+  id: "portfolio",
+  name: "Portfolio",
+  description: "Quiet and framed, for freelance designers, developers, illustrators and writers: a big headline with one photo beside it, selected work, a clients table and a contact form. Bodoni on warm paper, bordeaux.",
+  siteName: "Tavi Marsh Design",
+  look: { id: "maison", variation: "bordeaux" },
+  motion: "subtle",
+  photos: portfolioPhotos,
+  parts: portfolioParts,
+};
+
+export const starters: StarterSpec[] = [harbour, signal, corner, showcase, portfolio];
 
 const photoDir = join(dirname(fileURLToPath(import.meta.url)), "photos");
 

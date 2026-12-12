@@ -30,6 +30,13 @@
       "kind": "Photographers, studios and portfolios",
       "price": "Free",
       "show": ["/"]
+    },
+    {
+      "id": "portfolio",
+      "file": "templates/portfolio.crust",
+      "kind": "Freelance designers, developers and writers",
+      "price": "Free",
+      "show": ["/", "/work", "/about"]
     }
   ]
 }
