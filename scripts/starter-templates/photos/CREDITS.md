@@ -31,11 +31,11 @@ Direction B "Framed". CC0 / public domain from Wikimedia Commons, none of them f
 
 | File | Used for | Original title | Author | Licence | Source |
 |---|---|---|---|---|---|
-| moorish-cinema.jpg | Home opening, tall frame | Moorish Cinema Design Auditorium Interior 10 01 2026.jpg | Diomedes1962 | CC0 | https://commons.wikimedia.org/wiki/File:Moorish_Cinema_Design_Auditorium_Interior_10_01_2026.jpg |
+| moorish-cinema.jpg | About, tall band | Moorish Cinema Design Auditorium Interior 10 01 2026.jpg | Diomedes1962 | CC0 | https://commons.wikimedia.org/wiki/File:Moorish_Cinema_Design_Auditorium_Interior_10_01_2026.jpg |
 | cinema-curtain.jpg | Work, Northfield Festival; journal post cover | Alhambra Cinema Keswick main auditorium.jpg | Back ache | CC0 | https://commons.wikimedia.org/wiki/File:Alhambra_Cinema_Keswick_main_auditorium.jpg |
 | tiled-stair.jpg | Work, Atlas Architects | Red Line staircase at Park Street station.jpg | Spughetti | CC0 | https://commons.wikimedia.org/wiki/File:Red_Line_staircase_at_Park_Street_station.jpg |
 | deco-lobby.jpg | Work, Orbit Workspace | Napier, Part II- Art Deco - Napier9528.jpg | lumoplank | CC0 | https://commons.wikimedia.org/wiki/File:Napier,_Part_II-_Art_Deco_-_Napier9528.jpg |
-| ceiling-rosette.jpg | About, tall band | Interior of the Capitol Theatre, Windsor, Ontario, 2026-11-16 15.jpg | Photograph: Crisco 1492; building: Thomas W. Lamb (1870–1942) | Public domain | https://commons.wikimedia.org/wiki/File:Interior_of_the_Capitol_Theatre,_Windsor,_Ontario,_2026-11-16_15.jpg |
+| ceiling-rosette.jpg | Home opening, tall frame | Interior of the Capitol Theatre, Windsor, Ontario, 2026-11-16 15.jpg | Photograph: Crisco 1492; building: Thomas W. Lamb (1870–1942) | Public domain | https://commons.wikimedia.org/wiki/File:Interior_of_the_Capitol_Theatre,_Windsor,_Ontario,_2026-11-16_15.jpg |
 | vatican-spiral.jpg | Journal post cover | Spiral staircase in the Vatican Museums from bottom 02.jpg | Wilfredo Rodríguez (Wilfredor) | CC0 | https://commons.wikimedia.org/wiki/File:Spiral_staircase_in_the_Vatican_Museums_from_bottom_02.jpg |
 
 ## Corner photos (F053)

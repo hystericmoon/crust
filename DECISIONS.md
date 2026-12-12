@@ -4367,3 +4367,8 @@ The owner chose Direction B on 2026-12-10 (https://claude.ai/artifact/1mqe4gU1zj
 - **Contacts:** no house numbers, no phone numbers, emails on `.example`.
 - **Signal:** the top bar is removed; services sit in three columns.
 - **Photos:** all new photos are CC0 or public domain from Wikimedia Commons, each checked by eye for faces, logos and readable text, logged in ASSET_LICENSES.md and CREDITS.md. Unsplash-origin photos are replaced (photo rule of 2026-12-10). `source.py` now asks Wikimedia for a standard 1920px thumbnail: other widths were refused with 429, which caused the "downloads refused" notes of 2026-12-10.
+- **Signal's opening photo** (CI follow-up): the cinema wall (moorish-cinema) is very detailed, so its phone-size copy is 202 KB, and Signal's
+  home scored 95 locally in 3 of 5 Lighthouse runs and 94 on CI. It swaps places with the ceiling rosette (102 KB): the rosette opens the
+  home page, the cinema wall moves to About's tall band. Five runs now score 98-100. Tried and dropped: loading the first photo eagerly
+  with high priority (on phones the headline is the largest thing on screen, so the photo only slowed its font) and smoothing the photo
+  (lost the carved lattice).

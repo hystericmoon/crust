@@ -18,8 +18,8 @@ const ADDRESS = "Arches Yard, London E8";
 
 /** One photo per slot; a project keeps its photo wherever it appears. */
 const PH = {
-  hero: "moorish-cinema.jpg",
-  about: "ceiling-rosette.jpg",
+  hero: "ceiling-rosette.jpg",
+  about: "moorish-cinema.jpg",
   postCover: "vatican-spiral.jpg",
 } as const;
 
