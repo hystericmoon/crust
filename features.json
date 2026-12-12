@@ -1303,7 +1303,7 @@
       "description": "The 'highlight' link style takes its tint from the card's own background instead of a grey-beige block (seen on Corner's yellow cards), keeping AA contrast. From the F051 proposal. Approved by the owner on 2026-12-10 (chose it from the open proposals in DECISIONS.md).",
       "depends_on": ["F115"],
       "done_check": "npm test -- link-style && npm run typecheck",
-      "passes": false,
+      "passes": true,
       "needs_review": true
     },
     {
