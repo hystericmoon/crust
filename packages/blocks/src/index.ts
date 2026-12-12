@@ -342,7 +342,9 @@ export {
   gradientCss,
   gradientDirectionNames,
   gradientDirections,
+  gradientProblem,
   gradientReads,
+  type GradientProblem,
   hasBackgroundVideo,
   headerOverStyle,
   heroStyle,
@@ -355,6 +357,8 @@ export {
   VIDEO_SCRIPT,
   videoAddress,
 } from "./sections-v2";
+export { assertGradientsRead, gradientFindings, gradientMessage } from "./gradient-check";
+export type { GradientFinding } from "./gradient-check";
 export type { BackgroundKind, FocalPoint, GradientDirection, OverlapSize, SectionGradient, SectionWidth } from "./sections-v2";
 export {
   boxPaddingNames,

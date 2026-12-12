@@ -2,7 +2,7 @@
  * Blog pages (F035): each post at /blog/<slug>/, the list at /blog/, and an
  * RSS feed at /blog/feed.xml. Same page shell as every other page.
  */
-import { BLOG_PATH, BlogListView, PostHeaderView, heroStyle, postPath, sortPosts, type BlogSettings, type DesignPost, type Page, type Post, type Site } from "@crust/blocks";
+import { assertGradientsRead, BLOG_PATH, BlogListView, PostHeaderView, heroStyle, postPath, sortPosts, type BlogSettings, type DesignPost, type Page, type Post, type Site } from "@crust/blocks";
 import { renderToStaticMarkup } from "react-dom/server";
 import { escapeHtml, formsFor, latestFor, renderBody, renderDesignBody, renderDocument, turnstileTag, videoTag, withLinkedSections, withMedia, type RenderOptions } from "./render";
 
@@ -23,6 +23,7 @@ export interface BlogRenderOptions extends RenderOptions {
 
 export function renderPost(site: Site, input: Post, blog: BlogSettings, baseCss: string, options: BlogRenderOptions = {}): string {
   const post = { ...input, puck: withLinkedSections(input.puck, options, `Post ${postPath(input.slug)}`) };
+  assertGradientsRead(site.tokens, post.puck.content, `Post "${post.title}"`);
   const design = options.designs?.post;
   if (design) return renderDesignedPost(site, post, blog, baseCss, options, design.content);
   const top = renderToStaticMarkup(withMedia(<PostHeaderView post={post} blog={blog} language={site.language} />, options.media));

@@ -26,10 +26,11 @@ const write = async (slug: string, s: Site, title: string, content: Page["puck"]
   await writeFile(join(outDir, slug, "index.html"), renderPage(s, page, baseCss, options));
 };
 
-for (const layout of sectionLayouts) await write(layout.id, site, layout.name, fitHeadings(layout.build(), false));
+// Fitted to the site's colours, as the builder does on insert (F080); F121 refuses a gradient that does not read.
+for (const layout of sectionLayouts) await write(layout.id, site, layout.name, fitHeadings(fitLayoutToTokens(layout.build(), site.tokens), false));
 for (const preset of themePresets) {
   const themed: Site = { ...site, tokens: applyPreset(site.tokens, preset) };
-  for (const layout of pageLayouts) await write(`${layout.id}-${preset.id}`, themed, `${layout.name} (${preset.name})`, buildPageLayout(layout));
+  for (const layout of pageLayouts) await write(`${layout.id}-${preset.id}`, themed, `${layout.name} (${preset.name})`, fitLayoutToTokens(buildPageLayout(layout), themed.tokens));
   // F032: the new blocks, on every section style, in every preset.
   await write(`blocks-${preset.id}`, themed, `New blocks (${preset.name})`, blockSamples());
 }

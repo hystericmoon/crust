@@ -58,20 +58,45 @@ export interface SectionGradient {
 /** Points along the gradient where text must still read: the two ends and the colours between. */
 const SAMPLES = [0, 0.25, 0.5, 0.75, 1];
 
+/** What stops a gradient reading: which words, where along it, the contrast found and the contrast needed. */
+export interface GradientProblem {
+  what: "text" | "smaller text" | "links" | "buttons";
+  /** The words' colour is light (white-ish) or dark. */
+  ink: "light" | "dark";
+  /** Where along the gradient it fails: the style's colour end, the end colour, or between. */
+  where: "start" | "end" | "middle";
+  ratio: number;
+  needed: number;
+}
+
+const isLight = (hex: string) => contrastRatio(hex, "#000000") > contrastRatio(hex, "#FFFFFF");
+
 /**
- * Whether the section's text, muted text and links keep AA contrast all
- * along a gradient from the style's colour to `to`, and a solid button stays
- * visible (3:1). Mixing two colours can be darker or lighter in the middle
- * than at either end, so the colours between are checked too.
+ * The worst place where the section's text, muted text and links lose AA
+ * contrast along a gradient from the style's colour to `to`, or a solid
+ * button loses 3:1; null when it reads everywhere. Mixing two colours can be
+ * darker or lighter in the middle than at either end, so the colours between
+ * are checked too. The builder and the publish check share this.
  */
-export function gradientReads(tokens: SiteTokens, style: SectionStyleId, to: ColorRole): boolean {
+export function gradientProblem(tokens: SiteTokens, style: SectionStyleId, to: ColorRole): GradientProblem | null {
   const s = resolveSectionStyle(tokens, style);
   const end = tokens.colors[to];
-  return SAMPLES.every((t) => {
+  let worst: GradientProblem | null = null;
+  for (const t of SAMPLES) {
     const c = mixHex(end, s.bg, t);
-    if (contrastRatio(s.ink, c) < AA || contrastRatio(s.muted, c) < AA || contrastRatio(s.accent, c) < AA) return false;
-    return s.button.look !== "solid" || contrastRatio(s.button.bg, c) >= 3;
-  });
+    const checks: [GradientProblem["what"], string, number][] = [["text", s.ink, AA], ["smaller text", s.muted, AA], ["links", s.accent, AA]];
+    if (s.button.look === "solid") checks.push(["buttons", s.button.bg, 3]);
+    for (const [what, colour, needed] of checks) {
+      const ratio = contrastRatio(colour, c);
+      if (ratio < needed && (!worst || ratio < worst.ratio)) worst = { what, ink: isLight(colour) ? "light" : "dark", where: t === 0 ? "start" : t === 1 ? "end" : "middle", ratio, needed };
+    }
+  }
+  return worst;
+}
+
+/** Whether text, muted text, links and a solid button all stay readable along the gradient. */
+export function gradientReads(tokens: SiteTokens, style: SectionStyleId, to: ColorRole): boolean {
+  return gradientProblem(tokens, style, to) === null;
 }
 
 /** Site colours a gradient may end in: those that differ from the style's colour and keep the text readable. */

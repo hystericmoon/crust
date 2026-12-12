@@ -4,6 +4,7 @@ User-visible changes, newest first, in plain language.
 
 ## Unreleased
 
+- **Publishing checks gradients (2026-12-12, F121).** Publishing stops, naming the page and section, when a Section gradient no longer keeps its text readable after a colour change, and says how to fix it.
 - **Restoring a page says which old links work again (2026-12-12, F120).** After you restore a deleted page, the Pages message lists its old web addresses that work again, and says plainly which could not come back because another page now uses them.
 - **Latest posts on any page (2026-12-11, F119).** A new Latest posts block (Add a section → Content) shows your newest posts with title, date and cover, and links to all posts. It fills in when the site is published and stays hidden when there are no posts yet.
 - **Sign out from the editor, and footer uses counted (2026-12-10, F118).** The editor's Your site → Help panel now has Sign out. A shared section shown in the site footer now appears in that section's list of uses as "Site footer".
