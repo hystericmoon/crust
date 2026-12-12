@@ -1,4 +1,4 @@
-import { config, HEADER_V2_CSS, needsHeaderV2Css, ICONS_CSS, needsIconCss, BLOCKS_V3_CSS, needsBlocksV3Css, SHOWPIECES_CSS, needsShowpiecesCss, hasVideoEmbed, VIDEO_EMBED_SCRIPT, INTERACTIVE_CSS, needsInteractiveCss, hasMapEmbed, interactiveTags, motionCss, heroStyle, hasDropdowns, DROPDOWN_SCRIPT, layoutOf, CONTACT_FORM_SCRIPT, hasBackgroundVideo, headerOverStyle, onlyFirstHeaderOver, VIDEO_SCRIPT, type SectionStyleId, fontPreloads, FormsContext, MissingLinkedSection, resolveLinkedSections, type LinkedSectionFile, hasContactForm, MediaContext, mediaFileOf, migrateChrome, variantFile, PageDesignContext, NOT_FOUND_TITLE, type PageDesignData, type PageDesigns, type FormsSetup, SiteFooterView, SiteHeaderView, tokensToCss, type MediaItem, type Page, type Site } from "@crust/blocks";
+import { config, HEADER_V2_CSS, needsHeaderV2Css, ICONS_CSS, needsIconCss, BLOCKS_V3_CSS, needsBlocksV3Css, SHOWPIECES_CSS, needsShowpiecesCss, hasVideoEmbed, VIDEO_EMBED_SCRIPT, INTERACTIVE_CSS, needsInteractiveCss, hasMapEmbed, interactiveTags, motionCss, heroStyle, hasDropdowns, DROPDOWN_SCRIPT, layoutOf, CONTACT_FORM_SCRIPT, hasBackgroundVideo, headerOverStyle, onlyFirstHeaderOver, VIDEO_SCRIPT, type SectionStyleId, fontPreloads, FormsContext, MissingLinkedSection, resolveLinkedSections, type LinkedSectionFile, hasContactForm, MediaContext, mediaFileOf, migrateChrome, variantFile, PageDesignContext, sortPosts, NOT_FOUND_TITLE, type PageDesignData, type PageDesigns, type FormsSetup, SiteFooterView, SiteHeaderView, tokensToCss, type MediaItem, type Page, type Post, type Site } from "@crust/blocks";
 import type { ComponentData, Data } from "@puckeditor/core";
 import type { ReactNode } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
@@ -65,9 +65,11 @@ function pageLevel(items: ComponentData[], editing = false): ReactNode[] {
   return out;
 }
 
-export function renderBody(data: Data, media?: MediaItem[], forms?: FormsSetup): string {
+export function renderBody(data: Data, media?: MediaItem[], forms?: FormsSetup, latest?: PageDesignData): string {
   // F073: only the first block can carry the header.
-  const blocks = withMedia(<>{pageLevel(onlyFirstHeaderOver(data.content))}</>, media);
+  const inner = withMedia(<>{pageLevel(onlyFirstHeaderOver(data.content))}</>, media);
+  // F119: "Latest posts" reads the newest posts from the design context.
+  const blocks = latest ? <PageDesignContext.Provider value={latest}>{inner}</PageDesignContext.Provider> : inner;
   // F037: contact forms post to the Worker and come back to this page.
   return renderToStaticMarkup(forms ? <FormsContext.Provider value={forms}>{blocks}</FormsContext.Provider> : blocks);
 }
@@ -131,7 +133,19 @@ export interface RenderOptions {
   linkedSections?: ReadonlyMap<string, LinkedSectionFile>;
   /** content/designs (F082): the post, blog and "Page not found" designs; missing ones use the built-in look. */
   designs?: PageDesigns;
+  /** Every post (F119): "Latest posts" blocks on pages and posts show the newest of them. */
+  posts?: Post[];
 }
+
+/** F119: what "Latest posts" blocks read (newest first, without the posts' own blocks). */
+export const latestFor = (site: Site, options: RenderOptions): PageDesignData | undefined =>
+  options.posts
+    ? {
+        posts: sortPosts(options.posts).map(({ slug, title, description, date, cover, coverAlt }) => ({ slug, title, description, date, cover, coverAlt })),
+        blog: { title: "", intro: "" },
+        language: site.language,
+      }
+    : undefined;
 
 /** A page's or post's blocks with linked sections built in (F043). Says which page uses a missing one. */
 export function withLinkedSections<D extends Page["puck"]>(puck: D, options: RenderOptions, where: string): D {
@@ -155,7 +169,7 @@ export function renderPage(site: Site, input: Page, baseCss: string, options: Re
       title: page.title,
       // F094: the site's default description fills in for a page with none of its own.
       description: page.description.trim() ? page.description : (site.seo?.description ?? page.description),
-      body: renderBody(page.puck, options.media, formsFor(options, page.path)),
+      body: renderBody(page.puck, options.media, formsFor(options, page.path), latestFor(site, options)),
       head: turnstileTag(options, page.puck) + videoTag(page.puck),
       headerOver: headerOverStyle(page.puck.content) ?? undefined,
       hero: heroStyle(page.puck.content) ?? undefined,

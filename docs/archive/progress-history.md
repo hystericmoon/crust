@@ -3,6 +3,8 @@
 Moved out of PROGRESS.md on 2026-11-03 to keep the start of each session
 short. Older "Current" entries (newest first) and the older log.
 
+- **2026-12-10: F116 built: the showcase on the home page and in the store.** The Crust home page now links to the Stillwater showcase site, and the template store lists Showcase (free) beside Harbour, Signal and Corner, with its own page and pictures at computer, tablet and phone size. **To try:** after it merges and the home and store are published, open the store and click Showcase; on the home page find the link to the showcase site. Accessibility: the new pictures have descriptions; the store's checks pass.
+
 ## PROGRESS "Current" up to 2026-12-03 F106 (archived 2026-12-03)
 
 - **2026-12-03: F106 built, waiting for your review: the showcase site.** A finished demo site made with Crust, **Stillwater** (a made-up walking-holiday company), with 17 Shopify Burst photos as you asked. It uses the Matte look and every Showpieces section. Each photo is credited by name on a Photos page; the photos are downloaded only when the site is published, so they are not in the public code or in any template. It goes live at https://crust-showcase.pages.dev when the "Publish showcase" step runs (by hand, like the home page). **To try:** open the link on your phone and Mac, scroll slowly, then turn on Reduce motion and look again. Accessibility: the same checks as the home page (axe, headings, photo descriptions). Proposal: link it from the Crust home page.

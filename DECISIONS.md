@@ -4314,3 +4314,19 @@ Owner approved 2026-12-10. Three small fixes, each checked first against the Mil
 - **a) Sign out.** List screens already had it (site menu, bottom of the sidebar; phone More sheet). The editor's narrow rail hides it (no room), so the page editor and the post, section and design editors had no way out on the web. Added a "Sign out" link at the bottom of the editor's **Your site → Help** panel. Same web-versus-app rule as the existing link: it is not shown in the desktop app (`desktopContent()` is set; there is no account to leave). The phone layout (More sheet of the bottom bar) already had it. Tests: `app-frame/sign-out.test.tsx`.
 - **b) Footer in use.** A footer that shows a linked section (`footer.kind: "blocks"`, shown) now counts as one use of that section: `footerSectionId()` in `packages/blocks/src/linked-sections.ts`, used by the server's usage count (`server/sections.ts`, reads `content/site.json`) and by this browser's draft mode (`linked/store.tsx`, saved footer). It appears in the usage list as "Site footer (every page)", is counted in "On N pages", and blocks Delete with a message that points to Site settings → Footer. It counts as one use, not one per page. No content shape change. Tests: `server/linked-sections-api.test.ts`, `linked/linked-sections.test.tsx`.
 - **c) Builder accessibility.** Already fixed, nothing to change: the canvas title, the zoom label and the spinner role/label are set by `keyboard/puck-chrome.ts` (F040), and the "Layout"/"Content" heading contrast by `keyboard/keyboard.css` (`--app-mute`). `npm run check:builder` (page builder, post builder, phone sheet, light and dark) reports no serious issues; only the minor "content not in landmarks" notes remain, which are not blocking.
+## F119: Latest posts block (2026-12-10)
+
+- **New block `LatestPosts`** (Content category, beside Quote and Accordion). Props: `heading`, `headingLevel`, `count` (1 to 6,
+  default 3), `cover` (yes/no, default yes), `linkLabel` (default "All posts", empty hides the link; it points to `/blog/`
+  through `safeUrl`). **No page JSON shape change and no migration**: a new block type is additive, older files read as before.
+  Documented in `docs/spec.md` next to the designs.
+- **Where it renders**: the publisher is TypeScript (`packages/render`); Rust only validates and ships, so no Rust change.
+  `renderSite` now hands every post to `renderPage` and `renderPost` (`RenderOptions.posts`); the block reads them from the same
+  `PageDesignContext` the Post list uses, newest first.
+- **Empty state (decided alone)**: on the site it renders nothing, not even the heading, so a page never shows a title over
+  an empty list. In the builder, with the site's posts unknown, it shows sample posts with a note; when the list is known to be
+  empty it shows a friendly hint. (The page editor does not load the real posts, to keep the editor light.)
+- **Accessibility**: `ul/li`, one link per post (the title), date in `<time>`, cover decorative (`alt=""`) unless the post has
+  cover alt text. With a heading, post titles sit one level below it (h2 then h3); without one, titles take the heading level.
+- **Test note**: five admin UI tests time out under the full parallel `npm test` run (ECONNREFUSED to port 3000, a load
+  flake); they pass when run alone. Not related to this feature.

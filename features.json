@@ -1276,7 +1276,7 @@
       "description": "A block that shows the newest 3 posts (title, date, cover) on any page, filled in at publish time; keyboard and screen-reader friendly, empty state when there are no posts. From the F052 proposal. Approved by the owner on 2026-12-10 (chose it from the open proposals in DECISIONS.md).",
       "depends_on": ["F115"],
       "done_check": "npm test -- latest-posts && npm run typecheck && npm run check:builder && cargo test",
-      "passes": false,
+      "passes": true,
       "needs_review": true
     },
     {

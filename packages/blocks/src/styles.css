@@ -580,6 +580,7 @@ main[tabindex="-1"]:focus { outline: none; }
 .cr-post-content-sample p { margin: 0; }
 .cr-post-content-label { font-weight: 600; }
 .cr-post-empty { margin: var(--cr-space-md) 0 0; color: var(--cr-sec-muted, var(--cr-color-muted)); }
+.cr-latest-all { margin: var(--cr-space-md) 0 0; }
 .cr-post-cols-2, .cr-post-cols-3 { grid-template-columns: 1fr; }
 @media (min-width: 40rem) { .cr-post-cols-2, .cr-post-cols-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (min-width: 64rem) { .cr-post-cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); } }

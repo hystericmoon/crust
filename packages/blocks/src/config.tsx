@@ -54,6 +54,7 @@ import {
   type PostSummaryProps,
   type PostTitleProps,
 } from "./page-design-blocks";
+import { latestPostsBlocks, type LatestPostsProps } from "./latest-posts";
 import { IconSvg, isIconName } from "./icons";
 import { LinkedSection, type LinkedSectionProps } from "./linked-section-block";
 import { placeholderBadge, placeholderLabel, uncopiedSampleLabel } from "./placeholders";
@@ -186,6 +187,8 @@ export type Components = {
   BlogTitle: BlogTitleProps & Visibility;
   BlogIntro: BlogIntroProps & Visibility;
   PostList: PostListProps & Visibility;
+  /** F119: the newest posts, on any page. */
+  LatestPosts: LatestPostsProps & Visibility;
 };
 
 const backgroundField = {
@@ -215,7 +218,7 @@ const blocks: Config<Components> = {
   },
   categories: {
     layout: { title: "Layout", components: ["Section", "Columns", "Grid", "Spacer", "Divider"] },
-    content: { title: "Content", components: ["Heading", "Text", "Image", "Button", "Card", "Icon", "IconList", "Stats", "Table", "Pricing", "Quote", "Accordion", "Tabs", "SocialLinks"] },
+    content: { title: "Content", components: ["Heading", "Text", "Image", "Button", "Card", "Icon", "IconList", "Stats", "Table", "Pricing", "Quote", "Accordion", "Tabs", "SocialLinks", "LatestPosts"] },
     media: { title: "Media", components: ["Gallery", "Slideshow", "CardSlider", "Video", "ImageOverlay", "LogoRow", "Map"] },
     // F103: big moments that move with the scroll.
     showpieces: { title: "Showpieces", components: ["ImageReveal", "MovingWords", "SidewaysGallery", "PinnedStory"] },
@@ -650,6 +653,7 @@ const blocks: Config<Components> = {
     ...(sidewaysPinnedBlocks as unknown as Pick<Config<Components>["components"], keyof typeof sidewaysPinnedBlocks>),
     ...(interactiveBlocks as unknown as Pick<Config<Components>["components"], keyof typeof interactiveBlocks>),
     LinkedSection: LinkedSection as unknown as Config<Components>["components"]["LinkedSection"],
+    ...(latestPostsBlocks as unknown as Pick<Config<Components>["components"], keyof typeof latestPostsBlocks>),
     ...(pageDesignBlocks as unknown as Pick<Config<Components>["components"], keyof typeof pageDesignBlocks>),
   },
 };

@@ -4,6 +4,7 @@ User-visible changes, newest first, in plain language.
 
 ## Unreleased
 
+- **Latest posts on any page (2026-12-11, F119).** A new Latest posts block (Add a section → Content) shows your newest posts with title, date and cover, and links to all posts. It fills in when the site is published and stays hidden when there are no posts yet.
 - **Sign out from the editor, and footer uses counted (2026-12-10, F118).** The editor's Your site → Help panel now has Sign out. A shared section shown in the site footer now appears in that section's list of uses as "Site footer".
 - **Settings live in one place (2026-12-10, F117).** Layout, Styles and Settings in the site menu now open the editor's "Your site" list at Header and menu, Styles or Site settings, instead of a separate settings screen with its own list. Old links to the settings screen still work.
 - **Showcase in the store, and on the home page (2026-12-10, F116).** The template store now lists Showcase (free) with its own page and pictures, and every template page's "other templates" row includes it. The Crust home page links to the Stillwater showcase site.
