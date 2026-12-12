@@ -20,12 +20,12 @@ const ADDRESS = "Coal Drops Yard, London";
 
 /** One photo per slot; a project keeps its photo wherever it appears. */
 const PH = {
-  hero: "concrete-light-shaft.jpg",
+  hero: "concrete-colonnade.jpg",
   moment: "congress-bowls.jpg",
   process: "brick-windows.jpg",
   journal: "stairwell-lamp.jpg",
   about: "brick-corner-sky.jpg",
-  band: "patterned-corner.jpg",
+  band: "campus-roof.jpg",
   contact: "odense-brick.jpg",
 } as const;
 
@@ -34,8 +34,8 @@ const PROJECTS = {
   timber: { title: "Pine House", client: "Atelier Rook", year: "2025", photo: "timber-kitchen.jpg", line: "A pine-lined house for a family of four, built around one wood stove. For Atelier Rook, 2025." },
   screen: { title: "Screen House", client: "Field Architects", year: "2024", photo: "breeze-blocks.jpg", line: "A 1970s house in the sun, wrapped in a screen of concrete blocks that paints the veranda with shadow. For Field Architects, 2024." },
   library: { title: "Hafen Library", client: "Mast & Co", year: "2024", photo: "brick-library.jpg", line: "A university library in dark red brick, with tall slot windows facing the trees. For Mast & Co, 2024." },
-  cast: { title: "Cast House", client: "Lumen Hotels", year: "2023", photo: "concrete-wall.jpg", line: "A hotel annex in board-marked concrete, photographed against a clear winter sky. For Lumen Hotels, 2023." },
-  orchard: { title: "Orchard Studio", client: "Field Architects", year: "2023", photo: "white-wall-tree.jpg", line: "A white painter's studio with one tall window and one young tree. For Field Architects, 2023." },
+  cast: { title: "Cast House", client: "Lumen Hotels", year: "2023", photo: "tower-shadows.jpg", line: "A hotel tower in pale stone, its deep-set windows ruled into bands of shadow, photographed from the pavement against a clear sky. For Lumen Hotels, 2023." },
+  orchard: { title: "Orchard Studio", client: "Field Architects", year: "2023", photo: "white-village.jpg", line: "A whitewashed painter's studio under a hard blue sky, its walls left bare but for two small windows. For Field Architects, 2023." },
 } as const;
 
 const card = (p: { title: string; photo: string; line: string }): { title: string; line: string; photo: string; link: [string, string] } => ({

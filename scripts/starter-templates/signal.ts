@@ -18,15 +18,15 @@ const ADDRESS = "Arches Yard, London E8";
 
 /** One photo per slot; a project keeps its photo wherever it appears. */
 const PH = {
-  hero: "concrete-tower.jpg",
-  about: "stair-lights.jpg",
-  postCover: "spiral-amber.jpg",
+  hero: "moorish-cinema.jpg",
+  about: "ceiling-rosette.jpg",
+  postCover: "vatican-spiral.jpg",
 } as const;
 
 const WORK = {
-  northfield: { title: "Northfield Festival", photo: "red-stage.jpg", line: "Identity, stage and signage for 40,000 people. 2026.", link: ["See Northfield Festival", "/work"] as [string, string] },
-  atlas: { title: "Atlas Architects", photo: "copper-stair.jpg", line: "A rebrand and website built from their own buildings. 2025.", link: ["See Atlas Architects", "/work"] as [string, string] },
-  orbit: { title: "Orbit Workspace", photo: "atrium.jpg", line: "One launch campaign for three buildings. 2025.", link: ["See Orbit Workspace", "/work"] as [string, string] },
+  northfield: { title: "Northfield Festival", photo: "cinema-curtain.jpg", line: "Identity, stage and signage for 40,000 people. 2026.", link: ["See Northfield Festival", "/work"] as [string, string] },
+  atlas: { title: "Atlas Architects", photo: "tiled-stair.jpg", line: "A rebrand and website built from their own buildings. 2025.", link: ["See Atlas Architects", "/work"] as [string, string] },
+  orbit: { title: "Orbit Workspace", photo: "deco-lobby.jpg", line: "One launch campaign for three buildings. 2025.", link: ["See Orbit Workspace", "/work"] as [string, string] },
 };
 const TRIO = [WORK.northfield, WORK.atlas, WORK.orbit];
 
@@ -333,8 +333,8 @@ function posts(): Post[] {
       title: "How Northfield sold out before the line-up",
       description: "Forty thousand tickets, three weeks early, with no names on the poster. What we made, and why it worked.",
       date: "2026-08-12",
-      cover: img("red-stage.jpg"),
-      coverAlt: altOf("red-stage.jpg"),
+      cover: img("cinema-curtain.jpg"),
+      coverAlt: altOf("cinema-curtain.jpg"),
       puck: {
         root: { props: {} },
         content: [

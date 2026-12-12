@@ -24,8 +24,8 @@ const HOURS = [
 
 /** Home shows three of the four workshops; the fourth, the sourdough class, is on the Workshops page. */
 const WORKSHOPS = [
-  { title: "Pottery morning", text: "Three hours at the wheel. You take home two pieces once they're fired. €65", photo: "pottery-wheel.jpg" },
-  { title: "Glaze and fire", text: "Glaze the pieces you've made, then watch the kiln being loaded. €80", photo: "ceramic-bottles.jpg" },
+  { title: "Pottery morning", text: "Three hours at the wheel. You take home two pieces once they're fired. €65", photo: "stoneware-neck.jpg" },
+  { title: "Glaze and fire", text: "Glaze the pieces you've made, then watch the kiln being loaded. €80", photo: "pottery-shelves.jpg" },
   { title: "Woodwork weekend", text: "Two days with hand tools only. You leave with a stool you made yourself. €180", photo: "tool-wall.jpg" },
 ];
 
@@ -44,7 +44,7 @@ function home(): Page {
           line: "Sourdough out of the oven before seven, coffee roasted three streets away.",
           buttons: [["See today's menu", "/menu"], ["Get directions", "/visit"]],
           facts: [["7:00", "bread out, Tue–Sun"], ["€6.50", "country sourdough"], ["8", "places a workshop"]],
-          photo: "loaves.jpg",
+          photo: "bread-display.jpg",
         }),
         k.section("surface", [
           k.heading("Why the queue starts at seven", { mark: false }),
@@ -69,7 +69,7 @@ function home(): Page {
         ], { paddingY: "xl" }),
         k.section("surface", [
           k.columns([
-            [k.image("bread-hands.jpg", "", "portrait")],
+            [k.image("sourdough-round.jpg", "", "portrait")],
             [
               k.heading("Everything is made here, in small batches, by the people who serve you.", { eyebrow: "Our story" }),
               k.text("Corner opened in 2017 in a bakery that had been empty for ten years. The oven was still there. We cleaned it, fired it, and haven't let it go cold since."),
@@ -124,7 +124,7 @@ function menu(): Page {
           ], { gap: "xl" }),
         ], { paddingY: "xl" }),
         k.section("surface", [
-          k.gallery([{ file: "moka-breakfast.jpg" }, { file: "lemon-loaf.jpg" }, { file: "moka-pour.jpg" }], { columns: "3", shape: "wide", lightbox: true }),
+          k.gallery([{ file: "blue-moka.jpg" }, { file: "apple-cake.jpg" }, { file: "espresso-top.jpg" }], { columns: "3", shape: "wide", lightbox: true }),
         ], { paddingY: "xl" }),
         k.linkedSection("contact-strip"),
       ],
@@ -149,7 +149,7 @@ function workshops(): Page {
               k.spacer("xs"),
               k.button("Choose a workshop", "#prices"),
             ],
-            [k.image("pottery-wheel.jpg", "", "tall")],
+            [k.image("stoneware-crock.jpg", "", "tall")],
           ], { widths: "two-one", valign: "middle", gap: "xl" }),
         ], { paddingY: "xl", entrance: "rise" }),
         k.section("surface", [
@@ -206,7 +206,7 @@ function about(): Page {
               k.h1("A bakery, a coffee bar and a back room full of tools", { eyebrow: "Our story" }),
               k.text("Corner is eleven people, one old oven and a long table where strangers end up sharing a pot of coffee."),
             ],
-            [k.image("carnations.jpg", "", "tall")],
+            [k.image("poppies-vase.jpg", "", "tall")],
           ], { widths: "two-one", valign: "middle", gap: "xl" }),
         ], { paddingY: "xl" }),
         k.section("background", [
@@ -255,7 +255,7 @@ function visit(): Page {
               k.table("Opening hours", HOURS, { headers: "both" }),
               k.iconList([[EMAIL, "mail"], [ADDRESS, "map-pin"]]),
             ],
-            [k.image("flower-shop.jpg")],
+            [k.image("flower-garden.jpg")],
           ], { widths: "equal", valign: "middle", gap: "xl" }),
         ], { paddingY: "xl" }),
         k.section("surface", [
@@ -295,8 +295,8 @@ function posts(): Post[] {
       title: "Why our sourdough rests for 48 hours",
       description: "Two days from flour to loaf sounds slow. Here's what happens in that time, and why you can taste it.",
       date: "2026-10-09",
-      cover: img("loaves.jpg"),
-      coverAlt: altOf("loaves.jpg"),
+      cover: img("bread-display.jpg"),
+      coverAlt: altOf("bread-display.jpg"),
       puck: {
         root: { props: {} },
         content: [
@@ -317,8 +317,8 @@ function posts(): Post[] {
       title: "New Saturday workshops this spring",
       description: "Glazing, a sourdough class and a woodwork weekend join the pottery mornings. Dates and how to book.",
       date: "2026-09-18",
-      cover: img("ceramic-bottles.jpg"),
-      coverAlt: altOf("ceramic-bottles.jpg"),
+      cover: img("pottery-shelves.jpg"),
+      coverAlt: altOf("pottery-shelves.jpg"),
       puck: {
         root: { props: {} },
         content: [

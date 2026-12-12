@@ -25,19 +25,3 @@ moving images; community get-involved image.
 Retry 2026-12-10: upload.wikimedia.org still returned 429 on every download
 (4 tries each); Openverse search then gave 429/504. Only the writer alt cover
 was saved. The clinic texture title needs the exact file name (search by title found no match).
-
-## Signal (F123): photos wanted to replace the six reused ones (2026-12-12)
-
-Signal reuses six of its existing photos (no downloads were made). Dropped by eye: stage-crowd.jpg
-(readable lyrics on a screen), guitarist.jpg (a performer is the subject), studio-lounge.jpg (a
-person and a shop sign), dark-desk.jpg (a visible brand mark). Wanted, CC0 or public domain, no
-faces, logos or text, to give every section its own photo:
-
-| Slot | Wanted |
-| --- | --- |
-| home opening, tall 3:4 | empty stage or venue interior with one hot colour, no people |
-| Lumen & Co, work page card | lighting installation or lit showroom, 3:2 |
-| Field Notes app, work page card | tidy desk with paper notebooks and no brand marks, 3:2 |
-| Spiral Hotel, work page card | hotel lobby or stair detail in warm light, 3:2 |
-| contact page, 3:2 | the Arches Yard railway arch from outside, brick and iron |
-| about band, 3:2 | printed posters on a studio wall, no readable text |
