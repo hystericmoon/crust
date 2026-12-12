@@ -571,6 +571,10 @@ export async function handleRestore(request: Request, env: Env, fetchFn: typeof 
     const pages = new Set(files.map((f) => pagePathForFile(f.path)).filter((p): p is string => p !== null));
     const redirects = redirectsAfterRestore(current, parseRedirects(redirectsBefore), path, pages);
     const back = redirects.filter((r) => r.to === path && !current.some((c) => c.from === r.from)).map((r) => r.from);
+    // Old addresses that did not come back (a page uses them now, or they lead elsewhere): the user is told.
+    const skipped = parseRedirects(redirectsBefore)
+      .filter((r) => r.to === path && r.from !== path && !redirects.some((n) => n.from === r.from && n.to === path))
+      .map((r) => r.from);
     const changed = back.length > 0 || current.some((r) => r.from === path);
     const result = await commitFiles(
       cfg,
@@ -578,7 +582,7 @@ export async function handleRestore(request: Request, env: Env, fetchFn: typeof 
       `Restore page ${path} ("${page.title}") from the builder\n\n${back.length ? `Visitors to ${back.join(", ")} are sent to ${path} again.\n` : ""}Restored by ${user.email}`,
       fetchFn,
     );
-    return json(200, { ok: true, page, redirects: back, commit: result.commit, url: result.url });
+    return json(200, { ok: true, page, redirects: back, skipped, commit: result.commit, url: result.url });
   } catch (e) {
     return githubFailure(e);
   }

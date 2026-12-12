@@ -96,7 +96,7 @@ export interface DeletedPage {
   commit: string;
 }
 export const getDeleted = () => call<{ pages: DeletedPage[] }>("/api/deleted");
-export const restorePage = (d: DeletedPage) => call<{ page: Page }>("/api/restore", post({ path: d.path, commit: d.commit }));
+export const restorePage = (d: DeletedPage) => call<{ page: Page; redirects?: string[]; skipped?: string[] }>("/api/restore", post({ path: d.path, commit: d.commit }));
 
 /** My layouts (F027): sections and pages saved to reuse, in content/layouts/. */
 export const listLayouts = () => call<{ layouts: SavedLayout[] }>("/api/layouts");

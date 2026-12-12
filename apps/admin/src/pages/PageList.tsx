@@ -33,7 +33,7 @@ export interface PageListProps {
   findLinks?: (row: PageRow) => Promise<LinkingPage[] | null>;
   /** Pages deleted from GitHub that can come back (F019); null or empty hides the section. */
   deleted?: DeletedPage[] | null;
-  onRestore?: (page: DeletedPage) => PageAction;
+  onRestore?: (page: DeletedPage) => Promise<string | null | { redirectNote: string }>;
   /** Saves a page's browser draft to GitHub without opening it (F020). */
   onSaveDraft?: (row: PageRow) => PageAction;
   /** True once we know what the last publish contained, so a page can be called "Live" (F021). */

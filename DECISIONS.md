@@ -4330,3 +4330,10 @@ Owner approved 2026-12-10. Three small fixes, each checked first against the Mil
   cover alt text. With a heading, post titles sit one level below it (h2 then h3); without one, titles take the heading level.
 - **Test note**: five admin UI tests time out under the full parallel `npm test` run (ECONNREFUSED to port 3000, a load
   flake); they pass when run alone. Not related to this feature.
+
+## F120: Redirect back on restore (2026-12-10)
+
+- **Already worked since F040.** Restoring a deleted page already brought back the old-address redirects that the deletion removed (same commit). The open proposal "Bring the redirect back when a renamed page is restored" was stale; what was missing was telling the user.
+- **Conflict case is now said out loud.** The restore answer lists old addresses that were *not* added back (a page uses them now, or they redirect elsewhere), and the Pages message says so in plain words, next to the old links that work again. No duplicates, no loops (a redirect away from the restored address is removed).
+- **No shape change.** `redirects.json` is untouched; the restore response gained an optional `skipped` list.
+- **Tests:** `apps/admin/server/redirects-restore.test.ts` (rename, delete, restore; conflict; no duplicate; message) and the API test in `save-api.test.ts`.

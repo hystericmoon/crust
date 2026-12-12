@@ -12,6 +12,17 @@ import type { LinkingPage } from "../pages/PageActions";
 import { bundledPages, getLocalDraft, localDrafts, mergePageRows, moveLocalDraft, removeLocalDraft, saveLocalDraft, type PageRow } from "../pages/store";
 import { markUnpublished } from "../publish/changes";
 
+/** F120: what happened to the old addresses of a restored page, in plain words ("" when there were none). */
+export function restoreRedirectNote(back: string[], skipped: string[]): string {
+  const list = (a: string[]) => a.join(", ");
+  let note = "";
+  if (back.length) note += ` Old links to ${list(back)} work again.`;
+  if (skipped.length) {
+    note += ` ${list(skipped)} ${skipped.length === 1 ? "was" : "were"} not added back because ${skipped.length === 1 ? "it is" : "they are"} used by another page or send${skipped.length === 1 ? "s" : ""} visitors somewhere else now.`;
+  }
+  return note;
+}
+
 export function usePagesData(githubOn: boolean | null) {
   const [rows, setRows] = useState<PageRow[] | null>(null);
   const [error, setError] = useState<string>();
@@ -60,11 +71,11 @@ export function usePagesData(githubOn: boolean | null) {
     reload();
     return { relinked };
   };
-  const restore = async (page: DeletedPage): Promise<string | null> => {
+  const restore = async (page: DeletedPage): Promise<string | null | { redirectNote: string }> => {
     const res = await restorePage(page);
     if (!res.ok) return `Not restored: ${res.error}`;
     reload();
-    return null;
+    return { redirectNote: restoreRedirectNote(res.redirects ?? [], res.skipped ?? []) };
   };
   // F020: the browser draft goes to GitHub as it is, like "Save draft" in the builder.
   const saveDraft = async (row: PageRow): Promise<string | null> => {

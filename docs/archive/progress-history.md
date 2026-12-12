@@ -3,6 +3,9 @@
 Moved out of PROGRESS.md on 2026-11-03 to keep the start of each session
 short. Older "Current" entries (newest first) and the older log.
 
+- **2026-12-10: F118 built: small fixes.** Sign out is now at the bottom of the editor's Your site → Help panel (the editor had no way out on the web). A footer that shows a shared section now counts as a place that section is used, so Shared sections shows "Site footer". **To try:** in the editor open Your site → Help and find Sign out; put a shared section in the footer and see it listed under that section's uses. Accessibility: the builder's check passes light and dark.
+- **2026-12-10: F117 built: settings are reached one way everywhere (your option C).** Layout, Styles and Settings in the site menu (computer sidebar, editor rail, phone bottom bar) now open the editor with "Your site" in the sidebar at Header and menu, Styles or Site settings. The separate Site settings screen with its own list of groups is gone. Old links to it still land in the right place. **To try:** in the menu, click Styles, then Settings, then Layout: each opens the same sidebar at a different row. Accessibility: the focus lands on the opened panel's heading; the builder's accessibility check passes light and dark.
+
 - **2026-12-10: F116 built: the showcase on the home page and in the store.** The Crust home page now links to the Stillwater showcase site, and the template store lists Showcase (free) beside Harbour, Signal and Corner, with its own page and pictures at computer, tablet and phone size. **To try:** after it merges and the home and store are published, open the store and click Showcase; on the home page find the link to the showcase site. Accessibility: the new pictures have descriptions; the store's checks pass.
 
 ## PROGRESS "Current" up to 2026-12-03 F106 (archived 2026-12-03)
