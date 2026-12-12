@@ -4,7 +4,7 @@
     "alt": "The Harbour template's Home page on a computer screen",
     "width": 1280,
     "height": 1600,
-    "bytes": 101642,
+    "bytes": 100230,
     "uploadedAt": "2026-11-03T00:00:00.000Z",
     "focus": {
       "x": 50,
@@ -16,7 +16,7 @@
     "alt": "The Harbour template's Home page on a tablet",
     "width": 768,
     "height": 1536,
-    "bytes": 62221,
+    "bytes": 61770,
     "uploadedAt": "2026-11-03T00:00:00.000Z",
     "focus": {
       "x": 50,
@@ -28,7 +28,7 @@
     "alt": "The Harbour template's Home page on a phone",
     "width": 780,
     "height": 2340,
-    "bytes": 110987,
+    "bytes": 110752,
     "uploadedAt": "2026-11-03T00:00:00.000Z",
     "focus": {
       "x": 50,
@@ -40,7 +40,7 @@
     "alt": "The Harbour template's Services page on a computer screen",
     "width": 1280,
     "height": 1600,
-    "bytes": 126848,
+    "bytes": 126694,
     "uploadedAt": "2026-11-03T00:00:00.000Z",
     "focus": {
       "x": 50,
@@ -52,7 +52,7 @@
     "alt": "The Harbour template's Services page on a tablet",
     "width": 768,
     "height": 1536,
-    "bytes": 94680,
+    "bytes": 95087,
     "uploadedAt": "2026-11-03T00:00:00.000Z",
     "focus": {
       "x": 50,
@@ -172,7 +172,7 @@
     "alt": "The Signal template's Work page on a phone",
     "width": 780,
     "height": 2340,
-    "bytes": 133865,
+    "bytes": 123071,
     "uploadedAt": "2026-11-03T00:00:00.000Z",
     "focus": {
       "x": 50,
@@ -184,7 +184,7 @@
     "alt": "The Signal template's Services page on a computer screen",
     "width": 1280,
     "height": 1600,
-    "bytes": 117286,
+    "bytes": 109901,
     "uploadedAt": "2026-11-03T00:00:00.000Z",
     "focus": {
       "x": 50,
@@ -196,7 +196,7 @@
     "alt": "The Signal template's Services page on a tablet",
     "width": 768,
     "height": 1536,
-    "bytes": 78745,
+    "bytes": 76188,
     "uploadedAt": "2026-11-03T00:00:00.000Z",
     "focus": {
       "x": 50,
@@ -208,7 +208,7 @@
     "alt": "The Signal template's Services page on a phone",
     "width": 780,
     "height": 2340,
-    "bytes": 103480,
+    "bytes": 94642,
     "uploadedAt": "2026-11-03T00:00:00.000Z",
     "focus": {
       "x": 50,
@@ -256,7 +256,7 @@
     "alt": "The Corner template's Menu page on a computer screen",
     "width": 1280,
     "height": 1600,
-    "bytes": 113928,
+    "bytes": 113879,
     "uploadedAt": "2026-11-03T00:00:00.000Z",
     "focus": {
       "x": 50,
@@ -268,7 +268,7 @@
     "alt": "The Corner template's Menu page on a tablet",
     "width": 768,
     "height": 1536,
-    "bytes": 85405,
+    "bytes": 85397,
     "uploadedAt": "2026-11-03T00:00:00.000Z",
     "focus": {
       "x": 50,
@@ -280,7 +280,7 @@
     "alt": "The Corner template's Menu page on a phone",
     "width": 780,
     "height": 2340,
-    "bytes": 102119,
+    "bytes": 102113,
     "uploadedAt": "2026-11-03T00:00:00.000Z",
     "focus": {
       "x": 50,
@@ -353,6 +353,114 @@
     "width": 780,
     "height": 2340,
     "bytes": 107343,
+    "uploadedAt": "2026-11-03T00:00:00.000Z",
+    "focus": {
+      "x": 50,
+      "y": 0
+    }
+  },
+  {
+    "file": "portfolio-home-desktop.jpg",
+    "alt": "The Portfolio template's Home page on a computer screen",
+    "width": 1280,
+    "height": 1600,
+    "bytes": 88362,
+    "uploadedAt": "2026-11-03T00:00:00.000Z",
+    "focus": {
+      "x": 50,
+      "y": 0
+    }
+  },
+  {
+    "file": "portfolio-home-tablet.jpg",
+    "alt": "The Portfolio template's Home page on a tablet",
+    "width": 768,
+    "height": 1536,
+    "bytes": 56741,
+    "uploadedAt": "2026-11-03T00:00:00.000Z",
+    "focus": {
+      "x": 50,
+      "y": 0
+    }
+  },
+  {
+    "file": "portfolio-home-phone.jpg",
+    "alt": "The Portfolio template's Home page on a phone",
+    "width": 780,
+    "height": 2340,
+    "bytes": 82129,
+    "uploadedAt": "2026-11-03T00:00:00.000Z",
+    "focus": {
+      "x": 50,
+      "y": 0
+    }
+  },
+  {
+    "file": "portfolio-work-desktop.jpg",
+    "alt": "The Portfolio template's Work page on a computer screen",
+    "width": 1280,
+    "height": 1600,
+    "bytes": 75828,
+    "uploadedAt": "2026-11-03T00:00:00.000Z",
+    "focus": {
+      "x": 50,
+      "y": 0
+    }
+  },
+  {
+    "file": "portfolio-work-tablet.jpg",
+    "alt": "The Portfolio template's Work page on a tablet",
+    "width": 768,
+    "height": 1536,
+    "bytes": 60731,
+    "uploadedAt": "2026-11-03T00:00:00.000Z",
+    "focus": {
+      "x": 50,
+      "y": 0
+    }
+  },
+  {
+    "file": "portfolio-work-phone.jpg",
+    "alt": "The Portfolio template's Work page on a phone",
+    "width": 780,
+    "height": 2340,
+    "bytes": 77287,
+    "uploadedAt": "2026-11-03T00:00:00.000Z",
+    "focus": {
+      "x": 50,
+      "y": 0
+    }
+  },
+  {
+    "file": "portfolio-about-desktop.jpg",
+    "alt": "The Portfolio template's About page on a computer screen",
+    "width": 1280,
+    "height": 1600,
+    "bytes": 129423,
+    "uploadedAt": "2026-11-03T00:00:00.000Z",
+    "focus": {
+      "x": 50,
+      "y": 0
+    }
+  },
+  {
+    "file": "portfolio-about-tablet.jpg",
+    "alt": "The Portfolio template's About page on a tablet",
+    "width": 768,
+    "height": 1536,
+    "bytes": 89244,
+    "uploadedAt": "2026-11-03T00:00:00.000Z",
+    "focus": {
+      "x": 50,
+      "y": 0
+    }
+  },
+  {
+    "file": "portfolio-about-phone.jpg",
+    "alt": "The Portfolio template's About page on a phone",
+    "width": 780,
+    "height": 2340,
+    "bytes": 171484,
     "uploadedAt": "2026-11-03T00:00:00.000Z",
     "focus": {
       "x": 50,

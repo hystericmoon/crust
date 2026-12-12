@@ -120,6 +120,10 @@
           {
             "label": "Showcase",
             "href": "/templates/showcase"
+          },
+          {
+            "label": "Portfolio",
+            "href": "/templates/portfolio"
           }
         ]
       },
