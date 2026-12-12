@@ -13,15 +13,13 @@ message the owner asked for every time). Content JSON: `crust-content-format`.
 The message after every `/clear` stays the same: "Read HANDOVER.md on
 branch <branch> and continue".
 
-Last updated: 2026-12-12 (F121 merged as PR #156; F122 in its PR; F123 next); branch `ccr-d50f7e80-weuq18`.
+Last updated: 2026-12-12 (F122 merged as PR #157; F123 built, in its PR; F124 next); branch `ccr-d50f7e80-weuq18`.
 
 ## Resumed 2026-12-11: applying the saved patches one PR at a time
 
-- F118 merged (PR #152); save merged (PR #153). F119 merged (PR #154). F120 merged (PR #155). F121 merged (PR #156). F122 in its PR (patch applied; DECISIONS entry appended by hand; local check-builder-a11y hung, CI runs it). Next, one PR at a time: F123 → F124 → F125–F128 → F129 (after F119) → F130.
-- Everything is saved in `docs/archive/pending-patches/`:
-  - `F124.patch` (portfolio, done; re-run check:builder after `npm run build`). F122 applied and removed.
-  - `WIP-F123.patch`, `WIP-F125.patch`, `WIP-F128.patch`: unfinished helper work (no commit; apply with `git apply --binary` on main, then finish).
-- F123 = Direction B "Framed" (owner chose it; page https://claude.ai/artifact/1mqe4gU1zjKiaFfPhZ6tjc). Content plans for new templates in `design/template-content/`; Image needs optional frame shape + focus point props (owner OK'd by choosing B).
+- F118–F122 merged (PRs #152–#157). **F123 built** (four templates in Direction B "Framed"; preview https://claude.ai/artifact/3PqrEfx487DtetTo8A57pN); in its PR. Next, one PR at a time: F124 → F125–F128 → F129 → F130.
+- Saved in `docs/archive/pending-patches/`: `F124.patch` (portfolio, done; re-run check:builder after `npm run build`), `WIP-F125.patch`, `WIP-F128.patch` (unfinished helper work; apply with `git apply --binary` on main, then finish). F124 also: remove `desk-light.jpg` (ASUS mark) and `notebooks-stack.jpg` (WordPress logo) from photos/portfolio with their ASSET_LICENSES rows.
+- **Photos:** Wikimedia downloads work again with `source.py` (it asks for a standard 1920px thumbnail; other widths got 429). Rule: CC0/public domain only, no Unsplash-origin, no faces, logos, readable text. Still Unsplash-origin, outside F123: the layout library samples (`apps/admin/public/layout-photos/sample-*.jpg`, `packages/blocks/src/layout-photos.ts`) and the dev sample site in `content/media/`: propose a cleanup item to the owner. Corner's latte-pour.jpg shows a hand holding the cup (no face): ask the owner if hands are OK.
 - **F130 template audit** uses Anthropic's **Design plugin** (skills accessibility-review, design-critique, ux-copy). Not enabled yet on 2026-12-11: an install card was shown to the owner; check with ListPlugins before F130. Owner may want an early baseline audit of the four current templates: ask.
 - Owner: **one helper at a time**; Opus plans/reviews, Sonnet builds (2026-12-11). Weekly usage limit was hit once on 2026-12-10.
 - A resumed container can lose system packages: if `scripts/init.sh` fails on `gdk-3.0`, install the apt list from `.github/workflows/ci.yml` (line 36).
