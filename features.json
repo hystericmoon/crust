@@ -1285,7 +1285,7 @@
       "description": "Deleting a renamed page removes its old-address redirect; restoring it now adds the redirect back, so old links and bookmarks keep working. Approved by the owner on 2026-12-10 (chose it from the open proposals in DECISIONS.md).",
       "depends_on": ["F115"],
       "done_check": "npm test -- redirects && npm run typecheck",
-      "passes": false,
+      "passes": true,
       "needs_review": false
     },
     {
