@@ -4347,3 +4347,9 @@ Closes the F073 proposal for publishing (F083 already covered the template check
 - **No large-text rule, no overlay.** The code has no large-text exception and a Section gradient has no veil, so there is nothing more to check; buttons keep their existing 3:1.
 - **No shape change.** No migration. Gradients inside linked sections are checked as part of the page that uses them; the unused linked section itself is only covered by the template check.
 - **CI fix (2026-12-12).** The new check stopped `check:layouts`: its page for "Dark centred hero" rendered the layout raw, with a gradient to the site's coral primary that leaves smaller text at 3.9:1. The builder always fits a layout to the site's colours on insert (`fitLayoutToTokens`, F080), so the check script now does the same for section and page layouts. Nothing a user inserts changes.
+
+## F122: Highlight links take the card's tint
+
+- The "highlight" link style used the link's own colour at 12% over transparent, which read as a grey-beige block on tinted cards (Corner's yellow). It now uses the surrounding text colour (section ink, card text, or on-primary text on primary cards) at up to 10%, so the highlight is a darker shade of the card's own colour.
+- The share is chosen per surface when the CSS is generated: it drops step by step until the link colour keeps 4.5:1 (WCAG AA) on the tint, down to none if needed (`highlightShare` in `style-options.ts`).
+- No content JSON change. Published CSS changes only for sites using the highlight link style.

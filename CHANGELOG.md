@@ -4,6 +4,7 @@ User-visible changes, newest first, in plain language.
 
 ## Unreleased
 
+- **Highlighted links match their card (2026-12-12, F122).** The Highlight link style now tints with a shade of the card or section it sits on instead of a grey block, and lightens on its own when needed so links stay readable.
 - **Publishing checks gradients (2026-12-12, F121).** Publishing stops, naming the page and section, when a Section gradient no longer keeps its text readable after a colour change, and says how to fix it.
 - **Restoring a page says which old links work again (2026-12-12, F120).** After you restore a deleted page, the Pages message lists its old web addresses that work again, and says plainly which could not come back because another page now uses them.
 - **Latest posts on any page (2026-12-11, F119).** A new Latest posts block (Add a section → Content) shows your newest posts with title, date and cover, and links to all posts. It fills in when the site is published and stays hidden when there are no posts yet.

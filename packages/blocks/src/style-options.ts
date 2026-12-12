@@ -7,6 +7,8 @@
  * Like section styles, these are plain choices from short lists, never CSS
  * typed by the owner.
  */
+import { AA, contrastRatio } from "./contrast";
+import { mixHex, resolveSectionStyle, sectionStyleIds } from "./section-styles";
 import { motionLevelNames, motionLevels } from "./motion";
 import type { SiteTokens } from "./tokens";
 
@@ -116,6 +118,19 @@ export function styleOptionsOf(tokens: SiteTokens): StyleOptions {
   return { ...defaultStyleOptions, ...(tokens.style ?? {}) };
 }
 
+/** F122: the most a highlighted link may tint its card: a share of the surrounding text colour. */
+export const HIGHLIGHT_SHARE = 10;
+const highlightMix = (ink: string, share = HIGHLIGHT_SHARE) => `color-mix(in srgb, ${ink} ${share}%, transparent)`;
+
+/**
+ * F122: the strongest share (down to none) at which the link colour still reads
+ * (4.5:1) on the tint it sits on: the text colour over the card's own colour.
+ */
+export function highlightShare(link: string, ink: string, bg: string): number {
+  for (let share = HIGHLIGHT_SHARE; share > 0; share--) if (contrastRatio(link, mixHex(ink, bg, share / 100)) >= AA) return share;
+  return 0;
+}
+
 /**
  * CSS variables for the options, plus card rules. Empty for sites that
  * never set any, so their published CSS stays byte-for-byte the same.
@@ -141,7 +156,7 @@ export function styleOptionsCss(tokens: SiteTokens, scope = ""): string {
     `--cr-display-track: ${tracking[tokens.style.displayTracking ?? o.headingTracking][0]}em;`,
     `--cr-button-radius: ${radius};`,
     `--cr-link-thickness: ${o.linkStyle === "thick" ? "0.14em" : "auto"};`,
-    `--cr-link-bg: ${o.linkStyle === "highlight" ? "color-mix(in srgb, currentColor 12%, transparent)" : "none"};`,
+    `--cr-link-bg: ${o.linkStyle === "highlight" ? highlightMix("var(--cr-color-text)", highlightShare(tokens.colors.primary, tokens.colors.text, tokens.colors.background)) : "none"};`,
   ];
   const pre = scope ? `${scope} ` : "";
   const root = scope || ":root";
@@ -152,6 +167,22 @@ export function styleOptionsCss(tokens: SiteTokens, scope = ""): string {
         ? `${pre}.cr-card, ${pre}.cr-card.cr-bg-background { border: 0; box-shadow: 0 1px 2px rgb(0 0 0 / 0.08), 0 8px 24px rgb(0 0 0 / 0.1); }`
         : "";
   // F071: small labels above headings. `.cr-hgroup .cr-eyebrow` outranks the base rule, which comes after this CSS.
+  // F122: the highlight is the surrounding text colour at low alpha, so it is a darker (or lighter) shade of
+  // whatever card or section it sits on, not a grey block. The innermost surface wins (cards come last).
+  const c = tokens.colors;
+  const rule = (sel: string, ink: string, share: number) => `${pre}${sel} { --cr-link-bg: ${highlightMix(ink, share)}; }`;
+  const link =
+    o.linkStyle === "highlight"
+      ? [
+          ...sectionStyleIds.map((id) => {
+            const r = resolveSectionStyle(tokens, id);
+            return rule(`.cr-style-${id}`, "var(--cr-sec-ink)", highlightShare(r.accent, r.ink, r.bg));
+          }),
+          rule(".cr-bg-background", "var(--cr-color-text)", highlightShare(c.primary, c.text, c.background)),
+          rule(".cr-bg-surface", "var(--cr-color-text)", highlightShare(c.primary, c.text, c.surface)),
+          rule(".cr-bg-primary", "var(--cr-color-onPrimary)", highlightShare(c.onPrimary, c.onPrimary, c.primary)),
+        ].join("\n")
+      : "";
   const label = {
     plain: "",
     caps: "",
@@ -159,7 +190,7 @@ export function styleOptionsCss(tokens: SiteTokens, scope = ""): string {
     chip: `${pre}.cr-hgroup .cr-eyebrow { font-family: var(--cr-font-label); letter-spacing: 0.1em; display: inline-flex; align-items: center; gap: 0.5em; padding: 0.45em 0.8em; border: 1px solid color-mix(in srgb, currentColor 30%, transparent); border-radius: 999px; }\n${pre}.cr-hgroup .cr-eyebrow::before { content: ""; width: 0.5em; height: 0.5em; border-radius: 1px; background: var(--cr-label-dot, currentColor); }`,
   }[o.labelStyle];
   const plain = o.labelStyle === "plain" ? `${pre}.cr-hgroup .cr-eyebrow { text-transform: none; letter-spacing: 0; font-size: 0.875rem; }` : "";
-  return [`${root} {\n  ${vars.join("\n  ")}\n}`, cards, label, plain, o.photoText === "scrim" ? scrimCss(pre) : ""].filter(Boolean).join("\n");
+  return [`${root} {\n  ${vars.join("\n  ")}\n}`, link, cards, label, plain, o.photoText === "scrim" ? scrimCss(pre) : ""].filter(Boolean).join("\n");
 }
 
 /**

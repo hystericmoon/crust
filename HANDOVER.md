@@ -13,13 +13,13 @@ message the owner asked for every time). Content JSON: `crust-content-format`.
 The message after every `/clear` stays the same: "Read HANDOVER.md on
 branch <branch> and continue".
 
-Last updated: 2026-12-12 (F120 merged as PR #155; F121 in its PR; F122 next); branch `ccr-d50f7e80-weuq18`.
+Last updated: 2026-12-12 (F121 merged as PR #156; F122 in its PR; F123 next); branch `ccr-d50f7e80-weuq18`.
 
 ## Resumed 2026-12-11: applying the saved patches one PR at a time
 
-- F118 merged (PR #152); save merged (PR #153). F119 merged (PR #154). F120 merged (PR #155). F121 in its PR (patch applied; DECISIONS conflict resolved). Next, one PR at a time: F122 → F123 → F124 → F125–F128 → F129 (after F119) → F130.
+- F118 merged (PR #152); save merged (PR #153). F119 merged (PR #154). F120 merged (PR #155). F121 merged (PR #156). F122 in its PR (patch applied; DECISIONS entry appended by hand; local check-builder-a11y hung, CI runs it). Next, one PR at a time: F123 → F124 → F125–F128 → F129 (after F119) → F130.
 - Everything is saved in `docs/archive/pending-patches/`:
-  - `F122.patch`, `F124.patch` (portfolio, done; re-run check:a11y).
+  - `F124.patch` (portfolio, done; re-run check:builder after `npm run build`). F122 applied and removed.
   - `WIP-F123.patch`, `WIP-F125.patch`, `WIP-F128.patch`: unfinished helper work (no commit; apply with `git apply --binary` on main, then finish).
 - F123 = Direction B "Framed" (owner chose it; page https://claude.ai/artifact/1mqe4gU1zjKiaFfPhZ6tjc). Content plans for new templates in `design/template-content/`; Image needs optional frame shape + focus point props (owner OK'd by choosing B).
 - **F130 template audit** uses Anthropic's **Design plugin** (skills accessibility-review, design-critique, ux-copy). Not enabled yet on 2026-12-11: an install card was shown to the owner; check with ListPlugins before F130. Owner may want an early baseline audit of the four current templates: ask.
@@ -112,6 +112,7 @@ Owner, 2026-11-10: Sonnet and Haiku only ("Keep everything using sonnet and haik
 | F113 All sites, templates, first run | opus (owner: "your own decisions", 2026-12-03; Sonnet helpers) |
 | F114 Phone sheet | opus (owner: "your own decisions", 2026-12-03; Sonnet helpers) |
 | F115 Crust home page | opus (owner: "your own decisions", 2026-12-03; Sonnet helpers) |
+| F122 to F130 | opus plans and reviews, one Sonnet helper at a time builds (owner, 2026-12-11) |
 
 ## Where things stand
 
