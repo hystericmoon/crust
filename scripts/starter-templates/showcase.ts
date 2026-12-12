@@ -1,103 +1,118 @@
 /**
- * Showcase (F105, Milestone 11 stage 4): the flagship template. An
- * architectural photography studio, on the Matte look (Oat) with Motion
- * Lively, built to show the 2030 look: a full-screen photo opening with the
- * header on it, moving words, an image reveal, a sideways gallery and a
- * pinned story, then the quieter blocks every site needs.
+ * Showcase (F105, redone in F123): an architectural photography studio.
+ * Direction B "Framed": a type-led opening on a flat ground with one photo
+ * in a tall frame and three hard facts on a hairline row; the sections
+ * below alternate flat grounds and show "one large photo, two smaller";
+ * the page's one moment is a full-width photograph that opens as you
+ * scroll; the closing call to action is the only dark band. Look: Journal ·
+ * Bone from the Style library (Newsreader + Inter Tight, 2px corners).
  *
- * Photos: CC0 only, the architecture shots the other starters already ship
- * (credited in photos/CREDITS.md). Every made-up word, figure and photo is
- * marked "to replace" (F046).
+ * Photos: CC0 / public domain from Wikimedia Commons, its own set in
+ * photos/showcase/ (credited in photos/CREDITS.md). Every made-up word,
+ * figure and photo is marked "to replace" (F046).
  */
 import { richParagraphs, type Page, type Post, type SiteChrome, type TemplateDesign } from "@crust/blocks";
-import { img, altOf, kit, type Block, type Kit } from "./kit";
+import { img, altOf, kit, type Block } from "./kit";
 import type { StarterParts } from "./parts";
 
 const EMAIL = "hello@northlight.example";
-const PHONE = "+44 20 7946 0321";
-const ADDRESS = "Unit 4, Coal Drops Yard, London N1C 4AB";
+const ADDRESS = "Coal Drops Yard, London";
 
-/** The made-up projects, one photo each. */
-const WORK = [
-  { title: "The Long Room", client: "Harbour Studio", year: "2025", photo: "angles.jpg" },
-  { title: "Spiral House", client: "Atelier Rook", year: "2025", photo: "wood-spiral.jpg" },
-  { title: "Quay Offices", client: "Mast & Co", year: "2024", photo: "grid.jpg" },
-  { title: "Orchard Studio", client: "Field Architects", year: "2024", photo: "window-tree.jpg" },
-  { title: "Copper Stair", client: "Lumen Hotels", year: "2023", photo: "copper-stair.jpg" },
-  { title: "Harbour Steps", client: "City of Leith", year: "2023", photo: "terraces.jpg" },
-] as const;
+/** One photo per slot; a project keeps its photo wherever it appears. */
+const PH = {
+  hero: "concrete-colonnade.jpg",
+  moment: "congress-bowls.jpg",
+  process: "brick-windows.jpg",
+  journal: "stairwell-lamp.jpg",
+  about: "brick-corner-sky.jpg",
+  band: "campus-roof.jpg",
+  contact: "odense-brick.jpg",
+} as const;
 
-/** A Showpieces block (F103/F104), marked to replace like the kit's own photo blocks. */
-const words = (k: Kit, text: string, direction: "left" | "right" = "left") => k.raw("MovingWords", { text, size: "giant", direction, placeholder: ["text"] });
-const reveal = (k: Kit, file: string, caption: string) => k.raw("ImageReveal", { src: img(file), alt: altOf(file), caption, shape: "screen", placeholder: ["src"] });
-const sideways = (k: Kit, list: readonly { title: string; client: string; year: string; photo: string }[]) =>
-  k.raw("SidewaysGallery", {
-    shape: "wide",
-    images: list.map((w) => ({ src: img(w.photo), alt: altOf(w.photo), caption: `${w.title} · ${w.client}, ${w.year}` })),
-    placeholder: ["images"],
-  });
-const story = (k: Kit, file: string, steps: [string, string][]) =>
-  k.raw("PinnedStory", { src: img(file), alt: altOf(file), steps: steps.map(([title, text]) => ({ title, text })), titleLevel: "h3", side: "left", placeholder: ["src", "steps"] });
+const PROJECTS = {
+  reading: { title: "The Reading Room", client: "Wren & Hale Architects", year: "2025", photo: "library-enclosure.jpg", line: "A Victorian library room restored for a university: oak shelves, stained glass, lamps lit one by one. For Wren & Hale Architects, 2025." },
+  timber: { title: "Pine House", client: "Atelier Rook", year: "2025", photo: "timber-kitchen.jpg", line: "A pine-lined house for a family of four, built around one wood stove. For Atelier Rook, 2025." },
+  screen: { title: "Screen House", client: "Field Architects", year: "2024", photo: "breeze-blocks.jpg", line: "A 1970s house in the sun, wrapped in a screen of concrete blocks that paints the veranda with shadow. For Field Architects, 2024." },
+  library: { title: "Hafen Library", client: "Mast & Co", year: "2024", photo: "brick-library.jpg", line: "A university library in dark red brick, with tall slot windows facing the trees. For Mast & Co, 2024." },
+  cast: { title: "Cast House", client: "Lumen Hotels", year: "2023", photo: "tower-shadows.jpg", line: "A hotel tower in pale stone, its deep-set windows ruled into bands of shadow, photographed from the pavement against a clear sky. For Lumen Hotels, 2023." },
+  orchard: { title: "Orchard Studio", client: "Field Architects", year: "2023", photo: "white-village.jpg", line: "A whitewashed painter's studio under a hard blue sky, its walls left bare but for two small windows. For Field Architects, 2023." },
+} as const;
+
+const card = (p: { title: string; photo: string; line: string }): { title: string; line: string; photo: string; link: [string, string] } => ({
+  title: p.title,
+  line: p.line,
+  photo: p.photo,
+  link: [`See ${p.title}`, "/work"],
+});
 
 function home(): Page {
   const k = kit("home");
   return {
     path: "/",
     title: "Home",
-    description: "Northlight photographs architecture for the studios who design it: houses, libraries, stairs and the light that falls on them. Booked a season ahead.",
+    description: "Northlight photographs architecture for the studios who design it: houses, libraries, stairs and the light that falls on them. Booked six weeks ahead.",
     puck: {
       root: { props: {} },
       content: [
-        k.section("dark", [
-          k.h1("Buildings, in the light they were made for", { eyebrow: "Architectural photography" }),
-          k.text("We photograph houses, libraries and public rooms for the architects who design them.", { tone: "default" }),
-          k.spacer("xs"),
-          k.columns([[k.button("See the work", "/work")], [k.button("Book a shoot", "/contact", "arrow")]], { gap: "sm", widths: "one-three", valign: "middle" }),
-        ], { photo: "terraces.jpg", height: "full", valign: "bottom", tint: "medium", parallax: true, focus: { x: 50, y: 55 } }),
-        k.section("background", [
+        k.framedHero({
+          eyebrow: "Architectural photography \u00b7 London",
+          title: "Buildings photographed in the light they were drawn for",
+          line: "Two photographers and a producer, shooting houses, libraries and public rooms for the architects who design them.",
+          buttons: [["See the work", "/work"], ["Book a shoot", "/contact"]],
+          facts: [["140", "buildings photographed"], ["48 h", "to the first edit"], ["6 weeks", "usual wait for a shoot"]],
+          photo: PH.hero,
+        }),
+        k.section("surface", [
           k.heading("A building is finished once. We wait for the morning it looks the way its architect drew it, and photograph that.", { eyebrow: "The studio" }),
           k.link("About the studio", "/studio"),
         ], { width: "narrow", paddingY: "xl" }),
-        k.section("background", [words(k, "Houses · Libraries · Stairs · Light")], { width: "full", paddingY: "md" }),
-        k.section("background", [reveal(k, "pool-house.jpg", "Valley House for Harbour Studio, photographed at 7:40 on a June morning.")], { width: "full", paddingY: "md" }),
-        k.section("background", [
-          k.stats([["140", "buildings photographed"], ["11", "countries"], ["48 h", "from the shoot to the first edit"], ["6", "magazine covers this year"]], { look: "lines", size: "lg" }),
-        ], { paddingY: "md" }),
         k.section("background", [
           k.columns([[k.heading("Selected work", { mark: false })], [k.link("All the work", "/work", "right")]], { widths: "two-one", valign: "bottom", gap: "sm" }),
-          sideways(k, WORK),
-        ], { width: "full", paddingY: "lg" }),
-        k.section("background", [
-          k.heading("How a shoot goes", { eyebrow: "The process", mark: false }),
-          story(k, "stair-lights.jpg", [
-            ["Walk", "A first visit without a camera: where the sun rises, which rooms wake first, what the architect is proudest of."],
-            ["Wait", "We pick the day by the forecast, not the calendar. Most shoots move once; the photos are worth it."],
-            ["Shoot", "One building, one long day, from first light to the last lamp switched on inside."],
-            ["Edit", "A first edit within 48 hours, the full set within a week, sized for print, web and the awards."],
-          ]),
-        ], { width: "full", paddingY: "lg" }),
+          k.spacer("sm"),
+          k.largeAndTwo([PROJECTS.reading, PROJECTS.timber, PROJECTS.screen].map(card)),
+        ], { paddingY: "xl" }),
         k.section("surface", [
-          k.heading("What we photograph", { mark: false }),
-          k.spacer("xs"),
-          k.grid([
-            { title: "Architecture", text: "Whole buildings, inside and out, for portfolios, awards and the press.", photo: "grid.jpg", link: ["About a building shoot", "/studio"] },
-            { title: "Interiors", text: "Rooms, joinery and the details that took the longest to get right.", photo: "shadows.jpg", link: ["About an interior shoot", "/studio"] },
-            { title: "Dusk and detail", text: "The building lit from inside at blue hour, and the stair, the handle, the join.", photo: "spiral-amber.jpg", link: ["About a dusk shoot", "/studio"] },
-          ], { columns: "3", background: "background" }),
+          k.columns([
+            [k.image(PH.process, "", "portrait")],
+            [
+              k.heading("Four steps, one long day", { eyebrow: "How a shoot goes", mark: false }),
+              k.text("The two people who walk the building are the two who shoot it. Nothing is handed to a stranger on the day."),
+              k.steps([
+                "Walk. A first visit without a camera: where the sun rises, which rooms wake first, what the architect is proudest of.",
+                "Wait. We pick the day by the forecast, not the calendar. Most shoots move once, and the photos are worth it.",
+                "Shoot. One building, one long day, from first light to the last lamp switched on inside.",
+                "Edit. A first edit within 48 hours and the full set within a week, sized for print, web and the awards.",
+              ]),
+            ],
+          ], { widths: "equal", valign: "middle", gap: "xl" }),
         ], { paddingY: "xl" }),
         k.section("background", [
-          k.quote("They waited three weeks for the right morning and never once asked us to hurry. The photos won us the competition.", "Mara Lindqvist", "Founding architect, Harbour Studio", { align: "center" }),
+          k.heading("What we photograph", { mark: false }),
+          k.spacer("xs"),
+          k.columns(
+            [
+              ["building", "Architecture", "Whole buildings, inside and out, for portfolios, awards and the press."],
+              ["house", "Interiors", "Rooms, joinery and the details that took the longest to get right."],
+              ["moon", "Dusk and detail", "The building lit from inside at blue hour, then the stair, the handle and the join."],
+            ].map(([ic, title, body]) => [k.icon(ic!, "circle"), k.heading(title!, { level: "h3" }), k.text(body!), k.link(`About ${title!.toLowerCase()} shoots`, "/studio")]),
+            { gap: "xl", dividers: true },
+          ),
+        ], { paddingY: "xl" }),
+        // The page's one moment: a photograph that opens as you scroll.
+        k.section("surface", [k.raw("ImageReveal", { src: img(PH.moment), alt: altOf(PH.moment), caption: "", shape: "screen", placeholder: ["src"] })], { width: "full", paddingY: "xl" }),
+        k.section("background", [
+          k.quote("They waited three weeks for the right morning and never once asked us to hurry. The photos won us the competition.", "Mara Lindqvist", "Founding architect, Wren & Hale", { align: "center" }),
         ], { width: "narrow", paddingY: "xl" }),
         k.section("surface", [
           k.columns([
-            [k.image("white-stair.jpg")],
+            [k.image(PH.journal, "", "wide")],
             [
               k.heading("Why we photograph stairs first", { eyebrow: "From the journal" }),
               k.text("A stair tells you how a building moves. Photograph it well and the rest of the shoot follows the same line."),
               k.link("Read the post", "/blog/why-we-photograph-stairs-first"),
             ],
           ], { widths: "equal", valign: "middle", gap: "xl" }),
-        ], {}),
+        ], { paddingY: "xl" }),
         k.linkedSection("contact-strip"),
       ],
     },
@@ -106,32 +121,20 @@ function home(): Page {
 
 function work(): Page {
   const k = kit("work");
-  const pair = (w: (typeof WORK)[number]) => [k.image(w.photo), k.heading(w.title, { level: "h3" }), k.text(`For ${w.client}, ${w.year}.`)];
   return {
     path: "/work",
     title: "Work",
-    description: "Houses, libraries, offices and stairs photographed by Northlight for architects and designers, 2023 to 2026.",
+    description: "Houses, libraries and stairs photographed by Northlight for architects and designers, 2023 to 2026.",
     puck: {
       root: { props: {} },
       content: [
         k.section("background", [
           k.h1("Selected work, 2023 to 2026", { eyebrow: "Work" }),
           k.text("Every building here was photographed on a day we chose for its light, for the studio that designed it."),
-        ], { paddingY: "xl" }),
-        k.section("background", [
-          k.overlay("pool-house.jpg", "Valley House", "A family home above a wooded valley, for Harbour Studio. Shot over two mornings in June.", { height: "large", level: "h2" }),
-        ], { paddingY: "sm" }),
-        k.section("background", [k.columns([pair(WORK[0]), pair(WORK[1])], { gap: "xl" })], {}),
-        k.section("background", [words(k, "First light · Blue hour · Last lamp", "right")], { width: "full", paddingY: "md" }),
-        k.section("background", [k.columns([pair(WORK[2]), pair(WORK[3])], { gap: "xl" })], {}),
-        k.section("background", [
-          k.heading("More from the archive", { mark: false }),
-          k.gallery([
-            { file: "balconies.jpg", caption: "Quay Apartments, 2024" },
-            { file: "concrete-tower.jpg", caption: "Signal Tower, 2023" },
-            { file: "atrium.jpg", caption: "The Glass Hall, 2023" },
-          ], { columns: "3", shape: "square", lightbox: true }),
-        ], {}),
+        ], { paddingY: "xl", entrance: "rise" }),
+        k.section("surface", [k.largeAndTwo([PROJECTS.reading, PROJECTS.timber, PROJECTS.screen].map(card), "h2")], { paddingY: "xl" }),
+        k.section("background", [k.heading("We would rather wait a week for the right light than shoot a building badly.", { display: true, align: "center", mark: false })], { width: "narrow", paddingY: "xl" }),
+        k.section("surface", [k.largeAndTwo([PROJECTS.library, PROJECTS.cast, PROJECTS.orchard].map(card), "h2")], { paddingY: "xl" }),
         k.linkedSection("contact-strip"),
       ],
     },
@@ -154,9 +157,9 @@ function studio(): Page {
               k.text("We've photographed buildings together since 2016. We still answer our own email, and we still go back to see buildings we shot years ago."),
               k.link("See the work", "/work"),
             ],
-            [k.image("home-office.jpg")],
-          ], { widths: "equal", valign: "middle", gap: "xl" }),
-        ], { paddingY: "xl" }),
+            [k.image(PH.about, "", "portrait", { x: 50, y: 55 })],
+          ], { widths: "two-one", valign: "middle", gap: "xl" }),
+        ], { paddingY: "xl", entrance: "rise" }),
         k.section("surface", [
           k.heading("What a shoot includes", { mark: false }),
           k.iconList([
@@ -167,15 +170,17 @@ function studio(): Page {
             "Use for your portfolio, awards and press, for as long as you like",
           ]),
         ], { width: "narrow", paddingY: "xl" }),
-        k.section("dark", [
-          k.heading("We would rather wait a week for the right light than shoot a building badly.", { display: true, mark: false }),
-        ], { photo: "concrete-tower.jpg", tint: "strong", height: "medium", valign: "bottom" }),
         k.section("background", [
+          k.heading("We take on three buildings a month, so every one gets the whole of our attention.", { display: true, mark: false }),
+          k.spacer("sm"),
+          k.image(PH.band, "", "wide"),
+        ], { paddingY: "xl" }),
+        k.section("surface", [
           k.columns([
             [k.heading("Questions architects ask", { mark: false }), k.text(`Something else? Write to ${EMAIL} and we'll answer within two working days.`)],
             [
               k.accordion([
-                ["What does a shoot cost?", "A day on site, with the visit and the edit, is £2,400. Dusk shoots and second days are quoted with the first."],
+                ["What does a shoot cost?", "A day on site, with the visit and the edit, is \u00a32,400. Dusk shoots and second days are quoted with the first."],
                 ["How far ahead should we book?", "About six weeks for spring and summer. We keep two days a month for buildings that are ready sooner."],
                 ["What if the weather is wrong?", "We move the day, at no cost. We'd rather move it than shoot under a flat grey sky."],
                 ["Can magazines use the photos?", "Yes. Press and awards are included; we only ask that the photos are credited."],
@@ -204,12 +209,20 @@ function contact(): Page {
               k.h1("Tell us about the building", { eyebrow: "Book a shoot" }),
               k.text("Where it is, when it's finished and what the photos are for. We answer every message within two working days."),
               k.spacer("xs"),
-              k.iconList([[ADDRESS, "map-pin"], [PHONE, "phone"], [EMAIL, "mail"], ["Monday to Friday, 9:00 to 18:00", "clock"]]),
+              k.iconList([[ADDRESS, "map-pin"], [EMAIL, "mail"], ["Monday to Friday, 9:00 to 18:00", "clock"]]),
             ],
             [k.form("Tell us about the building", "Send message", "Thank you. Your message is on its way, and we'll reply by email within two working days.")],
           ], { widths: "equal", gap: "xl" }),
+        ], { paddingY: "xl", entrance: "rise" }),
+        k.section("surface", [
+          k.columns([
+            [k.image(PH.contact, "", "wide")],
+            [
+              k.heading("Visitors are welcome by appointment", { mark: false }),
+              k.text("The studio is in the yard behind the old coal drops. Write first and we'll have the kettle on."),
+            ],
+          ], { widths: "two-one", valign: "middle", gap: "xl" }),
         ], { paddingY: "xl" }),
-        k.section("surface", [k.image("balconies.jpg", "The studio is in the yard behind the old coal drops. Visitors are welcome by appointment.")], {}),
       ],
     },
   };
@@ -240,8 +253,8 @@ function posts(): Post[] {
       title: "Why we photograph stairs first",
       description: "A stair tells you how a building moves. Why it's the first thing we shoot, and what it teaches us about the rest of the day.",
       date: "2026-10-20",
-      cover: img("white-stair.jpg"),
-      coverAlt: altOf("white-stair.jpg"),
+      cover: img(PH.journal),
+      coverAlt: altOf(PH.journal),
       puck: {
         root: { props: {} },
         content: [
@@ -252,7 +265,6 @@ function posts(): Post[] {
             ], { tone: "default" }),
             a.heading("What a stair shows", { mark: false }),
             a.text("Where the light comes from at each floor. How wide the building feels. Whether the architect wanted you to hurry or to stop and look out.", { tone: "default" }),
-            a.image("wood-spiral.jpg", "Spiral House: the oak stair took the whole first hour of the shoot."),
             a.text("If your building has a stair you're proud of, tell us when you book. We'll plan the morning around it.", { tone: "default" }),
           ], { width: "narrow", paddingY: "md" }),
         ],
@@ -261,17 +273,17 @@ function posts(): Post[] {
     {
       slug: "the-week-we-waited",
       title: "The week we waited",
-      description: "Valley House was ready on a Monday. We photographed it the following Sunday. Why waiting for the light is part of the job.",
+      description: "Hafen Library was ready on a Monday. We photographed it the following Sunday. Why waiting for the light is part of the job.",
       date: "2026-09-08",
-      cover: img("pool-house.jpg"),
-      coverAlt: altOf("pool-house.jpg"),
+      cover: img(PROJECTS.library.photo),
+      coverAlt: altOf(PROJECTS.library.photo),
       puck: {
         root: { props: {} },
         content: [
           b.section("background", [
             b.text([
-              "The house was finished, the furniture was in and the architects were ready. The sky was not: a week of flat grey cloud, the kind that makes white walls look tired.",
-              "So we waited. On Sunday the forecast cleared, and at 7:40 the sun came over the trees and lit the terrace the way the first drawings showed it.",
+              "The library was finished, the shelves were full and the architects were ready. The sky was not: a week of flat grey cloud, the kind that makes white walls look tired.",
+              "So we waited. On Sunday the forecast cleared, and at 7:40 the sun came over the trees and lit the brick the way the first drawings showed it.",
             ], { tone: "default" }),
             b.heading("Why it's worth it", { mark: false }),
             b.text("Photos outlast the opening party by decades. A week's wait is nothing next to the years a good photo will be used.", { tone: "default" }),
@@ -297,7 +309,7 @@ function chrome(): SiteChrome {
       sticky: false,
       style: "background",
       layout: "classic",
-      overHero: true,
+      overHero: false,
     },
     footer: {
       show: true,

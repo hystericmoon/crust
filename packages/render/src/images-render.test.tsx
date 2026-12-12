@@ -35,3 +35,28 @@ describe("published photos (F081)", () => {
     expect(html).not.toContain("object-position");
   });
 });
+
+describe("framed Image blocks (F123)", () => {
+  const framed = (props: Record<string, unknown>): Page => ({
+    ...page,
+    puck: { root: { props: {} }, content: [{ type: "Image", props: { id: "i", src: "/media/stage.jpg", alt: "The band on stage", caption: "", ...props } }] },
+  });
+
+  it("publish a tall frame cropped around the library's focal point, in its shape's frame", () => {
+    const html = renderPage(site, framed({ shape: "tall" }), "", { media });
+    expect(html).toContain('<figure class="cr-image cr-image-tall">');
+    expect(html).toContain("object-position:18% 45%");
+  });
+
+  it("use the block's own focal point, even without the library", () => {
+    const html = renderPage(site, framed({ shape: "portrait", focus: { x: 62, y: 30 } }), "");
+    expect(html).toContain('<figure class="cr-image cr-image-portrait">');
+    expect(html).toContain("object-position:62% 30%");
+  });
+
+  it("leave older Images (no shape) unframed", () => {
+    const html = renderPage(site, framed({}), "");
+    expect(html).toContain('<figure class="cr-image">');
+    expect(html).not.toContain("object-position");
+  });
+});

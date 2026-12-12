@@ -1,7 +1,7 @@
 {
   "path": "/templates/harbour",
   "title": "Harbour template",
-  "description": "Harbour: Calm and editorial, for architects, interior designers and studios: a photo opening, a project slider, prices and a journal. Fraunces on warm stone, deep green.",
+  "description": "Harbour: Calm and editorial, for architects, interior designers and studios: a headline with one framed photo, three hard facts, projects as one large photo and two small, prices and a journal. Instrument Serif on warm stone, deep green.",
   "puck": {
     "root": {
       "props": {}
@@ -40,7 +40,7 @@
                       "type": "p",
                       "children": [
                         {
-                          "text": "Calm and editorial, for architects, interior designers and studios: a photo opening, a project slider, prices and a journal. Fraunces on warm stone, deep green."
+                          "text": "Calm and editorial, for architects, interior designers and studios: a headline with one framed photo, three hard facts, projects as one large photo and two small, prices and a journal. Instrument Serif on warm stone, deep green."
                         }
                       ]
                     }
@@ -252,10 +252,10 @@
                           "text": "Designs for the post page, blog page and “Page not found”"
                         },
                         {
-                          "text": "Fonts: Fraunces and Inter Tight, included with Crust"
+                          "text": "Fonts: Instrument Serif and Instrument Sans, included with Crust"
                         },
                         {
-                          "text": "10 photos to swap for your own"
+                          "text": "13 photos to swap for your own"
                         },
                         {
                           "text": "1 shared section, edited once for every page"

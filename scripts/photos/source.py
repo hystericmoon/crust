@@ -34,10 +34,16 @@ def fetch(url, binary=False, tries=4):
                 return data if binary else json.loads(data)
         except urllib.error.HTTPError as e:
             if e.code == 429 and i < tries - 1:
-                time.sleep(5 * (i + 1))
+                time.sleep(min(10 * (i + 1), 60))  # upload.wikimedia.org lets roughly 1 in 3 through
                 continue
             raise SystemExit(f"{e.code} from {urllib.parse.urlsplit(url).netloc}")
     raise SystemExit("gave up")
+
+
+def plain(s):
+    """Commons returns names as HTML links; the ledger keeps plain text."""
+    import html, re
+    return html.unescape(re.sub(r"<[^>]*>?", "", s)).replace("|", "/").strip()
 
 
 def q(s):
@@ -67,7 +73,7 @@ def wm_rows(d):
     for p in (d.get("query") or {}).get("pages", {}).values():
         ii = (p.get("imageinfo") or [{}])[0]
         m = ii.get("extmetadata") or {}
-        v = lambda k: (m.get(k) or {}).get("value", "")
+        v = lambda k: plain((m.get(k) or {}).get("value", ""))
         out.append(dict(id=p["title"], title=p["title"].removeprefix("File:"), creator=v("Artist"),
                         license=v("LicenseShortName"), w=ii.get("width"), h=ii.get("height"),
                         page=ii.get("descriptionurl", ""), file=ii.get("url", ""),
@@ -160,6 +166,10 @@ def cmd_get(a):
     if not row["file"]:
         raise SystemExit("no downloadable file")
     urls = [row["file"]]
+    if a.api == "wikimedia":  # F123: a 1920 px copy first (a standard thumbnail width; others are refused); upload.wikimedia.org often refuses originals here
+        big = wm_rows(fetch(f"{WM.replace('iiurlwidth=640', 'iiurlwidth=1920')}&titles={q(a.id)}"))[0]
+        if big.get("preview") and big["preview"] != row["file"]:
+            urls.insert(0, big["preview"])
     if a.api == "aic":  # the IIIF server refuses `full` for many works; step down
         urls += [row["file"].replace("/full/full/", f"/full/{w},/") for w in (3000, 1686, 843)]
     data = None

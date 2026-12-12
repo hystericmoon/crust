@@ -102,12 +102,12 @@ describe("what's included, counted from the template file", () => {
     expect(listOf(["a"])).toBe("a");
     expect(listOf(["a", "b", "c"])).toBe("a, b and c");
     const facts = templateFacts(harbour.template);
-    expect(facts).toMatchObject({ pages: ["Home", "Studio", "Services", "Projects", "Contact"], posts: 2, fonts: ["Fraunces", "Inter Tight"], linkedSections: 1 });
+    expect(facts).toMatchObject({ pages: ["Home", "Studio", "Services", "Projects", "Contact"], posts: 2, fonts: ["Instrument Serif", "Instrument Sans"], linkedSections: 1 });
     expect(includedLines(facts)).toEqual([
       "5 pages: Home, Studio, Services, Projects and Contact",
       "A blog with 2 finished posts",
       "Designs for the post page, blog page and “Page not found”",
-      "Fonts: Fraunces and Inter Tight, included with Crust",
+      "Fonts: Instrument Serif and Instrument Sans, included with Crust",
       `${harbour.template.media.length} photos to swap for your own`,
       "1 shared section, edited once for every page",
       "Header, footer and colours set up in Site settings",
@@ -116,7 +116,7 @@ describe("what's included, counted from the template file", () => {
 
   it("says “Font” for a template with one family", () => {
     const signal = templates.find((t) => t.item.id === "signal")!;
-    expect(includedLines(templateFacts(signal.template))).toContain("Font: Geist, included with Crust");
+    expect(includedLines(templateFacts(signal.template))).toContain("Font: Schibsted Grotesk, included with Crust");
   });
 });
 

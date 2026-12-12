@@ -114,3 +114,31 @@ describe("focal points in template files (F081)", () => {
     expect(readTemplatePhoto({ file: "a.png", alt: "A", data })).not.toHaveProperty("focus");
   });
 });
+
+describe("Image shape and focal point (F123)", () => {
+  const Image = config.components.Image.render as (p: Record<string, unknown>) => ReactElement;
+  const base = { src: "/media/harbour.jpg", alt: "Boats", caption: "" };
+
+  it("renders an Image without the new props exactly as before", () => {
+    const html = published(<Image {...base} />);
+    expect(html).toContain('<figure class="cr-image">');
+    expect(published(<Image {...base} shape="original" focus={{ x: 10, y: 10 }} />)).toBe(html);
+  });
+
+  it("crops to the frame around the library photo's focal point", () => {
+    const html = published(<Image {...base} shape="tall" />);
+    expect(html).toContain('<figure class="cr-image cr-image-tall">');
+    expect(html).toContain("object-position:20% 40%");
+  });
+
+  it("lets the block's own focal point win, and ignores an unknown shape", () => {
+    expect(published(<Image {...base} shape="square" focus={{ x: 70, y: 15 }} />)).toContain("object-position:70% 15%");
+    expect(published(<Image {...base} shape="hexagon" />)).toContain('<figure class="cr-image">');
+  });
+
+  it("has CSS for every shape", async () => {
+    const { readFileSync } = await import("node:fs");
+    const css = readFileSync(new URL("./styles.css", import.meta.url), "utf8");
+    for (const [shape, ratio] of [["tall", "3 / 4"], ["portrait", "4 / 5"], ["square", "1 / 1"], ["wide", "3 / 2"]]) expect(css).toContain(`.cr-image-${shape} img { aspect-ratio: ${ratio}; }`);
+  });
+});

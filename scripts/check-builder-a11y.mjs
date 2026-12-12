@@ -167,7 +167,7 @@ try {
       ];
       await page.route("**/api/media", (r) => r.fulfill({ json: { ok: true, items, usage: {} } }));
       await page.route("**/media/*.jpg", async (r) =>
-        r.fulfill({ contentType: "image/jpeg", body: await readFile(new URL(`./starter-templates/photos/${r.request().url().includes("stage") ? "signal/guitarist" : "corner/tool-wall"}.jpg`, import.meta.url)) }),
+        r.fulfill({ contentType: "image/jpeg", body: await readFile(new URL(`./starter-templates/photos/${r.request().url().includes("stage") ? "signal/cinema-curtain" : "corner/tool-wall"}.jpg`, import.meta.url)) }),
       );
     }
     if (app) await page.addInitScript(`window.__FAKE_TAURI__ = ${JSON.stringify({ host: app, firstRun, update })};\n${fakeApp}`);

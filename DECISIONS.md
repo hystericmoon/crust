@@ -4353,3 +4353,22 @@ Closes the F073 proposal for publishing (F083 already covered the template check
 - The "highlight" link style used the link's own colour at 12% over transparent, which read as a grey-beige block on tinted cards (Corner's yellow). It now uses the surrounding text colour (section ink, card text, or on-primary text on primary cards) at up to 10%, so the highlight is a darker shade of the card's own colour.
 - The share is chosen per surface when the CSS is generated: it drops step by step until the link colour keeps 4.5:1 (WCAG AA) on the tint, down to none if needed (`highlightShare` in `style-options.ts`).
 - No content JSON change. Published CSS changes only for sites using the highlight link style.
+
+## F123: Starter templates in Direction B "Framed" (2026-12-12)
+
+The owner chose Direction B on 2026-12-10 (https://claude.ai/artifact/1mqe4gU1zjKiaFfPhZ6tjc). Harbour, Signal, Corner and Showcase keep their pages and content purpose and are rebuilt from existing sections only.
+
+- **One grammar for all four.** Type-led opening (`k.framedHero`: headline, two buttons, three facts on a hairline row, one tall photo); projects as one large card and two small (`k.largeAndTwo`); section padding xl; 2px corners; no carousels, tabs or showpieces; exactly one dark band per page (the closing call to action) and one "moment" per home page (a full-width photo band, or Corner's address line). Buttons in the opening sit in "one-two" columns ("equal" spread them apart, "one-three" wrapped their labels).
+- **Image block: optional `shape` and `focus`.** `shape` is one of original, tall (3:4), portrait (4:5), square, wide (3:2); `focus` is the point kept in view. Both optional, so existing content is unchanged and no migration is needed; an unknown shape renders as before. With a shape and no focus, the library photo's own focal point is used. The editor shows Shape and, when a shape is set, the focal point.
+- **Radius per variation.** A look variation may set its own `radius`; the theme matcher compares it, so a site still shows its look and variation as chosen.
+- **New variations:** Gallery · Moss (Harbour), Journal · Bone (Showcase), Nordic · Flare (Signal), Bistro · Crust (Corner).
+- **Font pair changes (affect every site using the pair):** Bistro headings are Fraunces at 600 (was Young Serif 400), so Bistro's cream, tomato and espresso colourways change too. Newsroom's body is Inter Tight (was Public Sans), so every Journal variation changes too. Public Sans stays bundled, used by no pair.
+- **Contrast:** Flare's white on #C0300B is 5.72:1 and the accent as text on the page 4.63:1; Bone's muted text is 6.26:1 on the page and 5.6:1 on surfaces. All AA; check:template's contrast group passes for every section style.
+- **Contacts:** no house numbers, no phone numbers, emails on `.example`.
+- **Signal:** the top bar is removed; services sit in three columns.
+- **Photos:** all new photos are CC0 or public domain from Wikimedia Commons, each checked by eye for faces, logos and readable text, logged in ASSET_LICENSES.md and CREDITS.md. Unsplash-origin photos are replaced (photo rule of 2026-12-10). `source.py` now asks Wikimedia for a standard 1920px thumbnail: other widths were refused with 429, which caused the "downloads refused" notes of 2026-12-10.
+- **Signal's opening photo** (CI follow-up): the cinema wall (moorish-cinema) is very detailed, so its phone-size copy is 202 KB, and Signal's
+  home scored 95 locally in 3 of 5 Lighthouse runs and 94 on CI. It swaps places with the ceiling rosette (102 KB): the rosette opens the
+  home page, the cinema wall moves to About's tall band. Five runs now score 98-100. Tried and dropped: loading the first photo eagerly
+  with high priority (on phones the headline is the largest thing on screen, so the photo only slowed its font) and smoothing the photo
+  (lost the carved lattice).

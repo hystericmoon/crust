@@ -4,6 +4,7 @@ User-visible changes, newest first, in plain language.
 
 ## Unreleased
 
+- **New look for the four starter templates (2026-12-12, F123).** Harbour, Signal, Corner and Showcase have a calmer "Framed" design: a headline-led opening with one tall photo, one large and two small project cards, and one dark closing band. All photos are new and free to use. The Image section gains Shape (tall, portrait, square, wide) and a focal point. Bistro headings are now Fraunces and Newsroom body text is Inter Tight.
 - **Highlighted links match their card (2026-12-12, F122).** The Highlight link style now tints with a shade of the card or section it sits on instead of a grey block, and lightens on its own when needed so links stay readable.
 - **Publishing checks gradients (2026-12-12, F121).** Publishing stops, naming the page and section, when a Section gradient no longer keeps its text readable after a colour change, and says how to fix it.
 - **Restoring a page says which old links work again (2026-12-12, F120).** After you restore a deleted page, the Pages message lists its old web addresses that work again, and says plainly which could not come back because another page now uses them.

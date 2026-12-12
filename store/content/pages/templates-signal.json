@@ -1,7 +1,7 @@
 {
   "path": "/templates/signal",
   "title": "Signal template",
-  "description": "Signal: Dark and confident, for agencies, product studios and events: a stage photo, client logos, named work tiles, services as tabs and fixed prices. Geist with mono labels and one hot accent.",
+  "description": "Signal: Bold and confident, for agencies, product studios and events: a big headline beside one framed photo, client logos, named work, services in three columns and fixed prices. Paper and signal orange, Schibsted Grotesk with mono labels.",
   "puck": {
     "root": {
       "props": {}
@@ -40,7 +40,7 @@
                       "type": "p",
                       "children": [
                         {
-                          "text": "Dark and confident, for agencies, product studios and events: a stage photo, client logos, named work tiles, services as tabs and fixed prices. Geist with mono labels and one hot accent."
+                          "text": "Bold and confident, for agencies, product studios and events: a big headline beside one framed photo, client logos, named work, services in three columns and fixed prices. Paper and signal orange, Schibsted Grotesk with mono labels."
                         }
                       ]
                     }
@@ -252,10 +252,10 @@
                           "text": "Designs for the post page, blog page and “Page not found”"
                         },
                         {
-                          "text": "Font: Geist, included with Crust"
+                          "text": "Font: Schibsted Grotesk, included with Crust"
                         },
                         {
-                          "text": "15 photos to swap for your own"
+                          "text": "11 photos to swap for your own"
                         },
                         {
                           "text": "2 shared sections, edited once for every page"

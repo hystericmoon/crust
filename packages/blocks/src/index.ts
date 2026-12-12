@@ -1,5 +1,5 @@
-export { config, sectionHeights, sectionHeightNames } from "./config";
-export type { Components, ColumnsProps, SectionProps, SectionHeight, SectionAlign, Visibility } from "./config";
+export { config, sectionHeights, sectionHeightNames, imageShapes, imageShapeNames, isImageShape } from "./config";
+export type { Components, ColumnsProps, SectionProps, SectionHeight, SectionAlign, Visibility, ImageProps, ImageShape } from "./config";
 export {
   devices,
   deviceNames,

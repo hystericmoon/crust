@@ -1,7 +1,7 @@
 {
   "path": "/templates/showcase",
   "title": "Showcase template",
-  "description": "Showcase: Big photos and calm motion, for photographers, architects and studios: a full-screen opening, moving words, a photo that opens as you scroll, a sideways gallery and a pinned story. Matte look, Oat.",
+  "description": "Showcase: Quiet and exact, for photographers, architects and studios: a headline with one framed photo, three hard facts, work as one large photo and two small, one photograph that opens as you scroll, and a clear price. Newsreader and Inter Tight on bone, in black.",
   "puck": {
     "root": {
       "props": {}
@@ -40,7 +40,7 @@
                       "type": "p",
                       "children": [
                         {
-                          "text": "Big photos and calm motion, for photographers, architects and studios: a full-screen opening, moving words, a photo that opens as you scroll, a sideways gallery and a pinned story. Matte look, Oat."
+                          "text": "Quiet and exact, for photographers, architects and studios: a headline with one framed photo, three hard facts, work as one large photo and two small, one photograph that opens as you scroll, and a clear price. Newsreader and Inter Tight on bone, in black."
                         }
                       ]
                     }
@@ -220,10 +220,10 @@
                           "text": "Designs for the post page, blog page and “Page not found”"
                         },
                         {
-                          "text": "Fonts: Hanken Grotesk and Inter Tight, included with Crust"
+                          "text": "Fonts: Newsreader and Inter Tight, included with Crust"
                         },
                         {
-                          "text": "15 photos to swap for your own"
+                          "text": "13 photos to swap for your own"
                         },
                         {
                           "text": "1 shared section, edited once for every page"
