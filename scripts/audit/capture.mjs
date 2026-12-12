@@ -430,7 +430,7 @@ async function mockMedia(context) {
   ];
   await context.route("**/api/media", (r) => r.fulfill({ json: { ok: true, items, usage: {} } }));
   await context.route("**/media/*.jpg", async (r) => {
-    const name = r.request().url().includes("stage") ? "signal/guitarist" : "corner/tool-wall";
+    const name = r.request().url().includes("stage") ? "signal/cinema-curtain" : "corner/tool-wall";
     r.fulfill({ contentType: "image/jpeg", body: await readFile(join(ROOT, "scripts/starter-templates/photos", `${name}.jpg`)) });
   });
 }
