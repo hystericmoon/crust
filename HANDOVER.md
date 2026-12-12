@@ -13,11 +13,11 @@ message the owner asked for every time). Content JSON: `crust-content-format`.
 The message after every `/clear` stays the same: "Read HANDOVER.md on
 branch <branch> and continue".
 
-Last updated: 2026-12-12 (F124 built from the saved patch; F125 next); branch `ccr-d50f7e80-weuq18`.
+Last updated: 2026-12-12 (F124 merged as PR #159; F125 next); branch `ccr-d50f7e80-weuq18`.
 
 ## Resumed 2026-12-11: applying the saved patches one PR at a time
 
-- F118–F123 merged (PRs #152–#158). F123: four templates in Direction B "Framed" (preview https://claude.ai/artifact/3PqrEfx487DtetTo8A57pN); Signal opens with the ceiling rosette (the cinema wall was too heavy for CI speed). Owner still to answer: the hand in Corner's latte-pour.jpg; a cleanup item for Unsplash-origin layout-library and content/ samples. Next, one PR at a time: F124 → F125–F128 → F129 → F130.
+- F118–F124 merged (PRs #152–#159). F123: four templates in Direction B "Framed" (preview https://claude.ai/artifact/3PqrEfx487DtetTo8A57pN); Signal opens with the ceiling rosette (the cinema wall was too heavy for CI speed). Owner still to answer: the hand in Corner's latte-pour.jpg; a cleanup item for Unsplash-origin layout-library and content/ samples. Next, one PR at a time: F124 → F125–F128 → F129 → F130.
 - F124 applied from its patch (conflicts merged, logo photos removed, opening moved onto `k.framedHero`, About photo portrait). Owner to answer: is the Japanese print with poem text (paper-bamboo.jpg) OK?
 - Saved in `docs/archive/pending-patches/`: `WIP-F125.patch`, `WIP-F128.patch` (unfinished helper work; apply with `git apply --binary` on main, then finish).
 - **Photos:** Wikimedia downloads work again with `source.py` (it asks for a standard 1920px thumbnail; other widths got 429). Rule: CC0/public domain only, no Unsplash-origin, no faces, logos, readable text. Still Unsplash-origin, outside F123: the layout library samples (`apps/admin/public/layout-photos/sample-*.jpg`, `packages/blocks/src/layout-photos.ts`) and the dev sample site in `content/media/`: propose a cleanup item to the owner. Corner's latte-pour.jpg shows a hand holding the cup (no face): ask the owner if hands are OK.
