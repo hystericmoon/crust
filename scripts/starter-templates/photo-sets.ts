@@ -41,10 +41,17 @@ const harbourFramed: Photo[] = inDir("harbour", [
   { file: "library-interior.jpg", alt: "A library with a long wall of tall windows looking onto pines, low shelves running beside it", width: 1920, height: 1280 },
   { file: "dining-window.jpg", alt: "A dark arched window frame looking out over a green park towards an old town", width: 1920, height: 1280 },
   { file: "curved-apartments.jpg", alt: "A curved apartment building with a glass stair tower at its corner, under a pale sky", width: 1920, height: 1280 },
+  { file: "spiral-stair.jpg", alt: "A spiral stair of grey treads and glass balustrades, seen from above as it winds down to a point of light", width: 1920, height: 1280 },
+  { file: "grid-facade.jpg", alt: "A tall office front in a strict grid of narrow glass panes and dark steel bands", width: 1920, height: 1280 },
+  { file: "stairs-glass.jpg", alt: "A straight stair with a deep red runner climbing between white walls to a pair of glazed doors under a stained-glass fanlight", width: 1536, height: 1920 },
+  { file: "corner-staircase.jpg", alt: "A worn stone stair corner with a curving iron handrail and a tall window looking out over a park", width: 1920, height: 1280 },
+  { file: "stair-windows.jpg", alt: "A stair landing with a tall art deco window of black steel bars, cream walls and wooden handrails on both sides", width: 1157, height: 1446 },
+  { file: "frederick-house.jpg", alt: "A four-storey block of dark brick flats with tall chimneys and deep recessed balconies, on a quiet street corner", width: 1920, height: 1280 },
+  { file: "round-balconies.jpg", alt: "Rounded concrete balconies stacked on a curving 1930s apartment front, half hidden by palms", width: 1920, height: 1280 },
+  { file: "glass-gallery.jpg", alt: "A long gallery with a glass roof, a red and white chequered marble floor and gilded wall lamps between stone pillars", width: 1920, height: 1080 },
 ]);
 /** Old photos Harbour still uses in slots whose new photo hasn't downloaded yet (photos/PENDING.md). */
-const HARBOUR_STILL_OLD = ["terraces.jpg", "white-stair.jpg", "shadows.jpg", "home-office.jpg", "grid.jpg", "wood-spiral.jpg", "window-tree.jpg"];
-export const harbourPhotos: Photo[] = [...harbourFramed, ...rootArchitecture.filter((p) => HARBOUR_STILL_OLD.includes(p.file))];
+export const harbourPhotos: Photo[] = harbourFramed;
 
 const WIDE = { width: 1920, height: 1200 };
 const HERO = { width: 1920, height: 1280 };

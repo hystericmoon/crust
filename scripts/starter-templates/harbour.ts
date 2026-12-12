@@ -17,20 +17,20 @@ const ADDRESS = "Touwbaan, Rotterdam";
 /** One photo per slot; a project keeps its photo wherever it appears. */
 const PH = {
   hero: "balconies-orebro.jpg",
-  moment: "terraces.jpg",
-  process: "white-stair.jpg",
-  journal: "shadows.jpg",
-  about: "home-office.jpg",
-  band: "grid.jpg",
-  contact: "window-tree.jpg",
+  moment: "glass-gallery.jpg",
+  process: "stairs-glass.jpg",
+  journal: "corner-staircase.jpg",
+  about: "stair-windows.jpg",
+  band: "frederick-house.jpg",
+  contact: "round-balconies.jpg",
 } as const;
 
 const PROJECTS = {
   valley: { title: "Valley House", photo: "midcentury-house.jpg", line: "A low family home of stone and timber in a clearing of old pines: four rooms and one long terrace. 2025." },
   longRoom: { title: "The Long Room", photo: "library-interior.jpg", line: "A library for a school of 400, with one long glass wall facing the pines. 2024." },
-  spiral: { title: "Spiral House", photo: "wood-spiral.jpg", line: "A narrow town house turned around an oak stair. 2023." },
+  spiral: { title: "Spiral House", photo: "spiral-stair.jpg", line: "A five-storey town house turned around one glass and steel stair. 2023." },
   orchard: { title: "Orchard Studio", photo: "dining-window.jpg", line: "A painter's studio in an old stone house, its one great window looking over the park. 2022." },
-  grid: { title: "Quay Offices", photo: "grid.jpg", line: "A white brick office for a shipping firm, shaded by its own deep frame. 2021." },
+  grid: { title: "Quay Offices", photo: "grid-facade.jpg", line: "Twenty floors of offices for a shipping firm behind one steady grid of glass and steel. 2021." },
   quay: { title: "Quay Apartments", photo: "curved-apartments.jpg", line: "Thirty-two flats on a curve, around a glass stair tower that lights every landing. 2024." },
 } as const;
 

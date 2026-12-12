@@ -25,7 +25,7 @@ LEDGER = os.path.join(ROOT, "ASSET_LICENSES.md")
 BANNED_HOSTS = ("pexels.com", "unsplash.com", "pixabay.com")
 
 
-def fetch(url, binary=False, tries=10):
+def fetch(url, binary=False, tries=4):
     for i in range(tries):
         req = urllib.request.Request(url, headers={"User-Agent": UA})
         try:
@@ -166,8 +166,8 @@ def cmd_get(a):
     if not row["file"]:
         raise SystemExit("no downloadable file")
     urls = [row["file"]]
-    if a.api == "wikimedia":  # F123: a 2400 px copy first; upload.wikimedia.org often refuses originals here
-        big = wm_rows(fetch(f"{WM.replace('iiurlwidth=640', 'iiurlwidth=2400')}&titles={q(a.id)}"))[0]
+    if a.api == "wikimedia":  # F123: a 1920 px copy first (a standard thumbnail width; others are refused); upload.wikimedia.org often refuses originals here
+        big = wm_rows(fetch(f"{WM.replace('iiurlwidth=640', 'iiurlwidth=1920')}&titles={q(a.id)}"))[0]
         if big.get("preview") and big["preview"] != row["file"]:
             urls.insert(0, big["preview"])
     if a.api == "aic":  # the IIIF server refuses `full` for many works; step down

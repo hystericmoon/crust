@@ -26,32 +26,6 @@ Retry 2026-12-10: upload.wikimedia.org still returned 429 on every download
 (4 tries each); Openverse search then gave 429/504. Only the writer alt cover
 was saved. The clinic texture title needs the exact file name (search by title found no match).
 
-## F123, Harbour: new photos to replace the Unsplash-origin set (2026-12-12)
-
-Picks previewed by eye (CC0 on Wikimedia Commons, no faces, logos or readable
-text), but every download from upload.wikimedia.org was refused (429, "robot
-policy") for 13 minutes of retries. Harbour keeps its current photos in these
-slots until they are saved. Retry with `scripts/photos/source.py get wikimedia
-"<File title>" <out> --template harbour --slot "<slot>" --ratio <r> --max 1920`,
-then swap the file names in `harbour.ts` / `photo-sets.ts` and delete the old
-files once Showcase no longer uses them.
-
-| Template | Slot | Source | ID |
-| --- | --- | --- | --- |
-| harbour | home opening, tall 3:4 (balconies.jpg) | wikimedia | File:Apartment balconies, Kanalvägen and Floragatan, Örebro.jpg |
-| harbour | Valley House, 3:2 (pool-house.jpg) | wikimedia | File:Midcentury Modern Danbury CT.jpg |
-| harbour | The Long Room, 3:2 (angles.jpg) | wikimedia | File:Laukaa Main Library interior 1.jpg |
-| harbour | Spiral House, 3:2 (wood-spiral.jpg) | wikimedia | File:Spiral Staircase, Keck Center (U.S. National Academies) (Portrait View).jpg |
-| harbour | Orchard Studio, 3:2 (window-tree.jpg) | wikimedia | File:Dining Room Window, Kilkenny Castle, Cill Chainnigh, Éire (46594913201).jpg |
-| harbour | Quay Offices, 3:2 (grid.jpg) | wikimedia | File:Building in Paulista Avenue 09.jpg |
-| harbour | Quay Apartments, 3:2 (terraces.jpg) | wikimedia | File:Curved modern apartment building with glass stairwell tower.jpg |
-| harbour | how we work, portrait 4:5 (white-stair.jpg) | wikimedia | File:Babcock Theatre Building, Stairs and Glass, Billings MT, 2026.jpg |
-| harbour | journal, 3:2 (shadows.jpg) | wikimedia | File:Corner staircase of the Cage, Lyme Park.jpg |
-| harbour | about opening, portrait 4:5 (home-office.jpg) | wikimedia | File:Brighton City Airport building staircase windows 2026-01-20.jpg |
-| harbour | about band, 3:2 | wikimedia | File:Frederick House, Frederick Place, North Laine, Brighton (October 2010).JPG |
-| harbour | contact, 3:2 | wikimedia | File:18 Bialik St - round balconies from right.jpg |
-| harbour | home image reveal, 16:9 | wikimedia | File:Glass-covered gallery, left wing of the Royal Castle, Laeken, 2026.jpg |
-
 ## Signal (F123): photos wanted to replace the six reused ones (2026-12-12)
 
 Signal reuses six of its existing photos (no downloads were made). Dropped by eye: stage-crowd.jpg

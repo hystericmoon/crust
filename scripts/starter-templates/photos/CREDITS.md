@@ -111,6 +111,14 @@ Direction B "Framed". CC0 / public domain from Wikimedia Commons; the full recor
 | library-interior.jpg | The Long Room | Laukaa Main Library interior 1.jpg | Gebinam | CC0 | https://commons.wikimedia.org/wiki/File:Laukaa_Main_Library_interior_1.jpg |
 | dining-window.jpg | Orchard Studio | Dining Room Window, Kilkenny Castle, Cill Chainnigh, Éire (46594913201).jpg | Warren LeMay from Chicago, | CC0 | https://commons.wikimedia.org/wiki/File:Dining_Room_Window,_Kilkenny_Castle,_Cill_Chainnigh,_%C3%89ire_(46594913201).jpg |
 | curved-apartments.jpg | Quay Apartments | Curved modern apartment building with glass stairwell tower.jpg | Wiki.cullin | CC0 | https://commons.wikimedia.org/wiki/File:Curved_modern_apartment_building_with_glass_stairwell_tower.jpg |
+| grid-facade.jpg | Quay Offices | Building in Paulista Avenue 09.jpg | Wilfredo Rodríguez (Wilfredor) | CC0 | https://commons.wikimedia.org/wiki/File:Building_in_Paulista_Avenue_09.jpg |
+| spiral-stair.jpg | Spiral House | Spiral Staircase, Keck Center (U.S. National Academies) (Portrait View).jpg | Jorge Mendoza | CC0 | https://commons.wikimedia.org/wiki/File:Spiral_Staircase,_Keck_Center_(U.S._National_Academies)_(Portrait_View).jpg |
+| corner-staircase.jpg | Journal | Corner staircase of the Cage, Lyme Park.jpg | Rcsprinter123 | CC0 | https://commons.wikimedia.org/wiki/File:Corner_staircase_of_the_Cage,_Lyme_Park.jpg |
+| stair-windows.jpg | About opening | Brighton City Airport building staircase windows 2026-01-20.jpg | Andy Li | CC0 | https://commons.wikimedia.org/wiki/File:Brighton_City_Airport_building_staircase_windows_2026-01-20.jpg |
+| frederick-house.jpg | About band | Frederick House, Frederick Place, North Laine, Brighton (October 2010).JPG | Hassocks5489 | CC0 | https://commons.wikimedia.org/wiki/File:Frederick_House,_Frederick_Place,_North_Laine,_Brighton_(October_2010).JPG |
+| round-balconies.jpg | Contact | 18 Bialik St - round balconies from right.jpg | Marsupium | CC0 | https://commons.wikimedia.org/wiki/File:18_Bialik_St_-_round_balconies_from_right.jpg |
+| stairs-glass.jpg | How we work | Babcock Theatre Building, Stairs and Glass, Billings MT, 2026.jpg | Chevsapher | CC0 | https://commons.wikimedia.org/wiki/File:Babcock_Theatre_Building,_Stairs_and_Glass,_Billings_MT,_2026.jpg |
+| glass-gallery.jpg | Home image reveal | Glass-covered gallery, left wing of the Royal Castle, Laeken, 2026.jpg | DimiTalen | CC0 | https://commons.wikimedia.org/wiki/File:Glass-covered_gallery,_left_wing_of_the_Royal_Castle,_Laeken,_2026.jpg |
 
 ## Corner photos (F123)
 
