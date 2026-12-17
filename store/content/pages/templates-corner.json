@@ -420,7 +420,7 @@
               "type": "Grid",
               "props": {
                 "id": "t-corner-grid-28",
-                "columns": "2",
+                "columns": "3",
                 "titleLevel": "h3",
                 "background": "background",
                 "items": [
@@ -455,6 +455,14 @@
                     "imageAlt": "The Portfolio template's Home page on a computer screen",
                     "linkLabel": "See Portfolio",
                     "linkHref": "/templates/portfolio"
+                  },
+                  {
+                    "title": "Clinic",
+                    "text": "Physios, dentists, therapists and yoga studios. Free with Crust.",
+                    "imageSrc": "/media/clinic-home-desktop.jpg",
+                    "imageAlt": "The Clinic template's Home page on a computer screen",
+                    "linkLabel": "See Clinic",
+                    "linkHref": "/templates/clinic"
                   }
                 ]
               }

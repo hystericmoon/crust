@@ -4389,3 +4389,27 @@ The owner chose Direction B on 2026-12-10 (https://claude.ai/artifact/1mqe4gU1zj
 - Gap: the tall frame in the opening is a normal Image (landscape bowl). Once F123's frame and focus props exist, the
   hero and About photo can use a tall crop; that is a content edit, not a format change.
 - Reversible: remove the list entry, the template file, `portfolio.ts` and its store pictures.
+
+## F125: Clinic and wellness template (2026-12-17)
+
+- New template `templates/clinic.crust` (Alder Row Physiotherapy, Leeds): Home, Treatments, Team, Book, a news blog with
+  two posts, linked section `book-strip`. Sixth store entry, free, showing Home, Treatments and Book. Built only from
+  existing blocks; no content-format change, no migration.
+- Direction B "Framed" (F123): the Home opening uses `framedHero` with the tall reception crop; no text on photos; one
+  dark band per page (the closing strip). Look: Clinic · Sage (Plus Jakarta Sans + DM Sans, pale green and deep forest),
+  chosen because it is calm, light and green, unlike Harbour, Signal, Corner, Showcase and Portfolio. No new look needed.
+- Photos: three CC0 photos (reception, plants on a stand, pothos on a windowsill) and two 4:5 crops, all listed in
+  ASSET_LICENSES.md, no brand marks. The reception photo is used twice (tall crop in the opening, full width on
+  Treatments) and the plants photo only as the map's stand-in picture; the window plant is used on Home
+  (tall) and Team. No portraits exist, so the Team page has none.
+- Every made-up name, price, phone number and address is marked to replace, as in the other templates.
+- Gap: only three distinct photos; a real clinic should swap in its own (the template says so).
+- Reversible: remove the list entry, the template file, `clinic.ts`, `photos/clinic/` and its store pictures.
+- Hook commands in `.claude/settings.json` now start with `"$CLAUDE_PROJECT_DIR"/`: a relative path failed when the shell
+  was in a subfolder (owner saw "A hook gave no usable answer"). `npm run next` reads ranges such as "F122 to F130" in the
+  model plan.
+- Owner, 2026-12-17: F126, F127 and F128 are built side by side by parallel Sonnet helpers, each in its own worktree;
+  checks and PRs stay one at a time (this relaxes "one helper at a time" for these three only).
+
+- Owner, 2026-12-17: F130's audit uses Anthropic's Design plugin as planned (not Impeccable), once at the end over all ten
+  templates; no early baseline audit. The plugin was still not enabled on 2026-12-17.

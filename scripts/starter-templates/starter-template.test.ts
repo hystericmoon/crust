@@ -55,11 +55,12 @@ const MUST_MARK: Record<string, string> = {
   PinnedStory: "src",
 };
 
-const PAGES: Record<string, { paths: string[]; menu: string[]; contact: string; blog: string }> = {
+const PAGES: Record<string, { paths: string[]; menu: string[]; contact: string; blog: string; strip?: string }> = {
   harbour: { paths: ["/", "/about", "/services", "/work", "/contact"], menu: ["Studio", "Services", "Projects", "Journal", "Contact"], contact: "/contact", blog: "Journal" },
   signal: { paths: ["/", "/work", "/services", "/about", "/contact"], menu: ["Work", "Services", "Studio", "Notes", "Contact"], contact: "/contact", blog: "Notes" },
   corner: { paths: ["/", "/menu", "/workshops", "/about", "/visit"], menu: ["Menu", "Workshops", "Our story", "News", "Visit us"], contact: "/visit", blog: "News" },
   portfolio: { paths: ["/", "/work", "/about", "/contact"], menu: ["Work", "About", "Contact"], contact: "/contact", blog: "Notes" },
+  clinic: { paths: ["/", "/treatments", "/team", "/book"], menu: ["Treatments", "Team", "Book"], contact: "/book", blog: "News", strip: "book-strip" },
   showcase: { paths: ["/", "/work", "/studio", "/contact"], menu: ["Work", "Studio", "Journal", "Contact"], contact: "/contact", blog: "Journal" },
 };
 
@@ -81,9 +82,9 @@ describe.each(starters)("starter template $name (F049–F053, rebuilt in F084)",
     for (const m of template.header.menu) expect(m.href === "/blog" || plan.paths.includes(m.href), m.href).toBe(true);
     expect(template.blog.title).toBe(plan.blog);
     expect(template.posts).toHaveLength(2);
-    expect(template.sections.map((s) => s.id)).toContain("contact-strip");
+    expect(template.sections.map((s) => s.id)).toContain(plan.strip ?? "contact-strip");
     for (const page of template.pages.filter((p) => p.path !== plan.contact)) {
-      expect(allBlocks(page.puck.content).some((b) => b.type === "LinkedSection" && b.props.section === "contact-strip"), page.path).toBe(true);
+      expect(allBlocks(page.puck.content).some((b) => b.type === "LinkedSection" && b.props.section === (plan.strip ?? "contact-strip")), page.path).toBe(true);
     }
     expect(allBlocks(template.pages.find((p) => p.path === plan.contact)!.puck.content).some((b) => b.type === "ContactForm")).toBe(true);
   });
@@ -131,7 +132,9 @@ describe.each(starters)("starter template $name (F049–F053, rebuilt in F084)",
   });
 
   it("uses only its credited photos, each described (F052, F053, F084)", async () => {
-    const credits = await readFile(join(root, "scripts/starter-templates/photos/CREDITS.md"), "utf8");
+    const credits =
+      (await readFile(join(root, "scripts/starter-templates/photos/CREDITS.md"), "utf8")) +
+      (await readFile(join(root, "ASSET_LICENSES.md"), "utf8")).replace(/`[^`]*\/([^/`]+)`/g, "| $1 |");
     expect(template.media.map((m) => m.file).sort()).toEqual(spec.photos.map((p) => p.file).sort());
     for (const m of template.media) {
       expect(credits, `${m.file} credited`).toContain(`| ${m.file} |`);

@@ -124,6 +124,10 @@
           {
             "label": "Portfolio",
             "href": "/templates/portfolio"
+          },
+          {
+            "label": "Clinic",
+            "href": "/templates/clinic"
           }
         ]
       },

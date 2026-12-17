@@ -466,5 +466,113 @@
       "x": 50,
       "y": 0
     }
+  },
+  {
+    "file": "clinic-home-desktop.jpg",
+    "alt": "The Clinic template's Home page on a computer screen",
+    "width": 1280,
+    "height": 1600,
+    "bytes": 116422,
+    "uploadedAt": "2026-11-03T00:00:00.000Z",
+    "focus": {
+      "x": 50,
+      "y": 0
+    }
+  },
+  {
+    "file": "clinic-home-tablet.jpg",
+    "alt": "The Clinic template's Home page on a tablet",
+    "width": 768,
+    "height": 1536,
+    "bytes": 67401,
+    "uploadedAt": "2026-11-03T00:00:00.000Z",
+    "focus": {
+      "x": 50,
+      "y": 0
+    }
+  },
+  {
+    "file": "clinic-home-phone.jpg",
+    "alt": "The Clinic template's Home page on a phone",
+    "width": 780,
+    "height": 2340,
+    "bytes": 108521,
+    "uploadedAt": "2026-11-03T00:00:00.000Z",
+    "focus": {
+      "x": 50,
+      "y": 0
+    }
+  },
+  {
+    "file": "clinic-treatments-desktop.jpg",
+    "alt": "The Clinic template's Treatments page on a computer screen",
+    "width": 1280,
+    "height": 1600,
+    "bytes": 92669,
+    "uploadedAt": "2026-11-03T00:00:00.000Z",
+    "focus": {
+      "x": 50,
+      "y": 0
+    }
+  },
+  {
+    "file": "clinic-treatments-tablet.jpg",
+    "alt": "The Clinic template's Treatments page on a tablet",
+    "width": 768,
+    "height": 1536,
+    "bytes": 71459,
+    "uploadedAt": "2026-11-03T00:00:00.000Z",
+    "focus": {
+      "x": 50,
+      "y": 0
+    }
+  },
+  {
+    "file": "clinic-treatments-phone.jpg",
+    "alt": "The Clinic template's Treatments page on a phone",
+    "width": 780,
+    "height": 2340,
+    "bytes": 88125,
+    "uploadedAt": "2026-11-03T00:00:00.000Z",
+    "focus": {
+      "x": 50,
+      "y": 0
+    }
+  },
+  {
+    "file": "clinic-book-desktop.jpg",
+    "alt": "The Clinic template's Book page on a computer screen",
+    "width": 1280,
+    "height": 1600,
+    "bytes": 127695,
+    "uploadedAt": "2026-11-03T00:00:00.000Z",
+    "focus": {
+      "x": 50,
+      "y": 0
+    }
+  },
+  {
+    "file": "clinic-book-tablet.jpg",
+    "alt": "The Clinic template's Book page on a tablet",
+    "width": 768,
+    "height": 1536,
+    "bytes": 92380,
+    "uploadedAt": "2026-11-03T00:00:00.000Z",
+    "focus": {
+      "x": 50,
+      "y": 0
+    }
+  },
+  {
+    "file": "clinic-book-phone.jpg",
+    "alt": "The Clinic template's Book page on a phone",
+    "width": 780,
+    "height": 2340,
+    "bytes": 94970,
+    "uploadedAt": "2026-11-03T00:00:00.000Z",
+    "focus": {
+      "x": 50,
+      "y": 0
+    }
   }
 ]

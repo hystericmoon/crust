@@ -34,7 +34,12 @@ export function awaitingReview(features: Feature[]): string[] {
 
 /** The model from HANDOVER.md's "Model plan" table row for a feature, or null. */
 export function plannedModel(handover: string, id: string): string | null {
-  const row = handover.split("\n").find((l) => l.startsWith("|") && l.includes(`${id} `));
+  const n = Number(id.slice(1));
+  const inRange = (l: string) => {
+    const m = /\|\s*F(\d+) to F(\d+)\s*\|/.exec(l);
+    return m !== null && n >= Number(m[1]) && n <= Number(m[2]);
+  };
+  const row = handover.split("\n").find((l) => l.startsWith("|") && (l.includes(`${id} `) || inRange(l)));
   const cells = row?.split("|").map((c) => c.trim()).filter(Boolean);
   return cells && cells.length >= 2 ? cells[1]! : null;
 }
