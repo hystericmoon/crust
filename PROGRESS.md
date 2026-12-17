@@ -7,8 +7,8 @@ later session must know; keep the newest 3 entries here.
 
 ## Current
 
-- **2026-12-12, F124: new Portfolio template.** A fifth free template, for a freelance designer ("Tavi Marsh Design"): Home, Work, About and Contact, plus a two-post Notes blog. Same "Framed" style as the four others (a headline-led opening with one tall photo and three facts, no text on photos, one dark closing band), on the Maison look (Bordeaux: Bodoni Moda headings, warm light ground, square corners). Photos are public domain or CC0 (glazed bowls, a bamboo print, a studio plant); two picks with brand logos were removed. **To try:** All sites -> New site -> Portfolio; look at Home and About on your Mac and phone. **Your call:** the Work page's "studio notes" photo is an old Japanese print with handwritten poem text: OK, or should it go (the no-readable-text rule)?
-- Next: F125.
+- **2026-12-17, F125: new Clinic template.** A sixth free template, for a physio clinic ("Alder Row Physiotherapy", Leeds), also fitting dentists, therapists and yoga or pilates studios: Home, Treatments (tabs and three prices), Team, Book (a booking request form, contact details and a map), plus a two-post news blog. Same "Framed" style, on the Clinic · Sage look (calm pale green, deep forest buttons, Plus Jakarta Sans). Three CC0 photos (a bright clinic room, two of plants); no people. **To try:** All sites -> New site -> Clinic; look at Home and Book on your Mac and phone. **Note:** the map's stand-in picture is a photo of plants until a real map is set.
+- Next: F126, F127 and F128, built side by side (owner, 2026-12-17), one PR each.
 
 ## Waiting on the owner
 

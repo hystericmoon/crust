@@ -4405,3 +4405,8 @@ The owner chose Direction B on 2026-12-10 (https://claude.ai/artifact/1mqe4gU1zj
 - Every made-up name, price, phone number and address is marked to replace, as in the other templates.
 - Gap: only three distinct photos; a real clinic should swap in its own (the template says so).
 - Reversible: remove the list entry, the template file, `clinic.ts`, `photos/clinic/` and its store pictures.
+- Hook commands in `.claude/settings.json` now start with `"$CLAUDE_PROJECT_DIR"/`: a relative path failed when the shell
+  was in a subfolder (owner saw "A hook gave no usable answer"). `npm run next` reads ranges such as "F122 to F130" in the
+  model plan.
+- Owner, 2026-12-17: F126, F127 and F128 are built side by side by parallel Sonnet helpers, each in its own worktree;
+  checks and PRs stay one at a time (this relaxes "one helper at a time" for these three only).

@@ -4,6 +4,7 @@ User-visible changes, newest first, in plain language.
 
 ## Unreleased
 
+- **New Clinic template (2026-12-17, F125).** A sixth free template for physios, dentists, therapists and yoga or pilates studios: Home, Treatments, Team and Book plus a short news blog, in the same "Framed" style, on the Clinic look (Sage). Listed in the store with its pictures.
 - **New Portfolio template (2026-12-12, F124).** A fifth free template for freelance designers, developers, illustrators and writers: Home, Work, About and Contact plus a short Notes blog, in the same "Framed" style as the other four, on the Maison look (Bordeaux). Listed in the store with its pictures.
 - **New look for the four starter templates (2026-12-12, F123).** Harbour, Signal, Corner and Showcase have a calmer "Framed" design: a headline-led opening with one tall photo, one large and two small project cards, and one dark closing band. All photos are new and free to use. The Image section gains Shape (tall, portrait, square, wide) and a focal point. Bistro headings are now Fraunces and Newsroom body text is Inter Tight.
 - **Highlighted links match their card (2026-12-12, F122).** The Highlight link style now tints with a shade of the card or section it sits on instead of a grey block, and lightens on its own when needed so links stay readable.
