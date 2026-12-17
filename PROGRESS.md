@@ -8,7 +8,7 @@ later session must know; keep the newest 3 entries here.
 ## Current
 
 - **2026-12-17, F129: new Writer template.** A tenth free template for writers, journalists and newsletters ("The Slow Letter", a made-up weekly essay letter): Home with the latest posts under the opening, Posts (four posts), About, Subscribe. Look Heritage · Parchment. Built from existing blocks; six CC0 photos (WordPress Photo Directory) in ASSET_LICENSES.md. Subscribe uses the form block (site form inbox); a "Newsletter signup" block is proposed in DECISIONS. Store entry with screenshots of Home, About, Subscribe. Waits for the owner's review.
-- Next: F130 audit of all ten templates with the Design plugin (owner enabled it 2026-12-17; it loads in a new session, so F130 starts after a `/clear`). Audit notes so far: the Latest posts block's "All posts" link is default browser blue and the block sits inset from the page edge (seen on Writer).
+- Next: F130 audit of all ten templates with the Design plugin (owner enabled it 2026-12-17; it loads in a new session, so F130 starts after a `/clear`). First fix (owner chose option A, 2026-12-17): opening buttons sit together with a 12px gap via a new Columns width "Fit content"; Writer's primary button has no fill. Audit notes so far: the Latest posts block's "All posts" link is default browser blue and the block sits inset from the page edge (seen on Writer).
 
 ## Waiting on the owner
 

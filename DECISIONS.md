@@ -4515,3 +4515,16 @@ The owner chose Direction B on 2026-12-10 (https://claude.ai/artifact/1mqe4gU1zj
   Proposal: a "Newsletter signup" block that posts to a service the owner connects, or a documented hand-off to a free
   provider. Until then the form block is a stand-in; the FAQ points feed-reader people to the built-in RSS feed (`/blog/feed.xml`).
 - Reversible: remove the template file, `writer.ts`, `photos/writer/` and its rows.
+
+## Button gap in template openings (2026-12-17)
+
+- All ten templates' openings (kit `framedHero`) put the two buttons in a
+  Columns block split one third / two thirds, so the second button sits on
+  the one-third line and the gap varies (about 30 to 70px).
+- Options on https://claude.ai/artifact/KjHJywZZYjjPgdd69btsNA
+  (`design/button-gap-2026-12-17.html`): A buttons together, B equal widths,
+  C one-quarter columns. **Owner chose A (Claude's recommendation).**
+- Plan (F130, first fix): new Columns width "Fit content" (flex, 12px gap,
+  wraps on phones, 44px targets), used by `framedHero`; extends the widths
+  enum only, old pages unchanged, no migration. Rebuild templates and
+  re-shoot store pictures.
