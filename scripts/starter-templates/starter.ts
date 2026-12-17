@@ -23,8 +23,9 @@ import { harbourParts } from "./harbour";
 import type { StarterParts } from "./parts";
 import { launchParts } from "./launch";
 import { portfolioParts } from "./portfolio";
-import { clinicPhotos, cornerPhotos, harbourPhotos, launchPhotos, portfolioPhotos, showcasePhotos, signalFramedPhotos, signalLogos, type Photo } from "./photo-sets";
+import { clinicPhotos, cornerPhotos, harbourPhotos, launchPhotos, portfolioPhotos, showcasePhotos, signalFramedPhotos, signalLogos, tradesPhotos, type Photo } from "./photo-sets";
 import { showcaseParts } from "./showcase";
+import { tradesParts } from "./trades";
 import { signalParts } from "./signal";
 import { toBase64 } from "./standins";
 
@@ -131,8 +132,19 @@ export const launch: StarterSpec = {
   photos: launchPhotos,
   parts: launchParts,
 };
+/** F126: Direction B "Framed" (F123) for local trades: Atelier look, Clay. */
+export const trades: StarterSpec = {
+  id: "trades",
+  name: "Local trades",
+  description: "Sturdy and friendly, for plumbers, electricians, cleaners, gardeners and movers: a big headline with three facts beside one framed photo, services, typical prices, the areas you cover and a quote form. Warm clay tones with a burnt-orange accent.",
+  siteName: "Hartley & Pike",
+  look: { id: "atelier", variation: "clay" },
+  motion: "subtle",
+  photos: tradesPhotos,
+  parts: tradesParts,
+};
 
-export const starters: StarterSpec[] = [harbour, signal, corner, showcase, portfolio, clinic, launch];
+export const starters: StarterSpec[] = [harbour, signal, corner, showcase, portfolio, clinic, launch, trades];
 
 const photoDir = join(dirname(fileURLToPath(import.meta.url)), "photos");
 

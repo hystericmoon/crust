@@ -129,4 +129,13 @@ export const launchPhotos: Photo[] = inDir("launch", [
   { file: "horizon-glow.jpg", alt: "A thin glowing blue and orange line along the edge of the Earth, under a sky full of stars, seen from orbit.", width: 1920, height: 1080 },
 ]);
 
-export const allPhotos: Photo[] = [...harbourFramed, ...signalFramedPhotos, ...signalLogos, ...cornerPhotos, ...showcasePhotos, ...portfolioPhotos, ...clinicPhotos, ...launchPhotos];
+/** Local trades' photos (F126): CC0 from the WordPress Photo Directory via Openverse, listed in ASSET_LICENSES.md. The two "-tall" files are for the tall frame. */
+export const tradesPhotos: Photo[] = inDir("trades", [
+  { file: "paint-roller-tall.jpg", alt: "A paint roller with a red handle, loaded with beige paint, held up against a wall half painted beige and half pale blue", width: 1536, height: 1920 },
+  { file: "garden-tools-tall.jpg", alt: "Hedge shears, a sickle, a knife and a spade laid out on a lawn beside a wooden block", width: 896, height: 1120 },
+  { file: "ladder-wall.jpg", alt: "Looking up an aluminium ladder leaning against a white wall, with blue sky above", width: 1920, height: 1276 },
+  { file: "pipe-fitting.jpg", alt: "A hand holding a grey plastic elbow pipe fitting, on a quiet path beside a field", width: 1920, height: 1440 },
+  { file: "local-street.jpg", alt: "A narrow cobbled street between houses with iron-barred windows and flower pots on the balconies", width: 1920, height: 1280 },
+]);
+
+export const allPhotos: Photo[] = [...harbourFramed, ...signalFramedPhotos, ...signalLogos, ...cornerPhotos, ...showcasePhotos, ...portfolioPhotos, ...clinicPhotos, ...launchPhotos, ...tradesPhotos];

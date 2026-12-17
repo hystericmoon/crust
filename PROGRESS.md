@@ -7,8 +7,8 @@ later session must know; keep the newest 3 entries here.
 
 ## Current
 
-- **2026-12-17, F128: new Software launch template.** A seventh free template, for an app or software product ("Tidemark", a made-up budgeting app for freelancers): Home, Features, Pricing (three plans), Changelog and Contact. Same "Framed" style, on the Studio · Paper look (white paper, near-black ink, crisp grotesk type). Five CC0 photos (city towers, night skyline, aurora over the horizon, an empty workspace); no people, no screens with text. **To try:** All sites -> New site -> Launch; look at Home and Pricing on your Mac and phone. **Note:** there are no product screenshots; a real app should swap in its own.
-- Next: F126 Trades, F127 Community, F129 Writer (all built by helpers), one PR each, then the F130 audit.
+- **2026-12-17, F126: new Local trades template.** An eighth free template, for plumbers, electricians, decorators, cleaners and gardeners ("Hartley & Pike", a made-up home-repairs firm in Reading): Home, Services, Areas and Get a quote (a quote request form). Same "Framed" style, on the Atelier · Clay look (warm clay paper, burnt-orange accent). CC0 photos of tools and work, no faces or logos. **To try:** All sites -> New site -> Trades; look at Home and Get a quote on your Mac and phone. **Your call:** one photo (pipe fitting) shows a hand at work, no face, like Corner's latte photo: OK?
+- Next: F127 Community, F129 Writer (built by helpers, still local in `.claude/worktrees/`), one PR each, then the F130 audit.
 
 ## Waiting on the owner
 
