@@ -4536,3 +4536,34 @@ The owner chose Direction B on 2026-12-10 (https://claude.ai/artifact/1mqe4gU1zj
   a fixed 12px, so it follows the site's spacing scale. Phones keep
   "Stacked": full-width buttons, one per row (44px targets). `framedHero`
   uses it on desktop and tablet; all ten templates rebuilt and re-shot.
+
+## Five Hallmark templates, F131 to F135 (2026-12-17)
+
+- Owner, 2026-12-17: "Create another 5 templates. A full multi-page
+  template, but create it with https://github.com/nutlope/hallmark. I want a
+  really complex template." He asked for the scope, so Claude added F131 to
+  F135 to features.json; F130 (audit) now follows them and covers fifteen.
+- Hallmark (MIT, commit 04977e1) is copied unchanged into
+  `.claude/skills/hallmark/` with LICENSE and SOURCE.md, like
+  gemini-frontend-design. Its `imagegen.mjs` (paid image API) is not used.
+- Hallmark writes hand-made HTML; Crust templates are content JSON made of
+  existing blocks. So each template takes from Hallmark: one theme (made a
+  new Style library look: fonts from the bundled set, adding an OFL
+  @fontsource font only where the theme's face has no close match; colours
+  converted from oklch to hex and checked by the look contrast tests), the
+  job anatomy (`references/anatomy.md`), the layout and Floor rules, and
+  sloplint on the rendered pages. Floor items that only fit hand-written
+  HTML (CSS stamp, tokens.css) are waived and noted per template.
+- Themes, picked by the deal and keywords, spread across light, mid and
+  dark grounds:
+
+  | Feature | Template | Job | Theme | Fonts |
+  | --- | --- | --- | --- | --- |
+  | F131 | Stay (guesthouse) | book | Hedgerow, dark leaf green, chartreuse | Prata (new) / Manrope |
+  | F132 | Gather (event) | attend | Pasteup, mid paper, zine | League Gothic (new) / Newsreader |
+  | F133 | Academy (courses) | join | Werkstatt, mid, geometric | Jost, Karla (new) |
+  | F134 | Bistro (restaurant) | book | Spore, dark | Young Serif / Instrument Sans |
+  | F135 | Counsel (law, advisory) | hire | Almanac, mid paper | Hanken Grotesk / Newsreader |
+
+- Each is 6 to 8 pages and 4 to 6 posts, one PR each, one Sonnet helper at
+  a time; Opus plans and reviews.

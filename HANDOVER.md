@@ -113,6 +113,7 @@ Owner, 2026-11-10: Sonnet and Haiku only ("Keep everything using sonnet and haik
 | F114 Phone sheet | opus (owner: "your own decisions", 2026-12-03; Sonnet helpers) |
 | F115 Crust home page | opus (owner: "your own decisions", 2026-12-03; Sonnet helpers) |
 | F122 to F130 | opus plans and reviews, one Sonnet helper at a time builds (owner, 2026-12-11) |
+| F131 to F135 | opus plans and reviews, one Sonnet helper at a time builds (owner, 2026-12-11; templates asked for 2026-12-17) |
 
 ## Where things stand
 

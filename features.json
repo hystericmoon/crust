@@ -1371,10 +1371,55 @@
     },
     {
       "id": "F130",
-      "title": "UI/UX audit of all ten templates",
+      "title": "UI/UX audit of all fifteen templates",
       "description": "Audit the four redesigned and six new templates with Anthropic's Design plugin (accessibility review, design critique, UX copy), fix what it finds, and make the owner's review page with a screenshot per template. Approved by the owner on 2026-12-10 (template plan https://claude.ai/artifact/GXUzXthWY6NSW3HK4rEuaL).",
-      "depends_on": ["F124", "F125", "F126", "F127", "F128", "F129"],
+      "depends_on": ["F124", "F125", "F126", "F127", "F128", "F129", "F135"],
       "done_check": "npm run check:template && npm run check:a11y",
+      "passes": false,
+      "needs_review": true
+    },
+    {
+      "id": "F131",
+      "title": "Stay: guesthouse template (Hallmark)",
+      "description": "For a small guesthouse or inn: rooms, breakfast, the area, booking enquiries. Full multi-page template, 6 to 8 pages and 4 to 6 posts, rich sections. Designed with the Hallmark skill (.claude/skills/hallmark, MIT): theme Hedgerow mapped to a Style library look, its job anatomy, Floor rules and sloplint on the rendered pages; project rules win (CC0 or public-domain photos, WCAG 2.2 AA, existing Crust sections only, anything more to Proposals). New template in templates/, listed free in store/list.json. Owner asked on 2026-12-17: \"Create another 5 templates. A full multi-page template, but create it with Hallmark. I want a really complex template.\"",
+      "depends_on": ["F129"],
+      "done_check": "npm run check:template && npm test -- store && npm run check:a11y",
+      "passes": false,
+      "needs_review": true
+    },
+    {
+      "id": "F132",
+      "title": "Gather: event template (Hallmark)",
+      "description": "For a fair, festival or one-weekend event: programme, speakers or makers, tickets, travel. Full multi-page template, 6 to 8 pages and 4 to 6 posts, rich sections. Designed with the Hallmark skill (.claude/skills/hallmark, MIT): theme Pasteup mapped to a Style library look, its job anatomy, Floor rules and sloplint on the rendered pages; project rules win (CC0 or public-domain photos, WCAG 2.2 AA, existing Crust sections only, anything more to Proposals). New template in templates/, listed free in store/list.json. Owner asked on 2026-12-17: \"Create another 5 templates. A full multi-page template, but create it with Hallmark. I want a really complex template.\"",
+      "depends_on": ["F131"],
+      "done_check": "npm run check:template && npm test -- store && npm run check:a11y",
+      "passes": false,
+      "needs_review": true
+    },
+    {
+      "id": "F133",
+      "title": "Academy: courses template (Hallmark)",
+      "description": "For a school or workshop programme: courses, tutors, dates, fees, how to apply. Full multi-page template, 6 to 8 pages and 4 to 6 posts, rich sections. Designed with the Hallmark skill (.claude/skills/hallmark, MIT): theme Werkstatt mapped to a Style library look, its job anatomy, Floor rules and sloplint on the rendered pages; project rules win (CC0 or public-domain photos, WCAG 2.2 AA, existing Crust sections only, anything more to Proposals). New template in templates/, listed free in store/list.json. Owner asked on 2026-12-17: \"Create another 5 templates. A full multi-page template, but create it with Hallmark. I want a really complex template.\"",
+      "depends_on": ["F132"],
+      "done_check": "npm run check:template && npm test -- store && npm run check:a11y",
+      "passes": false,
+      "needs_review": true
+    },
+    {
+      "id": "F134",
+      "title": "Bistro: restaurant template (Hallmark)",
+      "description": "For a neighbourhood restaurant: menus, the kitchen, private dining, bookings. Full multi-page template, 6 to 8 pages and 4 to 6 posts, rich sections. Designed with the Hallmark skill (.claude/skills/hallmark, MIT): theme Spore mapped to a Style library look, its job anatomy, Floor rules and sloplint on the rendered pages; project rules win (CC0 or public-domain photos, WCAG 2.2 AA, existing Crust sections only, anything more to Proposals). New template in templates/, listed free in store/list.json. Owner asked on 2026-12-17: \"Create another 5 templates. A full multi-page template, but create it with Hallmark. I want a really complex template.\"",
+      "depends_on": ["F133"],
+      "done_check": "npm run check:template && npm test -- store && npm run check:a11y",
+      "passes": false,
+      "needs_review": true
+    },
+    {
+      "id": "F135",
+      "title": "Counsel: law and advisory template (Hallmark)",
+      "description": "For a small law or advisory practice: services, people, fees, guides, first consultation. Full multi-page template, 6 to 8 pages and 4 to 6 posts, rich sections. Designed with the Hallmark skill (.claude/skills/hallmark, MIT): theme Almanac mapped to a Style library look, its job anatomy, Floor rules and sloplint on the rendered pages; project rules win (CC0 or public-domain photos, WCAG 2.2 AA, existing Crust sections only, anything more to Proposals). New template in templates/, listed free in store/list.json. Owner asked on 2026-12-17: \"Create another 5 templates. A full multi-page template, but create it with Hallmark. I want a really complex template.\"",
+      "depends_on": ["F134"],
+      "done_check": "npm run check:template && npm test -- store && npm run check:a11y",
       "passes": false,
       "needs_review": true
     }
