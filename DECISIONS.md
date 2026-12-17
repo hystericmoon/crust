@@ -3,6 +3,12 @@
 Newest at the top. Each entry: what we decided, and why.
 Claude logs reversible low-impact choices here; the owner makes scope calls.
 
+## 2026-12-17 — Two at once for F127/F129 (owner: "yes, start a helper on Writer")
+
+While Claude finishes F127 Community, one Sonnet helper prepares F129 Writer in its own worktree (integrate onto
+the branch, fix clashes, tests). PRs stay one at a time; store pictures are taken by Claude only, one run at a time.
+Back to one helper at a time after F129 (owner's 2026-12-11 rule, set because of the weekly usage limit).
+
 ## 2026-11-25 — Site settings: Save and Discard only while something is unsaved (audit A107; Claude, reversible)
 
 The owner picked the recommended option "autosave only" for audit decision 4. I built the variant next to it instead, and told him why in
