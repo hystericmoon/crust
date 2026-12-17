@@ -144,6 +144,10 @@
           {
             "label": "Writer",
             "href": "/templates/writer"
+          },
+          {
+            "label": "Stay",
+            "href": "/templates/stay"
           }
         ]
       },

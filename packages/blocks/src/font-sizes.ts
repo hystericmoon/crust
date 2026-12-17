@@ -12,6 +12,7 @@ export const fontMainBytes: Record<string, number> = {
   "instrument-serif": 21032,
   "dm-serif-display": 24744,
   "young-serif": 26992,
+  "prata": 19224,
   "geist": 29400,
   "inter-tight": 44872,
   "dm-sans": 36932,

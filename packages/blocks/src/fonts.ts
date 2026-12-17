@@ -47,6 +47,8 @@ export interface BundledFont {
   italic: boolean;
   /** Too decorative or high-contrast for running text: offered for headings only. */
   displayOnly?: boolean;
+  /** F131: the package ships no latin-ext file (Prata): only the Latin one is bundled. */
+  latinOnly?: boolean;
 }
 
 const v = (id: string, family: string, category: FontCategory, min: number, max: number, italic = true, displayOnly = false): BundledFont => ({
@@ -70,6 +72,7 @@ export const bundledFonts: BundledFont[] = [
   s("instrument-serif", "Instrument Serif", "serif", [400], true, true),
   s("dm-serif-display", "DM Serif Display", "serif", [400], true, true),
   s("young-serif", "Young Serif", "serif", [400], false, true),
+  { ...s("prata", "Prata", "serif", [400], false, true), latinOnly: true },
   // Sans
   v("geist", "Geist", "sans", 100, 900),
   v("inter-tight", "Inter Tight", "sans", 100, 900),
@@ -139,6 +142,7 @@ export function fontFiles(font: BundledFont): FontFile[] {
   for (const weight of weights) {
     for (const style of styles) {
       for (const subset of Object.keys(fontSubsets) as FontSubset[]) {
+        if (font.latinOnly && subset !== "latin") continue;
         const w = font.variable ? "" : `-${weight}`;
         out.push({ file: `${font.id}${w}-${subset}${style === "italic" ? "-italic" : ""}.woff2`, subset, style, weight });
       }
@@ -211,6 +215,8 @@ export const fontPairs: FontPair[] = [
   { id: "boutique", name: "Boutique", heading: "playfair-display", body: "manrope" },
   // F102: the Matte look.
   { id: "matte", name: "Matte", heading: "hanken-grotesk", body: "inter-tight" },
+  // F131: the Hedgerow look (Stay template): Prata over Manrope.
+  { id: "hedgerow", name: "Hedgerow", heading: "prata", body: "manrope" },
 ];
 
 /** A pair's font lists, ready for tokens.fonts. */

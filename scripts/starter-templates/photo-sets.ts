@@ -157,4 +157,20 @@ export const writerPhotos: Photo[] = inDir("writer", [
   { file: "post-cover-alt.jpg", alt: "A narrow path mown through tall golden wheat towards a few trees and an old shed", width: 1400, height: 933 },
 ]);
 
-export const allPhotos: Photo[] = [...harbourFramed, ...signalFramedPhotos, ...signalLogos, ...cornerPhotos, ...showcasePhotos, ...portfolioPhotos, ...clinicPhotos, ...launchPhotos, ...tradesPhotos, ...communityPhotos, ...writerPhotos];
+/** Stay's photos (F131): CC0 / public domain from Wikimedia Commons, each in ASSET_LICENSES.md. Museum-house rooms stand in for guest rooms; no faces, no readable text. */
+export const stayPhotos: Photo[] = inDir("stay", [
+  { file: "hills-tall.jpg", alt: "A rough hillside of tussocky grass and tumbled stone walls under a wide sky of white cloud, a far blue valley beyond", width: 1152, height: 1440 },
+  { file: "room-loft.jpg", alt: "An attic bedroom under open roof timbers, a single bed with a patterned cover under a small window, pale boards on the floor", width: 1920, height: 1280 },
+  { file: "room-orchard.jpg", alt: "A bedroom with a brass bed and a lace cover, a window seat with cushions under a red-curtained leaded window, a lamp on the wall", width: 1920, height: 1280 },
+  { file: "room-brook.jpg", alt: "A plain whitewashed room with an oak-headed bed made up in white linen, a rush-seated chair on each side", width: 1920, height: 1280 },
+  { file: "room-long.jpg", alt: "A long panelled bedroom, a white iron bed under a bright window with a washstand and jug, matting on a wooden floor", width: 1920, height: 1280 },
+  { file: "breakfast-plate.jpg", alt: "A cooked breakfast on a rimmed plate seen from above: a fried egg, bacon, baked beans, hash brown bites and thick toast", width: 1920, height: 1280 },
+  { file: "jam-jars.jpg", alt: "Three glass jars of homemade preserves in dark red, orange and gold, standing on a green cloth", width: 1920, height: 1280 },
+  { file: "orchard-path.jpg", alt: "A grass path running between old apple trees in blossom, rising gently through an orchard", width: 1280, height: 853 },
+  { file: "moor-trees.jpg", alt: "Tall green trees at the edge of a field under a sky of broken cloud, bracken and grass in front", width: 1760, height: 1173 },
+  { file: "moor-wall.jpg", alt: "A length of dry stone wall in long summer grass, one tall upright stone at its end", width: 1600, height: 1067 },
+  { file: "hill-track.jpg", alt: "A pale stone track climbing between a steep hedged bank and a low wall, under a blue sky with small clouds", width: 1920, height: 1280 },
+  { file: "windfalls.jpg", alt: "Red apples lying in sunlit grass under a tree, a few brown leaves among them", width: 1500, height: 1125 },
+]);
+
+export const allPhotos: Photo[] = [...harbourFramed, ...signalFramedPhotos, ...signalLogos, ...cornerPhotos, ...showcasePhotos, ...portfolioPhotos, ...clinicPhotos, ...launchPhotos, ...tradesPhotos, ...communityPhotos, ...writerPhotos, ...stayPhotos];
