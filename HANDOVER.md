@@ -15,6 +15,14 @@ branch <branch> and continue".
 
 Last updated: 2026-12-17 (F128 PR #161; F126 Trades next PR; then F127, F129 one PR each); branch `ccr-d50f7e80-weuq18`.
 
+## Checkpoint (2026-12-17, F126 half finished)
+
+- Work is on the LOCAL branch `integrate-f126` (not pushed): F126 template, store entry, screenshots, icon test and docs are committed. Still to do:
+  1. Re-run the done_check: `npm run check:template && npm test -- store && npm run check:a11y` (a first run failed on a passing "axe-core not found" glitch).
+  2. If it passes, set F126 `"passes": true` in features.json and commit.
+  3. When PR #161 (F128) has merged: `git checkout ccr-d50f7e80-weuq18`, `git fetch origin main`, merge `origin/main`, then merge `integrate-f126`, push, open the F126 PR, subscribe. Remove this Checkpoint section in that PR.
+- F127 and F129 are still only in their helper worktrees (see above).
+
 ## Resumed 2026-12-11: applying the saved patches one PR at a time
 
 - F118–F125 merged (PRs #152–#160); F128 (Launch) PR #161; F126 (Trades) finished on 2026-12-17 (look moved to Atelier · Clay; new test: every starter icon exists). F126, F127, F129 built by helpers in `.claude/worktrees/agent-*` (branches `worktree-agent-*`, commits 31f1111, 5264e04, f378425): integrate each by cherry-pick, add store entry + store.test.ts, `npm run store:pictures`, restore other templates' re-shot screenshots and fix media.json bytes. Clashes to fix: F126 and F127 both chose Playground · Sunny (Community keeps it, Trades moves); books-plant.jpg is in both F127 and F129 (replace in Community). F123: four templates in Direction B "Framed" (preview https://claude.ai/artifact/3PqrEfx487DtetTo8A57pN); Signal opens with the ceiling rosette (the cinema wall was too heavy for CI speed). Owner still to answer: the hand in Corner's latte-pour.jpg; a cleanup item for Unsplash-origin layout-library and content/ samples. Next: PRs one at a time, F127 → F129 → F130 audit. F127: swap books-plant.jpg (Writer uses it); run the icon test. If `check:template` says axe-core or a gallery test fails oddly, clear `node_modules/.vite node_modules/.vitest-cache` and re-run (stale cache, 2026-12-17).
