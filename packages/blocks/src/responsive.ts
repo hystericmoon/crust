@@ -18,9 +18,12 @@ export interface WidthOption {
   ratios: number[] | null;
   /** Two per row; with 3 columns the last one takes the whole row. */
   wrap?: boolean;
+  /** Each column only as wide as its content, side by side from the start (buttons). */
+  fit?: boolean;
 }
 
 const stack: WidthOption = { id: "stack", label: "Stacked", ratios: null };
+const fit: WidthOption = { id: "fit", label: "Fit content", ratios: null, fit: true };
 
 export function widthOptions(count: number): WidthOption[] {
   if (count === 2) {
@@ -30,6 +33,7 @@ export function widthOptions(count: number): WidthOption[] {
       { id: "one-two", label: "1/3 + 2/3", ratios: [1, 2] },
       { id: "three-one", label: "3/4 + 1/4", ratios: [3, 1] },
       { id: "one-three", label: "1/4 + 3/4", ratios: [1, 3] },
+      fit,
       stack,
     ];
   }
@@ -40,6 +44,7 @@ export function widthOptions(count: number): WidthOption[] {
       { id: "wide-middle", label: "1/4 + 1/2 + 1/4", ratios: [1, 2, 1] },
       { id: "wide-last", label: "1/4 + 1/4 + 1/2", ratios: [1, 1, 2] },
       { id: "wrap", label: "2, then 1", ratios: null, wrap: true },
+      fit,
       stack,
     ];
   }
@@ -111,8 +116,9 @@ export function responsiveCss(): string {
     for (const count of [2, 3, 4]) {
       for (const o of widthOptions(count)) {
         const sel = `.cr-columns-${count}.cr-${p}-${o.id}`;
-        const cols = o.ratios ? o.ratios.map((r) => `minmax(0, ${r}fr)`).join(" ") : o.wrap ? "repeat(2, minmax(0, 1fr))" : "minmax(0, 1fr)";
-        rules.push(`${sel} { grid-template-columns: ${cols}; }`);
+        const cols = o.ratios ? o.ratios.map((r) => `minmax(0, ${r}fr)`).join(" ") : o.wrap ? "repeat(2, minmax(0, 1fr))" : o.fit ? `repeat(${count}, fit-content(100%))` : "minmax(0, 1fr)";
+        // Fit content: columns hug what they hold and sit at the start; the others fill the row.
+        rules.push(`${sel} { grid-template-columns: ${cols}; justify-content: ${o.fit ? "start" : "normal"}; }`);
         if (o.wrap && count === 3) rules.push(`${sel} > .cr-column:nth-child(3) { grid-column: 1 / -1; }`);
         else if (count === 3) rules.push(`${sel} > .cr-column:nth-child(3) { grid-column: auto; }`);
       }
