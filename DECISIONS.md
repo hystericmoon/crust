@@ -4410,3 +4410,6 @@ The owner chose Direction B on 2026-12-10 (https://claude.ai/artifact/1mqe4gU1zj
   model plan.
 - Owner, 2026-12-17: F126, F127 and F128 are built side by side by parallel Sonnet helpers, each in its own worktree;
   checks and PRs stay one at a time (this relaxes "one helper at a time" for these three only).
+
+- Owner, 2026-12-17: F130's audit uses Anthropic's Design plugin as planned (not Impeccable), once at the end over all ten
+  templates; no early baseline audit. The plugin was still not enabled on 2026-12-17.
