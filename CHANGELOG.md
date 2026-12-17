@@ -4,6 +4,7 @@ User-visible changes, newest first, in plain language.
 
 ## Unreleased
 
+- **New Community template (2026-12-17, F127).** A ninth free template for charities, clubs, schools and places of worship: Home, Our work, Get involved and a News blog, in the same "Framed" style, on the Playground look (Sunny). A Donate button links to an outside donation page you set. Listed in the store with its pictures.
 - **New Local trades template (2026-12-17, F126).** An eighth free template for plumbers, electricians, decorators, cleaners and gardeners: Home, Services, Areas and Get a quote, in the same "Framed" style, on the Atelier look (Clay). Listed in the store with its pictures. Every template is now checked so no icon is left blank.
 - **New Software launch template (2026-12-17, F128).** A seventh free template for apps, software and side projects: Home, Features, Pricing, Changelog and Contact, in the same "Framed" style, on the Studio look (Paper). Listed in the store with its pictures.
 - **New Clinic template (2026-12-17, F125).** A sixth free template for physios, dentists, therapists and yoga or pilates studios: Home, Treatments, Team and Book plus a short news blog, in the same "Framed" style, on the Clinic look (Sage). Listed in the store with its pictures.

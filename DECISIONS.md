@@ -4486,3 +4486,7 @@ The owner chose Direction B on 2026-12-10 (https://claude.ai/artifact/1mqe4gU1zj
 - Gap: the 'shows up in the Start from a template gallery' test failed in the parallel helper's worktree (the
   gallery's glob listing did not see the new file there); to be re-run when integrated in the main checkout.
 - Reversible: remove the list entry, the template file, `community.ts`, `photos/community/` and its store pictures.
+- Lead, at integration (2026-12-17): the books photo is Writer's (F129), so Community's "Reading corner" became a
+  "Seed and plant swap" with a public-domain photo of a seedling in a green pot (Wikimedia Commons, resized to
+  1600x1200 for the 400 KB cap); the winter news post's cover and wording follow. The gallery test passes in the main
+  checkout. Store pictures taken; other templates' re-shot pictures restored and media.json sizes matched to the files.

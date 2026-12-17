@@ -7,8 +7,8 @@ later session must know; keep the newest 3 entries here.
 
 ## Current
 
-- **2026-12-17, F126: new Local trades template.** An eighth free template, for plumbers, electricians, decorators, cleaners and gardeners ("Hartley & Pike", a made-up home-repairs firm in Reading): Home, Services, Areas and Get a quote (a quote request form). Same "Framed" style, on the Atelier · Clay look (warm clay paper, burnt-orange accent). CC0 photos of tools and work, no faces or logos. **To try:** All sites -> New site -> Trades; look at Home and Get a quote on your Mac and phone. **Your call:** one photo (pipe fitting) shows a hand at work, no face, like Corner's latte photo: OK?
-- Next: F127 Community, F129 Writer (built by helpers, still local in `.claude/worktrees/`), one PR each, then the F130 audit.
+- **2026-12-17, F127: new Community template.** A ninth free template, for charities, clubs, schools and places of worship ("Little Orchard", a made-up community garden and food share in Bristol): Home, Our work, Get involved (a join-in form and a map) and a News blog. Same "Framed" style, on the Playground · Sunny look (warm cream, rounded friendly type, violet accent). Three CC0/public-domain photos (a community larder cupboard, bowls of vegetables at a market, a seedling in a pot); no faces. The Donate buttons link to an outside donation page you set, because Crust doesn't take payments. **To try:** All sites -> New site -> Community; look at Home and Get involved on your Mac and phone.
+- Next: F129 Writer (ready in a helper's worktree, branch `worktree-agent-ab927e8de8445c780`, commit a9e0715), then the F130 audit.
 
 ## Waiting on the owner
 
