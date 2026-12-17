@@ -24,11 +24,12 @@ import { harbourParts } from "./harbour";
 import type { StarterParts } from "./parts";
 import { launchParts } from "./launch";
 import { portfolioParts } from "./portfolio";
-import { clinicPhotos, communityPhotos, cornerPhotos, harbourPhotos, launchPhotos, portfolioPhotos, showcasePhotos, signalFramedPhotos, signalLogos, tradesPhotos, type Photo } from "./photo-sets";
+import { clinicPhotos, communityPhotos, cornerPhotos, harbourPhotos, launchPhotos, portfolioPhotos, showcasePhotos, signalFramedPhotos, signalLogos, tradesPhotos, writerPhotos, type Photo } from "./photo-sets";
 import { showcaseParts } from "./showcase";
 import { tradesParts } from "./trades";
 import { signalParts } from "./signal";
 import { toBase64 } from "./standins";
+import { writerParts } from "./writer";
 
 export interface StarterSpec {
   /** File name: templates/<id>.crust */
@@ -157,7 +158,19 @@ export const community: StarterSpec = {
 };
 
 
-export const starters: StarterSpec[] = [harbour, signal, corner, showcase, portfolio, clinic, launch, trades, community];
+/** F129: Direction B "Framed" for writers and newsletters: Heritage · Parchment, a reading look. */
+export const writer: StarterSpec = {
+  id: "writer",
+  name: "Writer",
+  description: "For writers, journalists and newsletters, posts first: a big headline with three facts beside one framed photo, your latest posts straight away, an about page and a subscribe form. Cormorant Garamond and Lora on warm paper.",
+  siteName: "The Slow Letter",
+  look: { id: "heritage", variation: "parchment" },
+  motion: "subtle",
+  photos: writerPhotos,
+  parts: writerParts,
+};
+
+export const starters: StarterSpec[] = [harbour, signal, corner, showcase, portfolio, clinic, launch, trades, community, writer];
 
 const photoDir = join(dirname(fileURLToPath(import.meta.url)), "photos");
 

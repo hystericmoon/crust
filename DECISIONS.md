@@ -4490,3 +4490,28 @@ The owner chose Direction B on 2026-12-10 (https://claude.ai/artifact/1mqe4gU1zj
   "Seed and plant swap" with a public-domain photo of a seedling in a green pot (Wikimedia Commons, resized to
   1600x1200 for the 400 KB cap); the winter news post's cover and wording follow. The gallery test passes in the main
   checkout. Store pictures taken; other templates' re-shot pictures restored and media.json sizes matched to the files.
+
+
+## F129: Writer and newsletter template (2026-12-17)
+
+- New template `templates/writer.crust` (The Slow Letter, a weekly essay letter by a made-up writer): Home, About,
+  Subscribe, a "Posts" blog with four posts, linked section `subscribe-strip`. Built only from existing blocks; no
+  content-format change, no migration. Store entry, free, is left for the integrating step (`store/list.json` and
+  `store.test.ts` are not touched here).
+- Direction B "Framed" (F123): the Home opening uses `framedHero` with a tall crop; no text on photos; one dark band per
+  page (the closing strip). Posts first: the Latest posts block (F119) sits directly under the opening on Home, and a
+  second one (two posts, no heading) on Subscribe as "a taste first".
+- Look: Heritage · Parchment (Cormorant Garamond over Lora, warm paper, deep brown): a reading look with a serif body and
+  a comfortable measure, unlike the five earlier looks. It shares the Heritage look with nothing so far.
+- Subscribe: no newsletter service exists. The page uses the form block, which already shows "not connected yet" on the
+  site until the owner connects it, and sends to the site's own form inbox. No external-link button was added, since a made-up
+  link would be one more thing to replace.
+- Photos: six CC0 photos from the WordPress Photo Directory (all in ASSET_LICENSES.md): a 4:5 crop of the portrait original
+  of books-plant for the opening, pen-notebook (About, Home), and four post covers (iced coffee, cappuccino, books and plant,
+  wheat path). `bookshelf.jpg` was dropped (readable book titles on the spines) and its row removed; `post-cover-alt.jpg` was
+  resized to 1400 px to stay under 400 KB. No faces, no brand marks.
+- Every made-up name, number, quote and photo is marked to replace, as in the other templates.
+- Gap/proposal: a real newsletter needs a way to collect addresses into a mailing service (list, double opt-in, unsubscribe).
+  Proposal: a "Newsletter signup" block that posts to a service the owner connects, or a documented hand-off to a free
+  provider. Until then the form block is a stand-in; the FAQ points feed-reader people to the built-in RSS feed (`/blog/feed.xml`).
+- Reversible: remove the template file, `writer.ts`, `photos/writer/` and its rows.
