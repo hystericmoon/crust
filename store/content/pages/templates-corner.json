@@ -420,7 +420,7 @@
               "type": "Grid",
               "props": {
                 "id": "t-corner-grid-28",
-                "columns": "2",
+                "columns": "3",
                 "titleLevel": "h3",
                 "background": "background",
                 "items": [
@@ -471,6 +471,14 @@
                     "imageAlt": "The Launch template's Home page on a computer screen",
                     "linkLabel": "See Launch",
                     "linkHref": "/templates/launch"
+                  },
+                  {
+                    "title": "Local trades",
+                    "text": "Plumbers, electricians, cleaners and gardeners. Free with Crust.",
+                    "imageSrc": "/media/trades-home-desktop.jpg",
+                    "imageAlt": "The Local trades template's Home page on a computer screen",
+                    "linkLabel": "See Local trades",
+                    "linkHref": "/templates/trades"
                   }
                 ]
               }

@@ -51,6 +51,13 @@
       "kind": "Apps, software and side projects",
       "price": "Free",
       "show": ["/", "/features", "/pricing"]
+    },
+    {
+      "id": "trades",
+      "file": "templates/trades.crust",
+      "kind": "Plumbers, electricians, cleaners and gardeners",
+      "price": "Free",
+      "show": ["/", "/services", "/quote"]
     }
   ]
 }

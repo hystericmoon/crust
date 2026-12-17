@@ -132,6 +132,10 @@
           {
             "label": "Launch",
             "href": "/templates/launch"
+          },
+          {
+            "label": "Local trades",
+            "href": "/templates/trades"
           }
         ]
       },

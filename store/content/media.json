@@ -682,5 +682,113 @@
       "x": 50,
       "y": 0
     }
+  },
+  {
+    "file": "trades-home-desktop.jpg",
+    "alt": "The Local trades template's Home page on a computer screen",
+    "width": 1280,
+    "height": 1600,
+    "bytes": 101222,
+    "uploadedAt": "2026-11-03T00:00:00.000Z",
+    "focus": {
+      "x": 50,
+      "y": 0
+    }
+  },
+  {
+    "file": "trades-home-tablet.jpg",
+    "alt": "The Local trades template's Home page on a tablet",
+    "width": 768,
+    "height": 1536,
+    "bytes": 59492,
+    "uploadedAt": "2026-11-03T00:00:00.000Z",
+    "focus": {
+      "x": 50,
+      "y": 0
+    }
+  },
+  {
+    "file": "trades-home-phone.jpg",
+    "alt": "The Local trades template's Home page on a phone",
+    "width": 780,
+    "height": 2340,
+    "bytes": 106005,
+    "uploadedAt": "2026-11-03T00:00:00.000Z",
+    "focus": {
+      "x": 50,
+      "y": 0
+    }
+  },
+  {
+    "file": "trades-services-desktop.jpg",
+    "alt": "The Local trades template's Services page on a computer screen",
+    "width": 1280,
+    "height": 1600,
+    "bytes": 88837,
+    "uploadedAt": "2026-11-03T00:00:00.000Z",
+    "focus": {
+      "x": 50,
+      "y": 0
+    }
+  },
+  {
+    "file": "trades-services-tablet.jpg",
+    "alt": "The Local trades template's Services page on a tablet",
+    "width": 768,
+    "height": 1536,
+    "bytes": 66429,
+    "uploadedAt": "2026-11-03T00:00:00.000Z",
+    "focus": {
+      "x": 50,
+      "y": 0
+    }
+  },
+  {
+    "file": "trades-services-phone.jpg",
+    "alt": "The Local trades template's Services page on a phone",
+    "width": 780,
+    "height": 2340,
+    "bytes": 106149,
+    "uploadedAt": "2026-11-03T00:00:00.000Z",
+    "focus": {
+      "x": 50,
+      "y": 0
+    }
+  },
+  {
+    "file": "trades-quote-desktop.jpg",
+    "alt": "The Local trades template's Get a quote page on a computer screen",
+    "width": 1280,
+    "height": 1600,
+    "bytes": 109726,
+    "uploadedAt": "2026-11-03T00:00:00.000Z",
+    "focus": {
+      "x": 50,
+      "y": 0
+    }
+  },
+  {
+    "file": "trades-quote-tablet.jpg",
+    "alt": "The Local trades template's Get a quote page on a tablet",
+    "width": 768,
+    "height": 1536,
+    "bytes": 78691,
+    "uploadedAt": "2026-11-03T00:00:00.000Z",
+    "focus": {
+      "x": 50,
+      "y": 0
+    }
+  },
+  {
+    "file": "trades-quote-phone.jpg",
+    "alt": "The Local trades template's Get a quote page on a phone",
+    "width": 780,
+    "height": 2340,
+    "bytes": 100603,
+    "uploadedAt": "2026-11-03T00:00:00.000Z",
+    "focus": {
+      "x": 50,
+      "y": 0
+    }
   }
 ]
