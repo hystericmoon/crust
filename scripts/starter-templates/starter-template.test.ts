@@ -55,13 +55,14 @@ const MUST_MARK: Record<string, string> = {
   PinnedStory: "src",
 };
 
-const PAGES: Record<string, { paths: string[]; menu: string[]; contact: string; blog: string; strip?: string }> = {
+const PAGES: Record<string, { paths: string[]; menu: string[]; contact: string; blog: string; posts?: number; strip?: string }> = {
   harbour: { paths: ["/", "/about", "/services", "/work", "/contact"], menu: ["Studio", "Services", "Projects", "Journal", "Contact"], contact: "/contact", blog: "Journal" },
   signal: { paths: ["/", "/work", "/services", "/about", "/contact"], menu: ["Work", "Services", "Studio", "Notes", "Contact"], contact: "/contact", blog: "Notes" },
   corner: { paths: ["/", "/menu", "/workshops", "/about", "/visit"], menu: ["Menu", "Workshops", "Our story", "News", "Visit us"], contact: "/visit", blog: "News" },
   portfolio: { paths: ["/", "/work", "/about", "/contact"], menu: ["Work", "About", "Contact"], contact: "/contact", blog: "Notes" },
   clinic: { paths: ["/", "/treatments", "/team", "/book"], menu: ["Treatments", "Team", "Book"], contact: "/book", blog: "News", strip: "book-strip" },
   showcase: { paths: ["/", "/work", "/studio", "/contact"], menu: ["Work", "Studio", "Journal", "Contact"], contact: "/contact", blog: "Journal" },
+  launch: { paths: ["/", "/features", "/pricing", "/contact"], menu: ["Features", "Pricing", "Changelog", "Contact"], contact: "/contact", blog: "Changelog", posts: 3, strip: "download-strip" },
 };
 
 describe.each(starters)("starter template $name (F049–F053, rebuilt in F084)", (spec) => {
@@ -81,7 +82,7 @@ describe.each(starters)("starter template $name (F049–F053, rebuilt in F084)",
     expect(template.header.menu.map((m) => m.label)).toEqual(plan.menu);
     for (const m of template.header.menu) expect(m.href === "/blog" || plan.paths.includes(m.href), m.href).toBe(true);
     expect(template.blog.title).toBe(plan.blog);
-    expect(template.posts).toHaveLength(2);
+    expect(template.posts).toHaveLength(plan.posts ?? 2);
     expect(template.sections.map((s) => s.id)).toContain(plan.strip ?? "contact-strip");
     for (const page of template.pages.filter((p) => p.path !== plan.contact)) {
       expect(allBlocks(page.puck.content).some((b) => b.type === "LinkedSection" && b.props.section === (plan.strip ?? "contact-strip")), page.path).toBe(true);
