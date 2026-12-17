@@ -8,7 +8,6 @@ delete each line once it's saved.
 | Template | Slot | Source | ID |
 | --- | --- | --- | --- |
 | launch | feature 3, cables 4:3 | wikimedia | File:EthernetSwitch2.jpg |
-| writer | post cover 4, 3:2 | wikimedia | File:Coffee Cup on Modern Table.jpg |
 | community | hero 16:9 | wikimedia | File:Mullumbimby Community Garden 18.jpg |
 | community | news cover 3:2 | wikimedia | File:Mullumbimby Community Garden 04.jpg |
 | community | programme 4:3 | wikimedia | File:Mullumbimby Community Garden 09.jpg |

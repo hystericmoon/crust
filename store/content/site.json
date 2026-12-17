@@ -140,6 +140,10 @@
           {
             "label": "Community",
             "href": "/templates/community"
+          },
+          {
+            "label": "Writer",
+            "href": "/templates/writer"
           }
         ]
       },

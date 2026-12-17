@@ -65,6 +65,13 @@
       "kind": "Charities, clubs, schools and places of worship",
       "price": "Free",
       "show": ["/", "/our-work", "/get-involved"]
+    },
+    {
+      "id": "writer",
+      "file": "templates/writer.crust",
+      "kind": "Writers, journalists and newsletters",
+      "price": "Free",
+      "show": ["/", "/about", "/subscribe"]
     }
   ]
 }
