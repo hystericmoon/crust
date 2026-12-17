@@ -52,7 +52,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "scripts/hooks/session-start.sh",
+            "command": "\"$CLAUDE_PROJECT_DIR\"/scripts/hooks/session-start.sh",
             "timeout": 600
           }
         ]
@@ -64,7 +64,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "scripts/hooks/pre-push.sh",
+            "command": "\"$CLAUDE_PROJECT_DIR\"/scripts/hooks/pre-push.sh",
             "timeout": 1200
           }
         ]
@@ -75,7 +75,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "scripts/hooks/stop-check.sh",
+            "command": "\"$CLAUDE_PROJECT_DIR\"/scripts/hooks/stop-check.sh",
             "timeout": 30
           }
         ]

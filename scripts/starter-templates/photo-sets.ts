@@ -108,4 +108,13 @@ export const portfolioPhotos: Photo[] = inDir("portfolio", [
   { file: "studio-plant.jpg", alt: "A potted plant in a woven basket on a desk, with notebooks and more plants behind", width: 1280, height: 1600 },
 ]);
 
-export const allPhotos: Photo[] = [...harbourFramed, ...signalFramedPhotos, ...signalLogos, ...cornerPhotos, ...showcasePhotos, ...portfolioPhotos];
+/** Clinic's photos (F125): CC0 from the WordPress Photo Directory via Openverse, listed in ASSET_LICENSES.md. The two "-tall" files are crops of their originals for the tall frame. */
+export const clinicPhotos: Photo[] = inDir("clinic", [
+  { file: "reception-tall.jpg", alt: "A bright clinic room with a tan leather sofa and a wooden floor, and a glass-walled treatment room behind it", width: 1024, height: 1280 },
+  { file: "reception.jpg", alt: "A bright clinic room with a tan leather sofa and a wooden floor, and a glass-walled treatment room behind it", width: 1920, height: 1280 },
+  { file: "window-plant.jpg", alt: "A pothos plant in a pot on a windowsill beside a large window", width: 1920, height: 1440 },
+  { file: "window-plant-tall.jpg", alt: "A pothos plant in a pot on a windowsill beside a large window", width: 1152, height: 1440 },
+  { file: "plants-stand.jpg", alt: "Three potted plants on a black metal stand", width: 1536, height: 1152 },
+]);
+
+export const allPhotos: Photo[] = [...harbourFramed, ...signalFramedPhotos, ...signalLogos, ...cornerPhotos, ...showcasePhotos, ...portfolioPhotos, ...clinicPhotos];

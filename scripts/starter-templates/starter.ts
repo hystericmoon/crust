@@ -17,11 +17,12 @@ import { applyLook, defaultTokens, findLook, makeTemplate, type SiteTokens, type
 import { readFile } from "node:fs/promises";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
+import { clinicParts } from "./clinic";
 import { cornerParts } from "./corner";
 import { harbourParts } from "./harbour";
 import type { StarterParts } from "./parts";
 import { portfolioParts } from "./portfolio";
-import { cornerPhotos, harbourPhotos, portfolioPhotos, showcasePhotos, signalFramedPhotos, signalLogos, type Photo } from "./photo-sets";
+import { clinicPhotos, cornerPhotos, harbourPhotos, portfolioPhotos, showcasePhotos, signalFramedPhotos, signalLogos, type Photo } from "./photo-sets";
 import { showcaseParts } from "./showcase";
 import { signalParts } from "./signal";
 import { toBase64 } from "./standins";
@@ -105,7 +106,19 @@ export const portfolio: StarterSpec = {
   parts: portfolioParts,
 };
 
-export const starters: StarterSpec[] = [harbour, signal, corner, showcase, portfolio];
+/** F125: Direction B "Framed" (F123) for a clinic: Clinic look, Sage. */
+export const clinic: StarterSpec = {
+  id: "clinic",
+  name: "Clinic",
+  description: "Calm and clear, for physios, dentists, therapists and yoga studios: a big headline with three facts beside one framed photo, treatments, prices, the team and an enquiry form. Plus Jakarta Sans on sage.",
+  siteName: "Alder Row Physiotherapy",
+  look: { id: "clinic", variation: "sage" },
+  motion: "subtle",
+  photos: clinicPhotos,
+  parts: clinicParts,
+};
+
+export const starters: StarterSpec[] = [harbour, signal, corner, showcase, portfolio, clinic];
 
 const photoDir = join(dirname(fileURLToPath(import.meta.url)), "photos");
 

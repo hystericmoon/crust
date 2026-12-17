@@ -37,6 +37,13 @@
       "kind": "Freelance designers, developers and writers",
       "price": "Free",
       "show": ["/", "/work", "/about"]
+    },
+    {
+      "id": "clinic",
+      "file": "templates/clinic.crust",
+      "kind": "Physios, dentists, therapists and yoga studios",
+      "price": "Free",
+      "show": ["/", "/treatments", "/book"]
     }
   ]
 }

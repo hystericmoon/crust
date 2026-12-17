@@ -22,6 +22,9 @@ describe("npm run next", () => {
     expect(plannedModel(handover, "F067")).toBe("Opus");
     expect(plannedModel(handover, "F065")).toBe("Sonnet");
     expect(plannedModel(handover, "F099")).toBeNull();
+    const ranged = "| F122 to F130 | opus plans, sonnet builds |";
+    expect(plannedModel(ranged, "F125")).toBe("opus plans, sonnet builds");
+    expect(plannedModel(ranged, "F131")).toBeNull();
   });
 
   it("quotes BLOCKED.md rows that name the feature", () => {
