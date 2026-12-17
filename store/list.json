@@ -58,6 +58,13 @@
       "kind": "Plumbers, electricians, cleaners and gardeners",
       "price": "Free",
       "show": ["/", "/services", "/quote"]
+    },
+    {
+      "id": "community",
+      "file": "templates/community.crust",
+      "kind": "Charities, clubs, schools and places of worship",
+      "price": "Free",
+      "show": ["/", "/our-work", "/get-involved"]
     }
   ]
 }

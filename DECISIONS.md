@@ -3,6 +3,12 @@
 Newest at the top. Each entry: what we decided, and why.
 Claude logs reversible low-impact choices here; the owner makes scope calls.
 
+## 2026-12-17 — Two at once for F127/F129 (owner: "yes, start a helper on Writer")
+
+While Claude finishes F127 Community, one Sonnet helper prepares F129 Writer in its own worktree (integrate onto
+the branch, fix clashes, tests). PRs stay one at a time; store pictures are taken by Claude only, one run at a time.
+Back to one helper at a time after F129 (owner's 2026-12-11 rule, set because of the weekly usage limit).
+
 ## 2026-11-25 — Site settings: Save and Discard only while something is unsaved (audit A107; Claude, reversible)
 
 The owner picked the recommended option "autosave only" for audit decision 4. I built the variant next to it instead, and told him why in
@@ -4459,3 +4465,28 @@ The owner chose Direction B on 2026-12-10 (https://claude.ai/artifact/1mqe4gU1zj
 - Lead, at integration (2026-12-17): F126 and F127 both chose Playground · Sunny. Community (F127) keeps it (the Style
   library's look for community groups); Trades moves to **Atelier · Clay** (warm clay paper, burnt-orange accent, pill
   buttons), a family no other template uses. Reversible: one line in `starter.ts`.
+## F127: Non-profit and community template (2026-12-17)
+
+- New template `templates/community.crust` (Little Orchard Community Garden and Food Share, a made-up Bristol charity):
+  Home, Our work, Get involved (with the contact form), a "News" blog with two posts, linked section `join-strip`.
+  Built only from existing blocks; no content-format change, no migration.
+- Direction B "Framed" (F123): the Home opening uses `framedHero` with a tall photo; no text on photos; one dark band
+  per page (the closing strip). Look: Playground · Sunny (warm cream, rounded shapes, friendly type, violet accent),
+  chosen because it is warm and welcoming and unlike Harbour, Signal, Corner, Showcase, Portfolio and Clinic (green).
+  No new look needed.
+- Donations: Crust has no payment features, so the header "Donate" button and the Donate buttons on Home and Get
+  involved go to an external page, `https://donate.example.org/little-orchard`, a link to replace.
+- Photos: three CC0 images, none with faces, logos or readable text: a community larder cupboard (Wikimedia Commons,
+  cropped to drop the mosaic sign above the door), bowls of okra and aubergines on a market tarpaulin (Wikimedia
+  Commons, cropped to drop the seller at the edge) and a stack of books by a plant (WordPress Photo Directory, picked
+  earlier). Logged in ASSET_LICENSES.md. Rejected: a supermarket vegetable wall (readable signs and prices) and
+  compost bins (dull).
+- Every made-up name, number, address, phone number and charity number is marked to replace, as in the other templates.
+- Gap: only three distinct photos, and the larder photo shows empty shelves; a real charity should swap in its own.
+- Gap: the 'shows up in the Start from a template gallery' test failed in the parallel helper's worktree (the
+  gallery's glob listing did not see the new file there); to be re-run when integrated in the main checkout.
+- Reversible: remove the list entry, the template file, `community.ts`, `photos/community/` and its store pictures.
+- Lead, at integration (2026-12-17): the books photo is Writer's (F129), so Community's "Reading corner" became a
+  "Seed and plant swap" with a public-domain photo of a seedling in a green pot (Wikimedia Commons, resized to
+  1600x1200 for the 400 KB cap); the winter news post's cover and wording follow. The gallery test passes in the main
+  checkout. Store pictures taken; other templates' re-shot pictures restored and media.json sizes matched to the files.

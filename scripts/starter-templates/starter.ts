@@ -18,12 +18,13 @@ import { readFile } from "node:fs/promises";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { clinicParts } from "./clinic";
+import { communityParts } from "./community";
 import { cornerParts } from "./corner";
 import { harbourParts } from "./harbour";
 import type { StarterParts } from "./parts";
 import { launchParts } from "./launch";
 import { portfolioParts } from "./portfolio";
-import { clinicPhotos, cornerPhotos, harbourPhotos, launchPhotos, portfolioPhotos, showcasePhotos, signalFramedPhotos, signalLogos, tradesPhotos, type Photo } from "./photo-sets";
+import { clinicPhotos, communityPhotos, cornerPhotos, harbourPhotos, launchPhotos, portfolioPhotos, showcasePhotos, signalFramedPhotos, signalLogos, tradesPhotos, type Photo } from "./photo-sets";
 import { showcaseParts } from "./showcase";
 import { tradesParts } from "./trades";
 import { signalParts } from "./signal";
@@ -143,8 +144,20 @@ export const trades: StarterSpec = {
   photos: tradesPhotos,
   parts: tradesParts,
 };
+/** F127: Direction B "Framed" (F123) for charities, clubs, schools and places of worship: Playground look, Sunny. */
+export const community: StarterSpec = {
+  id: "community",
+  name: "Community",
+  description: "Warm and welcoming, for charities, clubs, schools and places of worship: a big headline with three facts beside one framed photo, what you do, ways to help, a donate button and a news page. Friendly rounded type on warm cream.",
+  siteName: "Little Orchard Community Garden",
+  look: { id: "playground", variation: "sunny" },
+  motion: "subtle",
+  photos: communityPhotos,
+  parts: communityParts,
+};
 
-export const starters: StarterSpec[] = [harbour, signal, corner, showcase, portfolio, clinic, launch, trades];
+
+export const starters: StarterSpec[] = [harbour, signal, corner, showcase, portfolio, clinic, launch, trades, community];
 
 const photoDir = join(dirname(fileURLToPath(import.meta.url)), "photos");
 

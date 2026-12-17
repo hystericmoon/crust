@@ -138,4 +138,13 @@ export const tradesPhotos: Photo[] = inDir("trades", [
   { file: "local-street.jpg", alt: "A narrow cobbled street between houses with iron-barred windows and flower pots on the balconies", width: 1920, height: 1280 },
 ]);
 
-export const allPhotos: Photo[] = [...harbourFramed, ...signalFramedPhotos, ...signalLogos, ...cornerPhotos, ...showcasePhotos, ...portfolioPhotos, ...clinicPhotos, ...launchPhotos, ...tradesPhotos];
+
+/** Community's photos (F127): CC0 / public domain from Wikimedia Commons and the WordPress Photo Directory, listed in ASSET_LICENSES.md. No faces. */
+export const communityPhotos: Photo[] = inDir("community", [
+  { file: "pantry-tall.jpg", alt: "A small wooden larder cupboard with white clapboard sides and a screen-mesh door, its shelves empty, standing among green leaves", width: 1080, height: 1335 },
+  { file: "village-market.jpg", alt: "Rows of bowls of green okra and small striped aubergines laid out on a blue tarpaulin on grass", width: 960, height: 640 },
+  { file: "seedling-pot.jpg", alt: "A young seedling with long glossy leaves growing in a green pot of dark soil, in warm sunlight", width: 1600, height: 1200 },
+]);
+
+
+export const allPhotos: Photo[] = [...harbourFramed, ...signalFramedPhotos, ...signalLogos, ...cornerPhotos, ...showcasePhotos, ...portfolioPhotos, ...clinicPhotos, ...launchPhotos, ...tradesPhotos, ...communityPhotos];

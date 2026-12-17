@@ -420,7 +420,7 @@
               "type": "Grid",
               "props": {
                 "id": "t-launch-grid-28",
-                "columns": "3",
+                "columns": "2",
                 "titleLevel": "h3",
                 "background": "background",
                 "items": [
@@ -479,6 +479,14 @@
                     "imageAlt": "The Local trades template's Home page on a computer screen",
                     "linkLabel": "See Local trades",
                     "linkHref": "/templates/trades"
+                  },
+                  {
+                    "title": "Community",
+                    "text": "Charities, clubs, schools and places of worship. Free with Crust.",
+                    "imageSrc": "/media/community-home-desktop.jpg",
+                    "imageAlt": "The Community template's Home page on a computer screen",
+                    "linkLabel": "See Community",
+                    "linkHref": "/templates/community"
                   }
                 ]
               }

@@ -63,6 +63,7 @@ const PAGES: Record<string, { paths: string[]; menu: string[]; contact: string; 
   portfolio: { paths: ["/", "/work", "/about", "/contact"], menu: ["Work", "About", "Contact"], contact: "/contact", blog: "Notes" },
   clinic: { paths: ["/", "/treatments", "/team", "/book"], menu: ["Treatments", "Team", "Book"], contact: "/book", blog: "News", strip: "book-strip" },
   trades: { paths: ["/", "/services", "/areas", "/quote"], menu: ["Services", "Areas", "Get a quote"], contact: "/quote", blog: "Tips", strip: "quote-strip" },
+  community: { paths: ["/", "/our-work", "/get-involved"], menu: ["Our work", "Get involved", "News"], contact: "/get-involved", blog: "News", strip: "join-strip" },
   showcase: { paths: ["/", "/work", "/studio", "/contact"], menu: ["Work", "Studio", "Journal", "Contact"], contact: "/contact", blog: "Journal" },
   launch: { paths: ["/", "/features", "/pricing", "/contact"], menu: ["Features", "Pricing", "Changelog", "Contact"], contact: "/contact", blog: "Changelog", posts: 3, strip: "download-strip" },
 };

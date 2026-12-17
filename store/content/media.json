@@ -790,5 +790,113 @@
       "x": 50,
       "y": 0
     }
+  },
+  {
+    "file": "community-home-desktop.jpg",
+    "alt": "The Community template's Home page on a computer screen",
+    "width": 1280,
+    "height": 1600,
+    "bytes": 127766,
+    "uploadedAt": "2026-11-03T00:00:00.000Z",
+    "focus": {
+      "x": 50,
+      "y": 0
+    }
+  },
+  {
+    "file": "community-home-tablet.jpg",
+    "alt": "The Community template's Home page on a tablet",
+    "width": 768,
+    "height": 1536,
+    "bytes": 84134,
+    "uploadedAt": "2026-11-03T00:00:00.000Z",
+    "focus": {
+      "x": 50,
+      "y": 0
+    }
+  },
+  {
+    "file": "community-home-phone.jpg",
+    "alt": "The Community template's Home page on a phone",
+    "width": 780,
+    "height": 2340,
+    "bytes": 132516,
+    "uploadedAt": "2026-11-03T00:00:00.000Z",
+    "focus": {
+      "x": 50,
+      "y": 0
+    }
+  },
+  {
+    "file": "community-our-work-desktop.jpg",
+    "alt": "The Community template's Our work page on a computer screen",
+    "width": 1280,
+    "height": 1600,
+    "bytes": 110885,
+    "uploadedAt": "2026-11-03T00:00:00.000Z",
+    "focus": {
+      "x": 50,
+      "y": 0
+    }
+  },
+  {
+    "file": "community-our-work-tablet.jpg",
+    "alt": "The Community template's Our work page on a tablet",
+    "width": 768,
+    "height": 1536,
+    "bytes": 81585,
+    "uploadedAt": "2026-11-03T00:00:00.000Z",
+    "focus": {
+      "x": 50,
+      "y": 0
+    }
+  },
+  {
+    "file": "community-our-work-phone.jpg",
+    "alt": "The Community template's Our work page on a phone",
+    "width": 780,
+    "height": 2340,
+    "bytes": 104684,
+    "uploadedAt": "2026-11-03T00:00:00.000Z",
+    "focus": {
+      "x": 50,
+      "y": 0
+    }
+  },
+  {
+    "file": "community-get-involved-desktop.jpg",
+    "alt": "The Community template's Get involved page on a computer screen",
+    "width": 1280,
+    "height": 1600,
+    "bytes": 93918,
+    "uploadedAt": "2026-11-03T00:00:00.000Z",
+    "focus": {
+      "x": 50,
+      "y": 0
+    }
+  },
+  {
+    "file": "community-get-involved-tablet.jpg",
+    "alt": "The Community template's Get involved page on a tablet",
+    "width": 768,
+    "height": 1536,
+    "bytes": 70525,
+    "uploadedAt": "2026-11-03T00:00:00.000Z",
+    "focus": {
+      "x": 50,
+      "y": 0
+    }
+  },
+  {
+    "file": "community-get-involved-phone.jpg",
+    "alt": "The Community template's Get involved page on a phone",
+    "width": 780,
+    "height": 2340,
+    "bytes": 106849,
+    "uploadedAt": "2026-11-03T00:00:00.000Z",
+    "focus": {
+      "x": 50,
+      "y": 0
+    }
   }
 ]
