@@ -1,0 +1,483 @@
+{
+  "path": "/templates/launch",
+  "title": "Launch template",
+  "description": "Launch: Light and plain, for small software makers and side projects: a big headline with three facts beside one tall photo, features, three prices and a changelog. Crisp type with mono labels, black on white.",
+  "puck": {
+    "root": {
+      "props": {}
+    },
+    "content": [
+      {
+        "type": "Section",
+        "props": {
+          "id": "t-launch-section-8",
+          "background": "background",
+          "paddingY": "lg",
+          "height": "auto",
+          "valign": "center",
+          "imageSrc": "",
+          "tint": "medium",
+          "content": [
+            {
+              "type": "Heading",
+              "props": {
+                "id": "t-launch-heading-3",
+                "text": "Launch",
+                "level": "h1",
+                "align": "left",
+                "size": "display",
+                "eyebrow": "Apps, software and side projects"
+              }
+            },
+            {
+              "type": "Text",
+              "props": {
+                "id": "t-launch-text-4",
+                "text": {
+                  "rich": 1,
+                  "blocks": [
+                    {
+                      "type": "p",
+                      "children": [
+                        {
+                          "text": "Light and plain, for small software makers and side projects: a big headline with three facts beside one tall photo, features, three prices and a changelog. Crisp type with mono labels, black on white."
+                        }
+                      ]
+                    }
+                  ]
+                },
+                "align": "left",
+                "tone": "default"
+              }
+            },
+            {
+              "type": "Heading",
+              "props": {
+                "id": "t-launch-heading-5",
+                "text": "Free",
+                "level": "h2",
+                "align": "left",
+                "size": "normal",
+                "eyebrow": "Price",
+                "hideOn": [
+                  "desktop",
+                  "tablet"
+                ]
+              }
+            },
+            {
+              "type": "Button",
+              "props": {
+                "id": "t-launch-button-6",
+                "label": "How to open it",
+                "href": "/help#questions",
+                "variant": "secondary",
+                "align": "left",
+                "hideOn": [
+                  "desktop",
+                  "tablet"
+                ]
+              }
+            },
+            {
+              "type": "Button",
+              "props": {
+                "id": "t-launch-button-7",
+                "label": "Try the live demo",
+                "href": "/demos/launch/",
+                "variant": "secondary",
+                "align": "left",
+                "icon": "external-link",
+                "iconAt": "after",
+                "hideOn": [
+                  "desktop",
+                  "tablet"
+                ]
+              }
+            }
+          ]
+        }
+      },
+      {
+        "type": "Section",
+        "props": {
+          "id": "t-launch-section-23",
+          "background": "background",
+          "paddingY": "sm",
+          "height": "auto",
+          "valign": "center",
+          "imageSrc": "",
+          "tint": "medium",
+          "content": [
+            {
+              "type": "Columns",
+              "props": {
+                "id": "t-launch-columns-22",
+                "count": "2",
+                "gap": "xl",
+                "column1": [
+                  {
+                    "type": "Image",
+                    "props": {
+                      "id": "t-launch-image-9",
+                      "src": "/media/launch-home-desktop.jpg",
+                      "alt": "The Launch template's Home page on a computer screen",
+                      "caption": "Home page"
+                    }
+                  },
+                  {
+                    "type": "Spacer",
+                    "props": {
+                      "id": "t-launch-spacer-10",
+                      "size": "sm"
+                    }
+                  },
+                  {
+                    "type": "Image",
+                    "props": {
+                      "id": "t-launch-image-11",
+                      "src": "/media/launch-features-desktop.jpg",
+                      "alt": "The Launch template's Features page on a computer screen",
+                      "caption": "Features page"
+                    }
+                  },
+                  {
+                    "type": "Spacer",
+                    "props": {
+                      "id": "t-launch-spacer-12",
+                      "size": "sm"
+                    }
+                  },
+                  {
+                    "type": "Image",
+                    "props": {
+                      "id": "t-launch-image-13",
+                      "src": "/media/launch-pricing-desktop.jpg",
+                      "alt": "The Launch template's Pricing page on a computer screen",
+                      "caption": "Pricing page"
+                    }
+                  }
+                ],
+                "column2": [
+                  {
+                    "type": "Heading",
+                    "props": {
+                      "id": "t-launch-heading-14",
+                      "text": "Free",
+                      "level": "h2",
+                      "align": "left",
+                      "size": "normal",
+                      "eyebrow": "Price"
+                    }
+                  },
+                  {
+                    "type": "Text",
+                    "props": {
+                      "id": "t-launch-text-1",
+                      "text": {
+                        "rich": 1,
+                        "blocks": [
+                          {
+                            "type": "p",
+                            "children": [
+                              {
+                                "text": "It's already in the app: open Crust and choose Pages → Start from a template."
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      "align": "left",
+                      "tone": "muted"
+                    }
+                  },
+                  {
+                    "type": "Button",
+                    "props": {
+                      "id": "t-launch-button-2",
+                      "label": "How to open it",
+                      "href": "/help#questions",
+                      "variant": "secondary",
+                      "align": "left"
+                    }
+                  },
+                  {
+                    "type": "Button",
+                    "props": {
+                      "id": "t-launch-button-15",
+                      "label": "Try the live demo",
+                      "href": "/demos/launch/",
+                      "variant": "secondary",
+                      "align": "left",
+                      "icon": "external-link",
+                      "iconAt": "after"
+                    }
+                  },
+                  {
+                    "type": "Divider",
+                    "props": {
+                      "id": "t-launch-divider-16",
+                      "kind": "line",
+                      "label": "",
+                      "width": "full",
+                      "space": "sm",
+                      "align": "left"
+                    }
+                  },
+                  {
+                    "type": "Heading",
+                    "props": {
+                      "id": "t-launch-heading-17",
+                      "text": "What's included",
+                      "level": "h3",
+                      "align": "left",
+                      "size": "normal",
+                      "eyebrow": ""
+                    }
+                  },
+                  {
+                    "type": "IconList",
+                    "props": {
+                      "id": "t-launch-iconlist-18",
+                      "icon": "check",
+                      "iconColor": "primary",
+                      "items": [
+                        {
+                          "text": "4 pages: Home, Features, Pricing and Contact"
+                        },
+                        {
+                          "text": "A blog with 3 finished posts"
+                        },
+                        {
+                          "text": "Designs for the post page, blog page and “Page not found”"
+                        },
+                        {
+                          "text": "Font: Geist, included with Crust"
+                        },
+                        {
+                          "text": "5 photos to swap for your own"
+                        },
+                        {
+                          "text": "2 shared sections, edited once for every page"
+                        },
+                        {
+                          "text": "Header, footer and colours set up in Site settings"
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "type": "Heading",
+                    "props": {
+                      "id": "t-launch-heading-19",
+                      "text": "Licence",
+                      "level": "h3",
+                      "align": "left",
+                      "size": "normal",
+                      "eyebrow": ""
+                    }
+                  },
+                  {
+                    "type": "Text",
+                    "props": {
+                      "id": "t-launch-text-20",
+                      "text": {
+                        "rich": 1,
+                        "blocks": [
+                          {
+                            "type": "p",
+                            "children": [
+                              {
+                                "text": "Free with Crust. Use it for as many sites as you like."
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      "align": "left",
+                      "tone": "muted"
+                    }
+                  },
+                  {
+                    "type": "Text",
+                    "props": {
+                      "id": "t-launch-text-21",
+                      "text": {
+                        "rich": 1,
+                        "blocks": [
+                          {
+                            "type": "p",
+                            "children": [
+                              {
+                                "text": "Read the full licence",
+                                "href": "/licence"
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      "align": "left",
+                      "tone": "default"
+                    }
+                  }
+                ],
+                "column3": [],
+                "column4": [],
+                "widths": {
+                  "desktop": "two-one",
+                  "tablet": "two-one",
+                  "phone": "stack"
+                },
+                "box": {
+                  "style": "none",
+                  "padding": "md",
+                  "rounded": true
+                },
+                "highlight": {
+                  "column": 2,
+                  "style": "surface"
+                },
+                "sticky": 2
+              }
+            }
+          ]
+        }
+      },
+      {
+        "type": "Section",
+        "props": {
+          "id": "t-launch-section-26",
+          "background": "surface",
+          "paddingY": "xl",
+          "height": "auto",
+          "valign": "center",
+          "imageSrc": "",
+          "tint": "medium",
+          "content": [
+            {
+              "type": "Heading",
+              "props": {
+                "id": "t-launch-heading-24",
+                "text": "On a phone",
+                "level": "h2",
+                "align": "left",
+                "size": "normal",
+                "eyebrow": ""
+              }
+            },
+            {
+              "type": "Gallery",
+              "props": {
+                "id": "t-launch-gallery-25",
+                "columns": "3",
+                "shape": "original",
+                "lightbox": "yes",
+                "images": [
+                  {
+                    "src": "/media/launch-home-phone.jpg",
+                    "alt": "The Launch template's Home page on a phone",
+                    "caption": "Home page"
+                  },
+                  {
+                    "src": "/media/launch-features-phone.jpg",
+                    "alt": "The Launch template's Features page on a phone",
+                    "caption": "Features page"
+                  },
+                  {
+                    "src": "/media/launch-pricing-phone.jpg",
+                    "alt": "The Launch template's Pricing page on a phone",
+                    "caption": "Pricing page"
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      },
+      {
+        "type": "Section",
+        "props": {
+          "id": "t-launch-section-29",
+          "background": "background",
+          "paddingY": "xl",
+          "height": "auto",
+          "valign": "center",
+          "imageSrc": "",
+          "tint": "medium",
+          "content": [
+            {
+              "type": "Heading",
+              "props": {
+                "id": "t-launch-heading-27",
+                "text": "Other templates",
+                "level": "h2",
+                "align": "left",
+                "size": "normal",
+                "eyebrow": ""
+              }
+            },
+            {
+              "type": "Grid",
+              "props": {
+                "id": "t-launch-grid-28",
+                "columns": "2",
+                "titleLevel": "h3",
+                "background": "background",
+                "items": [
+                  {
+                    "title": "Harbour",
+                    "text": "Architects, interiors and studios. Free with Crust.",
+                    "imageSrc": "/media/harbour-home-desktop.jpg",
+                    "imageAlt": "The Harbour template's Home page on a computer screen",
+                    "linkLabel": "See Harbour",
+                    "linkHref": "/templates/harbour"
+                  },
+                  {
+                    "title": "Signal",
+                    "text": "Agencies, product studios and events. Free with Crust.",
+                    "imageSrc": "/media/signal-home-desktop.jpg",
+                    "imageAlt": "The Signal template's Home page on a computer screen",
+                    "linkLabel": "See Signal",
+                    "linkHref": "/templates/signal"
+                  },
+                  {
+                    "title": "Corner",
+                    "text": "Bakeries, cafés, shops and makers. Free with Crust.",
+                    "imageSrc": "/media/corner-home-desktop.jpg",
+                    "imageAlt": "The Corner template's Home page on a computer screen",
+                    "linkLabel": "See Corner",
+                    "linkHref": "/templates/corner"
+                  },
+                  {
+                    "title": "Showcase",
+                    "text": "Photographers, studios and portfolios. Free with Crust.",
+                    "imageSrc": "/media/showcase-home-desktop.jpg",
+                    "imageAlt": "The Showcase template's Home page on a computer screen",
+                    "linkLabel": "See Showcase",
+                    "linkHref": "/templates/showcase"
+                  },
+                  {
+                    "title": "Portfolio",
+                    "text": "Freelance designers, developers and writers. Free with Crust.",
+                    "imageSrc": "/media/portfolio-home-desktop.jpg",
+                    "imageAlt": "The Portfolio template's Home page on a computer screen",
+                    "linkLabel": "See Portfolio",
+                    "linkHref": "/templates/portfolio"
+                  },
+                  {
+                    "title": "Clinic",
+                    "text": "Physios, dentists, therapists and yoga studios. Free with Crust.",
+                    "imageSrc": "/media/clinic-home-desktop.jpg",
+                    "imageAlt": "The Clinic template's Home page on a computer screen",
+                    "linkLabel": "See Clinic",
+                    "linkHref": "/templates/clinic"
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      }
+    ]
+  }
+}
