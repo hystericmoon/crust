@@ -378,7 +378,7 @@
               "type": "Grid",
               "props": {
                 "id": "t-showcase-grid-24",
-                "columns": "3",
+                "columns": "2",
                 "titleLevel": "h3",
                 "background": "background",
                 "items": [
@@ -421,6 +421,14 @@
                     "imageAlt": "The Clinic template's Home page on a computer screen",
                     "linkLabel": "See Clinic",
                     "linkHref": "/templates/clinic"
+                  },
+                  {
+                    "title": "Launch",
+                    "text": "Apps, software and side projects. Free with Crust.",
+                    "imageSrc": "/media/launch-home-desktop.jpg",
+                    "imageAlt": "The Launch template's Home page on a computer screen",
+                    "linkLabel": "See Launch",
+                    "linkHref": "/templates/launch"
                   }
                 ]
               }

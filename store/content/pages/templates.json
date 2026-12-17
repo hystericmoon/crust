@@ -40,7 +40,7 @@
                       "type": "p",
                       "children": [
                         {
-                          "text": "6 templates, each written for one kind of business. Free ones come with Crust; more are on the way."
+                          "text": "7 templates, each written for one kind of business. Free ones come with Crust; more are on the way."
                         }
                       ]
                     }
@@ -61,7 +61,7 @@
               "type": "Grid",
               "props": {
                 "id": "all-grid-4",
-                "columns": "2",
+                "columns": "3",
                 "titleLevel": "h2",
                 "background": "background",
                 "items": [
@@ -112,6 +112,14 @@
                     "imageAlt": "The Clinic template's Home page on a computer screen",
                     "linkLabel": "See Clinic",
                     "linkHref": "/templates/clinic"
+                  },
+                  {
+                    "title": "Launch",
+                    "text": "Apps, software and side projects. Free with Crust.",
+                    "imageSrc": "/media/launch-home-desktop.jpg",
+                    "imageAlt": "The Launch template's Home page on a computer screen",
+                    "linkLabel": "See Launch",
+                    "linkHref": "/templates/launch"
                   }
                 ]
               }
