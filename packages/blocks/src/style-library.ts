@@ -175,6 +175,17 @@ export const styleLooks: StyleLook[] = [
       { id: "slate", name: "Slate", colors: c("#1C1E1F", "#272A2B", "#E8E6E0", "#A5A8A3", "#D8D2C4", "#1C1E1F") },
     ],
   },
+  {
+    // F131: from Hallmark's Hedgerow theme (oklch tokens converted to hex): a leaf-green ground, cream ink, one chartreuse; square flat cards, pill buttons, Prata over Manrope.
+    id: "hedgerow", name: "Hedgerow", suits: "Guesthouses, nurseries, walks", pair: "hedgerow",
+    style: style({ typeScale: "dramatic", headingWeight: 400, headingTracking: "snug", displayWeight: 400, displayTracking: "snug", labelStyle: "plain", buttonShape: "pill", cardStyle: "flat", linkStyle: "underline" }),
+    buttonLook: "solid", radius: 0,
+    variations: [
+      { id: "hedge", name: "Hedge", colors: c("#032615", "#143423", "#EEE7D8", "#88A48D", "#CAE430", "#012111") },
+      { id: "sloe", name: "Sloe", colors: c("#2E1733", "#3B2440", "#F2EADD", "#B09DB5", "#F6D653", "#251229") },
+      { id: "cream", name: "Cream", colors: c("#F4EEE0", "#E8E1CF", "#032615", "#446049", "#446401", "#F4EEE0") },
+    ],
+  },
 ];
 
 export const findLook = (id: string): StyleLook | undefined => styleLooks.find((l) => l.id === id);
