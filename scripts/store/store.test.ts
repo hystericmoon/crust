@@ -190,7 +190,7 @@ describe("the store's pages", () => {
     const site = JSON.parse(readFileSync(join(ROOT, "store/content/site.json"), "utf8"));
     expect(site.tokens.colors).toMatchObject({ background: "#FFFFFF", text: "#111214" });
     expect(site.header.cta).toEqual({ label: "Download Crust", href: "/download" });
-    expect(site.footer.columns[1].links.map((l: { label: string }) => l.label)).toEqual(["Harbour", "Signal", "Corner", "Showcase", "Portfolio", "Clinic", "Launch", "Local trades"]);
+    expect(site.footer.columns[1].links.map((l: { label: string }) => l.label)).toEqual(["Harbour", "Signal", "Corner", "Showcase", "Portfolio", "Clinic", "Launch", "Local trades", "Community"]);
     expect(site.baseUrl).toBe(STORE_URL);
   });
 
@@ -238,7 +238,7 @@ describe("the pictures", () => {
     expect(index.map((m) => m.file).sort()).toEqual(needed.map((m) => m.file).sort());
     for (const m of index) {
       expect(existsSync(join(ROOT, "store/content/media", m.file)), m.file).toBe(true);
-      expect(m.alt).toMatch(/^The (Harbour|Signal|Corner|Showcase|Portfolio|Clinic|Launch|Local trades) template's .+ page on a (computer screen|tablet|phone)$/);
+      expect(m.alt).toMatch(/^The (Harbour|Signal|Corner|Showcase|Portfolio|Clinic|Launch|Local trades|Community) template's .+ page on a (computer screen|tablet|phone)$/);
       expect(m.focus).toEqual({ x: 50, y: 0 });
       expect(Math.max(m.width, m.height)).toBeLessThanOrEqual(2400);
       expect(jpegSize(readFileSync(join(ROOT, "store/content/media", m.file))), m.file).toEqual([m.width, m.height]);
