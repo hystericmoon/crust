@@ -275,7 +275,7 @@ export function kit(prefix: string) {
           h1(o.title, { eyebrow: o.eyebrow }),
           text(o.line, { tone: "default" }),
           spacer("xs"),
-          columns([[button(o.buttons[0][0], o.buttons[0][1])], [button(o.buttons[1][0], o.buttons[1][1], "secondary")]], { gap: "sm", widths: "one-two", valign: "middle" }),
+          columns([[button(o.buttons[0][0], o.buttons[0][1])], [button(o.buttons[1][0], o.buttons[1][1], "secondary")]], { gap: "sm", widths: "fit", valign: "middle" }),
           spacer("sm"),
           stats(o.facts, { look: "lines", size: "md", align: "left" }),
         ],

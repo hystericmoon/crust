@@ -4528,3 +4528,11 @@ The owner chose Direction B on 2026-12-10 (https://claude.ai/artifact/1mqe4gU1zj
   wraps on phones, 44px targets), used by `framedHero`; extends the widths
   enum only, old pages unchanged, no migration. Rebuild templates and
   re-shoot store pictures.
+- **Built (2026-12-17):** width id `fit`, label "Fit content", for 2 and 3
+  columns. CSS grid `repeat(n, fit-content(100%))` with
+  `justify-content: start` (columns hug their content, shrink before they
+  overflow); other widths now say `justify-content: normal` so a phone
+  choice doesn't leak up. Gap is the block's own gap (`sm`, 16px) instead of
+  a fixed 12px, so it follows the site's spacing scale. Phones keep
+  "Stacked": full-width buttons, one per row (44px targets). `framedHero`
+  uses it on desktop and tablet; all ten templates rebuilt and re-shot.
