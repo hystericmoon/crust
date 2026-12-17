@@ -13,15 +13,7 @@ message the owner asked for every time). Content JSON: `crust-content-format`.
 The message after every `/clear` stays the same: "Read HANDOVER.md on
 branch <branch> and continue".
 
-Last updated: 2026-12-17 (F128 PR #161; F126 Trades next PR; then F127, F129 one PR each); branch `ccr-d50f7e80-weuq18`.
-
-## Checkpoint (2026-12-17, F126 half finished)
-
-- Work is on the LOCAL branch `integrate-f126` (not pushed): F126 template, store entry, screenshots, icon test and docs are committed. Still to do:
-  1. Re-run the done_check: `npm run check:template && npm test -- store && npm run check:a11y` (a first run failed on a passing "axe-core not found" glitch).
-  2. If it passes, set F126 `"passes": true` in features.json and commit.
-  3. When PR #161 (F128) has merged: `git checkout ccr-d50f7e80-weuq18`, `git fetch origin main`, merge `origin/main`, then merge `integrate-f126`, push, open the F126 PR, subscribe. Remove this Checkpoint section in that PR.
-- F127 and F129 are still only in their helper worktrees (see above).
+Last updated: 2026-12-17 (F128 merged #161; F126 Trades PR open; then F127, F129 one PR each); branch `ccr-d50f7e80-weuq18`.
 
 ## Resumed 2026-12-11: applying the saved patches one PR at a time
 
