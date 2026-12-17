@@ -803,3 +803,5 @@ He asked for an end-to-end redesign "without looking at how the app looks now", 
 Core screens https://claude.ai/artifact/GJSowQG4x5KXFmfyi6PzVJ; remaining screens and the nine-stage rollout plan
 https://claude.ai/artifact/L8fx2pEZUjjG5bAWLkfPLb. Waiting for his "add them" before adding the stages to features.json.
 
+
+- 2026-12-17: F127 Community (PR #163), F129 Writer and the button-gap fix (Columns width "Fit content", option A) merged via PRs #163–#165.
