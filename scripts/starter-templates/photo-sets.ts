@@ -147,4 +147,14 @@ export const communityPhotos: Photo[] = inDir("community", [
 ]);
 
 
-export const allPhotos: Photo[] = [...harbourFramed, ...signalFramedPhotos, ...signalLogos, ...cornerPhotos, ...showcasePhotos, ...portfolioPhotos, ...clinicPhotos, ...launchPhotos, ...tradesPhotos, ...communityPhotos];
+/** Writer's photos (F129): CC0 from the WordPress Photo Directory via Openverse, listed in ASSET_LICENSES.md. "books-plant-tall" is a 4:5 crop of the portrait original of books-plant. */
+export const writerPhotos: Photo[] = inDir("writer", [
+  { file: "books-plant-tall.jpg", alt: "A tall stack of three books on a wooden table with a green fan palm growing out of it, in front of soft pink curtains", width: 1024, height: 1280 },
+  { file: "books-plant.jpg", alt: "A stack of books on a wooden table with the leaves of a green fan palm behind, soft light through pink curtains", width: 1536, height: 1024 },
+  { file: "pen-notebook.jpg", alt: "A copper pen lying on a closed white notebook, in sharp focus with a blurred background", width: 1638, height: 1092 },
+  { file: "window-iced-coffee.jpg", alt: "Two tall glasses of iced coffee on a ledge, with a park and a lake out of focus behind them", width: 1920, height: 1280 },
+  { file: "window-cappuccino.jpg", alt: "Two cups of cappuccino with leaf-shaped latte art on a window ledge, looking out to a white temple dome and strings of prayer flags", width: 1536, height: 1024 },
+  { file: "post-cover-alt.jpg", alt: "A narrow path mown through tall golden wheat towards a few trees and an old shed", width: 1400, height: 933 },
+]);
+
+export const allPhotos: Photo[] = [...harbourFramed, ...signalFramedPhotos, ...signalLogos, ...cornerPhotos, ...showcasePhotos, ...portfolioPhotos, ...clinicPhotos, ...launchPhotos, ...tradesPhotos, ...communityPhotos, ...writerPhotos];

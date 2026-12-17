@@ -420,7 +420,7 @@
               "type": "Grid",
               "props": {
                 "id": "t-portfolio-grid-28",
-                "columns": "2",
+                "columns": "3",
                 "titleLevel": "h3",
                 "background": "background",
                 "items": [
@@ -487,6 +487,14 @@
                     "imageAlt": "The Community template's Home page on a computer screen",
                     "linkLabel": "See Community",
                     "linkHref": "/templates/community"
+                  },
+                  {
+                    "title": "Writer",
+                    "text": "Writers, journalists and newsletters. Free with Crust.",
+                    "imageSrc": "/media/writer-home-desktop.jpg",
+                    "imageAlt": "The Writer template's Home page on a computer screen",
+                    "linkLabel": "See Writer",
+                    "linkHref": "/templates/writer"
                   }
                 ]
               }
