@@ -43,7 +43,7 @@ function home(): Page {
             [
               ["wrench", "Plumbing", "Leaks, taps, toilets, radiators and boilers. Emergency call-outs too."],
               ["zap", "Electrics", "Sockets, lighting, fuse boxes and safety checks, signed off."],
-              ["paint-roller", "Decorating", "Painting, filling and papering, with dust sheets and a clean finish."],
+              ["paintbrush", "Decorating", "Painting, filling and papering, with dust sheets and a clean finish."],
             ].map(([ic, title, body]) => [k.icon(ic!, "circle"), k.heading(title!, { level: "h3" }), k.text(body!), k.link("Read more", "/services")]),
             { gap: "xl", dividers: true },
           ),
