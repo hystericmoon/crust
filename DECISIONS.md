@@ -4413,3 +4413,27 @@ The owner chose Direction B on 2026-12-10 (https://claude.ai/artifact/1mqe4gU1zj
 
 - Owner, 2026-12-17: F130's audit uses Anthropic's Design plugin as planned (not Impeccable), once at the end over all ten
   templates; no early baseline audit. The plugin was still not enabled on 2026-12-17.
+
+## F128: App or software launch template (2026-12-17)
+
+- New template `templates/launch.crust` (Tidemark, a made-up budgeting app for freelancers): Home, Features, Pricing,
+  Contact, and a Changelog (the blog, three release notes), linked section `download-strip`. Built only from existing
+  blocks; no content-format change, no migration. Finished from the saved WIP draft (made against an older main).
+- Direction B "Framed" (F123): the Home opening uses `framedHero` with a tall photo; no text on photos; one dark band
+  per page (the closing "Try Tidemark" strip). The draft's header top bar was dropped because its primary colour is
+  black in this look and would have been a second dark band.
+- Look: Studio · Paper (white and black, mono labels, square buttons, dramatic headings). The draft used Launch ·
+  Daylight, but that is violet, the generic software-maker look; Paper is crisp and distinct from Harbour, Signal
+  (Nordic · Flare), Corner, Showcase, Portfolio (Maison · Bordeaux) and Clinic (Clinic · Sage).
+- Photos (5, CC0 or public domain, in ASSET_LICENSES.md): glass tower seen from below (tall opening frame), two glass
+  towers, city lights from the ISS, a bright office lounge, the Earth's limb at night. The draft's three drawn app
+  screens, the optic transceiver (readable label and QR code) and the server aisle (brand lettering) were removed:
+  rule is no readable text or brands, so no app screenshots.
+- Name: "Tidemark" replaces the draft's "Tally", which is a real product. It is one string in `launch.ts`/`starter.ts`.
+  Every made-up name, price, number and photo is marked to replace, as in the other templates.
+- The starter test now allows a template its own post count (Launch has three release notes) and linked-strip name.
+- Store: not touched here (no list entry, store page or pictures); the lead integrates them after the three helpers.
+- Gaps (proposals if wanted): a device-frame block, app-store badges, a changelog block with version tags (faked with
+  posts and a check list), a monthly/yearly toggle on Pricing, "Featured in" logos (omitted on purpose). Only five
+  photos, none showing the product; a real maker should add their own screenshots.
+- Reversible: remove the template file, `launch.ts` and `photos/launch/`.

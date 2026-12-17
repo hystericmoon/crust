@@ -7,8 +7,8 @@ later session must know; keep the newest 3 entries here.
 
 ## Current
 
-- **2026-12-17, F125: new Clinic template.** A sixth free template, for a physio clinic ("Alder Row Physiotherapy", Leeds), also fitting dentists, therapists and yoga or pilates studios: Home, Treatments (tabs and three prices), Team, Book (a booking request form, contact details and a map), plus a two-post news blog. Same "Framed" style, on the Clinic · Sage look (calm pale green, deep forest buttons, Plus Jakarta Sans). Three CC0 photos (a bright clinic room, two of plants); no people. **To try:** All sites -> New site -> Clinic; look at Home and Book on your Mac and phone. **Note:** the map's stand-in picture is a photo of plants until a real map is set.
-- Next: F126, F127 and F128, built side by side (owner, 2026-12-17), one PR each.
+- **2026-12-17, F128: new Software launch template.** A seventh free template, for an app or software product ("Tidemark", a made-up budgeting app for freelancers): Home, Features, Pricing (three plans), Changelog and Contact. Same "Framed" style, on the Studio · Paper look (white paper, near-black ink, crisp grotesk type). Five CC0 photos (city towers, night skyline, aurora over the horizon, an empty workspace); no people, no screens with text. **To try:** All sites -> New site -> Launch; look at Home and Pricing on your Mac and phone. **Note:** there are no product screenshots; a real app should swap in its own.
+- Next: F126 Trades, F127 Community, F129 Writer (all built by helpers), one PR each, then the F130 audit.
 
 ## Waiting on the owner
 

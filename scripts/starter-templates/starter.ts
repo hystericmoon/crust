@@ -21,8 +21,9 @@ import { clinicParts } from "./clinic";
 import { cornerParts } from "./corner";
 import { harbourParts } from "./harbour";
 import type { StarterParts } from "./parts";
+import { launchParts } from "./launch";
 import { portfolioParts } from "./portfolio";
-import { clinicPhotos, cornerPhotos, harbourPhotos, portfolioPhotos, showcasePhotos, signalFramedPhotos, signalLogos, type Photo } from "./photo-sets";
+import { clinicPhotos, cornerPhotos, harbourPhotos, launchPhotos, portfolioPhotos, showcasePhotos, signalFramedPhotos, signalLogos, type Photo } from "./photo-sets";
 import { showcaseParts } from "./showcase";
 import { signalParts } from "./signal";
 import { toBase64 } from "./standins";
@@ -118,7 +119,20 @@ export const clinic: StarterSpec = {
   parts: clinicParts,
 };
 
-export const starters: StarterSpec[] = [harbour, signal, corner, showcase, portfolio, clinic];
+
+/** F128: for small software makers, Direction B "Framed" on the Studio look, Paper. */
+export const launch: StarterSpec = {
+  id: "launch",
+  name: "Launch",
+  description: "Light and plain, for small software makers and side projects: a big headline with three facts beside one tall photo, features, three prices and a changelog. Crisp type with mono labels, black on white.",
+  siteName: "Tidemark",
+  look: { id: "studio", variation: "paper" },
+  motion: "subtle",
+  photos: launchPhotos,
+  parts: launchParts,
+};
+
+export const starters: StarterSpec[] = [harbour, signal, corner, showcase, portfolio, clinic, launch];
 
 const photoDir = join(dirname(fileURLToPath(import.meta.url)), "photos");
 

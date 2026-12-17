@@ -117,4 +117,16 @@ export const clinicPhotos: Photo[] = inDir("clinic", [
   { file: "plants-stand.jpg", alt: "Three potted plants on a black metal stand", width: 1536, height: 1152 },
 ]);
 
-export const allPhotos: Photo[] = [...harbourFramed, ...signalFramedPhotos, ...signalLogos, ...cornerPhotos, ...showcasePhotos, ...portfolioPhotos, ...clinicPhotos];
+/**
+ * Launch's photos (F128): CC0 and public-domain photographs (ASSET_LICENSES.md); abstract, with no faces,
+ * brands or readable text, because an app screenshot would carry text.
+ */
+export const launchPhotos: Photo[] = inDir("launch", [
+  { file: "tower-up.jpg", alt: "Looking straight up the glass side of a very tall tower, narrowing to a point against a clear blue sky.", width: 1536, height: 1920 },
+  { file: "glass-towers.jpg", alt: "Two glass skyscrapers of different shapes against a blue sky with thin clouds.", width: 1920, height: 1280 },
+  { file: "city-lights.jpg", alt: "City lights seen from orbit at night, a web of gold roads and towns on a dark ground.", width: 1600, height: 900 },
+  { file: "team-space.jpg", alt: "A bright office lounge with a curved white wall, an orange sofa and a wooden spiral stair.", width: 1920, height: 1280 },
+  { file: "horizon-glow.jpg", alt: "A thin glowing blue and orange line along the edge of the Earth, under a sky full of stars, seen from orbit.", width: 1920, height: 1080 },
+]);
+
+export const allPhotos: Photo[] = [...harbourFramed, ...signalFramedPhotos, ...signalLogos, ...cornerPhotos, ...showcasePhotos, ...portfolioPhotos, ...clinicPhotos, ...launchPhotos];
