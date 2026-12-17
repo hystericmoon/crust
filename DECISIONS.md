@@ -27,6 +27,8 @@ real autosave, build Undo for Site settings first. Tests: `settings.test.tsx`.
   (same change, saved again). The change stays in this browser either way. Small fix on F091, no new feature item.
 - ~~Site settings sheet: make Search defaults and Where to publish editable in place~~ **Added as F094 by the owner on 2026-11-10 ("add it").**
 
+- **Blocks for guesthouses and other booking sites (F131, proposed 2026-12-18, waiting for the owner).** Live availability and a deposit link, a rate-table block that reads prices from one place, and a map / how-to-find-us block. Details in "F131 Stay template" below. Nothing added to features.json.
+
 - **An easier editor (Milestone 10, proposed 2026-11-24, waiting for the owner).** He finds the editor hard to use (adding a section; knowing
   where things are) and likes how YOOtheme looks and works; he does not want its builder itself (paid, closed, WordPress/Joomla only), only its
   look and way of working, and asked for more improvement than copying. Four stages in `docs/milestone-10.md` (F096 This page / Your site with
@@ -4515,6 +4517,55 @@ The owner chose Direction B on 2026-12-10 (https://claude.ai/artifact/1mqe4gU1zj
   Proposal: a "Newsletter signup" block that posts to a service the owner connects, or a documented hand-off to a free
   provider. Until then the form block is a stand-in; the FAQ points feed-reader people to the built-in RSS feed (`/blog/feed.xml`).
 - Reversible: remove the template file, `writer.ts`, `photos/writer/` and its rows.
+
+## F131 Stay template (2026-12-18)
+
+- New template `templates/stay.crust` ("Wren Hollow", a four-room guesthouse in the hills; every name, price and photo
+  marked to replace): Home, Rooms, Breakfast, The area, Your stay, About and Book, a "Journal" with five posts, and the
+  linked section `book-strip`. Built only from existing blocks; no content-format change, no migration. Store entry, free
+  (`store/list.json`), store pages and pictures added; `store.test.ts` and `starter-template.test.ts` list it.
+- Made with the Hallmark skill: job "book" (anatomy: the action is "Ask about a date", in the header, the opening and a
+  closing strip; the page is built around the rooms, the table, the area and the terms, not figures-steps-email). Opening is
+  Direction B "Framed" (F123): headline, one sentence, two actions and three hard facts beside one tall photo.
+- Look "Hedgerow" (new Style library look, pair `hedgerow`: Prata over Manrope). Hallmark's oklch theme tokens were
+  converted to hex. Variation Hedge (the template): background #032615, surface #143423, text #EEE7D8, muted #88A48D,
+  primary (chartreuse) #CAE430, on-primary #012111. Contrast: text on background 13.2:1, text on surface 11.0:1, muted on
+  background 6.0:1, muted on surface 5.0:1, primary on background 11.3:1, on-primary on primary 11.9:1 (all above 4.5:1).
+  Sloe (plum) and Cream (light, #F4EEE0 with #032615 ink, #446401 accent) are the two other variations.
+- Prata is bundled (`@fontsource/prata`, SIL OFL 1.1, licence file included, listed in the font-sizes table). Free, so within
+  the owner's font rule of 2026-11-02.
+- Booking is an enquiry: the form block (it shows "not connected yet" until the owner connects it), a deposit table and
+  steps in plain words. There is no live calendar, and no payment. Prices, 25% deposit, cancellation terms and the
+  walks are invented stand-ins.
+- Photos (12, all in ASSET_LICENSES.md, CC0 or public domain, from Wikimedia Commons; each under 400 KB, no faces, no readable
+  text, no Unsplash-origin files): hills-tall (Moorland above Oxenhope, CC0, 4:5 crop), room-loft (attic bedroom, Kelmscott
+  Manor, public domain), room-orchard, room-long (cottage bedrooms, Jack London's Cottage, CC0), room-brook (Coleridge
+  Cottage, CC0), breakfast-plate, jam-jars, windfalls, orchard-path (3:2 crop of a portrait original), moor-trees, moor-wall,
+  hill-track (Peak District series, CC0). The rooms are museum houses, since no CC0 guest-room photo with the right feel was
+  found; replace them with the owner's own. Names changed from the first plan: `gate-path` became `hill-track` (the photo
+  is a stone track, not a gate), and its captions were changed to match.
+- Floor items waived on the record: the CSS stamp / critique line (15) and `tokens.css` do not apply, because Crust writes
+  its CSS from the site's tokens and not from a hand-written file; colours and fonts already go only through tokens. The
+  "about 80 words on any one screen" rule (13) holds for the hero and the prose sections; the tables (rooms, prices,
+  cancellation) and the FAQ are reference content a guest wants whole, so they run longer on purpose.
+- Sloplint (`--genre editorial`, on the rendered pages): no finding on the template's own content remains except waived
+  ones. Fixed from content: the arrow glued to two button labels (now plain buttons), hero sentences cut to one sentence,
+  headings shortened so the opening and its action fit 1280 x 800. Waived: every `FAIL`/`REFLEX` on the engine CSS that
+  Crust writes for every site (no Hallmark stamp, `#` literals in `--cr-sec-*` section tokens written from the site's tokens,
+  `.cr-eyebrow` and `.cr-card-cover` rules that no Stay page uses, the lightbox `overflow-x: hidden`, `.cr-form-fields:disabled`,
+  the video player, no `:active` style, bare `1fr` in `.cr-post-list-list`); these are Crust engine matters, not the template's,
+  and are the same on all ten earlier templates. Page word counts (about 500 to 570 on Home, Rooms and Book) are over the
+  450-word warning because the prices, cancellation terms and FAQ are reference content a guest wants whole.
+- Found while building: the "All posts" link under the Latest posts block (`.cr-latest-all a`) has no colour rule, so on a dark
+  look it falls back to the browser's blue (contrast 1.7:1; axe fails). Stay avoids it (link label left empty, a normal link
+  under the block); no earlier template has shown it (it passes axe on their looks). Proposed small fix: style `.cr-latest-all a` like
+  `.cr-search-results a`. Not changed here because it would alter the Writer pictures.
+- Gaps found (Proposals): 1. A booking block with live availability and a deposit link; until then enquiry-by-form is the
+  honest version. 2. A "price from" or rate-table block that reads prices from one place, so a price changed in one place
+  changes everywhere (rooms page, home facts, strip). 3. A map or "how to find us" block (the template has the address and
+  directions as text).
+- Reversible: remove `stay.ts`, `photos/stay/`, its rows in ASSET_LICENSES.md, the store entry and `templates/stay.crust`.
+  The Hedgerow look and Prata stay as they cost nothing to keep.
 
 ## Button gap in template openings (2026-12-17)
 

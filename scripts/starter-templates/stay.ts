@@ -36,10 +36,10 @@ function home(): Page {
       content: [
         k.framedHero({
           eyebrow: "",
-          title: "Four quiet rooms in the hills, and breakfast at one long table.",
-          line: "Wren Hollow is a small stone guesthouse above Thornley. Walk out of the gate in the morning, come back to a hot bath and a fire.",
+          title: "Four quiet rooms in the hills.",
+          line: "A small stone guesthouse above Thornley, with breakfast at one long table.",
           buttons: [["Ask about a date", "/book"], ["See the rooms", "/rooms"]],
-          facts: [["4", "rooms, sleeping two to four"], ["8:00", "breakfast, every morning"], ["From £96", "a night, breakfast included"]],
+          facts: [["4", "rooms, sleeping two to four"], ["8:00", "breakfast, every morning"], ["£96", "a night at the least, breakfast included"]],
           photo: "hills-tall.jpg",
         }),
         k.section("background", [
@@ -83,7 +83,8 @@ function home(): Page {
             ],
           ], { widths: "one-two", gap: "xl" }),
         ], { paddingY: "xl" }),
-        k.raw("LatestPosts", { heading: "From the house journal", headingLevel: "h2", count: 3, cover: "yes", linkLabel: "All posts" }),
+        k.raw("LatestPosts", { heading: "From the house journal", headingLevel: "h2", count: 3, cover: "yes", linkLabel: "" }),
+        k.section("background", [k.link("All posts in the journal", "/blog")], { paddingY: "sm" }),
         k.section("surface", [
           k.columns([
             [k.heading("Booking, in four steps", { mark: false }), k.button("Ask about a date", "/book")],
@@ -118,11 +119,11 @@ function rooms(): Page {
         k.section("background", [
           k.columns([
             [
-              k.h1("Four rooms, each with its own view of the hill", { mark: false }),
-              k.text("Every room has linen sheets, a kettle, a reading lamp you can reach from bed and a window that opens. Prices are per room per night, with breakfast for everyone.", { tone: "default" }),
+              k.h1("Four rooms, four views", { mark: false }),
+              k.text("Every room has linen, a kettle and a window that opens, with breakfast included.", { tone: "default" }),
               k.button("Ask about a date", "/book"),
             ],
-            [k.image("room-loft.jpg", "", "wide")],
+            [k.image("orchard-path.jpg", "", "wide")],
           ], { widths: "equal", valign: "middle", gap: "xl" }),
         ], { paddingY: "xl" }),
         room({ name: "The Loft", line: "Up the back stairs, under the old rafters. A king bed, a window seat that looks up the valley, and a shower with a slate floor.", photo: "room-loft.jpg", facts: [["Sleeps", "2"], ["Beds", "One king bed"], ["Bathroom", "Ensuite shower"], ["Per night", "£118, breakfast included"]] }),
@@ -166,8 +167,7 @@ function breakfast(): Page {
           k.columns([
             [
               k.h1("Breakfast at the long table", { mark: false }),
-              k.text("Eight to half past nine, every morning. We cook to order, so tell us the night before if you'd like to eat early for a long walk.", { tone: "default" }),
-              k.text("Breakfast is included with every room.", { tone: "default" }),
+              k.text("Eight to half past nine, cooked to order, and included with every room.", { tone: "default" }),
             ],
             [k.image("breakfast-plate.jpg", "", "wide")],
           ], { widths: "equal", valign: "middle", gap: "xl" }),
@@ -210,7 +210,7 @@ function breakfast(): Page {
         k.section("background", [
           k.heading("Dinner and the rest of the day", { mark: false }),
           k.text("We don't serve dinner. The pub in Thornley is a 25 minute walk down the lane, and we'll book you a table when you ask. If you'd like a picnic for the hill, tell us the night before and we'll pack it for £9.", { tone: "default" }),
-          k.button("Plan a walk", "/the-area", "arrow"),
+          k.button("Plan a walk", "/the-area", "secondary"),
         ], { width: "narrow", paddingY: "xl" }),
         k.linkedSection("book-strip"),
       ],
@@ -230,8 +230,8 @@ function area(): Page {
         k.section("background", [
           k.columns([
             [
-              k.h1("Out of the gate and onto the hill", { mark: false }),
-              k.text("The house stands at the top of Combe Lane, where the tarmac turns to stone. Everything below starts from the front door.", { tone: "default" }),
+              k.h1("Out of the gate, onto the hill", { mark: false }),
+              k.text("The house stands where Combe Lane turns to stone, and every walk starts at the door.", { tone: "default" }),
             ],
             [k.image("moor-wall.jpg", "", "wide")],
           ], { widths: "equal", valign: "middle", gap: "xl" }),
@@ -253,7 +253,7 @@ function area(): Page {
           k.grid([
             { title: "Thornley", text: "A market town 1.2 miles down the hill, with a butcher, a bakery, a bookshop and two pubs. Market on Thursdays.", photo: "orchard-path.jpg" },
             { title: "The reservoir", text: "A mile and a half from the house. A flat path round the edge and a shallow end for swimming in summer.", photo: "moor-trees.jpg" },
-            { title: "The old quarry", text: "A sheltered spot with a view over three valleys, and a bench. Good for a picnic when the wind is up.", photo: "gate-path.jpg" },
+            { title: "The old quarry", text: "A sheltered spot with a view over three valleys, and a bench. Good for a picnic when the wind is up.", photo: "hill-track.jpg" },
           ], { columns: "3", background: "surface" }),
         ], { paddingY: "xl" }),
         k.section("surface", [
@@ -268,10 +268,8 @@ function area(): Page {
             ],
           ], { widths: "equal", gap: "xl" }),
         ], { paddingY: "xl" }),
-        k.section("background", [
-          k.heading("More walks in the journal", { mark: false }),
-          k.raw("LatestPosts", { heading: "", headingLevel: "h3", count: 2, cover: "yes", linkLabel: "All posts" }),
-        ], { paddingY: "xl" }),
+        k.raw("LatestPosts", { heading: "More walks in the journal", headingLevel: "h2", count: 2, cover: "yes", linkLabel: "" }),
+        k.section("background", [k.link("All posts in the journal", "/blog")], { paddingY: "sm" }),
         k.linkedSection("book-strip"),
       ],
     },
@@ -290,8 +288,8 @@ function yourStay(): Page {
         k.section("background", [
           k.columns([
             [
-              k.h1("What to know before you arrive", { mark: false }),
-              k.text("A short guide to the day you arrive and the day you leave, so nothing surprises you on the doorstep.", { tone: "default" }),
+              k.h1("Before you arrive", { mark: false }),
+              k.text("A short guide to arriving and leaving, so nothing surprises you on the doorstep.", { tone: "default" }),
             ],
             [
               k.table("Times at a glance", [["Check in", "3:00 pm to 7:00 pm"], ["Breakfast", "8:00 am to 9:30 am"], ["Check out", "by 10:30 am"], ["Quiet hours", "from 10:00 pm"]], { headers: "none" }),
@@ -323,7 +321,7 @@ function yourStay(): Page {
           k.heading("Questions we're asked", { mark: false }),
           k.spacer("xs"),
           k.accordion([
-            ["Do you take children?", "Yes, from the age of six. The Long Room is best for a family, and we have a cot for younger guests on request."],
+            ["Do you take children?", "Yes, of any age. The Long Room is best for a family, and we have a cot for the youngest guests on request."],
             ["Is there wifi, and a signal?", "Wifi is fast and free in every room. Mobile signal is patchy on the hill, which most guests come to like."],
             ["Can I charge an electric car?", "There is one socket in the yard. Ask us before you come, and bring your own cable."],
             ["What if the weather turns?", "We'll watch the forecast with you and suggest a shorter walk or a day in town. Nobody has to climb a hill in a gale."],
@@ -349,8 +347,8 @@ function about(): Page {
         k.section("background", [
           k.columns([
             [
-              k.h1("A farmhouse that learned to take guests", { mark: false }),
-              k.text(["Wren Hollow was a hill farm until 1987, then a holiday let, then empty for six winters. We bought it in 2014 with a leaking roof and a very good view.", "We're Mara and Joss Ellery. Mara cooks, Joss mends things and meets walkers at the gate. We live in the end of the house with our dog, Biscuit."], { tone: "default" }),
+              k.h1("A farm that took in guests", { mark: false }),
+              k.text("Wren Hollow was a hill farm until 1987. Mara and Joss Ellery bought it in 2014, with a leaking roof and a very good view.", { tone: "default" }),
             ],
             [k.image("moor-trees.jpg", "", "wide")],
           ], { widths: "equal", valign: "middle", gap: "xl" }),
@@ -362,17 +360,14 @@ function about(): Page {
         ], { paddingY: "xl" }),
         k.section("background", [
           k.columns([
-            [k.heading("How we run the house", { mark: false }), k.text("A guesthouse is mostly small habits. These are ours.", { tone: "default" })],
+            [k.heading("How we run the house", { mark: false }), k.text("A guesthouse is mostly small habits. These are ours. Mara cooks, Joss mends things and meets walkers at the gate, and we live in the end of the house with our dog, Biscuit.", { tone: "default" })],
             [k.iconList(["We buy food within ten miles, and say where it comes from", "Rooms are cleaned with plain soap and vinegar, not sprays", "Linen goes to a laundry in Thornley, not a chain", "Heat comes from the stove and a heat pump; lights go off when you leave", "We keep the bank holiday weekends for regulars, and tell you if we're full"], "leaf")],
           ], { widths: "one-two", gap: "xl" }),
         ], { paddingY: "xl" }),
         k.section("surface", [
-          k.gallery([{ file: "windfalls.jpg", caption: "Windfalls from the old trees, every September" }, { file: "gate-path.jpg", caption: "The gate to the top field" }, { file: "jam-jars.jpg", caption: "August jam, sixty jars" }], { columns: "3", shape: "wide" }),
+          k.gallery([{ file: "windfalls.jpg", caption: "Windfalls from the old trees, every September" }, { file: "hill-track.jpg", caption: "The stone track above the house" }, { file: "jam-jars.jpg", caption: "August jam, sixty jars" }], { columns: "3", shape: "wide" }),
         ], { paddingY: "xl" }),
-        k.section("background", [
-          k.heading("Come and see for yourself.", { display: true, align: "center", mark: false }),
-          k.button("Ask about a date", "/book", "primary", { align: "center" }),
-        ], { width: "narrow", paddingY: "xl" }),
+        k.linkedSection("book-strip"),
       ],
     },
   };
@@ -391,9 +386,9 @@ function book(): Page {
           k.columns([
             [
               k.h1("Ask about a date", { mark: false }),
-              k.text("Tell us when you'd like to come and who's coming. We answer every enquiry within a day, usually the same evening. Nothing is booked until you pay the deposit.", { tone: "default" }),
+              k.text("Tell us when you'd like to come and who's coming, and we'll answer within a day.", { tone: "default" }),
               k.spacer("xs"),
-              k.iconList(["No booking fee", "Reply within a day", "Prefer to talk? Ring any day between 9 and 7"], "check"),
+              k.iconList(["No booking fee, and nothing is booked until the deposit is paid", "Prefer to talk? Ring any day between 9 and 7"], "check"),
             ],
             [
               k.raw("ContactForm", {
@@ -486,7 +481,7 @@ function posts(): Post[] {
     ),
     post(
       "post-walk",
-      { slug: "the-reservoir-walk", title: "The reservoir walk, step by step", description: "Our shortest walk from the gate: the path, the stile, the bench and how long it takes.", date: "2026-09-18", photo: "gate-path.jpg" },
+      { slug: "the-reservoir-walk", title: "The reservoir walk, step by step", description: "Our shortest walk from the gate: the path, the stile, the bench and how long it takes.", date: "2026-09-18", photo: "hill-track.jpg" },
       (k) => [
         k.text("The reservoir is our most popular walk because it asks so little: forty-five minutes, one stile and a bench at the far end for the flask.", { tone: "default" }),
         k.steps(["Leave by the front gate and turn right up Combe Lane.", "Where the tarmac stops, take the stone track beside the wall.", "Cross the stile at the top of the second field. The path is clear from here.", "The reservoir appears after the last rise. Go round the left side for the flat path."]),
@@ -602,7 +597,7 @@ function designs(): TemplateDesign[] {
           k.raw("Text", { text: richParagraphs("The address may be mistyped. The rooms, the walks and the booking page are all a click away."), align: "left", tone: "muted" }),
           k.spacer("sm"),
           k.button("Go to the home page", "/"),
-          k.button("See the rooms", "/rooms", "arrow"),
+          k.button("See the rooms", "/rooms", "secondary"),
         ], { width: "narrow", paddingY: "xl", height: "medium" }),
       ],
     },

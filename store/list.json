@@ -72,6 +72,13 @@
       "kind": "Writers, journalists and newsletters",
       "price": "Free",
       "show": ["/", "/about", "/subscribe"]
+    },
+    {
+      "id": "stay",
+      "file": "templates/stay.crust",
+      "kind": "Guesthouses, B&Bs and holiday lets",
+      "price": "Free",
+      "show": ["/", "/rooms", "/book"]
     }
   ]
 }

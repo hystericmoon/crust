@@ -24,8 +24,9 @@ import { harbourParts } from "./harbour";
 import type { StarterParts } from "./parts";
 import { launchParts } from "./launch";
 import { portfolioParts } from "./portfolio";
-import { clinicPhotos, communityPhotos, cornerPhotos, harbourPhotos, launchPhotos, portfolioPhotos, showcasePhotos, signalFramedPhotos, signalLogos, tradesPhotos, writerPhotos, type Photo } from "./photo-sets";
+import { clinicPhotos, communityPhotos, cornerPhotos, harbourPhotos, launchPhotos, portfolioPhotos, showcasePhotos, signalFramedPhotos, signalLogos, tradesPhotos, writerPhotos, stayPhotos, type Photo } from "./photo-sets";
 import { showcaseParts } from "./showcase";
+import { stayParts } from "./stay";
 import { tradesParts } from "./trades";
 import { signalParts } from "./signal";
 import { toBase64 } from "./standins";
@@ -170,7 +171,19 @@ export const writer: StarterSpec = {
   parts: writerParts,
 };
 
-export const starters: StarterSpec[] = [harbour, signal, corner, showcase, portfolio, clinic, launch, trades, community, writer];
+/** F131: Direction B "Framed" for guesthouses and B&Bs: Hedgerow look (Prata over Manrope), booking by enquiry. */
+export const stay: StarterSpec = {
+  id: "stay",
+  name: "Stay",
+  description: "Quiet and rural, for guesthouses, B&Bs and small holiday lets: a big headline with three facts beside one tall photo, rooms with prices, breakfast, walks from the door, house rules and an enquiry form. Prata on leaf green, with one chartreuse.",
+  siteName: "Wren Hollow",
+  look: { id: "hedgerow", variation: "hedge" },
+  motion: "subtle",
+  photos: stayPhotos,
+  parts: stayParts,
+};
+
+export const starters: StarterSpec[] = [harbour, signal, corner, showcase, portfolio, clinic, launch, trades, community, writer, stay];
 
 const photoDir = join(dirname(fileURLToPath(import.meta.url)), "photos");
 

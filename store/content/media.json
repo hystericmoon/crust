@@ -1006,5 +1006,113 @@
       "x": 50,
       "y": 0
     }
+  },
+  {
+    "file": "stay-home-desktop.jpg",
+    "alt": "The Stay template's Home page on a computer screen",
+    "width": 1280,
+    "height": 1600,
+    "bytes": 160688,
+    "uploadedAt": "2026-11-03T00:00:00.000Z",
+    "focus": {
+      "x": 50,
+      "y": 0
+    }
+  },
+  {
+    "file": "stay-home-tablet.jpg",
+    "alt": "The Stay template's Home page on a tablet",
+    "width": 768,
+    "height": 1536,
+    "bytes": 89166,
+    "uploadedAt": "2026-11-03T00:00:00.000Z",
+    "focus": {
+      "x": 50,
+      "y": 0
+    }
+  },
+  {
+    "file": "stay-home-phone.jpg",
+    "alt": "The Stay template's Home page on a phone",
+    "width": 780,
+    "height": 2340,
+    "bytes": 117011,
+    "uploadedAt": "2026-11-03T00:00:00.000Z",
+    "focus": {
+      "x": 50,
+      "y": 0
+    }
+  },
+  {
+    "file": "stay-rooms-desktop.jpg",
+    "alt": "The Stay template's Rooms page on a computer screen",
+    "width": 1280,
+    "height": 1600,
+    "bytes": 184365,
+    "uploadedAt": "2026-11-03T00:00:00.000Z",
+    "focus": {
+      "x": 50,
+      "y": 0
+    }
+  },
+  {
+    "file": "stay-rooms-tablet.jpg",
+    "alt": "The Stay template's Rooms page on a tablet",
+    "width": 768,
+    "height": 1536,
+    "bytes": 111352,
+    "uploadedAt": "2026-11-03T00:00:00.000Z",
+    "focus": {
+      "x": 50,
+      "y": 0
+    }
+  },
+  {
+    "file": "stay-rooms-phone.jpg",
+    "alt": "The Stay template's Rooms page on a phone",
+    "width": 780,
+    "height": 2340,
+    "bytes": 225544,
+    "uploadedAt": "2026-11-03T00:00:00.000Z",
+    "focus": {
+      "x": 50,
+      "y": 0
+    }
+  },
+  {
+    "file": "stay-book-desktop.jpg",
+    "alt": "The Stay template's Book page on a computer screen",
+    "width": 1280,
+    "height": 1600,
+    "bytes": 92874,
+    "uploadedAt": "2026-11-03T00:00:00.000Z",
+    "focus": {
+      "x": 50,
+      "y": 0
+    }
+  },
+  {
+    "file": "stay-book-tablet.jpg",
+    "alt": "The Stay template's Book page on a tablet",
+    "width": 768,
+    "height": 1536,
+    "bytes": 61488,
+    "uploadedAt": "2026-11-03T00:00:00.000Z",
+    "focus": {
+      "x": 50,
+      "y": 0
+    }
+  },
+  {
+    "file": "stay-book-phone.jpg",
+    "alt": "The Stay template's Book page on a phone",
+    "width": 780,
+    "height": 2340,
+    "bytes": 92580,
+    "uploadedAt": "2026-11-03T00:00:00.000Z",
+    "focus": {
+      "x": 50,
+      "y": 0
+    }
   }
 ]

@@ -420,7 +420,7 @@
               "type": "Grid",
               "props": {
                 "id": "t-portfolio-grid-28",
-                "columns": "3",
+                "columns": "2",
                 "titleLevel": "h3",
                 "background": "background",
                 "items": [
@@ -495,6 +495,14 @@
                     "imageAlt": "The Writer template's Home page on a computer screen",
                     "linkLabel": "See Writer",
                     "linkHref": "/templates/writer"
+                  },
+                  {
+                    "title": "Stay",
+                    "text": "Guesthouses, B&Bs and holiday lets. Free with Crust.",
+                    "imageSrc": "/media/stay-home-desktop.jpg",
+                    "imageAlt": "The Stay template's Home page on a computer screen",
+                    "linkLabel": "See Stay",
+                    "linkHref": "/templates/stay"
                   }
                 ]
               }
