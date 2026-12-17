@@ -36,7 +36,16 @@ export function DeviceIcon({ device }: { device: Device }) {
   );
 }
 
-function Bars({ ratios, wrap, count }: { ratios: number[] | null; wrap?: boolean; count: number }) {
+function Bars({ ratios, wrap, fit, count }: { ratios: number[] | null; wrap?: boolean; fit?: boolean; count: number }) {
+  if (fit) {
+    return (
+      <span className="rs-bars is-fit" aria-hidden="true">
+        {Array.from({ length: count }, (_, i) => (
+          <i key={i} />
+        ))}
+      </span>
+    );
+  }
   if (ratios) {
     return (
       <span className="rs-bars" aria-hidden="true">
@@ -109,7 +118,7 @@ export function WidthsField({ value, onChange }: { value: ColumnWidths | undefin
               label: o.label,
               content: (
                 <>
-                  <Bars ratios={o.ratios} wrap={o.wrap} count={count} />
+                  <Bars ratios={o.ratios} wrap={o.wrap} fit={o.fit} count={count} />
                   <span className="rs-tile-name">{o.label}</span>
                 </>
               ),

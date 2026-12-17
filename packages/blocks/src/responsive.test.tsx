@@ -17,8 +17,8 @@ const heading = renderToStaticMarkup(<>{(config.components.Heading.render as unk
 
 describe("responsive: column widths", () => {
   it("offers widths that fit the number of columns", () => {
-    expect(widthOptions(2).map((o) => o.id)).toEqual(["equal", "two-one", "one-two", "three-one", "one-three", "stack"]);
-    expect(widthOptions(3).map((o) => o.id)).toEqual(["equal", "wide-first", "wide-middle", "wide-last", "wrap", "stack"]);
+    expect(widthOptions(2).map((o) => o.id)).toEqual(["equal", "two-one", "one-two", "three-one", "one-three", "fit", "stack"]);
+    expect(widthOptions(3).map((o) => o.id)).toEqual(["equal", "wide-first", "wide-middle", "wide-last", "wrap", "fit", "stack"]);
     expect(widthOptions(4).map((o) => o.id)).toEqual(["equal", "wrap", "stack"]);
     for (const n of [2, 3, 4]) for (const o of widthOptions(n)) if (o.ratios) expect(o.ratios).toHaveLength(n);
   });
@@ -49,7 +49,14 @@ describe("responsive: column widths", () => {
     for (const n of [2, 3, 4]) for (const o of widthOptions(n)) for (const p of ["d", "t", "p"]) expect(css).toContain(`.cr-columns-${n}.cr-${p}-${o.id} {`);
     expect(css.indexOf(".cr-p-")).toBeLessThan(css.indexOf(".cr-t-"));
     expect(css.indexOf(".cr-t-")).toBeLessThan(css.indexOf(".cr-d-"));
-    expect(css).toContain(".cr-columns-2.cr-d-two-one { grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); }");
+    expect(css).toContain(".cr-columns-2.cr-d-two-one { grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); justify-content: normal; }");
+  });
+
+  it("Fit content keeps columns as wide as what they hold, side by side at the start", () => {
+    const css = responsiveCss();
+    expect(css).toContain(".cr-columns-2.cr-d-fit { grid-template-columns: repeat(2, fit-content(100%)); justify-content: start; }");
+    expect(css).toContain(".cr-columns-3.cr-t-fit { grid-template-columns: repeat(3, fit-content(100%)); justify-content: start; }");
+    expect(columnClasses(2, { desktop: "fit", tablet: "fit", phone: "stack" })).toBe("cr-d-fit cr-t-fit cr-p-stack");
   });
 
   it("styles.css carries the generated rules (run npm run gen:responsive-css after changing them)", () => {
