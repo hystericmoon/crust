@@ -7,8 +7,8 @@ later session must know; keep the newest 3 entries here.
 
 ## Current
 
-- **2026-12-17, F127: new Community template.** A ninth free template, for charities, clubs, schools and places of worship ("Little Orchard", a made-up community garden and food share in Bristol): Home, Our work, Get involved (a join-in form and a map) and a News blog. Same "Framed" style, on the Playground · Sunny look (warm cream, rounded friendly type, violet accent). Three CC0/public-domain photos (a community larder cupboard, bowls of vegetables at a market, a seedling in a pot); no faces. The Donate buttons link to an outside donation page you set, because Crust doesn't take payments. **To try:** All sites -> New site -> Community; look at Home and Get involved on your Mac and phone.
-- Next: F129 Writer (ready in a helper's worktree, branch `worktree-agent-ab927e8de8445c780`, commit a9e0715), then the F130 audit.
+- **2026-12-17, F129: new Writer template.** A tenth free template for writers, journalists and newsletters ("The Slow Letter", a made-up weekly essay letter): Home with the latest posts under the opening, Posts (four posts), About, Subscribe. Look Heritage · Parchment. Built from existing blocks; six CC0 photos (WordPress Photo Directory) in ASSET_LICENSES.md. Subscribe uses the form block (site form inbox); a "Newsletter signup" block is proposed in DECISIONS. Store entry with screenshots of Home, About, Subscribe. Waits for the owner's review.
+- Next: F130 audit of all ten templates with the Design plugin (owner enabled it 2026-12-17; it loads in a new session, so F130 starts after a `/clear`). Audit notes so far: the Latest posts block's "All posts" link is default browser blue and the block sits inset from the page edge (seen on Writer).
 
 ## Waiting on the owner
 

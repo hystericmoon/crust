@@ -4,6 +4,7 @@ User-visible changes, newest first, in plain language.
 
 ## Unreleased
 
+- **New Writer template (2026-12-17, F129).** A tenth free template for writers, journalists and newsletters, posts first: Home (latest posts right under the opening), Posts, About and Subscribe, in the same "Framed" style, on the Heritage look (Parchment), a reading look with a serif body. The Subscribe form sends to your site's form inbox until a mailing service is connected. Listed in the store with screenshots.
 - **New Community template (2026-12-17, F127).** A ninth free template for charities, clubs, schools and places of worship: Home, Our work, Get involved and a News blog, in the same "Framed" style, on the Playground look (Sunny). A Donate button links to an outside donation page you set. Listed in the store with its pictures.
 - **New Local trades template (2026-12-17, F126).** An eighth free template for plumbers, electricians, decorators, cleaners and gardeners: Home, Services, Areas and Get a quote, in the same "Framed" style, on the Atelier look (Clay). Listed in the store with its pictures. Every template is now checked so no icon is left blank.
 - **New Software launch template (2026-12-17, F128).** A seventh free template for apps, software and side projects: Home, Features, Pricing, Changelog and Contact, in the same "Framed" style, on the Studio look (Paper). Listed in the store with its pictures.
