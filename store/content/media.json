@@ -898,5 +898,113 @@
       "x": 50,
       "y": 0
     }
+  },
+  {
+    "file": "writer-home-desktop.jpg",
+    "alt": "The Writer template's Home page on a computer screen",
+    "width": 1280,
+    "height": 1600,
+    "bytes": 136133,
+    "uploadedAt": "2026-11-03T00:00:00.000Z",
+    "focus": {
+      "x": 50,
+      "y": 0
+    }
+  },
+  {
+    "file": "writer-home-tablet.jpg",
+    "alt": "The Writer template's Home page on a tablet",
+    "width": 768,
+    "height": 1536,
+    "bytes": 85081,
+    "uploadedAt": "2026-11-03T00:00:00.000Z",
+    "focus": {
+      "x": 50,
+      "y": 0
+    }
+  },
+  {
+    "file": "writer-home-phone.jpg",
+    "alt": "The Writer template's Home page on a phone",
+    "width": 780,
+    "height": 2340,
+    "bytes": 130839,
+    "uploadedAt": "2026-11-03T00:00:00.000Z",
+    "focus": {
+      "x": 50,
+      "y": 0
+    }
+  },
+  {
+    "file": "writer-about-desktop.jpg",
+    "alt": "The Writer template's About page on a computer screen",
+    "width": 1280,
+    "height": 1600,
+    "bytes": 88244,
+    "uploadedAt": "2026-11-03T00:00:00.000Z",
+    "focus": {
+      "x": 50,
+      "y": 0
+    }
+  },
+  {
+    "file": "writer-about-tablet.jpg",
+    "alt": "The Writer template's About page on a tablet",
+    "width": 768,
+    "height": 1536,
+    "bytes": 76125,
+    "uploadedAt": "2026-11-03T00:00:00.000Z",
+    "focus": {
+      "x": 50,
+      "y": 0
+    }
+  },
+  {
+    "file": "writer-about-phone.jpg",
+    "alt": "The Writer template's About page on a phone",
+    "width": 780,
+    "height": 2340,
+    "bytes": 103108,
+    "uploadedAt": "2026-11-03T00:00:00.000Z",
+    "focus": {
+      "x": 50,
+      "y": 0
+    }
+  },
+  {
+    "file": "writer-subscribe-desktop.jpg",
+    "alt": "The Writer template's Subscribe page on a computer screen",
+    "width": 1280,
+    "height": 1600,
+    "bytes": 95370,
+    "uploadedAt": "2026-11-03T00:00:00.000Z",
+    "focus": {
+      "x": 50,
+      "y": 0
+    }
+  },
+  {
+    "file": "writer-subscribe-tablet.jpg",
+    "alt": "The Writer template's Subscribe page on a tablet",
+    "width": 768,
+    "height": 1536,
+    "bytes": 80656,
+    "uploadedAt": "2026-11-03T00:00:00.000Z",
+    "focus": {
+      "x": 50,
+      "y": 0
+    }
+  },
+  {
+    "file": "writer-subscribe-phone.jpg",
+    "alt": "The Writer template's Subscribe page on a phone",
+    "width": 780,
+    "height": 2340,
+    "bytes": 87707,
+    "uploadedAt": "2026-11-03T00:00:00.000Z",
+    "focus": {
+      "x": 50,
+      "y": 0
+    }
   }
 ]
