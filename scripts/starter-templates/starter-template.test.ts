@@ -4,6 +4,7 @@ import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { describe, expect, it } from "vitest";
 import { gallerySources } from "../../apps/admin/src/templates/sources";
+import { iconData } from "../../packages/blocks/src/icons-data";
 import { findFiller } from "../../packages/render/src/template-check";
 import { cropsGroup, gradientGroup, sectionKind, slotsGroup, varietyGroup } from "../../packages/render/src/template-strict";
 import { buildStarter, corner, harbour, showcase, signal, starters } from "./starter";
@@ -61,6 +62,7 @@ const PAGES: Record<string, { paths: string[]; menu: string[]; contact: string; 
   corner: { paths: ["/", "/menu", "/workshops", "/about", "/visit"], menu: ["Menu", "Workshops", "Our story", "News", "Visit us"], contact: "/visit", blog: "News" },
   portfolio: { paths: ["/", "/work", "/about", "/contact"], menu: ["Work", "About", "Contact"], contact: "/contact", blog: "Notes" },
   clinic: { paths: ["/", "/treatments", "/team", "/book"], menu: ["Treatments", "Team", "Book"], contact: "/book", blog: "News", strip: "book-strip" },
+  trades: { paths: ["/", "/services", "/areas", "/quote"], menu: ["Services", "Areas", "Get a quote"], contact: "/quote", blog: "Tips", strip: "quote-strip" },
   showcase: { paths: ["/", "/work", "/studio", "/contact"], menu: ["Work", "Studio", "Journal", "Contact"], contact: "/contact", blog: "Journal" },
   launch: { paths: ["/", "/features", "/pricing", "/contact"], menu: ["Features", "Pricing", "Changelog", "Contact"], contact: "/contact", blog: "Changelog", posts: 3, strip: "download-strip" },
 };
@@ -125,6 +127,20 @@ describe.each(starters)("starter template $name (F049–F053, rebuilt in F084)",
     const words = JSON.stringify(template.pages);
     for (const old of ["One line on this service", "Project name, the client, the year", "A sentence a happy client said", "Replace me"]) expect(words).not.toContain(old);
     expect(countPlaceholders(template.pages[0]!.puck.content)).toBeGreaterThanOrEqual(8);
+  });
+
+  it("uses only icons Crust has, so no icon is left blank", () => {
+    const parts = [...template.pages.map((p) => p.puck.content), ...template.posts.map((p) => p.puck.content), ...template.sections.map((s) => s.content)];
+    const known = (name: unknown) => name === "numbers" || name === "" || name === undefined || Object.hasOwn(iconData, String(name));
+    for (const content of parts) {
+      for (const b of allBlocks(content)) {
+        if (b.type === "Icon") expect(known(b.props.icon), `Icon ${String(b.props.icon)}`).toBe(true);
+        if (b.type === "IconList") {
+          expect(known(b.props.icon), `IconList ${String(b.props.icon)}`).toBe(true);
+          for (const i of (b.props.items as { icon?: string }[]) ?? []) expect(known(i.icon), `IconList item ${String(i.icon)}`).toBe(true);
+        }
+      }
+    }
   });
 
   it("ships its own post, blog and Page not found designs (F082)", () => {

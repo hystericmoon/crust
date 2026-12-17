@@ -1,0 +1,491 @@
+{
+  "path": "/templates/trades",
+  "title": "Local trades template",
+  "description": "Local trades: Sturdy and friendly, for plumbers, electricians, cleaners, gardeners and movers: a big headline with three facts beside one framed photo, services, typical prices, the areas you cover and a quote form. Warm clay tones with a burnt-orange accent.",
+  "puck": {
+    "root": {
+      "props": {}
+    },
+    "content": [
+      {
+        "type": "Section",
+        "props": {
+          "id": "t-trades-section-8",
+          "background": "background",
+          "paddingY": "lg",
+          "height": "auto",
+          "valign": "center",
+          "imageSrc": "",
+          "tint": "medium",
+          "content": [
+            {
+              "type": "Heading",
+              "props": {
+                "id": "t-trades-heading-3",
+                "text": "Local trades",
+                "level": "h1",
+                "align": "left",
+                "size": "display",
+                "eyebrow": "Plumbers, electricians, cleaners and gardeners"
+              }
+            },
+            {
+              "type": "Text",
+              "props": {
+                "id": "t-trades-text-4",
+                "text": {
+                  "rich": 1,
+                  "blocks": [
+                    {
+                      "type": "p",
+                      "children": [
+                        {
+                          "text": "Sturdy and friendly, for plumbers, electricians, cleaners, gardeners and movers: a big headline with three facts beside one framed photo, services, typical prices, the areas you cover and a quote form. Warm clay tones with a burnt-orange accent."
+                        }
+                      ]
+                    }
+                  ]
+                },
+                "align": "left",
+                "tone": "default"
+              }
+            },
+            {
+              "type": "Heading",
+              "props": {
+                "id": "t-trades-heading-5",
+                "text": "Free",
+                "level": "h2",
+                "align": "left",
+                "size": "normal",
+                "eyebrow": "Price",
+                "hideOn": [
+                  "desktop",
+                  "tablet"
+                ]
+              }
+            },
+            {
+              "type": "Button",
+              "props": {
+                "id": "t-trades-button-6",
+                "label": "How to open it",
+                "href": "/help#questions",
+                "variant": "secondary",
+                "align": "left",
+                "hideOn": [
+                  "desktop",
+                  "tablet"
+                ]
+              }
+            },
+            {
+              "type": "Button",
+              "props": {
+                "id": "t-trades-button-7",
+                "label": "Try the live demo",
+                "href": "/demos/trades/",
+                "variant": "secondary",
+                "align": "left",
+                "icon": "external-link",
+                "iconAt": "after",
+                "hideOn": [
+                  "desktop",
+                  "tablet"
+                ]
+              }
+            }
+          ]
+        }
+      },
+      {
+        "type": "Section",
+        "props": {
+          "id": "t-trades-section-23",
+          "background": "background",
+          "paddingY": "sm",
+          "height": "auto",
+          "valign": "center",
+          "imageSrc": "",
+          "tint": "medium",
+          "content": [
+            {
+              "type": "Columns",
+              "props": {
+                "id": "t-trades-columns-22",
+                "count": "2",
+                "gap": "xl",
+                "column1": [
+                  {
+                    "type": "Image",
+                    "props": {
+                      "id": "t-trades-image-9",
+                      "src": "/media/trades-home-desktop.jpg",
+                      "alt": "The Local trades template's Home page on a computer screen",
+                      "caption": "Home page"
+                    }
+                  },
+                  {
+                    "type": "Spacer",
+                    "props": {
+                      "id": "t-trades-spacer-10",
+                      "size": "sm"
+                    }
+                  },
+                  {
+                    "type": "Image",
+                    "props": {
+                      "id": "t-trades-image-11",
+                      "src": "/media/trades-services-desktop.jpg",
+                      "alt": "The Local trades template's Services page on a computer screen",
+                      "caption": "Services page"
+                    }
+                  },
+                  {
+                    "type": "Spacer",
+                    "props": {
+                      "id": "t-trades-spacer-12",
+                      "size": "sm"
+                    }
+                  },
+                  {
+                    "type": "Image",
+                    "props": {
+                      "id": "t-trades-image-13",
+                      "src": "/media/trades-quote-desktop.jpg",
+                      "alt": "The Local trades template's Get a quote page on a computer screen",
+                      "caption": "Get a quote page"
+                    }
+                  }
+                ],
+                "column2": [
+                  {
+                    "type": "Heading",
+                    "props": {
+                      "id": "t-trades-heading-14",
+                      "text": "Free",
+                      "level": "h2",
+                      "align": "left",
+                      "size": "normal",
+                      "eyebrow": "Price"
+                    }
+                  },
+                  {
+                    "type": "Text",
+                    "props": {
+                      "id": "t-trades-text-1",
+                      "text": {
+                        "rich": 1,
+                        "blocks": [
+                          {
+                            "type": "p",
+                            "children": [
+                              {
+                                "text": "It's already in the app: open Crust and choose Pages → Start from a template."
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      "align": "left",
+                      "tone": "muted"
+                    }
+                  },
+                  {
+                    "type": "Button",
+                    "props": {
+                      "id": "t-trades-button-2",
+                      "label": "How to open it",
+                      "href": "/help#questions",
+                      "variant": "secondary",
+                      "align": "left"
+                    }
+                  },
+                  {
+                    "type": "Button",
+                    "props": {
+                      "id": "t-trades-button-15",
+                      "label": "Try the live demo",
+                      "href": "/demos/trades/",
+                      "variant": "secondary",
+                      "align": "left",
+                      "icon": "external-link",
+                      "iconAt": "after"
+                    }
+                  },
+                  {
+                    "type": "Divider",
+                    "props": {
+                      "id": "t-trades-divider-16",
+                      "kind": "line",
+                      "label": "",
+                      "width": "full",
+                      "space": "sm",
+                      "align": "left"
+                    }
+                  },
+                  {
+                    "type": "Heading",
+                    "props": {
+                      "id": "t-trades-heading-17",
+                      "text": "What's included",
+                      "level": "h3",
+                      "align": "left",
+                      "size": "normal",
+                      "eyebrow": ""
+                    }
+                  },
+                  {
+                    "type": "IconList",
+                    "props": {
+                      "id": "t-trades-iconlist-18",
+                      "icon": "check",
+                      "iconColor": "primary",
+                      "items": [
+                        {
+                          "text": "4 pages: Home, Services, Areas and Get a quote"
+                        },
+                        {
+                          "text": "A blog with 2 finished posts"
+                        },
+                        {
+                          "text": "Designs for the post page, blog page and “Page not found”"
+                        },
+                        {
+                          "text": "Fonts: Fraunces and Inter Tight, included with Crust"
+                        },
+                        {
+                          "text": "5 photos to swap for your own"
+                        },
+                        {
+                          "text": "1 shared section, edited once for every page"
+                        },
+                        {
+                          "text": "Header, footer and colours set up in Site settings"
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "type": "Heading",
+                    "props": {
+                      "id": "t-trades-heading-19",
+                      "text": "Licence",
+                      "level": "h3",
+                      "align": "left",
+                      "size": "normal",
+                      "eyebrow": ""
+                    }
+                  },
+                  {
+                    "type": "Text",
+                    "props": {
+                      "id": "t-trades-text-20",
+                      "text": {
+                        "rich": 1,
+                        "blocks": [
+                          {
+                            "type": "p",
+                            "children": [
+                              {
+                                "text": "Free with Crust. Use it for as many sites as you like."
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      "align": "left",
+                      "tone": "muted"
+                    }
+                  },
+                  {
+                    "type": "Text",
+                    "props": {
+                      "id": "t-trades-text-21",
+                      "text": {
+                        "rich": 1,
+                        "blocks": [
+                          {
+                            "type": "p",
+                            "children": [
+                              {
+                                "text": "Read the full licence",
+                                "href": "/licence"
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      "align": "left",
+                      "tone": "default"
+                    }
+                  }
+                ],
+                "column3": [],
+                "column4": [],
+                "widths": {
+                  "desktop": "two-one",
+                  "tablet": "two-one",
+                  "phone": "stack"
+                },
+                "box": {
+                  "style": "none",
+                  "padding": "md",
+                  "rounded": true
+                },
+                "highlight": {
+                  "column": 2,
+                  "style": "surface"
+                },
+                "sticky": 2
+              }
+            }
+          ]
+        }
+      },
+      {
+        "type": "Section",
+        "props": {
+          "id": "t-trades-section-26",
+          "background": "surface",
+          "paddingY": "xl",
+          "height": "auto",
+          "valign": "center",
+          "imageSrc": "",
+          "tint": "medium",
+          "content": [
+            {
+              "type": "Heading",
+              "props": {
+                "id": "t-trades-heading-24",
+                "text": "On a phone",
+                "level": "h2",
+                "align": "left",
+                "size": "normal",
+                "eyebrow": ""
+              }
+            },
+            {
+              "type": "Gallery",
+              "props": {
+                "id": "t-trades-gallery-25",
+                "columns": "3",
+                "shape": "original",
+                "lightbox": "yes",
+                "images": [
+                  {
+                    "src": "/media/trades-home-phone.jpg",
+                    "alt": "The Local trades template's Home page on a phone",
+                    "caption": "Home page"
+                  },
+                  {
+                    "src": "/media/trades-services-phone.jpg",
+                    "alt": "The Local trades template's Services page on a phone",
+                    "caption": "Services page"
+                  },
+                  {
+                    "src": "/media/trades-quote-phone.jpg",
+                    "alt": "The Local trades template's Get a quote page on a phone",
+                    "caption": "Get a quote page"
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      },
+      {
+        "type": "Section",
+        "props": {
+          "id": "t-trades-section-29",
+          "background": "background",
+          "paddingY": "xl",
+          "height": "auto",
+          "valign": "center",
+          "imageSrc": "",
+          "tint": "medium",
+          "content": [
+            {
+              "type": "Heading",
+              "props": {
+                "id": "t-trades-heading-27",
+                "text": "Other templates",
+                "level": "h2",
+                "align": "left",
+                "size": "normal",
+                "eyebrow": ""
+              }
+            },
+            {
+              "type": "Grid",
+              "props": {
+                "id": "t-trades-grid-28",
+                "columns": "3",
+                "titleLevel": "h3",
+                "background": "background",
+                "items": [
+                  {
+                    "title": "Harbour",
+                    "text": "Architects, interiors and studios. Free with Crust.",
+                    "imageSrc": "/media/harbour-home-desktop.jpg",
+                    "imageAlt": "The Harbour template's Home page on a computer screen",
+                    "linkLabel": "See Harbour",
+                    "linkHref": "/templates/harbour"
+                  },
+                  {
+                    "title": "Signal",
+                    "text": "Agencies, product studios and events. Free with Crust.",
+                    "imageSrc": "/media/signal-home-desktop.jpg",
+                    "imageAlt": "The Signal template's Home page on a computer screen",
+                    "linkLabel": "See Signal",
+                    "linkHref": "/templates/signal"
+                  },
+                  {
+                    "title": "Corner",
+                    "text": "Bakeries, cafés, shops and makers. Free with Crust.",
+                    "imageSrc": "/media/corner-home-desktop.jpg",
+                    "imageAlt": "The Corner template's Home page on a computer screen",
+                    "linkLabel": "See Corner",
+                    "linkHref": "/templates/corner"
+                  },
+                  {
+                    "title": "Showcase",
+                    "text": "Photographers, studios and portfolios. Free with Crust.",
+                    "imageSrc": "/media/showcase-home-desktop.jpg",
+                    "imageAlt": "The Showcase template's Home page on a computer screen",
+                    "linkLabel": "See Showcase",
+                    "linkHref": "/templates/showcase"
+                  },
+                  {
+                    "title": "Portfolio",
+                    "text": "Freelance designers, developers and writers. Free with Crust.",
+                    "imageSrc": "/media/portfolio-home-desktop.jpg",
+                    "imageAlt": "The Portfolio template's Home page on a computer screen",
+                    "linkLabel": "See Portfolio",
+                    "linkHref": "/templates/portfolio"
+                  },
+                  {
+                    "title": "Clinic",
+                    "text": "Physios, dentists, therapists and yoga studios. Free with Crust.",
+                    "imageSrc": "/media/clinic-home-desktop.jpg",
+                    "imageAlt": "The Clinic template's Home page on a computer screen",
+                    "linkLabel": "See Clinic",
+                    "linkHref": "/templates/clinic"
+                  },
+                  {
+                    "title": "Launch",
+                    "text": "Apps, software and side projects. Free with Crust.",
+                    "imageSrc": "/media/launch-home-desktop.jpg",
+                    "imageAlt": "The Launch template's Home page on a computer screen",
+                    "linkLabel": "See Launch",
+                    "linkHref": "/templates/launch"
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      }
+    ]
+  }
+}

@@ -4437,3 +4437,25 @@ The owner chose Direction B on 2026-12-10 (https://claude.ai/artifact/1mqe4gU1zj
   posts and a check list), a monthly/yearly toggle on Pricing, "Featured in" logos (omitted on purpose). Only five
   photos, none showing the product; a real maker should add their own screenshots.
 - Reversible: remove the template file, `launch.ts` and `photos/launch/`.
+
+## F126: Local trades template (2026-12-17)
+
+- New template `templates/trades.crust` (Hartley & Pike, Reading: plumbing, electrics, decorating and garden jobs): Home,
+  Services, Areas, Get a quote, a "Tips" blog with two posts, linked section `quote-strip`. Built only from existing
+  blocks; no content-format change, no migration. Not yet in `store/list.json` (the lead integrates it with the store
+  pictures).
+- Direction B "Framed" (F123): the Home opening uses `framedHero` with a tall paint-roller photo; no text on photos; one
+  dark band per page (the closing strip). Look: Playground · Sunny (bold, heavy type, pill buttons, warm cream with a
+  strong violet), chosen because it is sturdy and friendly and unlike Harbour, Signal, Corner, Showcase, Portfolio
+  (Maison · Bordeaux) and Clinic (Clinic · Sage). Nordic · Fjord (steel blue) was the other candidate; it shares a family
+  with Signal. No new look needed.
+- Photos: five CC0 photos from the WordPress Photo Directory via Openverse (paint roller, garden tools, ladder, pipe
+  fitting, cobbled street), all in ASSET_LICENSES.md, no faces, logos or readable text. Two tall frames for Home.
+  The garden-tools tall photo was resized to 896×1120 to stay under 400 KB. The Wikimedia search returned only CC BY-SA
+  tool photos, so none was used. `conduit-wiring.jpg` (an earlier pick) was not used: its cable tags are readable.
+- Every made-up name, price, phone number and address is marked to replace, as in the other templates.
+- Gap: no photo of a van or a finished bathroom; a real tradesperson should swap in their own work (the template says so).
+- Reversible: remove the list entry, the template file, `trades.ts` and `photos/trades/` (and its store pictures).
+- Lead, at integration (2026-12-17): F126 and F127 both chose Playground · Sunny. Community (F127) keeps it (the Style
+  library's look for community groups); Trades moves to **Atelier · Clay** (warm clay paper, burnt-orange accent, pill
+  buttons), a family no other template uses. Reversible: one line in `starter.ts`.
