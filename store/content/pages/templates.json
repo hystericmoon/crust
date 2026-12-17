@@ -40,7 +40,7 @@
                       "type": "p",
                       "children": [
                         {
-                          "text": "8 templates, each written for one kind of business. Free ones come with Crust; more are on the way."
+                          "text": "9 templates, each written for one kind of business. Free ones come with Crust; more are on the way."
                         }
                       ]
                     }
@@ -61,7 +61,7 @@
               "type": "Grid",
               "props": {
                 "id": "all-grid-4",
-                "columns": "2",
+                "columns": "3",
                 "titleLevel": "h2",
                 "background": "background",
                 "items": [
@@ -128,6 +128,14 @@
                     "imageAlt": "The Local trades template's Home page on a computer screen",
                     "linkLabel": "See Local trades",
                     "linkHref": "/templates/trades"
+                  },
+                  {
+                    "title": "Community",
+                    "text": "Charities, clubs, schools and places of worship. Free with Crust.",
+                    "imageSrc": "/media/community-home-desktop.jpg",
+                    "imageAlt": "The Community template's Home page on a computer screen",
+                    "linkLabel": "See Community",
+                    "linkHref": "/templates/community"
                   }
                 ]
               }
