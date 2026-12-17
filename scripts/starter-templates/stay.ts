@@ -19,7 +19,7 @@ const ADDRESS = "Wren Hollow, Combe Lane, Thornley, HD9 0XX";
 
 const roomFacts = [
   ["Room", "Sleeps", "Beds", "Bathroom", "Per night"],
-  ["The Loft", "2", "One king bed", "Ensuite shower", "£118"],
+  ["The Loft", "1", "One single bed", "Ensuite shower", "£78"],
   ["Orchard Room", "2", "King or two singles", "Ensuite, step-free shower", "£104"],
   ["Brook Room", "2", "One double bed", "Private bathroom across the landing", "£96"],
   ["The Long Room", "4", "One double, two singles", "Ensuite bath and shower", "£152"],
@@ -39,7 +39,7 @@ function home(): Page {
           title: "Four quiet rooms in the hills.",
           line: "A small stone guesthouse above Thornley, with breakfast at one long table.",
           buttons: [["Ask about a date", "/book"], ["See the rooms", "/rooms"]],
-          facts: [["4", "rooms, sleeping two to four"], ["8:00", "breakfast, every morning"], ["£96", "a night at the least, breakfast included"]],
+          facts: [["4", "rooms, sleeping one to four"], ["8:00", "breakfast, every morning"], ["£78", "a night at the least, breakfast included"]],
           photo: "hills-tall.jpg",
         }),
         k.section("background", [
@@ -47,7 +47,7 @@ function home(): Page {
           k.text("Each room is on its own floor of the house, with a window that opens onto the hill. Beds are made with linen, and every room has a kettle and a shelf of local walking guides.", { tone: "default" }),
           k.spacer("xs"),
           k.largeAndTwo([
-            { title: "The Loft", line: "Under the roof, a king bed and a deep window seat. Sleeps two.", photo: "room-loft.jpg", link: ["See The Loft", "/rooms"] },
+            { title: "The Loft", line: "Under the roof, a single bed and a deep window seat. For one walker.", photo: "room-loft.jpg", link: ["See The Loft", "/rooms"] },
             { title: "Orchard Room", line: "On the ground floor, with a step-free shower. Sleeps two.", photo: "room-orchard.jpg", link: ["See the Orchard Room", "/rooms"] },
             { title: "The Long Room", line: "A double and two singles, for a family or three friends. Sleeps four.", photo: "room-long.jpg", link: ["See The Long Room", "/rooms"] },
           ]),
@@ -112,7 +112,7 @@ function rooms(): Page {
   return {
     path: "/rooms",
     title: "Rooms",
-    description: "The four rooms at Wren Hollow: sleeping two to four, with beds, bathrooms and prices for each.",
+    description: "The four rooms at Wren Hollow: sleeping one to four, with beds, bathrooms and prices for each.",
     puck: {
       root: { props: {} },
       content: [
@@ -126,9 +126,9 @@ function rooms(): Page {
             [k.image("orchard-path.jpg", "", "wide")],
           ], { widths: "equal", valign: "middle", gap: "xl" }),
         ], { paddingY: "xl" }),
-        room({ name: "The Loft", line: "Up the back stairs, under the old rafters. A king bed, a window seat that looks up the valley, and a shower with a slate floor.", photo: "room-loft.jpg", facts: [["Sleeps", "2"], ["Beds", "One king bed"], ["Bathroom", "Ensuite shower"], ["Per night", "£118, breakfast included"]] }),
+        room({ name: "The Loft", line: "Up the back stairs, under the old rafters. A single bed, a window seat that looks up the valley, and a shower with a slate floor.", photo: "room-loft.jpg", facts: [["Sleeps", "1"], ["Beds", "One single bed"], ["Bathroom", "Ensuite shower"], ["Per night", "£78, breakfast included"]] }),
         room({ name: "Orchard Room", line: "On the ground floor, opening onto the garden. The bed can be a king or two singles, and the shower has no step. Dogs are welcome here.", photo: "room-orchard.jpg", flip: true, facts: [["Sleeps", "2"], ["Beds", "King or two singles"], ["Bathroom", "Ensuite, step-free shower"], ["Per night", "£104, breakfast included"]] }),
-        room({ name: "Brook Room", line: "The smallest room, and the quietest: you can hear the brook through the open window. The bathroom is private, across the landing.", photo: "room-brook.jpg", facts: [["Sleeps", "2"], ["Beds", "One double bed"], ["Bathroom", "Private, across the landing"], ["Per night", "£96, breakfast included"]] }),
+        room({ name: "Brook Room", line: "The quietest room: you can hear the brook through the open window. The bathroom is private, across the landing.", photo: "room-brook.jpg", facts: [["Sleeps", "2"], ["Beds", "One double bed"], ["Bathroom", "Private, across the landing"], ["Per night", "£96, breakfast included"]] }),
         room({ name: "The Long Room", line: "Runs the length of the house, with a double bed at one end and two single beds at the other. Good for a family with older children, or three friends.", photo: "room-long.jpg", flip: true, facts: [["Sleeps", "4"], ["Beds", "One double, two singles"], ["Bathroom", "Ensuite bath and shower"], ["Per night", "£152, breakfast included"]] }),
         k.section("surface", [
           k.heading("All four, side by side", { mark: false }),
