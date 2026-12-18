@@ -1,0 +1,71 @@
+<title>Gather colour directions</title>
+<meta name="claude:search" content="Three colour directions for the Gather event template, shown as small mock home pages: kraft paper with black buttons, a black wall with fluorescent yellow buttons, and kraft with yellow sheets. One is marked as recommended. Looks like a set of fair or festival flyer mock-ups.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link href="https://fonts.googleapis.com/css2?family=League+Gothic&family=Newsreader:opsz,wght@6..72,400;6..72,500&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f4f1ea,#1a1714);--ink:light-dark(#1d1915,#ece6dc);--mute:light-dark(#5b5248,#b3a99c);--line:light-dark(#d9d1c4,#3a332c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Newsreader,Georgia,serif;margin:0;overflow-x:clip}
+.band{padding-block:clamp(24px,4vw,48px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px));max-width:1320px;margin:auto}
+h1{font:400 clamp(40px,6vw,64px)/.95 "League Gothic",Impact,sans-serif;text-transform:uppercase;margin:0 0 8px}
+.lede{max-width:62ch;color:var(--mute);margin:0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:24px;margin-top:28px}
+figure{margin:0}
+.tag{display:inline-block;font:500 14px/1 Newsreader,serif;padding:6px 10px;margin-bottom:10px;border:1px solid var(--line)}
+.tag.rec{background:#ECF423;color:#130E0B;border-color:#130E0B}
+figcaption h2{font:500 21px/1.25 Newsreader,serif;margin:12px 0 4px}
+figcaption p{margin:0 0 6px;color:var(--mute);font-size:15px}
+.mock{border:1px solid var(--line);aspect-ratio:4/5;overflow:hidden;font-family:Newsreader,Georgia,serif;display:flex;flex-direction:column}
+.nav{display:flex;justify-content:space-between;align-items:center;padding:12px 16px;font-size:13px;font-weight:500}
+.nav b{font:400 22px/1 "League Gothic",sans-serif;text-transform:uppercase}
+.btn{display:inline-block;padding:8px 12px;font:500 13px/1.2 Newsreader,serif;box-shadow:3px 3px 0 var(--k)}
+.hero{padding:8px 16px 0;flex:1;display:grid;grid-template-columns:1.25fr 1fr;gap:12px}
+.hero h3{font:400 clamp(40px,4.4vw,58px)/.92 "League Gothic",sans-serif;text-transform:uppercase;margin:6px 0 10px}
+.hero p{font-size:13px;margin:0 0 12px}
+.acts{display:flex;gap:10px;flex-wrap:wrap}
+.photo{background:repeating-linear-gradient(135deg,#8d8d8d 0 6px,#7a7a7a 6px 12px);filter:contrast(1.3);height:100%;min-height:150px;position:relative}
+.photo span{position:absolute;inset:auto 8px 8px;font-size:11px;color:#fff;background:#0009;padding:2px 6px}
+.sheet{padding:6px;box-shadow:0 10px 20px #0003;rotate:1.2deg}
+.facts{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:14px 16px 16px}
+.fact{padding:8px;rotate:var(--r,0deg)}
+.fact b{display:block;font:400 26px/1 "League Gothic",sans-serif;text-transform:uppercase}
+.fact small{font-size:11px}
+.notes{margin-top:28px;border-top:1px solid var(--line);padding-top:16px;max-width:72ch}
+.notes li{margin-bottom:6px}
+@media(max-width:520px){.hero{grid-template-columns:1fr}.photo{min-height:110px}}
+</style>
+
+<div class="band">
+  <h1>Gather: which colours?</h1>
+  <p class="lede">The Paste-up theme is kraft paper, black toner and one sheet of fluorescent yellow. In Crust the brand colour is both the button fill and the link colour, and yellow text on kraft reads at only 2:1. So the yellow has to live somewhere else. Three ways to do it:</p>
+
+  <div class="grid" id="g"></div>
+
+  <ul class="notes">
+    <li><b>Why A:</b> the kraft board is what makes it a hand-made flyer rather than a gig poster, and an event site is read in daylight on phones. Black buttons on kraft are 8:1; white labels on black 17.6:1.</li>
+    <li><b>B and C are not lost:</b> B (Black wall) and a green Sugar paper version ship as the look's other variations, so a site owner can switch in one click in Style.</li>
+    <li>Still to come regardless of colour: hard offset shadows on buttons and tilted sheets are not something Crust sections can do today; they go to Proposals.</li>
+  </ul>
+</div>
+
+<script>
+{
+const d=[
+ {id:"A",name:"Kraft with toner buttons",rec:true,bg:"#C4A179",k:"#130E0B",ink:"#130E0B",sur:"#F7F5EF",p1:"#130E0B",p1t:"#F7F5EF",fl:"#F7F5EF",
+  why:"Kraft board, black type, black primary button with copy-white label; cards are copy-white sheets. The yellow appears only in the Black wall variation.",ok:"Contrast: text 8.0:1, links 8.0:1, button label 17.6:1."},
+ {id:"B",name:"Black wall, yellow buttons",bg:"#1D1713",k:"#ECF423",ink:"#EEEBE2",sur:"#2B241F",p1:"#ECF423",p1t:"#130E0B",fl:"#ECF423",
+  why:"Hallmark's night board. Fluorescent yellow buttons with black type; links turn yellow too, which the theme does not want.",ok:"Contrast: text 14.9:1, yellow 14.8:1. Loudest, least paper."},
+ {id:"C",name:"Kraft with yellow sheets",bg:"#C4A179",k:"#130E0B",ink:"#130E0B",sur:"#ECF423",p1:"#130E0B",p1t:"#ECF423",fl:"#ECF423",
+  why:"Yellow becomes the card and Surface colour. Vivid, but every card turns yellow: speakers, tickets, posts, so it is never one sheet a screen.",ok:"Contrast passes (16:1 on yellow); too much yellow on a long page."}
+];
+const f=x=>`<figure><div class="mock" style="background:${x.bg};color:${x.ink};--k:${x.k}">
+<div class="nav"><b>Folio Fair</b><span>Programme · Makers · Travel</span><span class="btn" style="background:${x.p1};color:${x.p1t}">Tickets</span></div>
+<div class="hero"><div><small>Saturday 13 and Sunday 14 June</small><h3>The small press fair, Corn Exchange</h3><p>Ninety tables of zines, prints and pamphlets, two days, one hall.</p>
+<div class="acts"><span class="btn" style="background:${x.p1};color:${x.p1t}">Get a day ticket</span><span class="btn" style="background:${x.sur};color:#130E0B">See the programme</span></div></div>
+<div class="sheet" style="background:${x.id==='B'?'#EEEBE2':'#F7F5EF'}"><div class="photo"><span>Fair tables, black and white</span></div></div></div>
+<div class="facts">${[["90","tables",-1],["£6","a day",.8],["10–5","both days",-.4]].map(([a,b,r],i)=>`<div class="fact" style="--r:${r}deg;background:${i==1?x.fl:x.sur};color:${(i==1?x.fl:x.sur)==='#2B241F'?x.ink:'#130E0B'}"><b>${a}</b><small>${b}</small></div>`).join('')}</div>
+</div><figcaption><span class="tag${x.rec?' rec':''}">${x.id}${x.rec?' · Recommended':''}</span><h2>${x.name}</h2><p>${x.why}</p><p>${x.ok}</p></figcaption></figure>`;
+document.getElementById('g').innerHTML=d.map(f).join('');
+}
+</script>
