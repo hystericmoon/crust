@@ -421,6 +421,10 @@ main[tabindex="-1"]:focus { outline: none; }
 .cr-site-header a:focus-visible, .cr-site-footer a:focus-visible, .cr-nav-phone > summary:focus-visible {
   outline: 3px solid currentColor; outline-offset: 2px; border-radius: 2px;
 }
+/* A button in the header or footer keeps the ring in the band's ink, not its own label colour (F132). */
+.cr-site-header a.cr-button:focus-visible, .cr-site-footer a.cr-button:focus-visible {
+  outline-color: var(--cr-sec-ink, var(--cr-color-text)); border-radius: var(--cr-button-radius, var(--cr-radius));
+}
 .cr-header-cta { margin-left: var(--cr-space-xs); }
 .cr-header-search { display: inline-flex; align-items: center; min-height: 44px; padding: 0 2px; color: inherit; text-underline-offset: 0.3em; }
 .cr-header-search[aria-current="page"] { font-weight: 600; text-decoration-thickness: 2px; }

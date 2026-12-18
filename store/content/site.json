@@ -148,6 +148,10 @@
           {
             "label": "Stay",
             "href": "/templates/stay"
+          },
+          {
+            "label": "Gather",
+            "href": "/templates/gather"
           }
         ]
       },

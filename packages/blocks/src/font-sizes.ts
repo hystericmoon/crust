@@ -29,6 +29,7 @@ export const fontMainBytes: Record<string, number> = {
   "public-sans": 26832,
   "work-sans": 50316,
   "bricolage-grotesque": 41344,
+  "league-gothic": 10436,
   "geist-mono": 23128,
   "jetbrains-mono": 40404,
   "ibm-plex-mono": 14708,

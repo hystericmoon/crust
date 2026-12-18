@@ -40,7 +40,7 @@
                       "type": "p",
                       "children": [
                         {
-                          "text": "11 templates, each written for one kind of business. Free ones come with Crust; more are on the way."
+                          "text": "12 templates, each written for one kind of business. Free ones come with Crust; more are on the way."
                         }
                       ]
                     }
@@ -61,7 +61,7 @@
               "type": "Grid",
               "props": {
                 "id": "all-grid-4",
-                "columns": "3",
+                "columns": "2",
                 "titleLevel": "h2",
                 "background": "background",
                 "items": [
@@ -152,6 +152,14 @@
                     "imageAlt": "The Stay template's Home page on a computer screen",
                     "linkLabel": "See Stay",
                     "linkHref": "/templates/stay"
+                  },
+                  {
+                    "title": "Gather",
+                    "text": "Fairs, festivals and one-off events. Free with Crust.",
+                    "imageSrc": "/media/gather-home-desktop.jpg",
+                    "imageAlt": "The Gather template's Home page on a computer screen",
+                    "linkLabel": "See Gather",
+                    "linkHref": "/templates/gather"
                   }
                 ]
               }

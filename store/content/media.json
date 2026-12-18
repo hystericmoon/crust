@@ -1114,5 +1114,113 @@
       "x": 50,
       "y": 0
     }
+  },
+  {
+    "file": "gather-home-desktop.jpg",
+    "alt": "The Gather template's Home page on a computer screen",
+    "width": 1280,
+    "height": 1600,
+    "bytes": 129653,
+    "uploadedAt": "2026-11-03T00:00:00.000Z",
+    "focus": {
+      "x": 50,
+      "y": 0
+    }
+  },
+  {
+    "file": "gather-home-tablet.jpg",
+    "alt": "The Gather template's Home page on a tablet",
+    "width": 768,
+    "height": 1536,
+    "bytes": 70505,
+    "uploadedAt": "2026-11-03T00:00:00.000Z",
+    "focus": {
+      "x": 50,
+      "y": 0
+    }
+  },
+  {
+    "file": "gather-home-phone.jpg",
+    "alt": "The Gather template's Home page on a phone",
+    "width": 780,
+    "height": 2340,
+    "bytes": 90411,
+    "uploadedAt": "2026-11-03T00:00:00.000Z",
+    "focus": {
+      "x": 50,
+      "y": 0
+    }
+  },
+  {
+    "file": "gather-programme-desktop.jpg",
+    "alt": "The Gather template's Programme page on a computer screen",
+    "width": 1280,
+    "height": 1600,
+    "bytes": 120514,
+    "uploadedAt": "2026-11-03T00:00:00.000Z",
+    "focus": {
+      "x": 50,
+      "y": 0
+    }
+  },
+  {
+    "file": "gather-programme-tablet.jpg",
+    "alt": "The Gather template's Programme page on a tablet",
+    "width": 768,
+    "height": 1536,
+    "bytes": 80802,
+    "uploadedAt": "2026-11-03T00:00:00.000Z",
+    "focus": {
+      "x": 50,
+      "y": 0
+    }
+  },
+  {
+    "file": "gather-programme-phone.jpg",
+    "alt": "The Gather template's Programme page on a phone",
+    "width": 780,
+    "height": 2340,
+    "bytes": 106750,
+    "uploadedAt": "2026-11-03T00:00:00.000Z",
+    "focus": {
+      "x": 50,
+      "y": 0
+    }
+  },
+  {
+    "file": "gather-tickets-desktop.jpg",
+    "alt": "The Gather template's Tickets page on a computer screen",
+    "width": 1280,
+    "height": 1600,
+    "bytes": 150681,
+    "uploadedAt": "2026-11-03T00:00:00.000Z",
+    "focus": {
+      "x": 50,
+      "y": 0
+    }
+  },
+  {
+    "file": "gather-tickets-tablet.jpg",
+    "alt": "The Gather template's Tickets page on a tablet",
+    "width": 768,
+    "height": 1536,
+    "bytes": 94067,
+    "uploadedAt": "2026-11-03T00:00:00.000Z",
+    "focus": {
+      "x": 50,
+      "y": 0
+    }
+  },
+  {
+    "file": "gather-tickets-phone.jpg",
+    "alt": "The Gather template's Tickets page on a phone",
+    "width": 780,
+    "height": 2340,
+    "bytes": 126935,
+    "uploadedAt": "2026-11-03T00:00:00.000Z",
+    "focus": {
+      "x": 50,
+      "y": 0
+    }
   }
 ]

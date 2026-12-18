@@ -186,6 +186,17 @@ export const styleLooks: StyleLook[] = [
       { id: "cream", name: "Cream", colors: c("#F4EEE0", "#E8E1CF", "#032615", "#446049", "#446401", "#F4EEE0") },
     ],
   },
+  {
+    // F132: from Hallmark's Paste-up theme (oklch tokens converted to hex): kraft paper, copy-white cards, toner-black buttons; League Gothic over Newsreader. The fluorescent yellow lives in Black wall, because primary is also the link colour in Crust.
+    id: "pasteup", name: "Paste-up", suits: "Fairs, festivals, zines", pair: "pasteup",
+    style: style({ typeScale: "dramatic", headingWeight: 400, headingTracking: "normal", displayWeight: 400, displayTracking: "normal", labelStyle: "plain", buttonShape: "square", cardStyle: "shadow", linkStyle: "underline" }),
+    buttonLook: "solid", radius: 0,
+    variations: [
+      { id: "kraft", name: "Kraft", colors: c("#C4A179", "#F7F5EF", "#130E0B", "#32261C", "#130E0B", "#F7F5EF") },
+      { id: "wall", name: "Black wall", colors: c("#1D1713", "#2B241F", "#EEEBE2", "#A39E94", "#ECF423", "#130E0B") },
+      { id: "sugar", name: "Sugar paper", colors: c("#BBD1BF", "#F7F5EF", "#121E17", "#3F5247", "#121E17", "#F7F5EF") },
+    ],
+  },
 ];
 
 export const findLook = (id: string): StyleLook | undefined => styleLooks.find((l) => l.id === id);

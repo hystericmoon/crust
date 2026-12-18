@@ -805,3 +805,5 @@ https://claude.ai/artifact/L8fx2pEZUjjG5bAWLkfPLb. Waiting for his "add them" be
 
 
 - 2026-12-17: F127 Community (PR #163), F129 Writer and the button-gap fix (Columns width "Fit content", option A) merged via PRs #163–#165.
+
+- **F131 Stay done (2026-12-18):** "Wren Hollow" guesthouse, 7 pages + 5 posts, look Hedgerow · Hedge (dark green, chartreuse). Review fix by Opus: The Loft photo shows a single bed, so the Loft is now the single room (£78). Known: Latest posts "All posts" link has no colour rule (browser blue on dark looks); Stay works around it, a one-line CSS fix is proposed in DECISIONS (do it in F130). Room photos are heritage-house rooms (Kelmscott, Jack London's Cottage).

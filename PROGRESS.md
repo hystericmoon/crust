@@ -7,8 +7,8 @@ later session must know; keep the newest 3 entries here.
 
 ## Current
 
-- **2026-12-18, F131: new Stay template.** The first of five larger templates designed with Hallmark: "Wren Hollow", a made-up four-room guesthouse in the hills. Seven pages (Home, Rooms, Breakfast, The area, Your stay, About, Book) and a Journal with five posts. Look Hedgerow · Hedge. Twelve CC0/public-domain Wikimedia photos in ASSET_LICENSES.md. Booking is the form block (site form inbox). Store entry with pictures. Waits for the owner's review: open the store, pick Stay, look at Rooms and Book on phone and desktop.
-- Next: F132 Gather (event), then F133–F135, then the F130 audit of all fifteen templates.
+- **2026-12-18, F132: new Gather template.** The second Hallmark template: "Folio Fair", a made-up two-day small-press fair in a corn exchange. Seven pages (Home, Programme, Makers, Tickets, Travel, Exhibit, About) and a News list with five posts. New look Paste-up (kraft paper, black buttons, League Gothic headings; variations Black wall with fluorescent yellow, and Sugar paper), the owner's choice A. Ten CC0/public-domain photos, black and white. Tickets: reserve on the form, pay at the door. Review fix for every template: a header or footer button's keyboard focus ring now shows in the header's text colour (it was white on white). Waits for the owner's review: open the store, pick Gather, look at Tickets and Programme on phone and desktop, and press Tab on a page to see the ring on the header Tickets button.
+- Next: F133 Academy, then F134 Bistro, F135 Counsel, then the F130 audit of all fifteen templates.
 
 ## Waiting on the owner
 

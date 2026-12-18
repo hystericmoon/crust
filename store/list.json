@@ -79,6 +79,13 @@
       "kind": "Guesthouses, B&Bs and holiday lets",
       "price": "Free",
       "show": ["/", "/rooms", "/book"]
+    },
+    {
+      "id": "gather",
+      "file": "templates/gather.crust",
+      "kind": "Fairs, festivals and one-off events",
+      "price": "Free",
+      "show": ["/", "/programme", "/tickets"]
     }
   ]
 }
