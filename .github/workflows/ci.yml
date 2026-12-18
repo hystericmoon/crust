@@ -95,8 +95,10 @@ jobs:
     # F009: axe on every published page, Lighthouse on the sample page.
     # 35 min: since F063/F064 it also builds the store and three demos
     # (AVIF/WebP copies), 13-20 min on a cold photo cache.
+    # 60 min (F132): with twelve template demos the axe step alone takes
+    # about 29 min; F131 finished in 34m45s and F132 ran out at 35.
     runs-on: ubuntu-latest
-    timeout-minutes: 35
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
 

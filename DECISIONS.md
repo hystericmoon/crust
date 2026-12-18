@@ -4591,6 +4591,9 @@ The owner chose Direction B on 2026-12-10 (https://claude.ai/artifact/1mqe4gU1zj
   change (focus only). (2) Ticket buttons relabelled "Reserve a day", "Reserve a weekend", "Reserve a concession",
   "Reserve a free place" (the "Reserve £6 day" wording read as a typo). (3) Checked: at 375 px the header button sits in the
   menu and the page does not scroll sideways.
+- CI: the `site-checks` job's time limit goes from 35 to 60 minutes. Its axe step builds and checks every template demo;
+  F131's run took 34m45s and F132's was stopped at 35 minutes during Lighthouse (axe had passed, about 29 min). Reversible.
+  Proposal for F130 or later: build only the demos whose template changed, or split axe on the store into its own job.
 - League Gothic is bundled (`@fontsource/league-gothic` 5.3.1, SIL OFL 1.1, Latin and Latin-ext, licence line added, size
   table updated). Free, so within the owner's font rule of 2026-11-02.
 - Tickets: there is no payment in Crust. The page says so: reserve on the form (it shows "not connected yet" until the owner
