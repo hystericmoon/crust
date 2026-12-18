@@ -1393,7 +1393,7 @@
       "description": "For a fair, festival or one-weekend event: programme, speakers or makers, tickets, travel. Full multi-page template, 6 to 8 pages and 4 to 6 posts, rich sections. Designed with the Hallmark skill (.claude/skills/hallmark, MIT): theme Pasteup mapped to a Style library look, its job anatomy, Floor rules and sloplint on the rendered pages; project rules win (CC0 or public-domain photos, WCAG 2.2 AA, existing Crust sections only, anything more to Proposals). New template in templates/, listed free in store/list.json. Owner asked on 2026-12-17: \"Create another 5 templates. A full multi-page template, but create it with Hallmark. I want a really complex template.\"",
       "depends_on": ["F131"],
       "done_check": "npm run check:template && npm test -- store && npm run check:a11y",
-      "passes": false,
+      "passes": true,
       "needs_review": true
     },
     {

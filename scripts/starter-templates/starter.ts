@@ -24,9 +24,10 @@ import { harbourParts } from "./harbour";
 import type { StarterParts } from "./parts";
 import { launchParts } from "./launch";
 import { portfolioParts } from "./portfolio";
-import { clinicPhotos, communityPhotos, cornerPhotos, harbourPhotos, launchPhotos, portfolioPhotos, showcasePhotos, signalFramedPhotos, signalLogos, tradesPhotos, writerPhotos, stayPhotos, type Photo } from "./photo-sets";
+import { clinicPhotos, communityPhotos, cornerPhotos, harbourPhotos, launchPhotos, portfolioPhotos, showcasePhotos, signalFramedPhotos, signalLogos, tradesPhotos, writerPhotos, stayPhotos, gatherPhotos, type Photo } from "./photo-sets";
 import { showcaseParts } from "./showcase";
 import { stayParts } from "./stay";
+import { gatherParts } from "./gather";
 import { tradesParts } from "./trades";
 import { signalParts } from "./signal";
 import { toBase64 } from "./standins";
@@ -183,7 +184,19 @@ export const stay: StarterSpec = {
   parts: stayParts,
 };
 
-export const starters: StarterSpec[] = [harbour, signal, corner, showcase, portfolio, clinic, launch, trades, community, writer, stay];
+/** F132: Direction B "Framed" for fairs, festivals and other events: Paste-up look (League Gothic over Newsreader), tickets reserved by form and paid at the door. */
+export const gather: StarterSpec = {
+  id: "gather",
+  name: "Gather",
+  description: "Loud and printed, for fairs, festivals and one-off events: the date and the place as the headline beside one tall black-and-white photo, a programme by day, who is there, tickets and prices, how to get in, and a form to apply for a table. League Gothic on kraft paper.",
+  siteName: "Folio Fair",
+  look: { id: "pasteup", variation: "kraft" },
+  motion: "subtle",
+  photos: gatherPhotos,
+  parts: gatherParts,
+};
+
+export const starters: StarterSpec[] = [harbour, signal, corner, showcase, portfolio, clinic, launch, trades, community, writer, stay, gather];
 
 const photoDir = join(dirname(fileURLToPath(import.meta.url)), "photos");
 

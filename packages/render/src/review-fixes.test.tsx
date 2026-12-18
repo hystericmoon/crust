@@ -60,3 +60,11 @@ describe("review-fixes 10: search results and the posts list (F035, F039)", () =
     expect(script.indexOf("status.focus();")).toBeGreaterThan(script.indexOf('" results"'));
   });
 });
+
+describe("F132 review: header button focus ring", () => {
+  it("draws a header or footer button's focus ring in the band's ink, not the button label colour", () => {
+    // The generic header rule uses currentColor, which on a filled button is its label colour (white on a white header).
+    expect(styles).toMatch(/\.cr-site-header a\.cr-button:focus-visible[^{]*\{[^}]*outline-color: var\(--cr-sec-ink, var\(--cr-color-text\)\)/);
+    expect(styles.indexOf(".cr-site-header a.cr-button:focus-visible")).toBeGreaterThan(styles.indexOf(".cr-site-header a:focus-visible"));
+  });
+});

@@ -4567,6 +4567,69 @@ The owner chose Direction B on 2026-12-10 (https://claude.ai/artifact/1mqe4gU1zj
 - Reversible: remove `stay.ts`, `photos/stay/`, its rows in ASSET_LICENSES.md, the store entry and `templates/stay.crust`.
   The Hedgerow look and Prata stay as they cost nothing to keep.
 
+## F132 Gather template (2026-12-18)
+
+- New template `templates/gather.crust` ("Folio Fair", a made-up two-day small-press fair in a corn exchange, 12 and 13 June
+  2027; every name, price, date and photo marked to replace): Home, Programme, Makers, Tickets, Travel, Exhibit and About, a
+  "News" list with five posts, and the linked section `tickets-strip`. Built only from existing blocks; no content-format
+  change, no migration. Store entry, free (`store/list.json`), store pages and pictures added; `store.test.ts` and
+  `starter-template.test.ts` list it.
+- Made with the Hallmark skill: job "attend" (tickets in the header from the first screen; the date and the place are the
+  headline; a schedule by day; ticket tiers with prices; venue and travel; questions; ends on tickets again), theme Paste-up.
+  Opening is Direction B "Framed" (F123).
+- Look "Paste-up" (new Style library look, pair `pasteup`: League Gothic over Newsreader). Hallmark's oklch tokens converted to
+  hex. Variation Kraft (the template): #C4A179 ground, #F7F5EF copy-white cards, #130E0B toner-black ink, buttons and links.
+  Owner's decision (A): Hallmark's fluorescent yellow cannot be the Kraft brand colour, because primary is also the link colour
+  in Crust (yellow on kraft is about 2:1); Kraft uses black toner buttons and the yellow lives in Black wall (#ECF423 on
+  #1D1713). Sugar paper (#BBD1BF) is the third variation. All contrast tests pass.
+  Owner, 2026-12-18: "Go with kraft and black buttons" (snapshot `design/gather-colour-2026-12-18.html`,
+  https://claude.ai/artifact/MFis6Qitbw7QHckuaWwgRC).
+- Opus review fixes: (1) Engine fix for every template: a button in the site header or footer drew its keyboard focus ring in
+  its own label colour (the generic header rule uses `currentColor`), so a filled header button had a white ring on a white
+  header, about 1:1. `styles.css` now gives `.cr-site-header a.cr-button:focus-visible` (and the footer's) the band's ink,
+  `--cr-sec-ink` (Gather: black on copy white, about 18:1); test in `review-fixes.test.tsx`. Other templates' pictures don't
+  change (focus only). (2) Ticket buttons relabelled "Reserve a day", "Reserve a weekend", "Reserve a concession",
+  "Reserve a free place" (the "Reserve £6 day" wording read as a typo). (3) Checked: at 375 px the header button sits in the
+  menu and the page does not scroll sideways.
+- CI: the `site-checks` job's time limit goes from 35 to 60 minutes. Its axe step builds and checks every template demo;
+  F131's run took 34m45s and F132's was stopped at 35 minutes during Lighthouse (axe had passed, about 29 min). Reversible.
+  Proposal for F130 or later: build only the demos whose template changed, or split axe on the store into its own job.
+- League Gothic is bundled (`@fontsource/league-gothic` 5.3.1, SIL OFL 1.1, Latin and Latin-ext, licence line added, size
+  table updated). Free, so within the owner's font rule of 2026-11-02.
+- Tickets: there is no payment in Crust. The page says so: reserve on the form (it shows "not connected yet" until the owner
+  connects it) and pay at the door by card or cash. Prices (Day £6, Weekend £10, Concession £4, Under 16 free), table fees,
+  the application deadline and every programme time are invented stand-ins. The programme has two tables (Saturday, Sunday)
+  under two headings, not tabs, because the Tabs block holds text only and cannot hold a table.
+- Photos (10, all in ASSET_LICENSES.md, CC0 or public domain, from Wikimedia Commons; each under 400 KB, no faces, no logos,
+  no readable text, no Unsplash-origin files; each made black and white with crushed greys: `-colorspace Gray
+  -sigmoidal-contrast 4,50%`): press-tall (Belgrade museum printing press, CC0, cropped to the top half to lose a brass plate),
+  riso (risograph ink drums, public domain, cropped to the drums to lose the machine's logo and a book spine),
+  ink-rollers (inking rollers, public domain), stapler-green and stapler-black (CC0), paper-stack (the page edge of an old
+  book, CC0, cropped away from a page of text), hall-interior (Derby Market Hall roof, CC0, cropped above the signs and the
+  crowd), corn-exchange (Rochester Corn Exchange, CC0, cropped above the door sign), bike-racks and bike-hoops (CC0). Not
+  found as CC0 / public domain without faces or text: a railway platform, a fair table, a stack of printed paper. The bike
+  racks stand in for the station, and the tables page uses the inking rollers; replace them with the owner's own.
+- Floor items waived on the record: as for Stay (the CSS stamp and `tokens.css` do not apply). The "about 80 words on any one
+  screen" rule holds for every opening; the programme tables, the ticket questions, the makers grid and the fee and
+  application sections are reference content and run longer on purpose.
+- Sloplint (`--genre playful`, on the rendered pages, served over http so fonts and photos load): no finding on the template's
+  own content remains except waived ones. Fixed from content: an en dash in a fact ("10–5" is now "10 to 5"), the News
+  heading read as an eyebrow, four ticket buttons that wrapped at 1024 px, the travel opening's three text blocks,
+  paragraphs and headlines under the opening cut to one short sentence. Waived: every `FAIL`/`REFLEX` on the engine CSS that
+  Crust writes for every site (the same set as Stay: `#` literals in `--cr-sec-*` section tokens, `.cr-card-cover` and video
+  rules, no `:active` style, `overflow-x: hidden` in the lightbox, off-scale form paddings, the full-height hero running
+  past the fold by the header's height). The opening and its buttons sit inside 1280 x 800. Pages over 450 words are
+  the programme, tickets, fees and questions pages (reference content).
+- The Latest posts "All posts" link (`.cr-latest-all a`) has no colour rule (found in F131); Gather avoids it as Stay does
+  (empty label, a normal link below).
+- Gaps found (Proposals): 1. A real ticket or payment flow (card payment, a ticket with a code); until then, reserve by form and
+  pay at the door. 2. Tabs that hold blocks, so a programme can be one table per day behind tabs. 3. Hallmark's Paste-up
+  details Crust cannot do: hard offset shadows on buttons and cards, tilted sheets, an uppercase option on headings (League
+  Gothic is set in sentence case), a fibre texture on the paper, and photos printed with multiply over the ground.
+  4. A schedule block (time, title, place, with a filter by day or room).
+- Reversible: remove `gather.ts`, `photos/gather/`, its rows in ASSET_LICENSES.md, the store entry and `templates/gather.crust`.
+  The Paste-up look and League Gothic stay as they cost nothing to keep.
+
 ## Button gap in template openings (2026-12-17)
 
 - All ten templates' openings (kit `framedHero`) put the two buttons in a

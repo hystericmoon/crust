@@ -378,7 +378,7 @@
               "type": "Grid",
               "props": {
                 "id": "t-showcase-grid-24",
-                "columns": "2",
+                "columns": "3",
                 "titleLevel": "h3",
                 "background": "background",
                 "items": [
@@ -461,6 +461,14 @@
                     "imageAlt": "The Stay template's Home page on a computer screen",
                     "linkLabel": "See Stay",
                     "linkHref": "/templates/stay"
+                  },
+                  {
+                    "title": "Gather",
+                    "text": "Fairs, festivals and one-off events. Free with Crust.",
+                    "imageSrc": "/media/gather-home-desktop.jpg",
+                    "imageAlt": "The Gather template's Home page on a computer screen",
+                    "linkLabel": "See Gather",
+                    "linkHref": "/templates/gather"
                   }
                 ]
               }

@@ -90,6 +90,7 @@ export const bundledFonts: BundledFont[] = [
   v("public-sans", "Public Sans", "sans", 100, 900),
   v("work-sans", "Work Sans", "sans", 100, 900),
   v("bricolage-grotesque", "Bricolage Grotesque", "sans", 200, 800, false),
+  s("league-gothic", "League Gothic", "sans", [400], false, true),
   // Mono
   v("geist-mono", "Geist Mono", "mono", 100, 900),
   v("jetbrains-mono", "JetBrains Mono", "mono", 100, 800),
@@ -217,6 +218,8 @@ export const fontPairs: FontPair[] = [
   { id: "matte", name: "Matte", heading: "hanken-grotesk", body: "inter-tight" },
   // F131: the Hedgerow look (Stay template): Prata over Manrope.
   { id: "hedgerow", name: "Hedgerow", heading: "prata", body: "manrope" },
+  // F132: the Paste-up look (Gather template): League Gothic over Newsreader.
+  { id: "pasteup", name: "Paste-up", heading: "league-gothic", body: "newsreader" },
 ];
 
 /** A pair's font lists, ready for tokens.fonts. */

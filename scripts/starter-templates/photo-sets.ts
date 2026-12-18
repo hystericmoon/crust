@@ -173,4 +173,18 @@ export const stayPhotos: Photo[] = inDir("stay", [
   { file: "windfalls.jpg", alt: "Red apples lying in sunlit grass under a tree, a few brown leaves among them", width: 1500, height: 1125 },
 ]);
 
-export const allPhotos: Photo[] = [...harbourFramed, ...signalFramedPhotos, ...signalLogos, ...cornerPhotos, ...showcasePhotos, ...portfolioPhotos, ...clinicPhotos, ...launchPhotos, ...tradesPhotos, ...communityPhotos, ...writerPhotos, ...stayPhotos];
+/** Gather's photos (F132): CC0 / public domain from Wikimedia Commons, each in ASSET_LICENSES.md, made black and white with crushed greys (Hallmark "photo: mono"). Cropped where a sign, label or face would otherwise show; no readable text. */
+export const gatherPhotos: Photo[] = inDir("gather", [
+  { file: "press-tall.jpg", alt: "The wooden bed of an old iron printing press, with the edge of its great wheel at the side, in front of out-of-focus museum panels", width: 1280, height: 853, focus: { x: 62, y: 50 } },
+  { file: "riso.jpg", alt: "Four ink drums from a risograph lying in a row on a wooden floor, their metal ends towards the camera, beside a dark cabinet", width: 883, height: 550 },
+  { file: "ink-rollers.jpg", alt: "A set of hand inking rollers on a table, a large one resting in a wooden cradle and four smaller ones with wooden handles", width: 1280, height: 960 },
+  { file: "stapler-green.jpg", alt: "A bright plastic desk stapler on a pale surface, its metal jaws at the front and a long shadow behind", width: 1920, height: 1440 },
+  { file: "stapler-black.jpg", alt: "A black metal desk stapler lying at an angle on a speckled desk, seen from above", width: 1200, height: 1600 },
+  { file: "paper-stack.jpg", alt: "The edge of a thick block of old paper pages, bound along its back, lying on a white cloth", width: 921, height: 1920 },
+  { file: "hall-interior.jpg", alt: "The iron and glass roof of a Victorian market hall: ribbed arches, skylights, round pendant lamps and slender columns", width: 1920, height: 435 },
+  { file: "corn-exchange.jpg", alt: "The upper floors of a yellow-brick Victorian building with tall arched windows, under a dark cloudy sky", width: 1440, height: 835 },
+  { file: "bike-racks.jpg", alt: "A row of empty galvanised steel bicycle racks on gravel, against a wooden fence with ivy", width: 1600, height: 1068 },
+  { file: "bike-hoops.jpg", alt: "A line of empty steel hoop bicycle stands on a paved square, with new houses and a green hedge beyond", width: 1600, height: 1068 },
+]);
+
+export const allPhotos: Photo[] = [...harbourFramed, ...signalFramedPhotos, ...signalLogos, ...cornerPhotos, ...showcasePhotos, ...portfolioPhotos, ...clinicPhotos, ...launchPhotos, ...tradesPhotos, ...communityPhotos, ...writerPhotos, ...stayPhotos, ...gatherPhotos];
