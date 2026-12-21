@@ -33,7 +33,7 @@ Left (one Sonnet helper; brief it like F132, `git show --stat 2fff656` lists eve
 - [ ] `scripts/starter-templates/academy.ts`: "Kiln Lane School of Making" (woodwork, letterpress, ceramics; ten-week courses, weekend tasters, one-year bench programme; class of 8, e.g. £480). Pages: Home, Courses, Tutors, Dates, Fees and funding, Apply (form), Visit; 5 News posts. Hallmark anatomy "join".
 - [ ] 8–10 CC0/PD black-and-white workshop photos (`source.py`), no faces/logos/text, avoid hands; ASSET_LICENSES.md.
 - [ ] Register (starter.ts, photo-sets.ts, tests, store/list.json, store.test.ts), `build:starters`, `store:pictures`; sloplint; DECISIONS "F133" (owner chose C; per-card primary colours → Proposals).
-- [ ] done_check + verify, then crust-finish. PR #see below carries the `hold` label: remove it at finish.
+- [ ] done_check + verify, then crust-finish. PR #168 carries the `hold` label: remove it at finish.
 
 ## Resumed 2026-12-11: applying the saved patches one PR at a time
 
