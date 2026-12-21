@@ -15,6 +15,26 @@ branch <branch> and continue".
 
 Last updated: 2026-12-18 (F132 Gather finished, second of the five Hallmark templates; next F133 Academy); branch `ccr-d50f7e80-weuq18`.
 
+## Checkpoint: F133 Academy (2026-12-21, owner paused to clear)
+
+Done: model check (Opus), no review answers yet, colour snapshot
+`design/academy-colour-2026-12-21.html` (https://claude.ai/artifact/7kDMPS2roes3iBeWJpNp8A).
+**Owner chose C** (recommendation was A): Werkstatt look's default variation is
+**Blackboard** (bg #110F0D, text #E3DDD3, primary yellow #F4C929, primary text
+#14110E; pick surface/muted that pass AA), then **Putty** (bg #D2C9B9, ink #14110E,
+ink buttons with #F6F1E9 labels; paper-2 #C6BBA8, paper-3 #E2DCCF, muted #4B433E) and
+**Blue field** (bg #2351DE, text #EEE7D9, primary putty with ink label). Template
+base = Blackboard; at most two bands a page in Putty / Blue field (e.g. Apply band).
+Nothing built yet: the Sonnet helper was stopped while searching photos (no files changed).
+
+Left (one Sonnet helper; brief it like F132, `git show --stat 2fff656` lists every file to mirror):
+- [ ] Fonts Jost (headings) + Karla (body), OFL, added like League Gothic; font pair `werkstatt`.
+- [ ] Look `werkstatt` in `style-library.ts` (+ test): square buttons, radius 0, 700 headings, underline links, flat cards.
+- [ ] `scripts/starter-templates/academy.ts`: "Kiln Lane School of Making" (woodwork, letterpress, ceramics; ten-week courses, weekend tasters, one-year bench programme; class of 8, e.g. £480). Pages: Home, Courses, Tutors, Dates, Fees and funding, Apply (form), Visit; 5 News posts. Hallmark anatomy "join".
+- [ ] 8–10 CC0/PD black-and-white workshop photos (`source.py`), no faces/logos/text, avoid hands; ASSET_LICENSES.md.
+- [ ] Register (starter.ts, photo-sets.ts, tests, store/list.json, store.test.ts), `build:starters`, `store:pictures`; sloplint; DECISIONS "F133" (owner chose C; per-card primary colours → Proposals).
+- [ ] done_check + verify, then crust-finish. PR #see below carries the `hold` label: remove it at finish.
+
 ## Resumed 2026-12-11: applying the saved patches one PR at a time
 
 - F118–F129 and the button-gap fix merged (PRs #152–#165). Old helper worktrees under `.claude/worktrees/` can be removed.
