@@ -97,7 +97,13 @@ const openBuilder = async () => {
   render(<App />);
   return screen.findByRole("button", { name: "Page settings" }, { timeout: 5000 });
 };
-const panelShown = () => screen.getByRole("button", { name: "Settings panel" }).getAttribute("aria-pressed") === "true";
+// A role search walks the whole editor (about 0.8 s each, repeated by every waitFor), so the button is found once and
+// read again while it is still on the page.
+let panelButton: HTMLElement | null = null;
+const panelShown = () => {
+  if (!panelButton?.isConnected) panelButton = screen.getByRole("button", { name: "Settings panel" });
+  return panelButton.getAttribute("aria-pressed") === "true";
+};
 
 // These mount the whole editor, Add panel previews included: slow CI machines need more than vitest's 5 s.
 const BUILDER_TEST_MS = 20_000;
@@ -121,28 +127,35 @@ describe("page first: the right panel", () => {
     await openBuilder();
     const heading = await screen.findByRole("heading", { name: "Next steps" });
     expect(heading).toBeTruthy();
+    // Searches stay inside the list: see panelShown for why.
+    const steps = within(heading.closest("section")!);
     expect(panelShown()).toBe(true);
-    const boxes = screen.getAllByRole("checkbox");
+    const boxes = steps.getAllByRole("checkbox");
     expect(boxes.length).toBe(4);
     // Nothing marked "Replace me" on this page: that step is already ticked.
-    await waitFor(() => expect((screen.getByRole("checkbox", { name: "Replace the sample words and photos" }) as HTMLInputElement).checked).toBe(true));
+    await waitFor(() => expect((steps.getByRole("checkbox", { name: "Replace the sample words and photos" }) as HTMLInputElement).checked).toBe(true));
     // Steps are real checkboxes with labels, ticked by hand too.
-    const publish = screen.getByRole("checkbox", { name: "Publish when you're ready" });
+    const publish = steps.getByRole("checkbox", { name: "Publish when you're ready" });
     fireEvent.click(publish);
     expect((publish as HTMLInputElement).checked).toBe(true);
     // "See it on a phone" ticks itself at phone width.
-    fireEvent.click(screen.getByRole("button", { name: "Switch to phone width" }));
-    await waitFor(() => expect((screen.getByRole("checkbox", { name: "See it on a phone" }) as HTMLInputElement).checked).toBe(true));
+    fireEvent.click(steps.getByRole("button", { name: "Switch to phone width" }));
+    await waitFor(() => expect((steps.getByRole("checkbox", { name: "See it on a phone" }) as HTMLInputElement).checked).toBe(true));
 
-    fireEvent.click(screen.getByRole("button", { name: "Skip" }));
+    fireEvent.click(steps.getByRole("button", { name: "Skip" }));
     await waitFor(() => expect(panelShown()).toBe(false));
     expect(screen.queryByRole("heading", { name: "Next steps" })).toBeNull();
     expect(panelMode()).toBe(null);
 
     // Help → "Next steps for a new site".
     fireEvent.click(screen.getByRole("button", { name: "Your site" }));
-    fireEvent.click(await screen.findByRole("button", { name: /^Help/ }));
-    fireEvent.click(await screen.findByRole("button", { name: "Next steps for a new site" }));
+    const place = await waitFor(() => {
+      const el = document.querySelector<HTMLElement>('section[aria-label="Your site"]');
+      if (!el) throw new Error("Your site is not open yet");
+      return el;
+    });
+    fireEvent.click(await within(place).findByRole("button", { name: /^Help/ }));
+    fireEvent.click(await screen.findByText("Next steps for a new site", { selector: "button" }));
     expect(await screen.findByRole("heading", { name: "Next steps" })).toBeTruthy();
     await act(async () => {});
     expect(panelShown()).toBe(true);
