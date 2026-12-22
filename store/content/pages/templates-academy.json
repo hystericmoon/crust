@@ -420,7 +420,7 @@
               "type": "Grid",
               "props": {
                 "id": "t-academy-grid-28",
-                "columns": "2",
+                "columns": "3",
                 "titleLevel": "h3",
                 "background": "background",
                 "items": [
@@ -519,6 +519,14 @@
                     "imageAlt": "The Gather template's Home page on a computer screen",
                     "linkLabel": "See Gather",
                     "linkHref": "/templates/gather"
+                  },
+                  {
+                    "title": "Bistro",
+                    "text": "Restaurants, wine bars and suppers. Free with Crust.",
+                    "imageSrc": "/media/bistro-home-desktop.jpg",
+                    "imageAlt": "The Bistro template's Home page on a computer screen",
+                    "linkLabel": "See Bistro",
+                    "linkHref": "/templates/bistro"
                   }
                 ]
               }

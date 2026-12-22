@@ -15,7 +15,7 @@ use std::path::Path;
 use std::sync::atomic::{AtomicUsize, Ordering};
 
 /// Widths of the resized copies; a photo only gets those smaller than itself.
-pub const VARIANT_WIDTHS: [u32; 3] = [480, 960, 1440];
+pub const VARIANT_WIDTHS: [u32; 4] = [480, 720, 960, 1440];
 
 /// JPEG quality of the resized copies.
 const JPEG_QUALITY: u8 = 80;
@@ -26,7 +26,7 @@ const AVIF_QUALITY: f32 = 60.0;
 /// copies take about a second; slower speeds saved only a few percent.
 const AVIF_SPEED: u8 = 10;
 /// Bump when the copies change (widths, qualities, formats), so cached copies are made again.
-const COPIES_VERSION: u32 = 1;
+const COPIES_VERSION: u32 = 2;
 /// Lossy WebP quality (0–100).
 const WEBP_QUALITY: f32 = 78.0;
 

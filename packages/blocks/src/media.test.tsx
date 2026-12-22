@@ -73,8 +73,8 @@ describe("media library helpers (F034)", () => {
   });
 
   it("plans resized copies smaller than the photo", () => {
-    expect(variantWidths(2400)).toEqual([480, 960, 1440]);
-    expect(variantWidths(1000)).toEqual([480, 960]);
+    expect(variantWidths(2400)).toEqual([480, 720, 960, 1440]);
+    expect(variantWidths(1000)).toEqual([480, 720, 960]);
     expect(variantWidths(480)).toEqual([]);
     expect(variantFile("harbour.jpg", 480)).toBe("harbour-480w.jpg");
   });
@@ -114,8 +114,8 @@ describe("published images (F034)", () => {
     const html = render(<Img src="/media/harbour.jpg" alt="Boats" size="third" loading="lazy" />);
     expect(html).toContain('src="/media/harbour.jpg"');
     // React writes "srcSet"; HTML attribute names aren't case-sensitive.
-    expect(html).toContain('srcSet="/media/harbour-480w.jpg 480w, /media/harbour-960w.jpg 960w, /media/harbour-1440w.jpg 1440w, /media/harbour.jpg 2400w"');
-    expect(html).toContain('sizes="(min-width: 64rem) 33vw, (min-width: 40rem) 50vw, 100vw"');
+    expect(html).toContain('srcSet="/media/harbour-480w.jpg 480w, /media/harbour-720w.jpg 720w, /media/harbour-960w.jpg 960w, /media/harbour-1440w.jpg 1440w, /media/harbour.jpg 2400w"');
+    expect(html).toContain('sizes="(min-width: 64rem) 33vw, (min-width: 40rem) 50vw, calc(100vw - 2rem)"');
     expect(html).toContain('width="2400" height="1600"');
   });
 

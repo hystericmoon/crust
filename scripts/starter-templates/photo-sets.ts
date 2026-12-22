@@ -191,7 +191,7 @@ export const gatherPhotos: Photo[] = inDir("gather", [
 
 /** Academy's photos (F133): CC0 / public domain from Wikimedia Commons, each in ASSET_LICENSES.md, made black and white like Gather's. No faces, logos or readable text. */
 export const academyPhotos: Photo[] = inDir("academy", [
-  { file: "bench-tall.jpg", alt: "Three old wooden hand planes laid in a column on a speckled work surface, a chisel beside the middle one", width: 1080, height: 1920 },
+  { file: "bench-tall.jpg", alt: "Three old wooden hand planes laid in a column on a speckled work surface, a chisel beside the middle one", width: 1080, height: 1350 },
   { file: "planes.jpg", alt: "A dozen wooden and metal hand planes of different sizes lying together on a pale workbench", width: 1600, height: 982 },
   { file: "moulding-plane.jpg", alt: "A long wooden moulding plane lying on its side, its iron blade and wedge sticking up above the body", width: 1600, height: 900 },
   { file: "shavings.jpg", alt: "A heap of pale curled wood shavings on the ground beside squared offcuts of timber", width: 1500, height: 1086 },
@@ -199,6 +199,19 @@ export const academyPhotos: Photo[] = inDir("academy", [
   { file: "press.jpg", alt: "A tall wooden hand printing press with a long iron lever and a flat wooden bed pulled out towards the camera", width: 1110, height: 1700 },
   { file: "wheel.jpg", alt: "A row of electric potter's wheels in a white-walled workshop, stools turned upside down on top of them", width: 1600, height: 1200 },
   { file: "kiln.jpg", alt: "The open chamber of a brick-lined car kiln under an arched roof, with the car rolled out so that its rails show", width: 1240, height: 1440 },
+]);
+
+/** Bistro's pictures (F134): public-domain still lifes from the Art Institute of Chicago, each in ASSET_LICENSES.md and credited on the page. Paintings (one chalk drawing), never passed off as photos of the restaurant. */
+export const bistroPhotos: Photo[] = inDir("bistro", [
+  { file: "laid-table.jpg", alt: "A painting of a laid table against a dark wall: a pie with a slice cut away, lemons, bread, olives, nuts, wine glasses and a pewter jug", width: 1920, height: 872 },
+  { file: "laid-table-phone.jpg", alt: "A painting of a laid table against a dark wall: a pie with a slice cut away, a half-peeled lemon, nuts, a round loaf and a pewter jug", width: 1200, height: 800 },
+  { file: "kitchen-mushrooms.jpg", alt: "A painting of a wooden table with three white mushrooms, a basket full of chestnuts, black grapes, two small cakes and a plate of almonds", width: 1600, height: 1317 },
+  { file: "fish-and-pot.jpg", alt: "A painting of a large fish, a red mullet, oysters, an eel and a lemon on a white cloth beside a copper pot", width: 1600, height: 1267 },
+  { file: "fruit-asparagus.jpg", alt: "A painting of a basket of plums, apricots and cherries with a tied bunch of asparagus and pea pods on a table", width: 843, height: 607 },
+  { file: "white-tablecloth.jpg", alt: "A painting of a small round table with a white cloth, a loaf of bread, a glass of red wine and a plate, a wooden bucket beside it", width: 1600, height: 1237 },
+  { file: "oysters-pewter.jpg", alt: "A painting of opened oysters, pewter jugs, a tall glass and a green wine glass on a rumpled white cloth", width: 1600, height: 1030 },
+  { file: "table-corner.jpg", alt: "A painting of the corner of a white-clothed table with a glass carafe, a glass of red wine, a silver pot, lemons in a bowl and pink rhododendrons", width: 1600, height: 1224 },
+  { file: "copper-pot.jpg", alt: "A chalk drawing of a lidded copper cooking pot with a ladle and a cloth, a root of ginger lying in front", width: 1400, height: 1030 },
 ]);
 
 /** Counsel's pictures (F135): public domain from the Art Institute of Chicago, listed in ASSET_LICENSES.md; toned to one colour by tone-counsel.py from the grey masters in photos/counsel/grey/. */
@@ -216,4 +229,4 @@ export const counselPhotos: Photo[] = inDir("counsel", [
   { file: "house-yard.jpg", alt: "Ink drawing of a narrow yard between old timber buildings, with a stair and an archway", width: 1000, height: 1608 },
 ]);
 
-export const allPhotos: Photo[] = [...harbourFramed, ...signalFramedPhotos, ...signalLogos, ...cornerPhotos, ...showcasePhotos, ...portfolioPhotos, ...clinicPhotos, ...launchPhotos, ...tradesPhotos, ...communityPhotos, ...writerPhotos, ...stayPhotos, ...gatherPhotos, ...academyPhotos, ...counselPhotos];
+export const allPhotos: Photo[] = [...harbourFramed, ...signalFramedPhotos, ...signalLogos, ...cornerPhotos, ...showcasePhotos, ...portfolioPhotos, ...clinicPhotos, ...launchPhotos, ...tradesPhotos, ...communityPhotos, ...writerPhotos, ...stayPhotos, ...gatherPhotos, ...academyPhotos, ...bistroPhotos, ...counselPhotos];
