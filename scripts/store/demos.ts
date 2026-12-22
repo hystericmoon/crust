@@ -68,8 +68,29 @@ export const DEMO_BAR_CSS = `
 html{scroll-padding-bottom:64px}
 body{padding-bottom:48px}
 @media (max-width:520px){.crust-demo-bar{padding:6px 10px;gap:8px}.crust-demo-bar .crust-demo-long{display:none}.crust-demo-bar .crust-demo-short{display:inline}.crust-demo-bar a{padding:0 12px}}
+/* The narrowest phones: both links go to the same page, so one is enough and the template's name stays whole. */
+@media (max-width:420px){.crust-demo-bar a.crust-demo-back{display:none}.crust-demo-bar p{white-space:normal;overflow-wrap:break-word}}
 @media (forced-colors:active){.crust-demo-bar{border-top:1px solid CanvasText}}
 `.replace(/\n/g, "");
+
+/** What a demo's forms say instead of "This form isn't connected yet". */
+export const DEMO_FORM_NOTE = "Demo: nothing is sent.";
+
+/**
+ * Forms in a demo look ready to use, and really send nothing: no address to
+ * post to, and `method="dialog"` outside a dialog makes the browser do nothing
+ * on Send (no script, no request). A buyer's own site is left as it is.
+ */
+export function demoForms(html: string): string {
+  return html.replace(/(<form\b[^>]*\bclass="cr-form"[^>]*>)([\s\S]*?)<\/form>/g, (_m, open: string, body: string) => {
+    const tag = open.replace(/\s(?:action|method)="[^"]*"/g, "").replace(/>$/, ' method="dialog">');
+    const inner = body
+      .replace(/<p class="cr-form-off">[\s\S]*?<\/p>/, "")
+      .replace(/(<fieldset\b[^>]*?)\sdisabled(?:="[^"]*")?/, "$1")
+      .replace(/<button type="submit"/, `<p class="cr-form-off">${DEMO_FORM_NOTE}</p><button type="submit"`);
+    return `${tag}${inner}</form>`;
+  });
+}
 
 /** The bar as HTML: a named region, so screen readers can find it and skip it. */
 export function demoBar({ id, name, price }: DemoInfo): string {
@@ -89,7 +110,7 @@ export function demoBar({ id, name, price }: DemoInfo): string {
  * `checkBase` is the address the template was rendered with.
  */
 export function demoPage(html: string, info: DemoInfo, checkBase: string): string {
-  let out = moveAddresses(html, demoPath(info.id)).split(checkBase).join(demoUrl(info.id));
+  let out = demoForms(moveAddresses(html, demoPath(info.id))).split(checkBase).join(demoUrl(info.id));
   // The bar's links go to the store, so it's added after the demo's addresses are moved.
   out = out.replace("</head>", `<meta name="robots" content="noindex">\n<style>${DEMO_BAR_CSS}</style>\n</head>`);
   const bar = demoBar(info);

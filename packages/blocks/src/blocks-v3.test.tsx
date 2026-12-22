@@ -154,9 +154,10 @@ describe("F078 blocks-v3: Table", () => {
   });
   it("right-aligns the heading over a column of figures, and keeps a time range on one line (F078 review)", () => {
     const out = html("Table", { caption: "", headers: "top", rows: [["Day", "Shop", "Hours"], ["Mon", "€12", "10:00–16:00"], ["Tue", "€9", "Closed"]] });
-    expect(out).toContain('<th scope="col">Day</th><th scope="col" class="cr-num">Shop</th><th scope="col">Hours</th>');
-    expect(out).toContain('<td class="cr-nowrap">10:00–16:00</td>');
-    expect(out).toContain("<td>Closed</td>");
+    // F130: three columns stack on phones, so the parts carry their table roles and column names.
+    expect(out).toContain('<th scope="col" role="columnheader">Day</th><th scope="col" role="columnheader" class="cr-num">Shop</th><th scope="col" role="columnheader">Hours</th>');
+    expect(out).toContain('<td role="cell" data-label="Hours" class="cr-nowrap">10:00–16:00</td>');
+    expect(out).toContain('<td role="cell" data-label="Hours">Closed</td>');
     // A mixed column (figures and words) stays left-aligned, heading included.
     const mixed = html("Table", { caption: "", headers: "top", rows: [["Plan", "Price"], ["Free", "€0"], ["Team", "Ask us"]] });
     expect(mixed).toContain('<th scope="col">Price</th>');

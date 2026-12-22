@@ -33,7 +33,6 @@ export const HEADER_V2_CSS = `/* Header and footer v2 (F076) */
   .cr-header-split .cr-logo-phone { display: inline-flex; }
   .cr-header-stacked .cr-header-inner { flex-direction: row; padding-block: 0; }
   .cr-header-stacked .cr-logo { margin-right: auto; }
-  .cr-header-button .cr-header-inner > .cr-header-cta { display: none; }
 }
 /* Dropdowns: a disclosure button; one open at a time (details name). */
 .cr-has-dropdown { position: relative; }
