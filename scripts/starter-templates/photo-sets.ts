@@ -187,4 +187,16 @@ export const gatherPhotos: Photo[] = inDir("gather", [
   { file: "bike-hoops.jpg", alt: "A line of empty steel hoop bicycle stands on a paved square, with new houses and a green hedge beyond", width: 1600, height: 1068 },
 ]);
 
-export const allPhotos: Photo[] = [...harbourFramed, ...signalFramedPhotos, ...signalLogos, ...cornerPhotos, ...showcasePhotos, ...portfolioPhotos, ...clinicPhotos, ...launchPhotos, ...tradesPhotos, ...communityPhotos, ...writerPhotos, ...stayPhotos, ...gatherPhotos];
+/** Academy's photos (F133): CC0 / public domain from Wikimedia Commons, each in ASSET_LICENSES.md, made black and white like Gather's. No faces, logos or readable text. */
+export const academyPhotos: Photo[] = inDir("academy", [
+  { file: "bench-tall.jpg", alt: "Three old wooden hand planes laid in a column on a speckled work surface, a chisel beside the middle one", width: 1080, height: 1920 },
+  { file: "planes.jpg", alt: "A dozen wooden and metal hand planes of different sizes lying together on a pale workbench", width: 1600, height: 982 },
+  { file: "moulding-plane.jpg", alt: "A long wooden moulding plane lying on its side, its iron blade and wedge sticking up above the body", width: 1600, height: 900 },
+  { file: "shavings.jpg", alt: "A heap of pale curled wood shavings on the ground beside squared offcuts of timber", width: 1500, height: 1086 },
+  { file: "type-case.jpg", alt: "A wall of shallow trays filled with thousands of small pieces of metal type, seen at an angle", width: 1400, height: 988 },
+  { file: "press.jpg", alt: "A tall wooden hand printing press with a long iron lever and a flat wooden bed pulled out towards the camera", width: 1110, height: 1700 },
+  { file: "wheel.jpg", alt: "A row of electric potter's wheels in a white-walled workshop, stools turned upside down on top of them", width: 1600, height: 1200 },
+  { file: "kiln.jpg", alt: "The open chamber of a brick-lined car kiln under an arched roof, with the car rolled out so that its rails show", width: 1240, height: 1440 },
+]);
+
+export const allPhotos: Photo[] = [...harbourFramed, ...signalFramedPhotos, ...signalLogos, ...cornerPhotos, ...showcasePhotos, ...portfolioPhotos, ...clinicPhotos, ...launchPhotos, ...tradesPhotos, ...communityPhotos, ...writerPhotos, ...stayPhotos, ...gatherPhotos, ...academyPhotos];

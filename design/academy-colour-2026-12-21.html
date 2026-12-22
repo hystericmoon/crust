@@ -1,0 +1,75 @@
+<title>Academy colour directions</title>
+<meta name="claude:search" content="Three colour directions for the Academy courses template, shown as small mock home pages of a made-up craft school: putty paper with black buttons, putty with blue buttons, and a blackboard with yellow buttons. One is marked as recommended.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@500;700&family=Karla:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f4f1ea,#1a1714);--ink:light-dark(#1d1915,#ece6dc);--mute:light-dark(#5b5248,#b3a99c);--line:light-dark(#d9d1c4,#3a332c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Karla,system-ui,sans-serif;margin:0;overflow-x:clip}
+.band{padding-block:clamp(24px,4vw,48px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px));max-width:1320px;margin:auto}
+h1{font:700 clamp(34px,5vw,56px)/1 Jost,Futura,sans-serif;text-transform:uppercase;margin:0 0 10px}
+.lede{max-width:64ch;color:var(--mute);margin:0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:24px;margin-top:28px}
+figure{margin:0}
+.tag{display:inline-block;font:600 14px/1 Karla,sans-serif;padding:6px 10px;margin-bottom:10px;border:1px solid var(--line)}
+.tag.rec{background:#14110E;color:#F6F1E9;border-color:#14110E}
+figcaption h2{font:600 20px/1.25 Karla,sans-serif;margin:12px 0 4px}
+figcaption p{margin:0 0 6px;color:var(--mute);font-size:15px}
+.mock{border:1px solid var(--line);aspect-ratio:4/5;overflow:hidden;display:flex;flex-direction:column;font-family:Karla,sans-serif}
+.nav{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:12px 16px;font-size:12px;font-weight:600;border-bottom:2px solid var(--k)}
+.nav b{font:700 15px/1 Jost,sans-serif;text-transform:uppercase}
+.btn{display:inline-block;padding:7px 11px;font:600 12px/1.2 Karla,sans-serif;text-transform:uppercase;border:2px solid var(--k)}
+.hero{padding:14px 16px 0;flex:1;display:grid;grid-template-columns:1.2fr 1fr;gap:14px}
+.hero small{font-size:12px;font-weight:600}
+.hero h3{font:700 clamp(28px,3.2vw,40px)/1.02 Jost,sans-serif;text-transform:uppercase;margin:6px 0 10px}
+.hero p{font-size:13px;margin:0 0 10px}
+.hero a{color:var(--lk);text-decoration:underline 2px;font-size:13px;font-weight:600}
+.acts{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px}
+.photo{background:repeating-linear-gradient(90deg,#6f6f6f 0 5px,#5c5c5c 5px 10px);filter:grayscale(1);border:2px solid var(--k);min-height:150px;position:relative;aspect-ratio:1}
+.photo span{position:absolute;inset:auto 6px 6px;font-size:11px;color:#fff;background:#000a;padding:2px 6px}
+.facts{display:grid;grid-template-columns:repeat(3,1fr);margin:14px 16px 16px;border:3px solid var(--k)}
+.fact{padding:8px 10px}
+.fact+.fact{border-left:3px solid var(--k)}
+.fact b{display:block;font:700 24px/1 Jost,sans-serif;text-transform:uppercase}
+.fact small{font-size:11px}
+.notes{margin-top:28px;border-top:1px solid var(--line);padding-top:16px;max-width:74ch}
+.notes li{margin-bottom:6px}
+@media(max-width:520px){.hero{grid-template-columns:1fr}.photo{min-height:110px;aspect-ratio:auto}}
+</style>
+
+<div class="band">
+  <h1>Academy: which colours?</h1>
+  <p class="lede">The Werkstatt theme is a design school's printed prospectus: warm putty paper, near-black ink, heavy Jost capitals, boxed cells, and three flat primaries (blue, red, yellow) that each code one thing and are never used for text. In Crust the brand colour is both the button fill and the link colour, so the choice is which colour does that job. A made-up craft school, "Kiln Lane", shown three ways:</p>
+
+  <div class="grid" id="g"></div>
+
+  <ul class="notes">
+    <li><b>Why A:</b> it is the theme as written: ink buttons and ink links on putty, so the three primaries stay free for coding. A form, a timetable and a fees table are read carefully, often on a phone; black on putty is 11.5:1 and needs no squinting.</li>
+    <li><b>B and C are not lost:</b> Blackboard (C) and a full blue field ship as the look's other variations, and the template uses them as its two bands (an "Apply" band in blue, a quote or figures band on the blackboard). A site owner can also switch the whole site in one click in Style.</li>
+    <li><b>Where the primaries go:</b> Crust colours whole sections, not single cards. So blue, red and yellow can't code each course card (blue = wood, red = print, yellow = clay) today. The template keeps one primary per band; per-card colour codes go to Proposals.</li>
+    <li>New fonts, both free (SIL OFL): Jost for headings, Karla for text.</li>
+  </ul>
+</div>
+
+<script>
+{
+const d=[
+ {id:"A",name:"Putty with ink buttons",rec:true,bg:"#D2C9B9",ink:"#14110E",k:"#14110E",p:"#14110E",pt:"#F6F1E9",lk:"#14110E",
+  why:"Putty paper, near-black type and rules, ink-filled primary button beside an ink-outlined one. Blue and the blackboard appear only as bands.",ok:"Contrast: text 11.5:1, links 11.5:1, button label 17:1."},
+ {id:"B",name:"Putty with blue buttons",bg:"#D2C9B9",ink:"#14110E",k:"#14110E",p:"#1949C5",pt:"#F6F1E9",lk:"#1949C5",
+  why:"Ultramarine buttons, and so ultramarine links too. Livelier, but the theme says primaries are never type, and blue would stop meaning one thing.",ok:"Contrast: links 4.6:1, passes AA by a hair; button label 6.7:1."},
+ {id:"C",name:"Blackboard, yellow buttons",bg:"#110F0D",ink:"#E3DDD3",k:"#E3DDD3",p:"#F4C929",pt:"#14110E",lk:"#F4C929",
+  why:"Hallmark's dark colourway: chalk-white type, yellow buttons and yellow links. Striking for an evening class site, heavy for a long fees page.",ok:"Contrast: text 14.2:1, yellow 12:1. Least like a printed prospectus."}
+];
+const f=x=>`<figure><div class="mock" style="background:${x.bg};color:${x.ink};--k:${x.k};--lk:${x.lk}">
+<div class="nav"><b>Kiln Lane</b><span>Courses · Tutors · Dates</span><span class="btn" style="background:${x.p};color:${x.pt};border-color:${x.p}">Apply</span></div>
+<div class="hero"><div><small>Spring term starts 9 March</small><h3>Learn a trade at the bench</h3><p>Woodwork, letterpress and ceramics, taught in small groups over ten weeks.</p>
+<div class="acts"><span class="btn" style="background:${x.p};color:${x.pt};border-color:${x.p}">Apply for spring</span><span class="btn" style="background:transparent;color:${x.ink}">See the courses</span></div>
+<a>Visit an open evening</a></div>
+<div><div class="photo"><span>Bench and tools, black and white</span></div></div></div>
+<div class="facts">${[["10","weeks"],["8","a class"],["£480","a course"]].map(([a,b])=>`<div class="fact"><b>${a}</b><small>${b}</small></div>`).join('')}</div>
+</div><figcaption><span class="tag${x.rec?' rec':''}">${x.id}${x.rec?' · Recommended':''}</span><h2>${x.name}</h2><p>${x.why}</p><p>${x.ok}</p></figcaption></figure>`;
+document.getElementById('g').innerHTML=d.map(f).join('');
+}
+</script>

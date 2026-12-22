@@ -86,6 +86,13 @@
       "kind": "Fairs, festivals and one-off events",
       "price": "Free",
       "show": ["/", "/programme", "/tickets"]
+    },
+    {
+      "id": "academy",
+      "file": "templates/academy.crust",
+      "kind": "Schools, courses and workshops",
+      "price": "Free",
+      "show": ["/", "/courses", "/apply"]
     }
   ]
 }

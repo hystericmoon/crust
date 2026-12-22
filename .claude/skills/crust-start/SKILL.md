@@ -16,7 +16,7 @@ description: Start or resume Crust work. Use at the start of every session, afte
    type `/model`, pick <model>, then send the same message again."
 5. Read `PROGRESS.md` "Current" and `git log --oneline -10`.
 6. Check the review round page's answers (ArtifactData `list`,
-   collection `reviews`; PROGRESS.md "Waiting on the owner" has the
+   collection `reviews`; HANDOVER.md "Waiting on the owner" has the
    link). Record each `pass` as `reviewed: true` in features.json with
    the owner's note as `review_note`. List each `fix` for the owner and
    ask before reworking anything.

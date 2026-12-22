@@ -378,7 +378,7 @@
               "type": "Grid",
               "props": {
                 "id": "t-showcase-grid-24",
-                "columns": "3",
+                "columns": "2",
                 "titleLevel": "h3",
                 "background": "background",
                 "items": [
@@ -469,6 +469,14 @@
                     "imageAlt": "The Gather template's Home page on a computer screen",
                     "linkLabel": "See Gather",
                     "linkHref": "/templates/gather"
+                  },
+                  {
+                    "title": "Academy",
+                    "text": "Schools, courses and workshops. Free with Crust.",
+                    "imageSrc": "/media/academy-home-desktop.jpg",
+                    "imageAlt": "The Academy template's Home page on a computer screen",
+                    "linkLabel": "See Academy",
+                    "linkHref": "/templates/academy"
                   }
                 ]
               }

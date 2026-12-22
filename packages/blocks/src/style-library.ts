@@ -197,6 +197,17 @@ export const styleLooks: StyleLook[] = [
       { id: "sugar", name: "Sugar paper", colors: c("#BBD1BF", "#F7F5EF", "#121E17", "#3F5247", "#121E17", "#F7F5EF") },
     ],
   },
+  {
+    // F133: from Hallmark's Werkstatt theme (oklch tokens converted to hex): blackboard with a yellow, putty paper with ink, and a blue field; Jost over Karla, square and ruled. Blue field's putty is lighter than the theme's so links reach 4.5:1.
+    id: "werkstatt", name: "Werkstatt", suits: "Schools, courses, workshops", pair: "werkstatt",
+    style: style({ typeScale: "bold", headingWeight: 700, headingTracking: "normal", displayWeight: 700, displayTracking: "normal", labelStyle: "plain", buttonShape: "square", cardStyle: "flat", linkStyle: "underline" }),
+    buttonLook: "solid", radius: 0,
+    variations: [
+      { id: "blackboard", name: "Blackboard", colors: c("#110F0D", "#1D1A16", "#E3DDD3", "#A69D90", "#F4C929", "#14110E") },
+      { id: "putty", name: "Putty", colors: c("#D2C9B9", "#E2DCCF", "#14110E", "#4B433E", "#14110E", "#F6F1E9") },
+      { id: "blue", name: "Blue field", colors: c("#2351DE", "#1B44C2", "#EEE7D9", "#E4DFD3", "#E4DDCE", "#14110E") },
+    ],
+  },
 ];
 
 export const findLook = (id: string): StyleLook | undefined => styleLooks.find((l) => l.id === id);
