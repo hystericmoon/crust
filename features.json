@@ -1392,7 +1392,9 @@
       "depends_on": ["F124", "F125", "F126", "F127", "F128", "F129", "F135"],
       "done_check": "npm run check:template && npm run check:a11y",
       "passes": true,
-      "needs_review": true
+      "needs_review": true,
+      "reviewed": true,
+      "review_note": "Closed by the owner's Pass on Gather in chat (2026-12-22); the other fourteen templates passed the same day."
     },
     {
       "id": "F131",
@@ -1412,7 +1414,9 @@
       "depends_on": ["F131"],
       "done_check": "npm run check:template && npm test -- store && npm run check:a11y",
       "passes": true,
-      "needs_review": true
+      "needs_review": true,
+      "reviewed": true,
+      "review_note": "Passed by the owner in chat (2026-12-22) after the Mint and teal recolour."
     },
     {
       "id": "F133",
@@ -1446,6 +1450,33 @@
       "needs_review": true,
       "reviewed": true,
       "review_note": "Passed by the owner on the template review page (2026-12-22), no changes asked."
+    },
+    {
+      "id": "F136",
+      "title": "Guided start, then a checklist (option C)",
+      "description": "A new site starts with four short questions with a live preview: what it is for, a template that fits, name and phone (put on every page), colours and pages. 'Start blank' and Skip stay possible. Then the builder keeps a checklist open: headline, photos, details, publish. Replaces F060's single welcome screen. Owner chose C on https://claude.ai/artifact/EpGJdb8GfmuEU3kLu2rcL1 and approved adding it on 2026-12-22. Keyboard, focus and screen reader announcements per WCAG 2.2 AA.",
+      "depends_on": ["F135"],
+      "done_check": "npm test -- first-run && npm run typecheck && npm run check:builder",
+      "passes": false,
+      "needs_review": true
+    },
+    {
+      "id": "F137",
+      "title": "Sample words in the header and footer join the To replace list (1A)",
+      "description": "The 'To replace' list also finds a template's sample words in the header, top bar and footer, grouped as 'On every page' and 'On this page', each with Change that opens the right panel and moves focus to the field. Owner chose 1A on https://claude.ai/artifact/XbbzAiXRsqKyso1Ef8cfYE and approved adding it on 2026-12-22 (audit finding SI-7).",
+      "depends_on": ["F136"],
+      "done_check": "npm test -- placeholders && npm run typecheck && npm run check:builder",
+      "passes": false,
+      "needs_review": true
+    },
+    {
+      "id": "F138",
+      "title": "One Undo for everything (2A)",
+      "description": "Undo, Redo and Ctrl/Cmd+Z cover the page, header, footer, menu and styles in one order. A message names what was undone, offers Redo, is announced without moving focus and does not time out. Owner chose 2A on https://claude.ai/artifact/XbbzAiXRsqKyso1Ef8cfYE and approved adding it on 2026-12-22.",
+      "depends_on": ["F137"],
+      "done_check": "npm test -- undo && npm run typecheck && npm run check:builder",
+      "passes": false,
+      "needs_review": true
     }
   ]
 }

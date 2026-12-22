@@ -13,26 +13,21 @@ message the owner asked for every time). Content JSON: `crust-content-format`.
 The message after every `/clear` stays the same: "Read HANDOVER.md on
 branch <branch> and continue".
 
-Last updated: 2026-12-22 (builder audit done and fixed; Gather recoloured in Mint; guided start C chosen); branch `ccr-d50f7e80-weuq18`.
+Last updated: 2026-12-22 (Gather passed; F136 to F138 added; app 0.1.3 on its way); branch `ccr-d50f7e80-weuq18`.
 
-## Now: five Hallmark templates (owner, 2026-12-17), then the audit
+## Now: F136 guided start, then F137 and F138 (owner, 2026-12-22)
 
-"Create another 5 templates. A full multi-page template, but create it with Hallmark. I want a really complex template."
-Themes and plan: DECISIONS "Five Hallmark templates". All five are done: F131 Stay, F132 Gather, F133 Academy, F134 Bistro, F135 Counsel.
+He passed Gather and said yes to all (DECISIONS "Owner's answers: publish, release, three features").
 
-**Next: his answers.** Every feature in `features.json` is built; no work is half done.
-1. **Gather is recoloured** in Mint and teal, his choice from nine (DECISIONS "Template reviews, and new colours for Gather"). Ask for his
-   Pass on F132, then F130 (the audit) can close. The live store still shows the brown one: publishing needs his yes.
-2. **New desktop app release (needs his yes; asked 2026-12-22, not answered).** The download is still 0.1.2 from 2026-11-11 with three
-   templates, but the store says all fifteen are "already in the app". Workflow: `desktop-release.yml`. Gather's new colours are in.
-3. **Builder audit from a blank site: done** (2026-12-22, DECISIONS "Builder audit from a blank site"). 22 findings, all fixed except the
-   sample-text part of SI-7. Two design choices wait for him, drawn on
-   https://claude.ai/artifact/XbbzAiXRsqKyso1Ef8cfYE (he replies with letters; recommended 1A, 2A): sample words in the header and
-   footer, and what Undo covers. Neither is in `features.json`: ask him to confirm adding them.
-4. **Guided start: he chose C** (2026-12-22, https://claude.ai/artifact/EpGJdb8GfmuEU3kLu2rcL1). Ask him to confirm adding it to
-   `features.json`, then build it after the audit.
-- **The live store** was published 2026-12-22 14:18 with everything up to PR #172. Ask him before publishing again.
-- **F130 audit:** DECISIONS "F130 second pass" and "F130, Bistro and Counsel". Open: A-02, D-16, BC-12, BC-13.
+1. **Desktop app 0.1.3:** once its version PR is on `main`, run Actions -> Desktop installers (`platforms: all`, `downloads: true`)
+   and check https://crust-downloads.pages.dev shows 0.1.3. He approved this release; a later one needs a new yes.
+2. **F136 Guided start, option C:** https://claude.ai/artifact/EpGJdb8GfmuEU3kLu2rcL1, source `design/guided-start/template.html`.
+   Today's screen is `apps/admin/src/first-run/`.
+3. **F137** sample words (1A) and **F138** one Undo (2A): https://claude.ai/artifact/XbbzAiXRsqKyso1Ef8cfYE.
+- **The live store:** ask him before publishing again.
+- **F130 audit, still open:** A-02, D-16, BC-12, BC-13 (DECISIONS "F130 second pass" and "F130, Bistro and Counsel").
+
+Making another template:
 
 - **How each is made:** Opus plans and reviews, Sonnet helpers build. One PR each. 6 to 8 pages, 4 to 6
   posts, one Hallmark theme mapped to a Style library look, sloplint on the rendered pages (engine-CSS findings are waived,
@@ -49,8 +44,7 @@ Themes and plan: DECISIONS "Five Hallmark templates". All five are done: F131 St
 
 ## Waiting on the owner
 
-- **Reviews:** `npm run next` lists what waits. The fifteen templates are answered (2026-12-22; Gather was a Fix, now recoloured), on
-  https://claude.ai/artifact/4LAPH3eKfWSBt81QnPRdAn (collection `reviews`, one document per template id). F100 to F106 are on https://claude.ai/artifact/X3puhYhyddNqW68nRD6CHi
+- **Reviews:** `npm run next` lists what waits. All fifteen templates have passed (2026-12-22). F100 to F106 are on https://claude.ai/artifact/X3puhYhyddNqW68nRD6CHi
   (ArtifactData `list`, collection `reviews`, doc id = feature id: `verdict` pass/fix, `note`). Record each pass as
   `reviewed: true`; list each fix for him and ask before reworking. No alert arrives for answers.
 - **Questions:** is the Japanese print with poem text (Portfolio, `paper-bamboo.jpg`) OK? Are hands OK in photos (Corner,
@@ -89,6 +83,7 @@ The main session's model per feature. Helpers always run on Sonnet 5.6 (CLAUDE.m
 
 | Feature | Model |
 |---|---|
+| F136 to F138 | opus (the session's model when he approved them, 2026-12-22) |
 | F130 | opus plans and reviews, up to three helpers audit (owner, 2026-12-22) |
 | F134 to F135 | opus plans and reviews, two Sonnet helpers build side by side (owner, 2026-12-22) |
 
