@@ -471,14 +471,17 @@ body:has(:is(main, .cr-site-footer) :focus-visible:not(input, textarea, select))
   .cr-nav-wide { display: none; }
   /* F130: name, button and Menu on one row; a long name or label wraps, nothing runs off the screen. */
   .cr-header-cta-phone { display: inline-flex; }
-  .cr-header-inner { gap: var(--cr-space-xs); }
-  .cr-header-inner > .cr-logo { min-width: 0; font-size: 1.125rem; line-height: 1.2; overflow-wrap: break-word; }
+  /* The name takes what the button and Menu leave, wrapping between words. A very long word moves Menu to a
+     second row rather than overlapping anything. */
+  .cr-header-inner { flex-wrap: wrap; justify-content: flex-end; gap: 4px var(--cr-space-xs); padding-block: 4px; }
+  .cr-header-inner > .cr-logo { flex: 1 1 0; max-width: 100%; font-size: 1.125rem; line-height: 1.2; overflow-wrap: break-word; }
   .cr-logo-image { max-width: 100%; object-fit: contain; }
   .cr-header-inner > .cr-header-cta {
-    margin-left: 0; flex: 0 1 auto; min-width: min-content; max-width: 10rem; padding: 4px 12px;
+    margin-left: 0; flex: 0 1 auto; min-width: min-content; max-width: min(10rem, 38vw); padding: 4px 12px;
     font-size: 0.9375rem; line-height: 1.2; text-align: center; text-wrap: balance;
   }
   .cr-nav-phone { flex: none; }
+  .cr-nav-phone > summary { padding: 0 12px; }
   .cr-nav-phone { display: block; }
   .cr-nav-phone > .cr-nav {
     position: absolute; left: 0; right: 0; top: 100%;
@@ -489,6 +492,9 @@ body:has(:is(main, .cr-site-footer) :focus-visible:not(input, textarea, select))
     box-shadow: 0 8px 16px rgb(0 0 0 / 0.12);
   }
   .cr-nav-phone .cr-menu { flex-direction: column; }
+}
+@media (max-width: 359.98px) {
+  .cr-header-inner > .cr-header-cta { padding-inline: 8px; font-size: 0.875rem; }
 }
 
 /* Header and footer v2 (F076): in header-v2-css.ts, added only to sites that use it. */
