@@ -17,7 +17,8 @@ import type { StarterParts } from "./parts";
 
 const NAME = "Tidewell Law";
 const EMAIL = "hello@tidewelllaw.example";
-const PHONE = "01632 960 362";
+/** No-break spaces, so the number never splits over two lines. */
+const PHONE = "01632\u00a0960\u00a0362";
 const TEL = `tel:${PHONE.replace(/\s/g, "")}`;
 const ADDRESS = "3 Slipway Row, Marram Quay, MQ1 4AB";
 const GENERAL = "This guide is general information to help you prepare. It is not advice about your own situation, and rules change: check with a solicitor before you act.";
@@ -58,6 +59,12 @@ const credit: Record<string, string> = {
 };
 const picture = (k: Kit, file: string) => k.image(file, credit[file]);
 
+/** Fee sheets are too narrow as a third of a tablet: the two columns are equal there. */
+const equalOnTablet = (b: Block): Block => {
+  const widths = (b.props as { widths: Record<string, string> }).widths;
+  return { ...b, props: { ...b.props, widths: { ...widths, tablet: "equal" } } } as Block;
+};
+
 /** A heading in the narrow column, the matter itself in the wide one. */
 const ledger = (k: Kit, title: string, side: Block[], body: Block[], o: { style?: "background" | "surface" | "dark"; anchor?: string } = {}) =>
   k.section(o.style ?? "background", [
@@ -91,7 +98,7 @@ function home(): Page {
       root: { props: {} },
       content: [
         k.section("background", [
-          k.columns([
+          equalOnTablet(k.columns([
             [
               k.h1("Plain advice, with the fee agreed first", { mark: false }),
               k.text("Wills, property and small business law from four solicitors in Marram Quay.", { tone: "default" }),
@@ -99,7 +106,7 @@ function home(): Page {
               k.text(`A first call is 20 minutes and costs nothing. Or ring ${PHONE}.`),
             ],
             [k.table("Fixed fees, VAT included", fees, { look: "lines" }), k.link("What each fee covers", "/fees")],
-          ], { widths: "two-one", gap: "xl", valign: "top", highlight: { column: 2, style: "surface" } }),
+          ], { widths: "two-one", gap: "xl", valign: "top", highlight: { column: 2, style: "surface" } })),
         ], { paddingY: "md", entrance: "rise" }),
         k.section("background", [picture(k, "harbour-ships.jpg")], { paddingY: "xs" }),
         ledger(k, "What we help with", [k.link("All our services", "/services")], [
