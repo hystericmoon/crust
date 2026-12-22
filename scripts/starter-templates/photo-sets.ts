@@ -99,13 +99,21 @@ export const showcasePhotos: Photo[] = inDir("showcase", [
   { file: "odense-brick.jpg", alt: "The front of an old red brick manor with small-paned windows, a lamp over an arched door and a stone stair up to it, on a cobbled yard", width: 1536, height: 1024 },
 ]);
 
-/** Portfolio's photos (F124): public domain, listed in ASSET_LICENSES.md. */
+/** Portfolio's pictures (F130): packaging drawn for Crust, original work (drawn/portfolio.js). */
 export const portfolioPhotos: Photo[] = inDir("portfolio", [
-  { file: "amber-bowl.jpg", alt: "A warm amber glazed bowl on a plain grey surface, lit from the side", width: 1920, height: 1440 },
-  { file: "celadon-bowl.jpg", alt: "A pale green celadon bowl on a plain background", width: 1920, height: 1440 },
-  { file: "dark-bowl.jpg", alt: "A dark glazed bowl with a soft highlight on its rim", width: 1920, height: 1440 },
-  { file: "paper-bamboo.jpg", alt: "A sheet of handwritten paper with a painted green bamboo stem", width: 1920, height: 1080 },
-  { file: "studio-plant.jpg", alt: "A potted plant in a woven basket on a desk, with notebooks and more plants behind", width: 1280, height: 1600 },
+  { file: "packaging-group.jpg", alt: "A pale green pottery box on a plinth, a tall navy tea tin, two stacked wrapped soaps and a small glazed bowl", width: 1440, height: 1920 },
+  { file: "celadon-set.jpg", alt: "Two Celadon Pottery boxes with green ring-patterned lids, a speckled green bowl and a hang tag", width: 1920, height: 1280 },
+  { file: "dark-hours-tins.jpg", alt: "Three navy Dark Hours tea tins with gold lids, labelled Midnight, Lantern and Slow, beside a tasting card", width: 1920, height: 1280 },
+  { file: "amber-wraps.jpg", alt: "Six Amber Soap Co. bars wrapped in one pattern in six colours, next to an unwrapped amber bar", width: 1920, height: 1280 },
+  { file: "celadon-tag.jpg", alt: "Close-up of the Celadon hang tag, listing glaze, clay, firing and care, lying on a ring-patterned box lid", width: 1600, height: 1600 },
+  { file: "dark-hours-label.jpg", alt: "Close-up of the Lantern Earl Grey tin: a cream arched label with a crescent moon on a navy starry wrap", width: 1600, height: 1600 },
+  { file: "amber-label.jpg", alt: "Close-up of the Oat and honey soap wrap with its arched cream label and rows of half suns", width: 1600, height: 1600 },
+  { file: "amber-proof.jpg", alt: "A printed proof of the soap wrap laid flat with cut and fold lines, two wrapped bars and a pencil", width: 1920, height: 1280 },
+  { file: "paper-proofs.jpg", alt: "Paper samples for a label test, fanned colour swatches and a pencil on a warm grey table", width: 1920, height: 1080 },
+  { file: "desk-flatlay.jpg", alt: "A desk seen from above with a logo sheet, a tea tin, wrapped soaps, a bowl, a pencil and a tasting card", width: 1536, height: 1920 },
+  { file: "bakery-bags.jpg", alt: "Two kraft Mill Lane Bakery bags with a brick-red band and a round shop sign leaning on the wall", width: 1920, height: 1280 },
+  { file: "three-routes.jpg", alt: "Three sheets showing three different logo ideas for Fern and Ash, side by side with a pencil", width: 1920, height: 1080 },
+  { file: "visit-notes.jpg", alt: "An open notebook with pencil sketches of a bowl and a box, measurements and short notes", width: 1920, height: 1080 },
 ]);
 
 /** Clinic's photos (F125): CC0 from the WordPress Photo Directory via Openverse, listed in ASSET_LICENSES.md. The two "-tall" files are crops of their originals for the tall frame. */
@@ -117,16 +125,17 @@ export const clinicPhotos: Photo[] = inDir("clinic", [
   { file: "plants-stand.jpg", alt: "Three potted plants on a black metal stand", width: 1536, height: 1152 },
 ]);
 
-/**
- * Launch's photos (F128): CC0 and public-domain photographs (ASSET_LICENSES.md); abstract, with no faces,
- * brands or readable text, because an app screenshot would carry text.
- */
+/** Launch's pictures (F130): screens of the made-up app, drawn for Crust, original work (drawn/launch.js). */
 export const launchPhotos: Photo[] = inDir("launch", [
-  { file: "tower-up.jpg", alt: "Looking straight up the glass side of a very tall tower, narrowing to a point against a clear blue sky.", width: 1536, height: 1920 },
-  { file: "glass-towers.jpg", alt: "Two glass skyscrapers of different shapes against a blue sky with thin clouds.", width: 1920, height: 1280 },
-  { file: "city-lights.jpg", alt: "City lights seen from orbit at night, a web of gold roads and towns on a dark ground.", width: 1600, height: 900 },
-  { file: "team-space.jpg", alt: "A bright office lounge with a curved white wall, an orange sofa and a wooden spiral stair.", width: 1920, height: 1280 },
-  { file: "horizon-glow.jpg", alt: "A thin glowing blue and orange line along the edge of the Earth, under a sky full of stars, seen from orbit.", width: 1920, height: 1080 },
+  { file: "one-number.jpg", alt: "The Tidemark phone app showing €1,840 yours to spend this month, after tax, savings and bills", width: 1440, height: 1920 },
+  { file: "desk-overview.jpg", alt: "Tidemark on a computer: €1,840 to spend, €2,700 waiting to be paid and €12,050 set aside for tax", width: 1920, height: 1280 },
+  { file: "tax-aside.jpg", alt: "A €1,440 payment split into €360 for tax, €144 for savings and €936 that is yours before bills", width: 1920, height: 1280 },
+  { file: "bank-sync.jpg", alt: "Two connected accounts marked read-only, and December payments matched to their invoices", width: 1920, height: 1280 },
+  { file: "invoices.jpg", alt: "The invoice list with two late invoices, and reminders sent on day 7 and day 14", width: 1920, height: 1280 },
+  { file: "year-view.jpg", alt: "The 2026 view: €48,200 in, €12,050 set aside for tax, €4,820 saved, with a bar for each month", width: 1920, height: 1200 },
+  { file: "post-overnight.jpg", alt: "Phone notifications at 03:10 saying Fernwood Studio paid €1,800 and invoices are up to date", width: 1920, height: 1080 },
+  { file: "post-shared.jpg", alt: "A read-only view of July to September totals, with a link to share with an accountant", width: 1920, height: 1080 },
+  { file: "post-currency.jpg", alt: "An invoice for £1,200 showing €1,398 in your totals and the exchange rate used", width: 1920, height: 1080 },
 ]);
 
 /** Local trades' photos (F126): CC0 from the WordPress Photo Directory via Openverse, listed in ASSET_LICENSES.md. The two "-tall" files are for the tall frame. */

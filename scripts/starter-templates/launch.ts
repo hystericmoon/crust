@@ -4,10 +4,11 @@
  * short facts and one tall photo beside them, on a plain light ground; text
  * never sits on a photo. Look: Studio · Paper from the Style library (white
  * and black, mono labels, square buttons), motion Subtle. One dark band per
- * page: the closing "Try Tidemark" strip. No app screenshots (they would
- * carry readable text): the photos are abstract (a glass tower, city lights
- * from orbit, a bright office). Every made-up name, price and photo is
- * marked "to replace".
+ * page: the closing "Try Tidemark" strip. The pictures are screens of the
+ * app itself, drawn for Crust (drawn/launch.js); their amounts add up and
+ * agree with each other. No user counts, ratings or testimonials: an owner
+ * who kept them would be publishing made-up proof. Every made-up name,
+ * price and picture is marked "to replace".
  */
 import { richParagraphs, type Page, type Post, type SiteChrome, type TemplateDesign } from "@crust/blocks";
 import { altOf, img, kit, type Block } from "./kit";
@@ -31,32 +32,35 @@ function home(): Page {
           line: "Tidemark reads your invoices and bank feed, sets tax aside, and shows one number: what's yours to spend.",
           buttons: [["See plans and prices", "/pricing"], ["See features", "/features"]],
           facts: [["30 days", "free, no card"], ["€6", "a month after"], ["2 min", "to connect a bank"]],
-          photo: "tower-up.jpg",
+          photo: "one-number.jpg",
         }),
-        k.section("surface", [k.image("horizon-glow.jpg")], { width: "wide", paddingY: "lg" }),
+        k.section("surface", [k.image("desk-overview.jpg")], { width: "wide", paddingY: "lg" }),
         k.section("background", [
           k.columns([
             [k.icon("wallet"), k.heading("One number", { level: "h2" }), k.text("Income, tax and bills, boiled down to what's left.")],
-            [k.icon("refresh-cw"), k.heading("Bank sync", { level: "h2" }), k.text("Connects to 2,400 banks in 31 countries. Read-only.")],
-            [k.icon("lock"), k.heading("Yours alone", { level: "h2" }), k.text("Encrypted on your device. We can't read your data, and we don't sell it.")],
+            [k.icon("refresh-cw"), k.heading("Bank sync", { level: "h2" }), k.text("Works with banks in 31 countries, with read-only access.")],
+            [k.icon("download"), k.heading("Yours to take", { level: "h2" }), k.text("Export everything to CSV or PDF, whenever you like.")],
           ], { gap: "xl" }),
         ], { paddingY: "xl" }),
         k.section("surface", [
-          k.stats([["12,000", "freelancers use Tidemark"], ["4.8", "average rating", "3,100 reviews"], ["11 min", "a month to stay on top"], ["0", "ads, ever"]], { look: "lines", size: "lg", colour: "primary" }),
+          k.stats([["3", "currencies", "Euros, pounds, dollars"], ["2", "reminders per late invoice", "On day 7 and day 14"], ["2", "people make Tidemark", "In Lisbon"], ["0", "ads, ever"]], { look: "lines", size: "lg", colour: "primary" }),
         ], { paddingY: "lg" }),
         k.section("background", [
           k.columns([
             [k.heading("Three steps, about two minutes", { eyebrow: "How it works", mark: false }), k.text("You set it up once. After that, Tidemark does the sums as money arrives."), k.button("See all features", "/features", "arrow")],
             [k.steps([
               "Connect. Link your bank and invoicing tool. It takes about two minutes.",
-              "Set aside. Tidemark holds back tax and an emergency pot as money arrives.",
+              "Set aside. Tidemark holds back tax and savings as money arrives.",
               "Spend. Check one screen. If the number is green, spend it.",
             ], "circle")],
           ], { widths: "equal", gap: "xl", valign: "middle" }),
         ], { paddingY: "xl" }),
         k.section("surface", [
-          k.quote("I used to dread January. Now I open Tidemark and my tax is already sitting there.", "Priya Nair", "Illustrator, Leeds", { align: "left" }),
-        ], { width: "narrow", paddingY: "xl" }),
+          k.columns([
+            [k.image("year-view.jpg")],
+            [k.heading("January, without the dread", { eyebrow: "The year so far", mark: false }), k.text("Every payment adds to your tax pot, so the bill is already covered when it arrives.")],
+          ], { widths: "two-one", valign: "middle", gap: "xl", phoneOrder: "reverse" }),
+        ], { paddingY: "xl" }),
         k.section("background", [
           k.heading("Honest about what it is", { eyebrow: "Small and calm", level: "h2", display: true, mark: false }),
           k.text("Two people make Tidemark, in Lisbon. It does a few things well, shows its price, and tells you what it doesn't do."),
@@ -84,19 +88,19 @@ function features(): Page {
         k.section("background", [
           k.columns([
             [k.heading("Tax, set aside"), k.text("Every payment you receive is split: tax, savings, yours. You choose the percentages. Tidemark remembers.")],
-            [k.image("glass-towers.jpg")],
+            [k.image("tax-aside.jpg")],
           ], { widths: "equal", gap: "xl", valign: "middle" }),
         ], { paddingY: "lg" }),
         k.section("surface", [
           k.columns([
-            [k.image("city-lights.jpg")],
-            [k.heading("Bank sync"), k.text("Read-only access through your bank's own login. We never see your password.")],
+            [k.image("bank-sync.jpg")],
+            [k.heading("Bank sync"), k.text("You sign in on your bank's own page. Tidemark can see payments, not make them.")],
           ], { widths: "equal", gap: "xl", valign: "middle", phoneOrder: "reverse" }),
         ], { paddingY: "lg" }),
         k.section("background", [
           k.columns([
             [k.heading("Invoices that chase themselves"), k.text("Send an invoice, and Tidemark nudges late payers on day 7 and day 14. Politely.")],
-            [k.image("team-space.jpg")],
+            [k.image("invoices.jpg")],
           ], { widths: "equal", gap: "xl", valign: "middle" }),
         ], { paddingY: "lg" }),
         k.section("surface", [
@@ -119,7 +123,7 @@ function features(): Page {
         k.section("surface", [
           k.heading("Questions", { mark: false }),
           k.accordion([
-            ["Is my bank login safe?", "Yes. We use your bank's own sign-in, read-only. We can't move money."],
+            ["How do I connect my bank?", "You sign in on your bank's own page and give read-only access. It takes about two minutes."],
             ["Which countries?", "31 so far, across Europe, the US and Canada."],
             ["Can I leave?", "Any time. Export everything first."],
             ["Is there an Android app?", "Yes, since version 2.0."],
@@ -149,7 +153,7 @@ function pricing(): Page {
             { name: "Solo", price: "€6", period: "per month", description: "For one person with a simple income.", features: ["1 bank connection", "Tax set-aside", "20 invoices a month", "Email support"], button: ["Ask about Solo", "/contact"] },
             { name: "Studio", price: "€12", period: "per month", description: "For freelancers with several clients.", features: ["5 bank connections", "Unlimited invoices", "Chasing reminders", "Multi-currency", "Priority email"], button: ["Ask about Studio", "/contact"] },
             { name: "Duo", price: "€18", period: "per month", description: "Two people, one household.", features: ["Everything in Studio", "Two logins", "Shared view"], button: ["Ask about Duo", "/contact"] },
-          ], { highlight: "2", badge: "Most chosen", planStyle: "background", level: "h2" }),
+          ], { highlight: "2", badge: "Adds reminders", planStyle: "background", level: "h2" }),
           k.spacer("sm"),
           k.text("Pay yearly and get two months free.", { align: "center" }),
         ], { paddingY: "xl" }),
@@ -246,8 +250,8 @@ function posts(): Post[] {
       title: "2.4: invoices sync overnight",
       description: "Tidemark now pulls invoice updates while you sleep. Open the app and everything is current.",
       date: "2026-12-03",
-      cover: img("city-lights.jpg"),
-      coverAlt: altOf("city-lights.jpg"),
+      cover: img("post-overnight.jpg"),
+      coverAlt: altOf("post-overnight.jpg"),
       puck: {
         root: { props: {} },
         content: [
@@ -263,8 +267,8 @@ function posts(): Post[] {
       title: "2.3: let your accountant look",
       description: "Share a read-only view with one link. You can switch it off any time.",
       date: "2026-10-14",
-      cover: img("team-space.jpg"),
-      coverAlt: altOf("team-space.jpg"),
+      cover: img("post-shared.jpg"),
+      coverAlt: altOf("post-shared.jpg"),
       puck: {
         root: { props: {} },
         content: [
@@ -280,8 +284,8 @@ function posts(): Post[] {
       title: "2.2: euros, pounds and dollars",
       description: "Invoice in any of three currencies. Tidemark converts at the day's rate and tells you which rate it used.",
       date: "2026-08-19",
-      cover: img("horizon-glow.jpg"),
-      coverAlt: altOf("horizon-glow.jpg"),
+      cover: img("post-currency.jpg"),
+      coverAlt: altOf("post-currency.jpg"),
       puck: {
         root: { props: {} },
         content: [
@@ -329,7 +333,17 @@ function designs(): TemplateDesign[] {
   return [
     {
       kind: "post",
-      content: [k.raw("PostHero", { height: "medium", tint: "strong", align: "left", summary: "yes" }), k.raw("PostContent", {}), k.linkedSection("download-strip")],
+      // The cover is an app screen, so the title sits above it, never on it.
+      content: [
+        k.section("background", [
+          k.raw("PostDetails", { show: "both", align: "left" }),
+          k.raw("PostTitle", { size: "display", align: "left" }),
+          k.raw("PostSummary", { align: "left" }),
+        ], { width: "narrow", paddingY: "lg" }),
+        k.section("background", [k.raw("PostCover", { ratio: "wide" })], { paddingY: "xs" }),
+        k.raw("PostContent", {}),
+        k.linkedSection("download-strip"),
+      ],
     },
     {
       kind: "blog",
@@ -337,7 +351,7 @@ function designs(): TemplateDesign[] {
         k.section("background", [
           k.raw("BlogTitle", { size: "display", align: "left" }),
           k.raw("BlogIntro", { align: "left" }),
-          k.raw("PostList", { look: "list", columns: "3", count: "all", photo: "yes", date: "yes", summary: "yes", titleLevel: "h2" }),
+          k.raw("PostList", { look: "list", columns: "3", count: "all", photo: "no", date: "yes", summary: "yes", titleLevel: "h2" }),
         ], { paddingY: "xl" }),
       ],
     },

@@ -4,11 +4,11 @@
  * one photo in a frame beside them, text never on a photo. Look: Maison ·
  * Bordeaux from the Style library (Bodoni Moda + Hanken Grotesk, square
  * corners). Home, Work, About, Contact; one dark band per page (the
- * closing strip). Photos: public domain (Art Institute of Chicago, Openverse
- * CC0), see ASSET_LICENSES.md.
+ * closing strip). Pictures: packaging drawn for Crust (drawn/portfolio.js),
+ * original work, one brand per project, no real brands.
  */
 import { richParagraphs, type Page, type Post, type SiteChrome, type TemplateDesign } from "@crust/blocks";
-import { kit, type Block } from "./kit";
+import { altOf, img, kit, type Block } from "./kit";
 import type { StarterParts } from "./parts";
 
 const EMAIL = "hello@tavimarsh.example";
@@ -16,9 +16,9 @@ const PHONE = "+44 117 496 0138";
 const ADDRESS = "Studio 3, Wapping Wharf Yard, Bristol";
 
 const WORK = {
-  celadon: { title: "Celadon Pottery", photo: "celadon-bowl.jpg", line: "A brand and box set for a two-person pottery. The glaze colour became the brand colour. 2026." },
-  dark: { title: "Dark Hours Tea", photo: "dark-bowl.jpg", line: "Tins, labels and a tasting card for a tea blender who sells by post. 2025." },
-  amber: { title: "Amber Soap Co.", photo: "amber-bowl.jpg", line: "A wrap and label system that works for six scents with one print run. 2025." },
+  celadon: { title: "Celadon Pottery", photo: "celadon-set.jpg", line: "A brand and box set for a two-person pottery. The glaze colour became the brand colour. 2026." },
+  dark: { title: "Dark Hours Tea", photo: "dark-hours-tins.jpg", line: "Tins, labels and a tasting card for a tea blender who sells by post. 2025." },
+  amber: { title: "Amber Soap Co.", photo: "amber-wraps.jpg", line: "A wrap and label system that works for six scents with one print run. 2025." },
 } as const;
 
 function home(): Page {
@@ -36,8 +36,8 @@ function home(): Page {
           title: "I design the things people pick up and keep",
           line: "Labels, boxes and brand identities for small makers. One designer, ten projects a year.",
           buttons: [["See the work", "/work"], ["Say hello", "/contact"]],
-          facts: [["40", "projects since 2017"], ["10", "a year, never more"], ["1", "designer, so you get me"]],
-          photo: "amber-bowl.jpg",
+          facts: [["2017", "designing for makers since"], ["10", "a year, never more"], ["1", "designer, so you get me"]],
+          photo: "packaging-group.jpg",
         }),
         k.section("surface", [
           k.heading("Small makers deserve packaging as good as their product. I'll make it, and I'll stay until it's printed.", { eyebrow: "About me" }),
@@ -73,12 +73,15 @@ function home(): Page {
                 "Hand over. Print-ready files and a short guide.",
               ]),
             ],
-            [k.image("paper-bamboo.jpg")],
+            [k.image("amber-proof.jpg")],
           ], { widths: "equal", valign: "middle", gap: "xl" }),
         ], { paddingY: "xl" }),
         k.section("background", [
-          k.quote("Tavi asked what I'd say about the pots out loud, then put that on the box. Orders went up the month it launched.", "Priya Venn", "Potter, Celadon Pottery", { align: "center" }),
-        ], { width: "narrow", paddingY: "xl" }),
+          k.columns([
+            [k.image("dark-hours-label.jpg")],
+            [k.heading("A label has a few seconds", { eyebrow: "Up close", mark: false }), k.text("Name first, flavour second, everything else round the side. I print each label at full size and try it on the real tin before it goes to press.")],
+          ], { widths: "equal", valign: "middle", gap: "xl" }),
+        ], { paddingY: "xl" }),
         k.linkedSection("contact-strip"),
       ],
     },
@@ -106,14 +109,18 @@ function work(): Page {
           ], { widths: "two-one", valign: "bottom", gap: "xl" }),
         ], { paddingY: "md" }),
         k.section("background", [k.columns([pair(WORK.dark), pair(WORK.amber)], { gap: "xl" })], {}),
+        k.section("background", [
+          k.heading("Up close", { mark: false }),
+          k.columns([[k.image("celadon-tag.jpg")], [k.image("dark-hours-label.jpg")], [k.image("amber-label.jpg")]], { gap: "lg" }),
+        ], { paddingY: "lg" }),
         k.section("surface", [k.heading("I start with the maker, not the logo.", { display: true, align: "center", mark: false })], { width: "narrow", paddingY: "xl" }),
         k.section("background", [
           k.columns([
             [
               k.heading("Studio notes", { mark: false }),
-              k.text("Paper and bamboo samples for a label test. Most ideas start on the desk, long before a screen."),
+              k.text("Paper stocks and colour swatches for a label test. Most ideas start on the desk, long before a screen."),
             ],
-            [k.image("paper-bamboo.jpg")],
+            [k.image("paper-proofs.jpg")],
           ], { widths: "one-two", valign: "middle", gap: "xl" }),
         ], { paddingY: "xl" }),
         k.linkedSection("contact-strip"),
@@ -132,14 +139,15 @@ function about(): Page {
       root: { props: {} },
       content: [
         k.section("background", [
+          // The headline has the full width: beside the picture it broke into six short lines.
+          k.h1("One designer, ten projects a year", { eyebrow: "About" }),
           k.columns([
             [
-              k.h1("One designer, one desk, ten projects a year", { eyebrow: "About" }),
               k.text("I'm Tavi. I've designed for small makers since 2017, first at an agency and now on my own. I answer my own email."),
               k.link("See the work", "/work"),
             ],
-            [k.image("studio-plant.jpg", "", "portrait")],
-          ], { widths: "equal", valign: "middle", gap: "xl" }),
+            [k.image("desk-flatlay.jpg", "", "portrait")],
+          ], { widths: "equal", valign: "top", gap: "xl" }),
         ], { paddingY: "xl" }),
         k.section("surface", [
           k.heading("How I work", { mark: false }),
@@ -211,7 +219,7 @@ function contact(): Page {
             ],
           ], { widths: "equal", gap: "xl" }),
         ], { paddingY: "xl" }),
-        k.section("surface", [k.image("celadon-bowl.jpg", "Visitors are welcome by appointment. The studio is a short walk from the harbour.")], {}),
+        k.section("surface", [k.image("bakery-bags.jpg", "Visitors are welcome by appointment. The studio is a short walk from the harbour.")], {}),
       ],
     },
   };
@@ -243,8 +251,8 @@ function chrome(): SiteChrome {
         { label: "About", href: "/about" },
         { label: "Contact", href: "/contact" },
       ],
-      cta: { label: "", href: "" },
-      sticky: false,
+      cta: { label: "Start a project", href: "/contact" },
+      sticky: true,
       style: "background",
       layout: "classic",
       overHero: false,
@@ -308,16 +316,16 @@ function posts(): Post[] {
   const b = kit("post-three");
   const mk = (k: ReturnType<typeof kit>, slug: string, title: string, description: string, date: string, cover: string, paras: string[]): Post => ({
     slug, title, description, date,
-    cover: `/media/${cover}`,
-    coverAlt: "A glazed bowl on a plain background",
+    cover: img(cover),
+    coverAlt: altOf(cover),
     puck: { root: { props: {} }, content: [k.section("background", [k.text(paras, { tone: "default" })], { width: "narrow", paddingY: "md" })] },
   });
   return [
-    mk(a, "why-i-visit-first", "Why every project starts with a visit", "Before I draw anything, I spend a day in the workshop. What I look for, and why it saves money.", "2026-10-14", "dark-bowl.jpg", [
+    mk(a, "why-i-visit-first", "Why every project starts with a visit", "Before I draw anything, I spend a day in the workshop. What I look for, and why it saves money.", "2026-10-14", "visit-notes.jpg", [
       "Every project starts the same way: a day in your workshop, watching how things are made, wrapped and sent.",
       "It sounds slow. It is the fastest thing I do, because most expensive changes trace back to something nobody noticed at the start.",
     ]),
-    mk(b, "three-ideas-not-twenty", "Three ideas, not twenty", "Why I show three rough ideas at the first round, and what happens next.", "2026-09-02", "celadon-bowl.jpg", [
+    mk(b, "three-ideas-not-twenty", "Three ideas, not twenty", "Why I show three rough ideas at the first round, and what happens next.", "2026-09-02", "three-routes.jpg", [
       "A long list of options feels generous, but it hands you the hard work. Three ideas means I have already chosen what is worth your time.",
       "We pick one together, then refine it over weekly rounds, two at most per stage, until it is ready for the printer.",
     ]),
