@@ -48,7 +48,6 @@ export const signalFramedPhotos: Photo[] = inDir("signal", [
   { file: "cinema-curtain.jpg", alt: "An empty cinema, a gold velvet curtain across the stage under a green arch, rows of red seats and a red patterned carpet down the aisle", ...HERO },
   { file: "tiled-stair.jpg", alt: "A metal stair turning a corner, seen from above, between walls of red and orange glazed tiles", width: 1600, height: 1067 },
   { file: "deco-lobby.jpg", alt: "A tall art deco hall seen from below, hanging lanterns and skylights above timber balconies, a palm and a curved desk on a patterned floor", ...HERO },
-  { file: "ceiling-rosette.jpg", alt: "A gilded rosette set in a rust-red panel with a gold rope border, a detail of a theatre ceiling", ...TALL },
   { file: "vatican-spiral.jpg", alt: "A spiral stair seen from below, its carved dark rails curling round a glass octagon of sky against amber walls", ...HERO },
 ]);
 
@@ -58,6 +57,7 @@ export const signalFramedPhotos: Photo[] = inDir("signal", [
  */
 export const cornerPhotos: Photo[] = inDir("corner", [
   { file: "bread-display.jpg", alt: "Floury crusted baguettes lying together behind glass, a seeded loaf and a dark seeded roll stacked above them", ...HERO, focus: { x: 50, y: 55 } },
+  { file: "bread-display-wide.jpg", alt: "Floury crusted baguettes lying together behind glass, a seeded loaf and a dark seeded roll stacked above them", width: 1920, height: 640 },
   { file: "sourdough-sliced.jpg", alt: "A sourdough loaf cut in half on a dark board, a blistered golden crust around an open, airy crumb", width: 1600, height: 1200 },
   { file: "latte-pour.jpg", alt: "Steamed milk poured in a thin stream into a white cup, forming a white heart on a flat white", width: 1920, height: 1277 },
   { file: "lemon-slice.jpg", alt: "A slice of iced lemon loaf topped with a lemon slice, on a flowered plate with a fork, on a pale wooden table", width: 1920, height: 1446 },
@@ -85,7 +85,7 @@ export const signalLogos: Photo[] = inDir("signal", [
 /** Showcase's photos (F123, Direction B): CC0 / public domain from Wikimedia Commons, each in ASSET_LICENSES.md. */
 export const showcasePhotos: Photo[] = inDir("showcase", [
   { file: "concrete-colonnade.jpg", alt: "A pale concrete building with a row of curved white fins along its front and a deep dark-ribbed entrance, a walkway and green trees stretching away under a hazy sky", width: 1440, height: 1800, focus: { x: 40, y: 55 } },
-  { file: "congress-bowls.jpg", alt: "Two tall slab towers between a white dome and an upturned white bowl, on a long glass-fronted base above a reflecting pool", width: 1920, height: 1080 },
+  { file: "congress-bowls-wide.jpg", alt: "Two tall slab towers between a white dome and an upturned white bowl, on a long glass-fronted base above a reflecting pool", width: 1920, height: 760 },
   { file: "library-enclosure.jpg", alt: "A polygonal library room of dark oak shelves and stained-glass windows, a reading desk in the foreground and a red rug on a parquet floor", width: 1728, height: 1152 },
   { file: "timber-kitchen.jpg", alt: "A pine-lined room with a white kitchen along one wall, a wood stove, and glazed doors opening onto trees", width: 1920, height: 1280 },
   { file: "breeze-blocks.jpg", alt: "A veranda with a low screen wall of diamond-patterned concrete blocks, sunlight casting a dotted pattern of shadows across the walls", width: 1912, height: 1275 },
@@ -93,7 +93,6 @@ export const showcasePhotos: Photo[] = inDir("showcase", [
   { file: "tower-shadows.jpg", alt: "A pale stone tower seen straight up from below, its deep-set window bands ruled in shadow against a clear blue sky", width: 1920, height: 1280 },
   { file: "white-village.jpg", alt: "A whitewashed gable wall climbing against a deep blue sky, a row of clay roof tiles along its edge and two small deep-set windows", width: 1920, height: 1280 },
   { file: "stairwell-lamp.jpg", alt: "Looking up a stairwell of curved white landings that narrow toward a point, a round lamp glowing on the dark wall beside it", width: 1620, height: 1080 },
-  { file: "brick-windows.jpg", alt: "A dark red brick wall with a row of tall narrow windows, leaves hanging in from the top of the frame", width: 1228, height: 1536 },
   { file: "brick-corner-sky.jpg", alt: "The corner of a red brick building with a tall glazed stair tower, seen from below against a blue sky streaked with cloud", width: 1536, height: 1920, focus: { x: 55, y: 60 } },
   { file: "campus-roof.jpg", alt: "A board-marked concrete university building stepping out in heavy tiers under a grey pyramid roof, trees at its foot and a glass roof in the foreground", width: 1920, height: 1280 },
   { file: "odense-brick.jpg", alt: "The front of an old red brick manor with small-paned windows, a lamp over an arched door and a stone stair up to it, on a cobbled yard", width: 1536, height: 1024 },
@@ -113,7 +112,6 @@ export const clinicPhotos: Photo[] = inDir("clinic", [
   { file: "reception-tall.jpg", alt: "A bright clinic room with a tan leather sofa and a wooden floor, and a glass-walled treatment room behind it", width: 1024, height: 1280 },
   { file: "reception.jpg", alt: "A bright clinic room with a tan leather sofa and a wooden floor, and a glass-walled treatment room behind it", width: 1920, height: 1280 },
   { file: "window-plant.jpg", alt: "A pothos plant in a pot on a windowsill beside a large window", width: 1920, height: 1440 },
-  { file: "window-plant-tall.jpg", alt: "A pothos plant in a pot on a windowsill beside a large window", width: 1152, height: 1440 },
   { file: "plants-stand.jpg", alt: "Three potted plants on a black metal stand", width: 1536, height: 1152 },
 ]);
 
@@ -131,11 +129,8 @@ export const launchPhotos: Photo[] = inDir("launch", [
 
 /** Local trades' photos (F126): CC0 from the WordPress Photo Directory via Openverse, listed in ASSET_LICENSES.md. The two "-tall" files are for the tall frame. */
 export const tradesPhotos: Photo[] = inDir("trades", [
-  { file: "paint-roller-tall.jpg", alt: "A paint roller with a red handle, loaded with beige paint, held up against a wall half painted beige and half pale blue", width: 1536, height: 1920 },
-  { file: "garden-tools-tall.jpg", alt: "Hedge shears, a sickle, a knife and a spade laid out on a lawn beside a wooden block", width: 896, height: 1120 },
   { file: "ladder-wall.jpg", alt: "Looking up an aluminium ladder leaning against a white wall, with blue sky above", width: 1920, height: 1276 },
   { file: "pipe-fitting.jpg", alt: "A hand holding a grey plastic elbow pipe fitting, on a quiet path beside a field", width: 1920, height: 1440 },
-  { file: "local-street.jpg", alt: "A narrow cobbled street between houses with iron-barred windows and flower pots on the balconies", width: 1920, height: 1280 },
 ]);
 
 
@@ -147,9 +142,8 @@ export const communityPhotos: Photo[] = inDir("community", [
 ]);
 
 
-/** Writer's photos (F129): CC0 from the WordPress Photo Directory via Openverse, listed in ASSET_LICENSES.md. "books-plant-tall" is a 4:5 crop of the portrait original of books-plant. */
+/** Writer's photos (F129): CC0 from the WordPress Photo Directory via Openverse, listed in ASSET_LICENSES.md. */
 export const writerPhotos: Photo[] = inDir("writer", [
-  { file: "books-plant-tall.jpg", alt: "A tall stack of three books on a wooden table with a green fan palm growing out of it, in front of soft pink curtains", width: 1024, height: 1280 },
   { file: "books-plant.jpg", alt: "A stack of books on a wooden table with the leaves of a green fan palm behind, soft light through pink curtains", width: 1536, height: 1024 },
   { file: "pen-notebook.jpg", alt: "A copper pen lying on a closed white notebook, in sharp focus with a blurred background", width: 1638, height: 1092 },
   { file: "window-iced-coffee.jpg", alt: "Two tall glasses of iced coffee on a ledge, with a park and a lake out of focus behind them", width: 1920, height: 1280 },
@@ -170,12 +164,12 @@ export const stayPhotos: Photo[] = inDir("stay", [
   { file: "moor-trees.jpg", alt: "Tall green trees at the edge of a field under a sky of broken cloud, bracken and grass in front", width: 1760, height: 1173 },
   { file: "moor-wall.jpg", alt: "A length of dry stone wall in long summer grass, one tall upright stone at its end", width: 1600, height: 1067 },
   { file: "hill-track.jpg", alt: "A pale stone track climbing between a steep hedged bank and a low wall, under a blue sky with small clouds", width: 1920, height: 1280 },
+  { file: "hill-track-wide.jpg", alt: "A pale stone track climbing between a steep hedged bank and a low wall, under a blue sky with small clouds", width: 1920, height: 690 },
   { file: "windfalls.jpg", alt: "Red apples lying in sunlit grass under a tree, a few brown leaves among them", width: 1500, height: 1125 },
 ]);
 
 /** Gather's photos (F132): CC0 / public domain from Wikimedia Commons, each in ASSET_LICENSES.md, made black and white with crushed greys (Hallmark "photo: mono"). Cropped where a sign, label or face would otherwise show; no readable text. */
 export const gatherPhotos: Photo[] = inDir("gather", [
-  { file: "press-tall.jpg", alt: "The wooden bed of an old iron printing press, with the edge of its great wheel at the side, in front of out-of-focus museum panels", width: 1280, height: 853, focus: { x: 62, y: 50 } },
   { file: "riso.jpg", alt: "Four ink drums from a risograph lying in a row on a wooden floor, their metal ends towards the camera, beside a dark cabinet", width: 883, height: 550 },
   { file: "ink-rollers.jpg", alt: "A set of hand inking rollers on a table, a large one resting in a wooden cradle and four smaller ones with wooden handles", width: 1280, height: 960 },
   { file: "stapler-green.jpg", alt: "A bright plastic desk stapler on a pale surface, its metal jaws at the front and a long shadow behind", width: 1920, height: 1440 },

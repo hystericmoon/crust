@@ -1,10 +1,9 @@
 /**
  * Showcase (F105, redone in F123): an architectural photography studio.
- * Direction B "Framed": a type-led opening on a flat ground with one photo
- * in a tall frame and three hard facts on a hairline row; the sections
- * below alternate flat grounds and show "one large photo, two smaller";
- * the page's one moment is a full-width photograph that opens as you
- * scroll; the closing call to action is the only dark band. Look: Journal ·
+ * F130 (D-01, D-02): photo first. One wide photograph across the page, the
+ * headline beneath it, then the work as a gallery before any long words; the
+ * page's one moment is a full-width photograph that opens as you scroll; the
+ * closing call to action is the only dark band. Look: Journal ·
  * Bone from the Style library (Newsreader + Inter Tight, 2px corners).
  *
  * Photos: CC0 / public domain from Wikimedia Commons, its own set in
@@ -20,9 +19,9 @@ const ADDRESS = "Coal Drops Yard, London";
 
 /** One photo per slot; a project keeps its photo wherever it appears. */
 const PH = {
-  hero: "concrete-colonnade.jpg",
-  moment: "congress-bowls.jpg",
-  process: "brick-windows.jpg",
+  hero: "congress-bowls-wide.jpg",
+  moment: "campus-roof.jpg",
+  process: "concrete-colonnade.jpg",
   journal: "stairwell-lamp.jpg",
   about: "brick-corner-sky.jpg",
   band: "campus-roof.jpg",
@@ -60,56 +59,60 @@ function home(): Page {
     puck: {
       root: { props: {} },
       content: [
-        k.framedHero({
+        ...k.photoHero({
+          photo: PH.hero,
           eyebrow: "Architectural photography \u00b7 London",
           title: "Buildings photographed in the light they were drawn for",
-          line: "Two photographers and a producer, shooting houses, libraries and public rooms for the architects who design them.",
-          buttons: [["See the work", "/work"], ["Book a shoot", "/contact"]],
-          facts: [["140", "buildings photographed"], ["48 h", "to the first edit"], ["6 weeks", "usual wait for a shoot"]],
-          photo: PH.hero,
+          line: "Two photographers and a producer, shooting for the architects who design houses, libraries and public rooms.",
+          button: ["Book a shoot", "/contact"],
+          layout: "split",
+          display: false,
         }),
         k.section("surface", [
-          k.heading("A building is finished once. We wait for the morning it looks the way its architect drew it, and photograph that.", { eyebrow: "The studio" }),
-          k.link("About the studio", "/studio"),
-        ], { width: "narrow", paddingY: "xl" }),
-        k.section("background", [
           k.columns([[k.heading("Selected work", { mark: false })], [k.link("All the work", "/work", "right")]], { widths: "two-one", valign: "bottom", gap: "sm" }),
           k.spacer("sm"),
-          k.largeAndTwo([PROJECTS.reading, PROJECTS.timber, PROJECTS.screen].map((p) => card(p))),
-        ], { paddingY: "xl" }),
+          k.gallery(Object.values(PROJECTS).map((p) => ({ file: p.photo, caption: `${p.title}, for ${p.client}, ${p.year}` })), { columns: "2", shape: "wide" }),
+        ], { paddingY: "lg" }),
+        k.section("background", [
+          k.stats([["2", "photographers and a producer"], ["48 h", "to the first edit"], ["6 weeks", "usual wait for a shoot"], ["3", "buildings a month"]], { look: "lines", size: "md" }),
+        ], { paddingY: "lg" }),
+        // The page's one moment: a photograph that opens as you scroll.
+        k.section("surface", [k.raw("ImageReveal", { src: img(PH.moment), alt: altOf(PH.moment), caption: "", shape: "screen", placeholder: ["src"] })], { width: "full", paddingY: "xl" }),
+        k.section("background", [
+          k.quote("They waited three weeks for the right morning and never once asked us to hurry. The photos look the way we drew the building.", "Mara Lindqvist", "Founding architect, Wren & Hale", { align: "center" }),
+        ], { width: "narrow", paddingY: "xl" }),
         k.section("surface", [
           k.columns([
-            [k.image(PH.process, "", "portrait")],
             [
               k.heading("Four steps, one long day", { eyebrow: "How a shoot goes", mark: false }),
               k.text("The two people who walk the building are the two who shoot it. Nothing is handed to a stranger on the day."),
               k.steps([
                 "Walk. A first visit without a camera: where the sun rises, which rooms wake first, what the architect is proudest of.",
-                "Wait. We pick the day by the forecast, not the calendar. Most shoots move once, and the photos are worth it.",
+                "Wait. We pick the day by the forecast, not the calendar. If the sky is wrong, we move it.",
                 "Shoot. One building, one long day, from first light to the last lamp switched on inside.",
-                "Edit. A first edit within 48 hours and the full set within a week, sized for print, web and the awards.",
+                "Edit. A first edit within 48 hours and the full set within a week, sized for print, web and awards entries.",
               ]),
             ],
-          ], { widths: "equal", valign: "middle", gap: "xl" }),
+            [k.image(PH.process, "", "portrait")],
+          ], { widths: "two-one", valign: "middle", gap: "xl" }),
         ], { paddingY: "xl" }),
         k.section("background", [
           k.heading("What we photograph", { mark: false }),
           k.spacer("xs"),
           k.columns(
             [
-              ["building", "Architecture", "Whole buildings, inside and out, for portfolios, awards and the press.", "See architecture work", "/work"],
+              ["building", "Architecture", "Whole buildings, inside and out, for portfolios, awards entries and the press.", "See architecture work", "/work"],
               ["house", "Interiors", "Rooms, joinery and the details that took the longest to get right.", "See interiors work", "/work"],
               ["moon", "Dusk and detail", "The building lit from inside at blue hour, then the stair, the handle and the join.", "How dusk shoots are priced", "/studio"],
             ].map(([ic, title, body, label, href]) => [k.icon(ic!, "circle"), k.heading(title!, { level: "h3" }), k.text(body!), k.link(label!, href!)]),
             { gap: "xl", dividers: true },
           ),
         ], { paddingY: "xl" }),
-        // The page's one moment: a photograph that opens as you scroll.
-        k.section("surface", [k.raw("ImageReveal", { src: img(PH.moment), alt: altOf(PH.moment), caption: "", shape: "screen", placeholder: ["src"] })], { width: "full", paddingY: "xl" }),
-        k.section("background", [
-          k.quote("They waited three weeks for the right morning and never once asked us to hurry. The photos won us the competition.", "Mara Lindqvist", "Founding architect, Wren & Hale", { align: "center" }),
-        ], { width: "narrow", paddingY: "xl" }),
         k.section("surface", [
+          k.heading("A building is finished once. We wait for the morning it looks the way its architect drew it, and photograph that.", { eyebrow: "The studio" }),
+          k.link("About the studio", "/studio"),
+        ], { width: "narrow", paddingY: "xl" }),
+        k.section("background", [
           k.columns([
             [k.image(PH.journal, "", "wide")],
             [
@@ -311,7 +314,7 @@ function chrome(): SiteChrome {
         { label: "Journal", href: "/blog" },
         { label: "Contact", href: "/contact" },
       ],
-      cta: { label: "", href: "" },
+      cta: { label: "Book a shoot", href: "/contact" },
       sticky: false,
       style: "background",
       layout: "classic",

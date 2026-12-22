@@ -1,7 +1,7 @@
 /**
  * Signal (F084, redone in F123): a brand and launch agency.
- * Direction B "Framed": a type-led opening on a flat ground with one photo
- * in a tall frame and three hard facts on a hairline row; the sections below
+ * F130 (D-01): words first. A very large statement opens the page, the work
+ * brings the first pictures in; the sections below
  * alternate flat grounds and show "one large photo, two smaller"; services
  * are a readable three-column list; the closing call to action is the page's
  * only dark band and its one moment: a very large closing line. Look: Nordic
@@ -18,13 +18,12 @@ const ADDRESS = "Arches Yard, London E8";
 
 /** One photo per slot; a project keeps its photo wherever it appears. */
 const PH = {
-  hero: "ceiling-rosette.jpg",
   about: "moorish-cinema.jpg",
   postCover: "vatican-spiral.jpg",
 } as const;
 
 const WORK = {
-  northfield: { title: "Northfield Festival", photo: "cinema-curtain.jpg", line: "Identity, stage and signage for 40,000 people. 2026.", link: ["Read about Northfield Festival", "/blog/northfield-sold-out"] as [string, string] },
+  northfield: { title: "Northfield Festival", photo: "cinema-curtain.jpg", line: "Identity, stage and signage for a summer festival. 2026.", link: ["Read about Northfield Festival", "/blog/northfield-before-the-line-up"] as [string, string] },
   atlas: { title: "Atlas Architects", photo: "tiled-stair.jpg", line: "A rebrand and website built from their own buildings. 2025.", link: ["Atlas Architects on the work page", "/work"] as [string, string] },
   orbit: { title: "Orbit Workspace", photo: "deco-lobby.jpg", line: "One launch campaign for three buildings. 2025.", link: ["Orbit Workspace on the work page", "/work"] as [string, string] },
 };
@@ -45,33 +44,35 @@ function home(): Page {
     puck: {
       root: { props: {} },
       content: [
-        k.framedHero({
+        k.wordsHero({
           eyebrow: "Brand & launch studio · London",
           title: "Brands and launch nights for teams with a date to hit",
           line: "Three senior people on every launch, from the first call to the night itself.",
-          buttons: [["See the work", "/work"], ["Start a project", "/contact"]],
-          facts: [["140+", "launches since 2015"], ["9 days", "brief to first ideas"], ["3", "senior people each"]],
-          photo: PH.hero,
+          button: ["Start a project", "/contact"],
+          layout: "left",
         }),
-        k.section("surface", [
-          k.heading("Trusted by teams at", { level: "h2", align: "center", mark: false }),
-          k.logos(signalLogos),
-        ], { paddingY: "xl" }),
-        k.section("background", [
-          k.heading("A small senior team: a strategist, a designer and a producer on every launch, from day one to launch night.", { eyebrow: "The studio" }),
-          k.link("Meet the studio", "/about"),
-        ], { width: "narrow", paddingY: "xl" }),
         k.section("surface", [
           k.columns([[k.heading("Selected work", { mark: false })], [k.link("See all work", "/work", "right")]], { widths: "two-one", valign: "bottom", gap: "sm" }),
           k.spacer("sm"),
           k.largeAndTwo(TRIO),
         ], { paddingY: "xl" }),
         k.section("background", [
+          k.heading("Some of the teams we've worked with", { level: "h2", align: "center", mark: false }),
+          k.logos(signalLogos),
+        ], { paddingY: "lg" }),
+        k.section("surface", [
+          k.heading("A small senior team: a strategist, a designer and a producer on every launch, from day one to launch night.", { eyebrow: "The studio" }),
+          k.link("Meet the studio", "/about"),
+        ], { width: "narrow", paddingY: "xl" }),
+        k.section("background", [
           k.heading("What we do", { eyebrow: "Services", mark: false }),
           k.spacer("xs"),
           k.columns(SERVICES.map(([title, body]) => [k.heading(title, { level: "h3" }), k.text(body)]), { gap: "xl", dividers: true }),
         ], { paddingY: "xl" }),
         k.section("surface", [
+          k.stats([["3", "senior people on each launch"], ["9 days", "from brief to first ideas"], ["6 weeks", "from brief to launch"], ["4", "projects at a time"]], { look: "lines", size: "lg" }),
+        ], { paddingY: "lg" }),
+        k.section("background", [
           k.columns([
             [k.heading("From brief to launch in six weeks", { eyebrow: "How we work", mark: false }), k.text("The same three people run your project from the first call to the launch. You'll never be handed to a junior team after the pitch."), k.button("See prices", "/services", "arrow")],
             [k.steps([
@@ -82,8 +83,8 @@ function home(): Page {
             ], "circle")],
           ], { widths: "equal", gap: "xl", valign: "middle" }),
         ], { paddingY: "xl" }),
-        k.section("background", [
-          k.quote("Ticket sales were up forty per cent before we'd announced a single act. People were buying into the festival, not the line-up.", "Maya Okafor", "Director, Northfield Festival", { align: "center" }),
+        k.section("surface", [
+          k.quote("They showed us real work early, and the people we met at the start were the people who delivered it.", "Maya Okafor", "Director, Northfield Festival", { align: "center" }),
         ], { width: "narrow", paddingY: "xl" }),
         k.linkedSection("contact-strip"),
       ],
@@ -135,7 +136,7 @@ function services(): Page {
       content: [
         k.section("background", [
           k.h1("Strategy, identity, campaigns and live events", { eyebrow: "Services" }),
-          k.text("Four things we're good at, usually done together. Most clients start with a two-week sprint and decide from there."),
+          k.text("Four things we're good at, usually done together. A two-week sprint is a good place to start."),
         ], { width: "narrow", paddingY: "xl", entrance: "rise" }),
         k.section("surface", [
           k.heading("Four things we're good at", { mark: false }),
@@ -158,7 +159,7 @@ function services(): Page {
             { name: "Sprint", price: "€12,000", period: "two weeks", description: "For a team that needs a clear direction before it spends anything else.", features: ["Strategy workshop", "Customer interviews", "One-page brand strategy", "Three creative directions"], button: ["Book a sprint", "/contact"] },
             { name: "Launch", price: "€38,000", period: "six weeks", description: "Everything from the sprint, made real and launched.", features: ["Everything in the sprint", "Full identity system", "Launch campaign", "Website design", "Launch night support"], button: ["Plan a launch", "/contact"] },
             { name: "Partner", price: "€9,000", period: "per month", description: "For brands that launch often and want the same team each time.", features: ["Two senior people, two days a week", "Campaigns and updates", "Quarterly strategy review"], button: ["Talk to us", "/contact"] },
-          ], { highlight: "2", badge: "Most booked", planStyle: "surface" }),
+          ], { highlight: "2", badge: "With launch night", planStyle: "surface" }),
         ], { paddingY: "xl" }),
         k.section("surface", [
           k.table("What each one includes", [
@@ -202,7 +203,7 @@ function about(): Page {
               k.h1("Twelve people, one floor, no account managers", { eyebrow: "The studio" }),
               k.text("Signal started in 2015 in a railway arch with two desks and one client. We're bigger now, but you'll still talk to the people doing the work."),
               k.spacer("sm"),
-              k.stats([["2015", "founded in a railway arch"], ["12", "people, all senior"], ["31", "countries launched in"]], { look: "lines", size: "md", align: "left" }),
+              k.stats([["2015", "founded in a railway arch"], ["12", "people, all senior"], ["4", "partners"]], { look: "lines", size: "md", align: "left" }),
             ],
             [k.image(PH.about, "", "tall")],
           ], { widths: "two-one", valign: "middle", gap: "xl" }),
@@ -329,9 +330,9 @@ function posts(): Post[] {
       },
     },
     {
-      slug: "northfield-sold-out",
-      title: "How Northfield sold out before the line-up",
-      description: "Forty thousand tickets, three weeks early, with no names on the poster. What we made, and why it worked.",
+      slug: "northfield-before-the-line-up",
+      title: "Selling Northfield before the line-up",
+      description: "Tickets had to go on sale with no names on the poster. What we made, and why.",
       date: "2026-08-12",
       cover: img("cinema-curtain.jpg"),
       coverAlt: altOf("cinema-curtain.jpg"),
@@ -343,7 +344,7 @@ function posts(): Post[] {
               "Festivals sell on their line-up. That was the problem: Northfield's wouldn't be ready until June, and the money was needed in March.",
               "So we sold the place instead. One colour, one shape and a promise: the warmest weekend of the summer, whoever is playing.",
             ], { tone: "default" }),
-                  b.text("By the time the first act was announced, there were no tickets left to sell.", { tone: "default" }),
+            b.text("By the time the first act was announced, the place already had a face of its own.", { tone: "default" }),
           ], { width: "narrow", paddingY: "md" }),
         ],
       },

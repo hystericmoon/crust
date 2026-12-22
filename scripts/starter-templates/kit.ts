@@ -254,9 +254,10 @@ export function kit(prefix: string) {
   const raw = block;
 
   /**
-   * F123, Direction B "Framed": the opening. A big headline, one line, two
-   * buttons and three hard facts on a hairline row, on a plain ground; one
-   * photo in a tall frame beside it. Text never sits on the photo.
+   * F123, Direction B "Framed": the opening. A big headline, one line and two
+   * buttons beside one framed photo, then three hard facts on a hairline row
+   * under both. On phones the photo so comes right after the headline block,
+   * before the facts (F130, D-01). Text never sits on the photo.
    */
   const framedHero = (o: {
     eyebrow: string;
@@ -276,12 +277,62 @@ export function kit(prefix: string) {
           text(o.line, { tone: "default" }),
           spacer("xs"),
           columns([[button(o.buttons[0][0], o.buttons[0][1])], [button(o.buttons[1][0], o.buttons[1][1], "secondary")]], { gap: "sm", widths: "fit", valign: "middle" }),
-          spacer("sm"),
-          stats(o.facts, { look: "lines", size: "md", align: "left" }),
         ],
         [image(o.photo, "", o.shape ?? "tall")],
       ], { widths: o.widths ?? "two-one", valign: "middle", gap: "xl" }),
-    ], { paddingY: "xl", height: "full", entrance: "rise" });
+      spacer("sm"),
+      stats(o.facts, { look: "lines", size: "md", align: "left" }),
+    ], { paddingY: "xl", entrance: "rise" });
+
+  /**
+   * F130 (D-01), photo first: one wide photo across the whole width, then the
+   * headline, one line and the main button beneath it. The photo is a wide
+   * crop of its own, because the Image block has no frame wider than 3:2.
+   * `split` puts the line and button beside the headline, `centred` stacks and
+   * centres all three, `stacked` keeps them in a narrow column.
+   */
+  const photoHero = (o: { photo: string; title: string; line: string; button: [string, string]; eyebrow?: string; layout: "split" | "centred" | "stacked"; display?: boolean; widths?: "two-one" | "equal" }): Block[] => {
+    const align: Align = o.layout === "centred" ? "center" : "left";
+    const title = h1(o.title, { align, ...(o.eyebrow ? { eyebrow: o.eyebrow } : {}), display: o.display ?? true });
+    const rest = [text(o.line, { align, tone: "default" }), button(o.button[0], o.button[1], "primary", { align })];
+    return [
+      section("background", [image(o.photo)], { width: "full", paddingY: "xs" }),
+      section(
+        "background",
+        o.layout === "split" ? [columns([[title], rest], { widths: o.widths ?? "two-one", valign: "top", gap: "md" })] : [title, ...rest],
+        { paddingY: "md", entrance: "rise", ...(o.layout === "stacked" ? { width: "narrow" as const } : {}) },
+      ),
+    ];
+  };
+
+  /**
+   * F130 (D-01), words first: a large statement across the width, one line and
+   * the main button, no picture in the first screen. `split` sets the line and
+   * button side by side under the statement.
+   */
+  const wordsHero = (o: { eyebrow: string; title: string; line: string; button: [string, string]; layout: "left" | "centred" | "split" }): Block => {
+    const align: Align = o.layout === "centred" ? "center" : "left";
+    const title = h1(o.title, { align, eyebrow: o.eyebrow });
+    const line = text(o.line, { align, tone: "default" });
+    const main = button(o.button[0], o.button[1], "primary", { align });
+    return section(
+      "background",
+      o.layout === "split" ? [title, divider("line", { space: "md" }), columns([[line], [main]], { widths: "two-one", valign: "middle", gap: "xl" })] : [title, spacer("xs"), line, main],
+      { paddingY: "xl", height: o.layout === "left" ? "large" : "full", valign: o.layout === "left" ? "bottom" : "center", entrance: "rise" },
+    );
+  };
+
+  /**
+   * F130 (D-01), facts first: headline and main button beside a short table of
+   * real facts from elsewhere on the site.
+   */
+  const factsHero = (o: { eyebrow?: string; title: string; line: string; button: [string, string]; caption: string; rows: string[][]; widths?: "equal" | "two-one" }): Block =>
+    section("background", [
+      columns([
+        [h1(o.title, o.eyebrow ? { eyebrow: o.eyebrow } : {}), text(o.line, { tone: "default" }), spacer("xs"), button(o.button[0], o.button[1])],
+        [table(o.caption, o.rows, { look: "lines" })],
+      ], { widths: o.widths ?? "equal", valign: "middle", gap: "xl" }),
+    ], { paddingY: "xl", height: "medium", entrance: "rise" });
 
   /** F123: "one large photo and two smaller ones" (Columns 2/3 + 1/3), each with a visible text link. */
   const largeAndTwo = (items: { title: string; line: string; photo: string; link: [string, string] }[], level: Level = "h3"): Block => {
@@ -290,6 +341,6 @@ export function kit(prefix: string) {
     return columns([card(a, "wide"), [...card(b, "wide"), spacer("sm"), ...card(c, "wide")]], { widths: "two-one", gap: "lg", valign: "top" });
   };
 
-  return { id, section, framedHero, largeAndTwo, heading, h1, text, link, button, spacer, image, divider, icon, columns, grid, cardSlider, slideshow, gallery, overlay, quote, stats, iconList, steps, accordion, tabs, table, pricing, logos, form, linkedSection, raw };
+  return { id, section, framedHero, photoHero, wordsHero, factsHero, largeAndTwo, heading, h1, text, link, button, spacer, image, divider, icon, columns, grid, cardSlider, slideshow, gallery, overlay, quote, stats, iconList, steps, accordion, tabs, table, pricing, logos, form, linkedSection, raw };
 }
 export type Kit = ReturnType<typeof kit>;

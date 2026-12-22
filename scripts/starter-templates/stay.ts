@@ -2,8 +2,8 @@
  * Stay (F131): a small guesthouse in the hills, Wren Hollow, made with the
  * Hallmark skill (job "book", theme Hedgerow): a leaf-green ground, cream ink,
  * one chartreuse, square flat cards and pill buttons, Prata over Manrope. The
- * opening is Direction B "Framed" (F123): a headline and three hard facts on a
- * plain ground, one photo in a tall frame beside them. Seven pages (Home,
+ * opening is photo first (F130, D-01): one wide photograph across the page,
+ * with the headline, a line and the main button centred beneath it. Seven pages (Home,
  * Rooms, Breakfast, The area, Your stay, About, Book) plus the automatic posts
  * list and five posts. Booking is an enquiry form (the form block says "not
  * connected yet" until the owner connects it); there is no live calendar.
@@ -34,17 +34,17 @@ function home(): Page {
     puck: {
       root: { props: {} },
       content: [
-        k.framedHero({
-          eyebrow: "",
+        ...k.photoHero({
+          photo: "hill-track-wide.jpg",
           title: "Four quiet rooms in the hills.",
-          line: "A small stone guesthouse above Thornley, with breakfast at one long table.",
-          buttons: [["Ask about a date", "/book"], ["See the rooms", "/rooms"]],
-          facts: [["4", "rooms, sleeping one to four"], ["8:00", "breakfast, every morning"], ["£78", "a night and up, breakfast included, £10 less in winter"]],
-          photo: "hills-tall.jpg",
+          line: "A small stone guesthouse above Thornley, with breakfast at one long table from 8:00.",
+          button: ["Ask about a date", "/book"],
+          layout: "centred",
+          display: false,
         }),
         k.section("background", [
           k.heading("The rooms", { mark: false }),
-          k.text("Each room has a window that opens onto the hill. Beds are made with linen, and every room has a kettle and a shelf of local walking guides.", { tone: "default" }),
+          k.text("Four rooms, sleeping one to four, from £78 a night with breakfast (£10 less in winter). Each has a window onto the hill, linen on the beds, a kettle and a shelf of local walking guides.", { tone: "default" }),
           k.spacer("xs"),
           k.largeAndTwo([
             { title: "The Loft", line: "Under the roof, a single bed and a deep window seat. For one walker.", photo: "room-loft.jpg", link: ["See The Loft", "/rooms"] },
@@ -56,13 +56,16 @@ function home(): Page {
           k.columns([
             [k.image("breakfast-plate.jpg", "", "wide")],
             [
-              k.heading("Breakfast is the reason people come back.", { display: true, mark: false }),
+              k.heading("Breakfast at the long table", { mark: false }),
               k.text("Eggs from the farm down the lane, bread baked in town on the morning, and jam made from the garden's plums and blackcurrants. Cooked to order, served at the long table from eight.", { tone: "default" }),
               k.link("What's on the table", "/breakfast"),
             ],
           ], { widths: "equal", valign: "middle", gap: "xl" }),
         ], { paddingY: "xl" }),
         k.section("background", [
+          k.gallery([{ file: "windfalls.jpg", caption: "Windfalls from the old trees" }, { file: "moor-wall.jpg", caption: "The wall up to the moor" }, { file: "jam-jars.jpg", caption: "August jam, on every table" }], { columns: "3", shape: "wide" }),
+        ], { paddingY: "lg" }),
+        k.section("surface", [
           k.heading("From the gate, on foot", { mark: false }),
           k.text("Three walks start at the front door, so the car can stay where it is. A map is in every room, with the stiles marked.", { tone: "default" }),
           k.spacer("xs"),
@@ -70,7 +73,7 @@ function home(): Page {
           k.spacer("xs"),
           k.link("All the walks and places", "/the-area"),
         ], { paddingY: "xl" }),
-        k.section("surface", [
+        k.section("background", [
           k.columns([
             [k.heading("A house for every season", { mark: false }), k.text("The hill changes its mind four times a year, and so does the house. Choose a tab to see what the weeks around each season look like.", { tone: "default" })],
             [
@@ -322,7 +325,7 @@ function yourStay(): Page {
           k.spacer("xs"),
           k.accordion([
             ["Do you take children?", "Yes, of any age. The Long Room is best for a family, and we have a cot for the youngest guests on request."],
-            ["Is there wifi, and a signal?", "Wifi is fast and free in every room. Mobile signal is patchy on the hill, which most guests come to like."],
+            ["Is there wifi, and a signal?", "Wifi is fast and free in every room. Mobile signal is patchy on the hill."],
             ["Can I charge an electric car?", "There is one socket in the yard. Ask us before you come, and bring your own cable."],
             ["What if the weather turns?", "We'll watch the forecast with you and suggest a shorter walk or a day in town. Nobody has to climb a hill in a gale."],
             ["Do you do weddings, or groups?", "No, the house is small. But the whole of it can be booked for a weekend; ask for a quote."],
@@ -396,9 +399,9 @@ function book(): Page {
                 emailLabel: "Email",
                 messageLabel: "A line about your visit (the occasion, dogs, diets, stairs)",
                 fields: [
-                  { label: "Arrival date", kind: "text", required: "yes" },
-                  { label: "Number of nights", kind: "text", required: "yes" },
-                  { label: "How many of you", kind: "text", required: "yes" },
+                  { label: "Arrival date, for example 14 May", kind: "text", required: "yes" },
+                  { label: "Number of nights, for example 2", kind: "text", required: "yes" },
+                  { label: "How many of you, for example 2 adults", kind: "text", required: "yes" },
                   { label: "Which room, if you have one in mind", kind: "text", required: "no" },
                   { label: "Phone", kind: "tel", required: "no" },
                 ],
@@ -483,7 +486,7 @@ function posts(): Post[] {
       "post-walk",
       { slug: "the-reservoir-walk", title: "The reservoir walk, step by step", description: "Our shortest walk from the gate: the path, the stile, the bench and how long it takes.", date: "2026-09-18", photo: "hill-track.jpg" },
       (k) => [
-        k.text("The reservoir is our most popular walk because it asks so little: forty-five minutes, one stile and a bench at the far end for the flask.", { tone: "default" }),
+        k.text("The reservoir is our shortest walk and it asks very little: forty-five minutes, one stile and a bench at the far end for the flask.", { tone: "default" }),
         k.steps(["Leave by the front gate and turn right up Combe Lane.", "Where the tarmac stops, take the stone track beside the wall.", "Cross the stile at the top of the second field. The path is clear from here.", "The reservoir appears after the last rise. Go round the left side for the flat path."]),
         k.text("Come back the same way, or take the lower path through the wood for a change. Either is about the same length.", { tone: "default" }),
       ],
