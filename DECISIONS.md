@@ -763,9 +763,10 @@ The owner chose Direction B on 2026-12-10 (https://claude.ai/artifact/1mqe4gU1zj
 - Waived, as for Academy: the CSS stamp and tokens; engine-CSS sloplint findings; words-per-screen on the menu, table and
   form pages; short inner pages and narrow reading sections; "Book a table" wrapping in the closed phone menu at 320px.
 - Gaps found (Proposals): 1. A menu block (dish, description, dietary words, price). 2. A real booking picker (party, date,
-  time) and date fields in the form. 3. The "All posts" link of Latest posts is browser blue, unreadable on dark looks
-  (engine bug; the template leaves the label empty and adds its own link). 4. Captions or credits on post covers.
-  5. A site language choice in templates, so dates read "15 December 2026".
+  time) and date fields in the form. 3. Captions or credits on post covers. 4. A site language choice in templates, so
+  dates read "15 December 2026".
+- After the F130 merge: Bistro is in the photo-first group of openings; the private-dining prices sit across the full width
+  (in a column, "£30" broke in two at tablet width).
 - Reversible: remove `bistro.ts`, `photos/bistro/`, its ASSET_LICENSES.md rows, the store entry and
   `templates/bistro.crust`. The Spore look can stay.
 
