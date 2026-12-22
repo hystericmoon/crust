@@ -5,7 +5,7 @@
  * on a photo. Look: Playground · Sunny from the Style library (warm cream,
  * rounded shapes, friendly type). No faces: the photos are a food pantry,
  * a market table and a book stack. Donations have no payment feature, so the
- * Donate buttons go to an external page, a link to replace. Every made-up
+ * Donate buttons go to Get involved until the owner adds a donation link. Every made-up
  * word, number, name and photo is marked "to replace".
  */
 import { richParagraphs, type Page, type Post, type SiteChrome, type TemplateDesign } from "@crust/blocks";
@@ -13,11 +13,11 @@ import { img, altOf, kit, type Block } from "./kit";
 import type { StarterParts } from "./parts";
 
 const EMAIL = "hello@littleorchard.example";
-const PHONE = "0117 555 0134";
+const PHONE = "0117 496 0134";
 const ADDRESS = "The Old Orchard, Marsh Lane, Bristol BS3 1XX";
 const HOURS = "Garden Saturdays 10:00 to 13:00, Food share Wednesdays 16:00 to 18:30";
 /** Replace with the charity's own donation page (Crust has no payment features). */
-const DONATE = "https://donate.example.org/little-orchard";
+const DONATE = "/get-involved";
 
 function home(): Page {
   const k = kit("home");
@@ -76,7 +76,7 @@ function home(): Page {
           k.columns([
             [
               k.heading("Give what you can", { mark: false }),
-              k.text("Every pound buys seeds, tools and compost. We're a registered charity and our accounts are public."),
+              k.text("Every pound buys seeds, tools and compost. Our accounts are public."),
               k.button("Donate", DONATE, "secondary"),
             ],
             [
@@ -128,7 +128,7 @@ function ourWork(): Page {
         k.section("background", [
           k.heading("Last year in numbers", { align: "center", mark: false }),
           k.spacer("sm"),
-          k.stats([["4.2 tonnes", "of vegetables grown", "Beans, squash, kale and plenty of potatoes"], ["11,800", "bags given out", "On 48 Wednesdays"], ["26", "workshops", "Run by volunteers"], ["62", "regular volunteers", "Aged 9 to 84"]], { look: "boxes", size: "lg" }),
+          k.stats([["4.2 tonnes", "of vegetables grown", "Beans, squash, kale and plenty of potatoes"], ["11,800", "bags given out", "On 48 Wednesdays"], ["12", "workshops", "Run by volunteers"], ["62", "regular volunteers", "Aged 9 to 84"]], { look: "boxes", size: "lg" }),
         ], { paddingY: "xl" }),
         k.section("surface", [
           k.columns([
@@ -177,13 +177,13 @@ function getInvolved(): Page {
           k.columns(
             [
               ["leaf", "Volunteer", "Come on a Saturday. Gloves, tools and tea are waiting. Give an hour or the whole morning."],
-              ["gift", "Donate", "Gifts pay for seeds, tools and compost. Every pound goes into the garden and the larder."],
+              ["gift", "Donate", "Gifts pay for seeds, tools and compost. Every pound goes into the garden and the larder. Email us and we'll tell you how to give."],
               ["handshake", "Partner with us", "Shops, schools and firms: we'd love to hear from you about surplus food, tools or a team day."],
             ].map(([ic, title, body]) => [k.icon(ic!, "circle"), k.heading(title!, { level: "h3" }), k.text(body!)]),
             { gap: "xl", dividers: true },
           ),
           k.spacer("md"),
-          k.button("Donate online", DONATE, "secondary"),
+          k.button("Email us about donating", `mailto:${EMAIL}`, "secondary"),
         ], { paddingY: "xl" }),
         k.section("background", [
           k.heading("Find us", { mark: false }),
@@ -284,7 +284,7 @@ function chrome(): SiteChrome {
     },
     footer: {
       show: true,
-      text: "Little Orchard Community Garden and Food Share, Marsh Lane, Bristol. Registered charity no. 1000000.",
+      text: "Little Orchard Community Garden and Food Share, Marsh Lane, Bristol.",
       columns: [
         { title: "Visit", links: [{ label: "Our work", href: "/our-work" }, { label: "Get involved", href: "/get-involved" }, { label: "News", href: "/blog" }] },
         { title: "Contact", links: [{ label: PHONE, href: `tel:${PHONE.replace(/\s/g, "")}` }, { label: EMAIL, href: `mailto:${EMAIL}` }] },

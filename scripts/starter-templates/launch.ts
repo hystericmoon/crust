@@ -29,7 +29,7 @@ function home(): Page {
           eyebrow: "For freelancers",
           title: "Know what you can spend this month",
           line: "Tidemark reads your invoices and bank feed, sets tax aside, and shows one number: what's yours to spend.",
-          buttons: [["Start free for 30 days", "/pricing"], ["See features", "/features"]],
+          buttons: [["See plans and prices", "/pricing"], ["See features", "/features"]],
           facts: [["30 days", "free, no card"], ["€6", "a month after"], ["2 min", "to connect a bank"]],
           photo: "tower-up.jpg",
         }),
@@ -141,14 +141,14 @@ function pricing(): Page {
       root: { props: {} },
       content: [
         k.section("background", [
-          k.h1("One price, no surprises", { eyebrow: "Pricing" }),
+          k.h1("Three plans, no surprises", { eyebrow: "Pricing" }),
           k.text("All plans start with 30 days free. Cancel in two taps."),
         ], { paddingY: "xl" }),
         k.section("surface", [
           k.pricing([
-            { name: "Solo", price: "€6", period: "per month", description: "For one person with a simple income.", features: ["1 bank connection", "Tax set-aside", "20 invoices a month", "Email support"], button: ["Start Solo", "/contact"] },
-            { name: "Studio", price: "€12", period: "per month", description: "For freelancers with several clients.", features: ["5 bank connections", "Unlimited invoices", "Chasing reminders", "Multi-currency", "Priority email"], button: ["Start Studio", "/contact"] },
-            { name: "Duo", price: "€18", period: "per month", description: "Two people, one household.", features: ["Everything in Studio", "Two logins", "Shared view"], button: ["Start Duo", "/contact"] },
+            { name: "Solo", price: "€6", period: "per month", description: "For one person with a simple income.", features: ["1 bank connection", "Tax set-aside", "20 invoices a month", "Email support"], button: ["Ask about Solo", "/contact"] },
+            { name: "Studio", price: "€12", period: "per month", description: "For freelancers with several clients.", features: ["5 bank connections", "Unlimited invoices", "Chasing reminders", "Multi-currency", "Priority email"], button: ["Ask about Studio", "/contact"] },
+            { name: "Duo", price: "€18", period: "per month", description: "Two people, one household.", features: ["Everything in Studio", "Two logins", "Shared view"], button: ["Ask about Duo", "/contact"] },
           ], { highlight: "2", badge: "Most chosen", planStyle: "background", level: "h2" }),
           k.spacer("sm"),
           k.text("Pay yearly and get two months free.", { align: "center" }),
@@ -213,7 +213,7 @@ function downloadStrip() {
       k.section("dark", [
         k.heading("Try Tidemark free for 30 days", { display: true, eyebrow: "No card needed" }),
         k.spacer("xs"),
-        k.button("Get Tidemark", "/pricing"),
+        k.button("See plans and prices", "/pricing"),
       ], { paddingY: "xl" }),
     ] as Block[],
   };
@@ -252,7 +252,7 @@ function posts(): Post[] {
         root: { props: {} },
         content: [
           a.section("background", [
-            a.text("Tidemark now pulls invoice updates while you sleep. Open the app and everything is current.", { tone: "default" }),
+            a.text("Overnight sync needs no setting up. Your invoices are waiting for you in the morning.", { tone: "default" }),
             a.iconList(["New: overnight sync", "Better: tax estimate for Portugal and Spain", "Fixed: late-payer reminders sent twice"], "check"),
           ], { width: "narrow", paddingY: "md" }),
         ],
@@ -269,7 +269,7 @@ function posts(): Post[] {
         root: { props: {} },
         content: [
           b.section("background", [
-            b.text("Share a read-only view with one link. You can switch it off any time.", { tone: "default" }),
+            b.text("Send the link to your accountant or partner. They can look, but not change anything.", { tone: "default" }),
             b.iconList(["New: shared view", "Better: export keeps your column order"], "check"),
           ], { width: "narrow", paddingY: "md" }),
         ],
@@ -286,7 +286,7 @@ function posts(): Post[] {
         root: { props: {} },
         content: [
           c.section("background", [
-            c.text("Invoice in any of three currencies. Tidemark converts at the day's rate and tells you which rate it used.", { tone: "default" }),
+            c.text("Pick the currency on each invoice. Your totals still add up in one place.", { tone: "default" }),
             c.iconList(["New: invoices in euros, pounds and dollars", "Fixed: receipts attached to the wrong month"], "check"),
           ], { width: "narrow", paddingY: "md" }),
         ],
@@ -306,7 +306,7 @@ function chrome(): SiteChrome {
         { label: "Changelog", href: "/blog" },
         { label: "Contact", href: "/contact" },
       ],
-      cta: { label: "Get Tidemark", href: "/pricing" },
+      cta: { label: "See pricing", href: "/pricing" },
       sticky: true,
       style: "background",
       layout: "classic",

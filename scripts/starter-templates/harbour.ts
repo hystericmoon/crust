@@ -34,11 +34,17 @@ const PROJECTS = {
   quay: { title: "Quay Apartments", photo: "curved-apartments.jpg", line: "Thirty-two flats on a curve, around a glass stair tower that lights every landing. 2024." },
 } as const;
 
-const card = (p: { title: string; photo: string; line: string }): { title: string; line: string; photo: string; link: [string, string] } => ({
+/** Each link says what it opens: the project's own post if it has one, else the projects page (from that page, the contact form). */
+const card = (p: { title: string; photo: string; line: string }, on: "home" | "work" = "home"): { title: string; line: string; photo: string; link: [string, string] } => ({
   title: p.title,
   line: p.line,
   photo: p.photo,
-  link: [`See ${p.title}`, "/work"],
+  link:
+    p.title === PROJECTS.valley.title
+      ? [`Read about ${p.title}`, "/blog/valley-house-one-year-on"]
+      : on === "home"
+        ? [`${p.title} on the projects page`, "/work"]
+        : [`Ask about a project like ${p.title}`, "/contact"],
 });
 
 function home(): Page {
@@ -55,7 +61,7 @@ function home(): Page {
           title: "Architects for houses, studios and public rooms",
           line: "One team from the first sketch to the keys, and a visit a year after you move in.",
           buttons: [["See the projects", "/work"], ["Start a project", "/contact"]],
-          facts: [["62", "homes and rooms"], ["8", "projects a year"], ["14", "years in practice"]],
+          facts: [["4", "architects and makers"], ["8", "projects a year"], ["14", "years in practice"]],
           photo: PH.hero,
         }),
         k.section("surface", [
@@ -65,7 +71,7 @@ function home(): Page {
         k.section("background", [
           k.columns([[k.heading("Selected projects", { mark: false })], [k.link("See all projects", "/work", "right")]], { widths: "two-one", valign: "bottom", gap: "sm" }),
           k.spacer("sm"),
-          k.largeAndTwo([PROJECTS.valley, PROJECTS.longRoom, PROJECTS.spiral].map(card)),
+          k.largeAndTwo([PROJECTS.valley, PROJECTS.longRoom, PROJECTS.spiral].map((p) => card(p))),
         ], { paddingY: "xl" }),
         k.section("surface", [
           k.columns([
@@ -97,7 +103,7 @@ function home(): Page {
         // The page's one moment: a photograph that opens as you scroll.
         k.section("surface", [k.raw("ImageReveal", { src: img(PH.moment), alt: altOf(PH.moment), caption: "", shape: "screen", placeholder: ["src"] })], { width: "full", paddingY: "xl" }),
         k.section("background", [
-          k.quote("They listened longer than anyone else we met, and it shows in every room. Two years on, we still find small things they thought of for us.", "Ingrid Solberg", "Owner, Valley House", { align: "center" }),
+          k.quote("They listened longer than anyone else we met, and it shows in every room. A year on, we still find small things they thought of for us.", "Ingrid Solberg", "Owner, Valley House", { align: "center" }),
         ], { width: "narrow", paddingY: "xl" }),
         k.section("surface", [
           k.columns([
@@ -238,17 +244,17 @@ function work(): Page {
   return {
     path: "/work",
     title: "Projects",
-    description: "Houses, interiors, gardens and public rooms by Harbour Studio, 2019 to 2026.",
+    description: "Houses, interiors, gardens and public rooms by Harbour Studio.",
     puck: {
       root: { props: {} },
       content: [
         k.section("background", [
-          k.h1("Selected projects, 2019 to 2026", { eyebrow: "Projects" }),
+          k.h1("Selected projects", { eyebrow: "Projects" }),
           k.text("Houses, interiors, gardens and a few public rooms. Every one was visited weekly by the people who drew it."),
         ], { paddingY: "xl", entrance: "rise" }),
-        k.section("surface", [k.largeAndTwo([PROJECTS.valley, PROJECTS.longRoom, PROJECTS.spiral].map(card), "h2")], { paddingY: "xl" }),
+        k.section("surface", [k.largeAndTwo([PROJECTS.valley, PROJECTS.longRoom, PROJECTS.spiral].map((p) => card(p, "work")), "h2")], { paddingY: "xl" }),
         k.section("background", [k.heading("Every project starts with a walk around the site.", { display: true, align: "center", mark: false })], { width: "narrow", paddingY: "xl" }),
-        k.section("surface", [k.largeAndTwo([PROJECTS.quay, PROJECTS.orchard, PROJECTS.grid].map(card), "h2")], { paddingY: "xl" }),
+        k.section("surface", [k.largeAndTwo([PROJECTS.quay, PROJECTS.orchard, PROJECTS.grid].map((p) => card(p, "work")), "h2")], { paddingY: "xl" }),
         k.linkedSection("contact-strip"),
       ],
     },

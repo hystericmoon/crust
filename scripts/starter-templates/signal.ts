@@ -24,9 +24,9 @@ const PH = {
 } as const;
 
 const WORK = {
-  northfield: { title: "Northfield Festival", photo: "cinema-curtain.jpg", line: "Identity, stage and signage for 40,000 people. 2026.", link: ["See Northfield Festival", "/work"] as [string, string] },
-  atlas: { title: "Atlas Architects", photo: "tiled-stair.jpg", line: "A rebrand and website built from their own buildings. 2025.", link: ["See Atlas Architects", "/work"] as [string, string] },
-  orbit: { title: "Orbit Workspace", photo: "deco-lobby.jpg", line: "One launch campaign for three buildings. 2025.", link: ["See Orbit Workspace", "/work"] as [string, string] },
+  northfield: { title: "Northfield Festival", photo: "cinema-curtain.jpg", line: "Identity, stage and signage for 40,000 people. 2026.", link: ["Read about Northfield Festival", "/blog/northfield-sold-out"] as [string, string] },
+  atlas: { title: "Atlas Architects", photo: "tiled-stair.jpg", line: "A rebrand and website built from their own buildings. 2025.", link: ["Atlas Architects on the work page", "/work"] as [string, string] },
+  orbit: { title: "Orbit Workspace", photo: "deco-lobby.jpg", line: "One launch campaign for three buildings. 2025.", link: ["Orbit Workspace on the work page", "/work"] as [string, string] },
 };
 const TRIO = [WORK.northfield, WORK.atlas, WORK.orbit];
 
@@ -48,7 +48,7 @@ function home(): Page {
         k.framedHero({
           eyebrow: "Brand & launch studio · London",
           title: "Brands and launch nights for teams with a date to hit",
-          line: "Three senior people on every project, from the first call to the night itself.",
+          line: "Three senior people on every launch, from the first call to the night itself.",
           buttons: [["See the work", "/work"], ["Start a project", "/contact"]],
           facts: [["140+", "launches since 2015"], ["9 days", "brief to first ideas"], ["3", "senior people each"]],
           photo: PH.hero,
@@ -58,7 +58,7 @@ function home(): Page {
           k.logos(signalLogos),
         ], { paddingY: "xl" }),
         k.section("background", [
-          k.heading("A small senior team: a strategist, a designer and a producer on every project, from day one to launch night.", { eyebrow: "The studio" }),
+          k.heading("A small senior team: a strategist, a designer and a producer on every launch, from day one to launch night.", { eyebrow: "The studio" }),
           k.link("Meet the studio", "/about"),
         ], { width: "narrow", paddingY: "xl" }),
         k.section("surface", [
@@ -104,7 +104,7 @@ function work(): Page {
           k.h1("Launches, identities and nights people still talk about", { eyebrow: "Work" }),
           k.text("A few of the projects we've made since 2015. Each one started with a brief, a deadline and a team that wanted to be noticed."),
         ], { paddingY: "xl", entrance: "rise" }),
-        k.section("surface", [k.largeAndTwo(TRIO, "h2")], { paddingY: "xl" }),
+        k.section("surface", [k.largeAndTwo(TRIO.map((w) => (w.link[1] === "/work" ? { ...w, link: [`Ask about a project like ${w.title}`, "/contact"] as [string, string] } : w)), "h2")], { paddingY: "xl" }),
         k.section("background", [k.heading("We say no to most briefs, so we can say yes properly.", { display: true, align: "center", mark: false })], { width: "narrow", paddingY: "xl" }),
         k.section("surface", [
           k.heading("More projects", { mark: false }),
@@ -322,7 +322,7 @@ function posts(): Post[] {
               "Two days is too soon: we haven't listened enough. Thirty days is too late: by then everyone has fallen in love with an idea nobody has tested.",
             ], { tone: "default" }),
             a.heading("The eight days before", { mark: false }),
-            a.steps(["Days one and two: a workshop with your team and a walk through everything you've made before.", "Days three to six: interviews with customers, people who left and people who never came.", "Days seven and eight: the studio goes quiet, and three teams of two each make one direction."], "plain"),
+            a.steps(["Days one and two: a workshop with your team and a walk through everything you've made before.", "Days three to six: interviews with customers, people who left and people who never came.", "Days seven and eight: the studio goes quiet, and the three of us on your launch each make one direction."], "plain"),
             a.quote("Day nine was the first time an agency showed us something we could imagine on the street the next morning.", "Theo Grant", "Head of brand, Orbit Workspace", { size: "normal" }),
           ], { width: "narrow", paddingY: "md" }),
         ],

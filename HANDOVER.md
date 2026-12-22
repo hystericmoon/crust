@@ -13,16 +13,32 @@ message the owner asked for every time). Content JSON: `crust-content-format`.
 The message after every `/clear` stays the same: "Read HANDOVER.md on
 branch <branch> and continue".
 
-Last updated: 2026-12-22 (F133 Academy finished, third of the five Hallmark templates; documents tidied; next F134 Bistro); branch `ccr-d50f7e80-weuq18`.
+Last updated: 2026-12-22 (F133 Academy merged, PR #168; documents tidied; next F134 Bistro and F135 Counsel side by side); branch `ccr-d50f7e80-weuq18`.
 
 ## Now: five Hallmark templates (owner, 2026-12-17), then the audit
 
 "Create another 5 templates. A full multi-page template, but create it with Hallmark. I want a really complex template."
-Themes and plan: DECISIONS "Five Hallmark templates". F131 Stay, F132 Gather and F133 Academy are done. **Next: F134
-Bistro** (colour directions first), F135 Counsel, then **F130, the audit of all fifteen** (Design plugin skills accessibility-review, design-critique,
-ux-copy; also `crust-audit`).
+Themes and plan: DECISIONS "Five Hallmark templates". F131 Stay, F132 Gather and F133 Academy are done.
 
-- **How each is made:** Opus plans and reviews, one Sonnet helper at a time builds (owner). One PR each. 6 to 8 pages, 4 to 6
+**Next: F134 Bistro and F135 Counsel side by side, two helpers (owner, 2026-12-22, replaces "one helper at a time").**
+0. **In progress (2026-12-22):** as many Sonnet helpers in parallel as needed (owner), each in its own worktree.
+   - **Bistro:** he chose **C, black with ochre**. A helper is building it (still-life paintings, wide painting opening).
+   - **Counsel:** he asked for a more attractive colour. Four new directions made, `design/counsel-colour-2-2026-12-22.html`;
+     **waiting for his letter**. Opens on its fee table.
+   - **Audit choices: all A** (https://claude.ai/artifact/D8fr39g5pEbwLiuKLVQqYx): four openings, drawn pictures for Launch and
+     Portfolio, phone first screen and header button, plain facts instead of made-up ratings, plus the small fixes listed there.
+     Split over three helpers: shared blocks and CSS; openings and facts in the templates; Launch and Portfolio pictures.
+   - Findings: `docs/audit/templates-2026-12.json`. Pictures: `docs/bistro-counsel-pictures.md`; never run two photo searches at once.
+   - Claude rebuilds all template files once at the end (`build:starters`, `store:pictures`), runs the full checks, opens the PRs.
+   - The live store (published 2026-12-22 04:48) has none of this yet; ask him before publishing again.
+1. Show him the colour directions for both on one page and let him choose both in one sitting.
+2. One Sonnet helper per template, each in its own worktree, writing only its own files (`<name>.ts`, `photos/<name>/`, look
+   and font entries). Shared steps are Opus's, one at a time: registering, `build:starters`, `store:pictures`, full checks.
+3. Still one PR each: Bistro first, then Counsel on top of the merged main.
+4. Then **F130, the audit of all fifteen**, with up to three helpers (Design plugin skills accessibility-review,
+   design-critique, ux-copy; also `crust-audit`). Watch the weekly usage limit (hit once on 2026-12-10).
+
+- **How each is made:** Opus plans and reviews, Sonnet helpers build. One PR each. 6 to 8 pages, 4 to 6
   posts, one Hallmark theme mapped to a Style library look, sloplint on the rendered pages (engine-CSS findings are waived,
   DECISIONS "F131"). Project rules win: CC0 or public-domain photos, WCAG 2.2 AA, existing sections only, gaps go to Proposals.
   `git show --stat 2fff656` (F132) lists every file a new template touches.
@@ -72,12 +88,12 @@ a small Team bio edit, and Claude checks that the commit reached main and Vercel
 
 ## Model plan
 
-Default since 2026-11-10: Sonnet and Haiku only, except where he allows Opus, as here.
+The main session's model per feature. Helpers always run on Sonnet 5.6 (CLAUDE.md "Helper agents").
 
 | Feature | Model |
 |---|---|
-| F122 to F130 | opus plans and reviews, one Sonnet helper at a time builds (owner, 2026-12-11) |
-| F131 to F135 | opus plans and reviews, one Sonnet helper at a time builds (owner, 2026-12-11; templates asked for 2026-12-17) |
+| F130 | opus plans and reviews, up to three helpers audit (owner, 2026-12-22) |
+| F134 to F135 | opus plans and reviews, two Sonnet helpers build side by side (owner, 2026-12-22) |
 
 ## Where things stand
 

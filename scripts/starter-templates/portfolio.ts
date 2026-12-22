@@ -12,7 +12,7 @@ import { kit, type Block } from "./kit";
 import type { StarterParts } from "./parts";
 
 const EMAIL = "hello@tavimarsh.example";
-const PHONE = "+44 117 555 0138";
+const PHONE = "+44 117 496 0138";
 const ADDRESS = "Studio 3, Wapping Wharf Yard, Bristol";
 
 const WORK = {
@@ -45,7 +45,7 @@ function home(): Page {
         ], { width: "narrow", paddingY: "xl" }),
         k.section("background", [
           k.columns([[k.heading("Recent work", { mark: false })], [k.link("All work", "/work", "right")]], { widths: "two-one", valign: "bottom", gap: "sm" }),
-          k.cardSlider("Recent work", w.map((x) => ({ title: x.title, text: x.line, photo: x.photo, link: [`See ${x.title}`, "/work"] as [string, string] })), { visible: "3", background: "surface" }),
+          k.cardSlider("Recent work", w.map((x) => ({ title: x.title, text: x.line, photo: x.photo, link: [`${x.title} on the work page`, "/work"] as [string, string] })), { visible: "3", background: "surface" }),
         ], {}),
         k.section("surface", [
           k.stats([["6", "weeks for a typical brand project"], ["2", "rounds of changes at most per stage"], ["3", "countries my clients ship to"], ["2", "working days to reply, at most"]], { look: "lines", size: "lg" }),
@@ -69,7 +69,7 @@ function home(): Page {
               k.steps([
                 "Visit. A day at your workshop, or a call.",
                 "Sketch. Three rough ideas, not twenty.",
-                "Refine. Weekly rounds until it's right.",
+                "Refine. Weekly rounds, two at most per stage.",
                 "Hand over. Print-ready files and a short guide.",
               ]),
             ],
@@ -91,12 +91,12 @@ function work(): Page {
   return {
     path: "/work",
     title: "Work",
-    description: "Selected brand and packaging projects by Tavi Marsh, 2023 to 2026.",
+    description: "Selected brand and packaging projects by Tavi Marsh.",
     puck: {
       root: { props: {} },
       content: [
         k.section("background", [
-          k.h1("Selected work, 2023 to 2026", { eyebrow: "Work" }),
+          k.h1("Selected work", { eyebrow: "Work" }),
           k.text("Brands and packaging for small makers. Each one started with a visit to the workshop."),
         ], { paddingY: "xl", width: "narrow" }),
         k.section("background", [
@@ -202,7 +202,7 @@ function contact(): Page {
                 emailLabel: "Email",
                 messageLabel: "Tell me about your project",
                 fields: [
-                  { label: "Phone (optional)", kind: "tel", required: "no" },
+                  { label: "Phone", kind: "tel", required: "no" },
                   { label: "Roughly when would you like to start?", kind: "text", required: "no" },
                 ],
                 submitLabel: "Send message",
@@ -254,7 +254,7 @@ function chrome(): SiteChrome {
       text: "Brand and packaging design for small makers. Bristol, working worldwide by email.",
       columns: [
         { title: "Pages", links: [{ label: "Work", href: "/work" }, { label: "About", href: "/about" }, { label: "Contact", href: "/contact" }] },
-        { title: "Say hello", links: [{ label: EMAIL, href: `mailto:${EMAIL}` }, { label: "Instagram", href: "https://example.com/replace" }] },
+        { title: "Say hello", links: [{ label: EMAIL, href: `mailto:${EMAIL}` }] },
       ],
       copyright: "© {year} {name}",
       style: "surface",
@@ -319,7 +319,7 @@ function posts(): Post[] {
     ]),
     mk(b, "three-ideas-not-twenty", "Three ideas, not twenty", "Why I show three rough ideas at the first round, and what happens next.", "2026-09-02", "celadon-bowl.jpg", [
       "A long list of options feels generous, but it hands you the hard work. Three ideas means I have already chosen what is worth your time.",
-      "We pick one together, then refine it over weekly rounds until it is ready for the printer.",
+      "We pick one together, then refine it over weekly rounds, two at most per stage, until it is ready for the printer.",
     ]),
   ];
 }

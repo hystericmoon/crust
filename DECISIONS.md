@@ -788,3 +788,31 @@ The owner chose Direction B on 2026-12-10 (https://claude.ai/artifact/1mqe4gU1zj
 
 - Each is 6 to 8 pages and 4 to 6 posts, one PR each, one Sonnet helper at
   a time; Opus plans and reviews.
+
+## Two helpers for F134 and F135, up to three for F130 (owner, 2026-12-22)
+
+- He asked how many helpers would finish the project faster. Claude recommended two for the last two templates and up to
+  three for the audit; owner: "yes, use two helpers, then three for the audit". Replaces "one helper at a time" (2026-12-11).
+- Why not more: the templates share the starter list, fonts and store pages, store pictures and full checks run one at a time,
+  and each template still needs its own PR and his colour choice.
+- Same day, owner: "Set the new helpers to Sonnet 5.6. Put this inside the global rule." In CLAUDE.md "Helper agents"; it also
+  replaces Haiku for the helpers in the `crust-audit` skill.
+- Same day, owner: "Can you do things parallelly? use as much as how many helpers Sonnet 5.6 you needed." Replaces the limits of two
+  and three helpers. The audit of the 13 finished templates (F130) starts now; Bistro and Counsel are audited when built.
+- Same day, owner: "yes, publish the store now." Store publish started by hand (run 50973996363), real payments off.
+
+## F130 audit, first pass (2026-12-22)
+
+- Three helpers audited the 13 finished templates: 64 findings, all in `docs/audit/templates-2026-12.json` (evidence paths in it
+  were session files). 37 wording and fact errors fixed in the templates, plus two accessibility ones in the shared CSS.
+- **Phone menu (A-01, WCAG 2.4.11):** Tab could reach links hidden behind the open menu. Fixed with CSS (`:has(:focus-visible)`),
+  not a script, because published pages work without JavaScript. Esc still closes the menu only on sites with a dropdown (A-02, open).
+- **Send, Subscribe and Search** lost their outline in outlined looks (A-03): `border: 0` removed.
+- **Every home page opens with the same `framedHero`** (D-01), Direction B of F123, which the owner chose; Claude then reused it for
+  F131 to F133. Bistro and Counsel get their own openings. Changing the finished ones waits for his choice on the audit page.
+- Waiting for the owner: D-01 to D-18, invented ratings and results (C-39), maps of real places (C-40), Portfolio's bowls (C-19).
+- Demo phone numbers now use Ofcom's ranges reserved for drama.
+- **Owner's answers, 2026-12-22:** "Template audit choices all A": (1) four openings: photo first (Showcase, Stay, Corner, Bistro), words
+  first (Community, Signal, Writer), facts first (Trades, Gather, Counsel), framed (Clinic, Harbour, Academy, Portfolio, Launch);
+  (2) drawn pictures for Launch and Portfolio; (3) phones: photo on the first screen, header button beside Menu; (4) plain facts
+  instead of made-up ratings and results. "Bistro: C" (black with ochre). "Counsel: find more attractive color".

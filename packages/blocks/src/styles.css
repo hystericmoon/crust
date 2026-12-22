@@ -437,6 +437,15 @@ main[tabindex="-1"]:focus { outline: none; }
 .cr-nav-phone > summary::-webkit-details-marker { display: none; }
 .cr-nav-phone > summary::after { content: ""; width: 7px; height: 7px; border: solid currentColor; border-width: 0 2px 2px 0; transform: translateY(-2px) rotate(45deg); }
 .cr-nav-phone[open] > summary::after { transform: translateY(2px) rotate(-135deg); }
+/* F130: Tab can walk out of an open phone menu to links it covers. While the keyboard is on the page itself the
+   menu steps aside, so focus is never hidden (WCAG 2.4.11). Text fields count only where there's a mouse: on a
+   touch screen a field can keep focus while Menu is tapped, and the menu must still open. No script needed. */
+body:has(:is(main, .cr-site-footer) :focus-visible:not(input, textarea, select)) .cr-nav-phone[open] > .cr-nav { display: none; }
+body:has(:is(main, .cr-site-footer) :focus-visible:not(input, textarea, select)) .cr-nav-phone[open] > summary::before { display: none; }
+@media (hover: hover) {
+  body:has(:is(main, .cr-site-footer) :focus-visible) .cr-nav-phone[open] > .cr-nav { display: none; }
+  body:has(:is(main, .cr-site-footer) :focus-visible) .cr-nav-phone[open] > summary::before { display: none; }
+}
 @media (max-width: 767.98px) {
   .cr-nav-wide { display: none; }
   .cr-nav-phone { display: block; }
@@ -632,7 +641,7 @@ main[tabindex="-1"]:focus { outline: none; }
 .cr-form-field textarea { resize: vertical; }
 .cr-form-field :is(input, textarea):focus-visible { outline: 3px solid var(--cr-color-primary); outline-offset: 2px; }
 .cr-form-field :is(input, textarea):user-invalid { border-color: #b42318; box-shadow: 0 0 0 1px #b42318; }
-.cr-form button[type="submit"] { justify-self: start; border: 0; cursor: pointer; font: inherit; }
+.cr-form button[type="submit"] { justify-self: start; cursor: pointer; font: inherit; }
 .cr-form-fields:disabled { opacity: 0.6; }
 .cr-form-trap { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
 .cr-form-off { margin: 0 0 var(--cr-space-sm); padding: 10px 14px; border-radius: var(--cr-radius); background: var(--cr-color-surface); color: var(--cr-color-text); }
@@ -652,7 +661,7 @@ main[tabindex="-1"]:focus { outline: none; }
   background: var(--cr-color-background); border: 1px solid var(--cr-color-muted); border-radius: var(--cr-radius);
 }
 .cr-search-row input:focus-visible { outline: 3px solid var(--cr-color-primary); outline-offset: 2px; }
-.cr-search-row button { border: 0; cursor: pointer; font: inherit; }
+.cr-search-row button { cursor: pointer; font: inherit; }
 .cr-search-status { margin: 0 0 var(--cr-space-sm); color: var(--cr-sec-muted, var(--cr-color-muted)); }
 .cr-search-status:empty { display: none; }
 .cr-search-results { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--cr-space-md); max-width: 48rem; }

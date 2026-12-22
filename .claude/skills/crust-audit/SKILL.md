@@ -14,13 +14,13 @@ Plan, budget and status: `docs/audit/PLAN.md`. Screens: `docs/audit/inventory.md
 
 | Work | Model | Why |
 |---|---|---|
-| Inventory, screenshots, axe runs, contrast maths, touch-target and tab-order measurement, file moves | **Haiku** (Agent `model: "haiku"`) | mechanical, no judgement; output is data |
+| Inventory, screenshots, axe runs, contrast maths, touch-target and tab-order measurement, file moves | **Sonnet** (Agent `model: "sonnet"`; CLAUDE.md "Helper agents") | mechanical, no judgement; output is data |
 | Reading captures, applying the rubric, writing findings, alternatives | **Sonnet** (this session or a Sonnet agent) | judgement, but bounded by the rubric |
 | Contested severity, information-architecture calls, conflicts between two heuristics | **Opus**, max 3 calls per audit, one batched question each | expensive; ask only when Sonnet can't settle it |
 
 Give Opus the evidence (screenshot paths, the two options, the rubric lines in
 tension), never the whole conversation. Record each Opus call in PLAN.md
-"Opus budget". Haiku never decides severity; it reports numbers.
+"Opus budget". The capture helper never decides severity; it reports numbers.
 
 ## No people (owner, 2026-11-25)
 
@@ -34,8 +34,8 @@ The owner's only part is the two gates (approve, choose findings).
 
 ## Steps
 
-1. **Inventory** (Haiku) - `docs/audit/inventory.md`: every screen, state, journey.
-2. **Capture** (Haiku, scripts in `scripts/audit/`; also a label/message list, the accessibility tree, 200% zoom and 320px reflow, forced-colors, reduced motion, stray-colour and off-scale-spacing scan, journey time/clicks/dead ends, baseline screenshots) - per screen, desktop 1440x900,
+1. **Inventory** (Sonnet helper) - `docs/audit/inventory.md`: every screen, state, journey.
+2. **Capture** (Sonnet helper, scripts in `scripts/audit/`; also a label/message list, the accessibility tree, 200% zoom and 320px reflow, forced-colors, reduced motion, stray-colour and off-scale-spacing scan, journey time/clicks/dead ends, baseline screenshots) - per screen, desktop 1440x900,
    tablet 820x1100, phone 390x800, light and dark: screenshot, axe-core result,
    list of interactive elements under 24x24 CSS px (WCAG 2.5.8) or under 44x44 on
    touch, a Tab-key walk (order, visible focus, traps), contrast of text pairs

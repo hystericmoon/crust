@@ -24,7 +24,7 @@ const HOURS = [
 
 /** Home shows three of the four workshops; the fourth, the sourdough class, is on the Workshops page. */
 const WORKSHOPS = [
-  { title: "Pottery morning", text: "Three hours at the wheel. You take home two pieces once they're fired. €65", photo: "stoneware-neck.jpg" },
+  { title: "Pottery morning", text: "Three hours at the wheel. You collect two pieces once they're fired. €65", photo: "stoneware-neck.jpg" },
   { title: "Glaze and fire", text: "Glaze the pieces you've made, then watch the kiln being loaded. €80", photo: "pottery-shelves.jpg" },
   { title: "Woodwork weekend", text: "Two days with hand tools only. You leave with a stool you made yourself. €180", photo: "tool-wall.jpg" },
 ];
@@ -43,7 +43,7 @@ function home(): Page {
           title: "Bakery, coffee and Saturday workshops on Mill Lane",
           line: "Sourdough out of the oven before seven, coffee roasted three streets away.",
           buttons: [["See today's menu", "/menu"], ["Get directions", "/visit"]],
-          facts: [["7:00", "bread out, Tue–Sun"], ["€6.50", "country sourdough"], ["8", "places a workshop"]],
+          facts: [["7:00", "bread out, Tue–Fri"], ["€6.50", "country sourdough"], ["8", "places a workshop"]],
           photo: "bread-display.jpg",
         }),
         k.section("surface", [
@@ -78,7 +78,7 @@ function home(): Page {
           ], { widths: "one-two", valign: "middle", gap: "xl" }),
         ], { paddingY: "xl" }),
         k.section("background", [
-          k.columns([[k.heading("Saturday workshops", { mark: false })], [k.link("See dates and prices", "/workshops", "right")]], { widths: "two-one", valign: "bottom", gap: "sm" }),
+          k.columns([[k.heading("Saturday workshops", { mark: false })], [k.link("See workshops and prices", "/workshops", "right")]], { widths: "two-one", valign: "bottom", gap: "sm" }),
           k.spacer("sm"),
           k.grid(WORKSHOPS.map((w) => ({ ...w, link: ["Book a place", "/workshops"] as [string, string] })), { columns: "3", background: "surface" }),
         ], { paddingY: "xl" }),
@@ -88,7 +88,7 @@ function home(): Page {
         // The page's one moment: the address and the hours, set very large, on a flat ground.
         k.section("background", [
           k.heading(ADDRESS, { display: true, eyebrow: "Find us", mark: false }),
-          k.heading("Tue–Sun, from 7:00", { level: "h2", display: true, mark: false }),
+          k.heading("Tue–Fri from 7:00, weekends from 8:00", { level: "h2", display: true, mark: false }),
           k.spacer("sm"),
           k.text("Next to the flower stall, five minutes from the canal. There's a bench outside and a dog bowl by the door."),
           k.link("Get directions", "/visit"),
@@ -157,20 +157,20 @@ function workshops(): Page {
           k.text("All materials, tools, coffee and a pastry are included. Book at the counter or by email.", { align: "center" }),
           k.spacer("sm"),
           k.pricing([
-            { name: "Pottery morning", price: "€65", period: "3 hours", description: "Throw your first pots at the wheel.", features: ["Two pieces, fired and posted to you", "Aprons and tools", "Coffee and a pastry"], button: ["Book pottery", `mailto:${EMAIL}`] },
-            { name: "Sourdough class", price: "€55", period: "3 hours", description: "Mix, shape and bake a loaf.", features: ["A loaf to take home", "A jar of our starter", "The recipe we use"], button: ["Book bread", `mailto:${EMAIL}`] },
+            { name: "Pottery morning", price: "€65", period: "3 hours", description: "Throw your first pots at the wheel.", features: ["Two pieces, fired for you to collect", "Aprons and tools", "Coffee and a pastry"], button: ["Book pottery", `mailto:${EMAIL}`] },
+            { name: "Sourdough class", price: "€55", period: "3 hours", description: "Mix, shape and bake a loaf.", features: ["A loaf to take home", "A jar of our starter", "The recipe we use"], button: ["Book sourdough", `mailto:${EMAIL}`] },
             { name: "Glaze and fire", price: "€80", period: "4 hours", description: "Glaze pieces from a pottery morning.", features: ["Glazes and firing", "A look inside the kiln", "Lunch from the counter"], button: ["Book glazing", `mailto:${EMAIL}`] },
             { name: "Woodwork weekend", price: "€180", period: "2 days", description: "Make a stool with hand tools only.", features: ["Oak and all tools", "A stool to take home", "Lunch both days"], button: ["Book woodwork", `mailto:${EMAIL}`] },
           ], { highlight: "1", badge: "Most booked", planStyle: "background" }),
         ], { paddingY: "xl", anchor: "prices" }),
         k.section("background", [
           k.columns([
-            [k.heading("How a Saturday goes", { mark: false }), k.text("Every workshop follows the same easy rhythm, so you can come on your own and feel at home.")],
+            [k.heading("How a Saturday goes", { mark: false }), k.text("A morning workshop follows an easy rhythm, so you can come on your own and feel at home.")],
             [k.steps([
               "9:30. Coffee and a pastry while everyone arrives.",
               "10:00. A short demonstration, then hands on.",
               "12:00. A break at the counter, with bread from the morning bake.",
-              "13:00. Finish, tidy up and take your work home, or leave it for the kiln.",
+              "13:00. Finish and tidy up. Loaves go home with you, pots stay for the kiln.",
             ], "circle")],
           ], { widths: "one-two", gap: "xl" }),
         ], { paddingY: "xl" }),
@@ -307,7 +307,7 @@ function posts(): Post[] {
             ], { tone: "default" }),
             a.heading("What happens in 48 hours", { mark: false }),
             a.steps(["Day one, afternoon: flour, water and our starter are mixed, then left alone.", "Day one, evening: we fold the dough four times, an hour apart.", "Day two: the shaped loaves rest overnight in the cold room.", "Day three, 5:00: into the oven, and on the counter by seven."], "plain"),
-            a.text("The result is a crust that crackles, a crumb that stays soft for days, and bread that many people who can't eat ordinary loaves find easier to digest.", { tone: "default" }),
+            a.text("The result is a crust that crackles, a crumb that stays soft for days, and a flavour you only get from a slow rise.", { tone: "default" }),
           ], { width: "narrow", paddingY: "md" }),
         ],
       },
@@ -315,7 +315,7 @@ function posts(): Post[] {
     {
       slug: "spring-workshops",
       title: "New Saturday workshops this spring",
-      description: "Glazing, a sourdough class and a woodwork weekend join the pottery mornings. Dates and how to book.",
+      description: "Glazing, a sourdough class and a woodwork weekend join the pottery mornings. How to book and ask for dates.",
       date: "2026-09-18",
       cover: img("pottery-shelves.jpg"),
       coverAlt: altOf("pottery-shelves.jpg"),
@@ -328,7 +328,7 @@ function posts(): Post[] {
               "Glaze and fire is for anyone who has made pots with us and wants to finish them. The sourdough class sends you home with a loaf and a jar of our starter. And the woodwork weekend ends with a stool you made with hand tools only.",
             ], { tone: "default" }),
             b.image("tool-wall.jpg"),
-            b.text("Places are eight per workshop. Book at the counter or by email.", { tone: "default" }),
+            b.text("Places are eight per workshop. Ask for dates and book at the counter or by email.", { tone: "default" }),
           ], { width: "narrow", paddingY: "md" }),
         ],
       },
@@ -352,7 +352,7 @@ function chrome(): SiteChrome {
       sticky: false,
       style: "background",
       layout: "stacked",
-      topBar: { show: true, text: "Fresh bread from 7:00, Tuesday to Sunday.", link: { label: "Today's menu", href: "/menu" }, contact: EMAIL, style: "surface" },
+      topBar: { show: true, text: "Fresh bread from 7:00 Tuesday to Friday, from 8:00 at weekends.", link: { label: "Today's menu", href: "/menu" }, contact: EMAIL, style: "surface" },
     },
     footer: {
       show: true,

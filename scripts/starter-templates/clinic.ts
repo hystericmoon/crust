@@ -11,7 +11,7 @@ import { img, altOf, kit, type Block } from "./kit";
 import type { StarterParts } from "./parts";
 
 const EMAIL = "hello@alderrow.example";
-const PHONE = "0113 555 0170";
+const PHONE = "0113 496 0170";
 const ADDRESS = "6 Alder Row, Leeds LS1 4XX";
 const HOURS = "Mon to Fri 8:00 to 19:00, Sat 9:00 to 13:00";
 
@@ -226,7 +226,7 @@ function bookStrip() {
       k.section("dark", [
         k.columns([
           [k.heading("Not sure what you need?", { eyebrow: "Free call" })],
-          [k.text("Ring us for ten minutes. We'll tell you if physio can help, and if it can't, who can.", { tone: "default" }), k.button("Book a visit", "/book")],
+          [k.text("Ring us for ten minutes. We'll tell you if physio can help, and if it can't, who can.", { tone: "default" }), k.button(`Call ${PHONE}`, `tel:${PHONE.replace(/\s/g, "")}`)],
         ], { widths: "two-one", valign: "bottom", gap: "xl" }),
       ], { paddingY: "xl" }),
     ] as Block[],

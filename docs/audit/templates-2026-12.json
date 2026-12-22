@@ -1,0 +1,1850 @@
+{
+ "audit": "F130, first pass: the 13 finished templates (2026-12-22). Bistro and Counsel follow.",
+ "findings": [
+  {
+   "id": "A-01",
+   "template": [
+    "corner",
+    "stay",
+    "gather",
+    "academy"
+   ],
+   "scope": "engine",
+   "page": "home (any page with the header)",
+   "size": "phone",
+   "title": "With the phone menu open, Tab moves to links completely hidden behind it",
+   "severity": "S1",
+   "effort": "S",
+   "principle": "WCAG 2.4.11 Focus Not Obscured (AA)",
+   "evidence": "a11y/m2.js: at 390x800 the focused link was covered at all 5 sample points while the menu stayed open: Academy 'Fees, instalments and bursaries', Gather 'All the makers', Stay 'What changes in winter', Corner 'See today's menu' (Corner's drawer scrim is translucent, so the ring may show faintly there). a11y/menu-corner2.png. Only these four were reproduced; the other headers use the same menu.",
+   "confidence": "reproduced",
+   "why": "A keyboard user loses their place: focus is on something they cannot see.",
+   "options": [
+    "Close the menu when focus leaves it (small script on every page with a phone menu); no layout change.",
+    "Keep focus inside the open menu until it is closed (dialog behaviour); more code, and needs a working Close and Esc.",
+    "Make the menu push the page down instead of covering it; no script, but changes the look and does not suit the Corner drawer."
+   ],
+   "recommended": 0,
+   "status": "fixed"
+  },
+  {
+   "id": "A-02",
+   "template": [
+    "harbour",
+    "signal",
+    "corner",
+    "showcase",
+    "portfolio",
+    "clinic",
+    "launch",
+    "trades",
+    "community",
+    "writer",
+    "stay",
+    "gather",
+    "academy"
+   ],
+   "scope": "engine",
+   "page": "every page",
+   "size": "phone",
+   "title": "Esc does not close the phone menu on any template",
+   "severity": "S2",
+   "effort": "S",
+   "principle": "Nielsen 3 user control; disclosure menu keyboard convention",
+   "evidence": "a11y/menu.js: menu opened with Enter, Tab, Esc: still open on all 13. packages/blocks/src/chrome.tsx:35-41 DROPDOWN_SCRIPT already handles Esc for the phone menu but is only added when the header has a dropdown (hasDropdowns).",
+   "confidence": "reproduced",
+   "why": "Keyboard and screen-reader users expect Esc to dismiss an open menu and return to the Menu button; here they must Shift+Tab back to it.",
+   "options": [
+    "Add the existing Esc script to every page with a phone menu, and fix it together with A-01.",
+    "Keep the no-script rule and accept it; the Menu button still toggles."
+   ],
+   "recommended": 0,
+   "status": "open"
+  },
+  {
+   "id": "A-03",
+   "template": [
+    "harbour",
+    "writer"
+   ],
+   "scope": "engine",
+   "page": "contact, subscribe and search pages",
+   "size": "both",
+   "title": "Send, Subscribe and Search buttons look like plain text",
+   "severity": "S2",
+   "effort": "S",
+   "principle": "Nielsen 4 consistency and recognition (affordance); not a strict WCAG 1.4.11 failure",
+   "evidence": "a11y/form.png (Harbour 'Send message' is bare text even with the form enabled); a11y/d.js: background transparent and border 0px on Harbour Send/Search and Writer Subscribe/Search. The same buttons are outlined elsewhere on those sites (a11y/hh.png). Cause: packages/blocks/src/styles.css:635 '.cr-form button[type=\"submit\"] { border: 0 }' and :655 '.cr-search-row button { border: 0 }' strip the outline that outline-style button themes depend on.",
+   "confidence": "measured",
+   "why": "The main action of the form does not read as a button; people may not see where to send. It also leaves no edge in Windows high-contrast mode (not tested).",
+   "options": [
+    "Remove 'border: 0' from both rules so form buttons match the theme's other buttons; one-line fix, affects all templates the same way.",
+    "Give submit buttons a filled style in outline themes; stronger call to action but departs from those themes' look."
+   ],
+   "recommended": 0,
+   "status": "fixed"
+  },
+  {
+   "id": "A-04",
+   "template": [
+    "clinic",
+    "trades"
+   ],
+   "scope": "template",
+   "page": "home",
+   "size": "both",
+   "title": "Three identical 'Read more' links in a row",
+   "severity": "S3",
+   "effort": "S",
+   "principle": "WCAG 2.4.4 (passes in context; fails 2.4.9 AAA)",
+   "evidence": "a11y/an3.py and a11y/ts.js: three 'Read more' links per home page, all to /treatments (Clinic) or /services (Trades). scripts/starter-templates/clinic.ts:47 and trades.ts:47.",
+   "confidence": "measured",
+   "why": "A screen-reader user listing links hears 'Read more' three times with nothing to tell them apart, and buyers will copy the pattern.",
+   "options": [
+    "Name each link ('Back and neck pain treatment', 'Plumbing services'); content-only change.",
+    "Keep the visible words and add hidden context in the link block; needs a new field.",
+    "Make the card heading the link and drop 'Read more'."
+   ],
+   "recommended": 0,
+   "status": "open"
+  },
+  {
+   "id": "A-05",
+   "template": [
+    "stay",
+    "gather",
+    "academy"
+   ],
+   "scope": "engine",
+   "page": "stay/book, gather/tickets, academy/apply (frozen copy)",
+   "size": "both",
+   "title": "Dates, counts and choices are free-text boxes with no expected format",
+   "severity": "S3",
+   "effort": "M",
+   "principle": "WCAG 3.3.2 (labels present); Nielsen 5 error prevention",
+   "evidence": "a11y/an3.py: 'Arrival date', 'Number of nights', 'How many of you', 'Which day: Saturday, Sunday or both' are type=text. packages/blocks/src/contact-form.tsx offers only short text, phone and long text.",
+   "confidence": "judged",
+   "why": "People have to guess the format, and the owner gets ambiguous answers.",
+   "options": [
+    "Put an example in the label ('Arrival date, for example 14 May'); content only.",
+    "Add date and number field kinds to the form block; changes the content contract and the contact Worker.",
+    "Leave as is: it is an enquiry and a person reads it."
+   ],
+   "recommended": 0,
+   "status": "open"
+  },
+  {
+   "id": "A-06",
+   "template": [
+    "harbour",
+    "signal",
+    "corner",
+    "showcase",
+    "portfolio",
+    "clinic",
+    "launch",
+    "trades",
+    "community",
+    "writer",
+    "stay",
+    "gather",
+    "academy"
+   ],
+   "scope": "engine",
+   "page": "demo pages only (store demo bar)",
+   "size": "phone",
+   "title": "Demo bar title is cut to 'De…' at 320px",
+   "severity": "S3",
+   "effort": "S",
+   "principle": "WCAG 1.4.10 reflow",
+   "evidence": "a11y/ac-320.png. This is the store's demo bar (scripts/store/demos.ts), not part of the templates a buyer publishes.",
+   "confidence": "measured",
+   "why": "On the narrowest phones the visitor cannot read which template they are viewing.",
+   "options": [
+    "Hide the title under about 360px.",
+    "Let the bar wrap to two lines; covers more of the page."
+   ],
+   "recommended": 0,
+   "status": "open"
+  },
+  {
+   "id": "D-01",
+   "template": [
+    "harbour",
+    "signal",
+    "corner",
+    "showcase",
+    "portfolio",
+    "clinic",
+    "launch",
+    "trades",
+    "community",
+    "writer",
+    "stay",
+    "gather",
+    "academy"
+   ],
+   "scope": "engine",
+   "page": "home",
+   "size": "both",
+   "title": "All 13 home pages open with the same layout: left headline, two buttons, three stats, one small portrait photo on the right",
+   "severity": "S2",
+   "effort": "L",
+   "principle": "Visual hierarchy; distinctiveness",
+   "evidence": "design-work/foldD.jpg (13 first screens side by side); at 1440 the hero photo is 331x441 px (23% of the width) on all 13 (design-work/m.json); /tmp/claude-0/s/001865361954/scratchpad/audit15/shots/stay/home-desktop.png, /tmp/claude-0/s/001865361954/scratchpad/audit15/shots/showcase/home-desktop.png",
+   "confidence": "judged",
+   "why": "A buyer comparing templates sees one design recoloured. Photo-led businesses (guesthouse, photographer, architect) get a thumbnail where the photo should sell.",
+   "options": [
+    "Give the hero 2-3 more layouts (full-bleed photo, large landscape photo under the headline, type only) and assign them per template: biggest gain, most work",
+    "Only enlarge the photo column and allow landscape crops in photo-led templates: cheaper, templates still share a skeleton",
+    "Keep; accept that colour and type carry the difference"
+   ],
+   "recommended": 0,
+   "status": "open"
+  },
+  {
+   "id": "D-02",
+   "template": [
+    "harbour",
+    "showcase",
+    "clinic",
+    "trades",
+    "community"
+   ],
+   "scope": "template",
+   "page": "home",
+   "size": "both",
+   "title": "Near-twins: Harbour and Showcase have the same home page section for section; so do Clinic, Trades and Community",
+   "severity": "S2",
+   "effort": "M",
+   "principle": "Distinctiveness of a store catalogue",
+   "evidence": "Section class sequence in site/<id>/index.html is identical within each group; /tmp/claude-0/s/001865361954/scratchpad/audit15/shots/harbour/home-desktop.png vs /tmp/claude-0/s/001865361954/scratchpad/audit15/shots/showcase/home-desktop.png; /tmp/claude-0/s/001865361954/scratchpad/audit15/shots/clinic/home-desktop.png vs /tmp/claude-0/s/001865361954/scratchpad/audit15/shots/trades/home-desktop.png vs /tmp/claude-0/s/001865361954/scratchpad/audit15/shots/community/home-desktop.png",
+   "confidence": "measured",
+   "why": "Harbour and Showcase also share the buildings subject, off-white palette and black closing band, so the second one adds little to the store.",
+   "options": [
+    "Recompose Showcase around photography (gallery first, full-width images, little text) and vary the order and blocks in Trades and Community",
+    "Offer Showcase only as a style variant of Harbour: less to maintain, one template fewer",
+    "Change colours and fonts only: quick, the sameness stays"
+   ],
+   "recommended": 0,
+   "status": "open"
+  },
+  {
+   "id": "D-03",
+   "template": [
+    "harbour",
+    "signal",
+    "corner",
+    "showcase",
+    "portfolio",
+    "clinic",
+    "launch",
+    "trades",
+    "community",
+    "writer",
+    "stay",
+    "gather",
+    "academy"
+   ],
+   "scope": "engine",
+   "page": "home",
+   "size": "phone",
+   "title": "On a phone the first screen is all text: the hero photo starts below or barely at the fold, and the three stats leave one orphaned",
+   "severity": "S2",
+   "effort": "M",
+   "principle": "Mobile first impression",
+   "evidence": "design-work/foldP.jpg; hero image top is 808-950 px on a 390x844 screen on all 13 (design-work/m.json); stats wrap 2+1 on all 13",
+   "confidence": "measured",
+   "why": "The first two seconds on a phone show no room, food, garden or work, and the lone third stat looks like a mistake.",
+   "options": [
+    "On phones put the photo above or just after the headline (cropped to about 4:3) and set three stats in one compact row",
+    "Move the stats below the photo on phones: simple, the orphan remains",
+    "Keep order, reduce hero top padding and stack the buttons side by side: gains about 120 px only"
+   ],
+   "recommended": 0,
+   "status": "open"
+  },
+  {
+   "id": "D-04",
+   "template": [
+    "harbour",
+    "signal",
+    "corner",
+    "showcase",
+    "portfolio",
+    "clinic",
+    "launch",
+    "trades",
+    "community",
+    "writer",
+    "stay",
+    "gather",
+    "academy"
+   ],
+   "scope": "engine",
+   "page": "all",
+   "size": "phone",
+   "title": "The main action (Book, Apply, Tickets, Quote) is not on screen after the first view on phones: it sits inside Menu, and five headers don't stay on screen",
+   "severity": "S2",
+   "effort": "M",
+   "principle": "Visitor's main task always reachable",
+   "evidence": "packages/blocks/src/styles.css:431-452 (.cr-nav-phone holds .cr-header-cta); phone screenshots show only 'Menu'; header is not sticky on harbour, signal, corner, showcase, portfolio (design-work/m.json headerPos); harbour, showcase, portfolio and corner also have no header button on desktop",
+   "confidence": "measured",
+   "why": "A phone visitor who decides half way down a long page (5,900-9,200 px) has to scroll to the end or open the menu.",
+   "options": [
+    "Show the header button next to Menu on phones and make every template's header sticky, adding a button to the four that lack one",
+    "Optional bottom action bar on phones: very visible, takes screen height",
+    "Add one mid-page call to action per home page: content-only, still not always reachable"
+   ],
+   "recommended": 0,
+   "status": "open"
+  },
+  {
+   "id": "D-05",
+   "template": [
+    "stay",
+    "signal",
+    "launch"
+   ],
+   "scope": "engine",
+   "page": "stay rooms and the-area; signal services; launch pricing",
+   "size": "phone",
+   "title": "Comparison tables cut off columns on phones; on Stay the price per night is off screen",
+   "severity": "S2",
+   "effort": "M",
+   "principle": "Recognition over recall; responsive reflow",
+   "evidence": "Scripted measure at 390 px: stay/rooms table 492 px in 358 (hides Bathroom, Per night); stay/the-area 388 (Ground); signal/services 417 (Partner); launch/pricing 423 (Duo). /tmp/claude-0/s/001865361954/scratchpad/audit15/shots/stay/rooms-phone.png",
+   "confidence": "measured",
+   "why": "Visitors compare without the column or plan that matters and get no clear cue to swipe.",
+   "options": [
+    "Stack each row as a small card on narrow screens: clearest, more engine work",
+    "Keep scrolling but pin the first column and add a fade or 'swipe for more' hint",
+    "Content fix: fewer or shorter columns: quick, returns as soon as an owner adds a column"
+   ],
+   "recommended": 0,
+   "status": "open"
+  },
+  {
+   "id": "D-06",
+   "template": [
+    "writer",
+    "stay",
+    "gather",
+    "academy"
+   ],
+   "scope": "engine",
+   "page": "home (and writer subscribe)",
+   "size": "both",
+   "title": "The latest-posts block is indented twice as far as everything else, and paints its own box inside a tinted section",
+   "severity": "S3",
+   "effort": "S",
+   "principle": "Alignment and consistency",
+   "evidence": "'Latest posts', 'From the house journal', 'News from the fair', 'News from the school' start at x=32 on phones while all other headings start at x=16 (176 vs 144 at 1440). On writer/subscribe a section.cr-latest-posts with its own background sits inside another section: visible pale box in /tmp/claude-0/s/001865361954/scratchpad/audit15/shots/writer/subscribe-desktop.png",
+   "confidence": "measured",
+   "why": "Looks like a layout bug on four templates, three of them the newest.",
+   "options": [
+    "When nested in a column, the block drops its section padding and background",
+    "Fix only the padding: leaves the box on writer subscribe"
+   ],
+   "recommended": 0,
+   "status": "open"
+  },
+  {
+   "id": "D-07",
+   "template": [
+    "writer"
+   ],
+   "scope": "template",
+   "page": "home, subscribe",
+   "size": "both",
+   "title": "'All posts' link is browser-default blue, the only blue on the site",
+   "severity": "S3",
+   "effort": "S",
+   "principle": "Token use and consistency",
+   "evidence": "computed color rgb(0,0,238) on .cr-latest-all link; /tmp/claude-0/s/001865361954/scratchpad/audit15/shots/writer/home-phone.png; styles.css:602 sets only its margin",
+   "confidence": "measured",
+   "why": "Reads as unfinished.",
+   "options": [
+    "Give the link the section accent colour in the block",
+    "Set it only in the Writer look: may miss other unlinked cases"
+   ],
+   "recommended": 0,
+   "status": "open"
+  },
+  {
+   "id": "D-08",
+   "template": [
+    "portfolio"
+   ],
+   "scope": "template",
+   "page": "home, work, contact",
+   "size": "both",
+   "title": "A brand and packaging designer's portfolio shows no packaging or labels, only museum-style pottery bowls",
+   "severity": "S2",
+   "effort": "M",
+   "principle": "Photo choice; match between content and imagery",
+   "evidence": "5 different photos used 14 times; celadon bowl on 5 pages; /tmp/claude-0/s/001865361954/scratchpad/audit15/shots/portfolio/work-desktop.png (tea tins and soap wraps illustrated by bowls), /tmp/claude-0/s/001865361954/scratchpad/audit15/shots/portfolio/contact-desktop.png (a huge bowl captioned about studio visits)",
+   "confidence": "judged",
+   "why": "The work is the product of a portfolio; visitors can't see any of it, and buyers can't picture their own.",
+   "options": [
+    "Replace with openly licensed photos of labels, boxes, tins and wraps, one per project",
+    "Rewrite the persona as a ceramicist to fit the photos: cheaper, loses the packaging use case",
+    "Draw simple original label mock-ups as project images: consistent, more design work"
+   ],
+   "recommended": 0,
+   "status": "open"
+  },
+  {
+   "id": "D-09",
+   "template": [
+    "launch"
+   ],
+   "scope": "template",
+   "page": "home, features",
+   "size": "both",
+   "title": "A budgeting app's site never shows the app: skyscrapers, an aurora from space and a lobby stand in",
+   "severity": "S2",
+   "effort": "M",
+   "principle": "Match with the real world; photo choice",
+   "evidence": "/tmp/claude-0/s/001865361954/scratchpad/audit15/shots/launch/home-desktop.png (skyscraper hero, full-width aurora), /tmp/claude-0/s/001865361954/scratchpad/audit15/shots/launch/features-desktop.png (tower for 'Tax, set aside', lobby for 'Invoices that chase themselves')",
+   "confidence": "judged",
+   "why": "A software visitor decides from the interface; unrelated stock makes the product look unreal.",
+   "options": [
+    "Ship original interface mock-up images (the one-number screen, invoice list) in hero and features",
+    "Use typography and number panels and drop the unrelated photos: cheap, plainer",
+    "Use hands-with-phone or desk photos: related but still no product"
+   ],
+   "recommended": 0,
+   "status": "open"
+  },
+  {
+   "id": "D-10",
+   "template": [
+    "clinic",
+    "trades",
+    "community",
+    "signal"
+   ],
+   "scope": "template",
+   "page": "home and inner pages",
+   "size": "both",
+   "title": "Photos that don't illustrate their section: pot plants for a physio, garden shears and a southern European alley for Reading tradespeople, a cupboard as a community garden's hero, a carved rosette for a launch studio",
+   "severity": "S2",
+   "effort": "M",
+   "principle": "Photo choice; first impression",
+   "evidence": "/tmp/claude-0/s/001865361954/scratchpad/audit15/shots/clinic/home-desktop.png and clinic/team, clinic/book (plants; 5 photos used 9 times); /tmp/claude-0/s/001865361954/scratchpad/audit15/shots/trades/home-phone.png (shears under 'Four steps'), trades/areas; /tmp/claude-0/s/001865361954/scratchpad/audit15/shots/community/home-desktop.png (3 photos in total); /tmp/claude-0/s/001865361954/scratchpad/audit15/shots/signal/home-desktop.png",
+   "confidence": "judged",
+   "why": "No physio, patient, repair, gardener or event appears, so the pages don't say what the business does.",
+   "options": [
+    "Re-pick from openly licensed sources: people doing the work, one distinct photo per section",
+    "Fix only the four hero and step images: most of the effect for less work",
+    "Remove weak images and let type carry those sections"
+   ],
+   "recommended": 0,
+   "status": "open"
+  },
+  {
+   "id": "D-11",
+   "template": [
+    "clinic",
+    "trades",
+    "community",
+    "academy"
+   ],
+   "scope": "template",
+   "page": "clinic book, trades quote, community get-involved, academy visit",
+   "size": "both",
+   "title": "The map preview behind 'Show map' is an unrelated photo (pot plant, vegetables, foreign alley, upturned pottery wheels)",
+   "severity": "S3",
+   "effort": "S",
+   "principle": "Match with the real world",
+   "evidence": "/tmp/claude-0/s/001865361954/scratchpad/audit15/shots/clinic/book-desktop.png, /tmp/claude-0/s/001865361954/scratchpad/audit15/shots/community/get-involved-desktop.png, /tmp/claude-0/s/001865361954/scratchpad/audit15/shots/trades/quote-desktop.png, /tmp/claude-0/s/001865361954/scratchpad/audit15/shots/academy/visit-desktop.png",
+   "confidence": "judged",
+   "why": "Under 'Find us' a visitor expects a map or the front door.",
+   "options": [
+    "Use a neutral drawn map-style poster by default",
+    "Use an entrance or street photo per template",
+    "Show address only until a map is loaded"
+   ],
+   "recommended": 0,
+   "status": "open"
+  },
+  {
+   "id": "D-12",
+   "template": [
+    "clinic",
+    "trades",
+    "community",
+    "signal",
+    "corner",
+    "portfolio",
+    "stay",
+    "academy",
+    "gather",
+    "showcase",
+    "writer",
+    "launch",
+    "harbour"
+   ],
+   "scope": "engine",
+   "page": "all 15 form pages",
+   "size": "both",
+   "title": "Every demo form says 'This form isn't connected yet' with a greyed-out button, so book, buy and apply look broken",
+   "severity": "S2",
+   "effort": "S",
+   "principle": "Error prevention; visitor's main task",
+   "evidence": "class cr-form-off in 15 built pages; packages/blocks/src/contact-form.tsx:139; /tmp/claude-0/s/001865361954/scratchpad/audit15/shots/stay/book-desktop.png, /tmp/claude-0/s/001865361954/scratchpad/audit15/shots/clinic/book-phone.png, /tmp/claude-0/s/001865361954/scratchpad/audit15/shots/gather/tickets-phone.png",
+   "confidence": "measured",
+   "why": "A buyer trying the demo meets a failure message at the most important moment. A real owner's site shows the same until connected (by design).",
+   "options": [
+    "In demos only, show the form enabled with a note 'Demo: nothing is sent'",
+    "Keep the message but below the button, quieter, with the contact email as a link",
+    "Leave as is: honest, but hurts the sales demo"
+   ],
+   "recommended": 0,
+   "status": "open"
+  },
+  {
+   "id": "D-13",
+   "template": [
+    "writer",
+    "clinic",
+    "trades",
+    "gather"
+   ],
+   "scope": "template",
+   "page": "header",
+   "size": "desktop",
+   "title": "The header repeats the same destination as a text link and as the button right beside it",
+   "severity": "S3",
+   "effort": "S",
+   "principle": "Minimal design",
+   "evidence": "'Subscribe' + 'Subscribe', 'Book' + 'Book a visit', 'Get a quote' + 'Get a quote', 'Tickets' + 'Tickets' (design-work/foldD.jpg)",
+   "confidence": "measured",
+   "why": "Looks like a mistake and dilutes the button.",
+   "options": [
+    "Drop the text link where a button exists",
+    "Rename the link to something different (e.g. 'Ticket prices'): keeps duplication"
+   ],
+   "recommended": 0,
+   "status": "open"
+  },
+  {
+   "id": "D-14",
+   "template": [
+    "harbour",
+    "signal",
+    "corner",
+    "showcase",
+    "portfolio",
+    "clinic",
+    "launch",
+    "trades",
+    "community",
+    "writer",
+    "stay",
+    "gather",
+    "academy"
+   ],
+   "scope": "engine",
+   "page": "closing band and split sections",
+   "size": "phone",
+   "title": "When two columns stack on phones, a heading sits 96 px away from its own text and button",
+   "severity": "S3",
+   "effort": "S",
+   "principle": "Gestalt proximity; spacing rhythm",
+   "evidence": "96 px measured between the last section heading and its first paragraph on harbour, clinic, writer, stay, gather, academy at 390 px; visible on FAQ blocks too; /tmp/claude-0/s/001865361954/scratchpad/audit15/shots/harbour/home-phone.png, /tmp/claude-0/s/001865361954/scratchpad/audit15/shots/clinic/home-phone.png",
+   "confidence": "measured",
+   "why": "The heading and button read as two separate, half-empty sections.",
+   "options": [
+    "Use the small spacing step between stacked columns of one section",
+    "Fix only the closing band"
+   ],
+   "recommended": 0,
+   "status": "open"
+  },
+  {
+   "id": "D-15",
+   "template": [
+    "portfolio"
+   ],
+   "scope": "template",
+   "page": "about",
+   "size": "desktop",
+   "title": "The About headline breaks into six short lines",
+   "severity": "S3",
+   "effort": "S",
+   "principle": "Type scale and line length",
+   "evidence": "H1 in a 496 px column, 6 lines at 1440; /tmp/claude-0/s/001865361954/scratchpad/audit15/shots/portfolio/about-desktop.png (writer about wraps to 4 very short lines)",
+   "confidence": "measured",
+   "why": "Hard to read in one go and pushes the introduction down.",
+   "options": [
+    "Shorten the headline",
+    "Use a smaller heading size when the heading sits beside an image",
+    "Widen the text column"
+   ],
+   "recommended": 0,
+   "status": "open"
+  },
+  {
+   "id": "D-16",
+   "template": [
+    "gather"
+   ],
+   "scope": "template",
+   "page": "home, about",
+   "size": "both",
+   "title": "The fair never looks like a fair: grey, object-only photos; the hero reads as an empty exhibition room, and a stapler leads About",
+   "severity": "S3",
+   "effort": "M",
+   "principle": "Photo choice; emotional first impression",
+   "evidence": "/tmp/claude-0/s/001865361954/scratchpad/audit15/shots/gather/home-desktop.png, /tmp/claude-0/s/001865361954/scratchpad/audit15/shots/gather/about-desktop.png; same building photo on tickets and travel",
+   "confidence": "judged",
+   "why": "A ticket visitor wants people, tables and colourful prints; the strong type is left to do all the work.",
+   "options": [
+    "Swap the hero and three maker images for busy tables and colour prints",
+    "Keep black and white but choose higher-contrast close-ups with hands"
+   ],
+   "recommended": 0,
+   "status": "open"
+  },
+  {
+   "id": "D-17",
+   "template": [
+    "stay"
+   ],
+   "scope": "template",
+   "page": "home",
+   "size": "both",
+   "title": "The 'Breakfast is the reason people come back.' heading is bigger than anything else and runs to six lines on desktop",
+   "severity": "S3",
+   "effort": "S",
+   "principle": "Hierarchy",
+   "evidence": "/tmp/claude-0/s/001865361954/scratchpad/audit15/shots/stay/home-desktop.png",
+   "confidence": "judged",
+   "why": "It outshouts the rooms and dwarfs its photo.",
+   "options": [
+    "Use the normal section heading size",
+    "Keep the size, shorten to 'Breakfast, the reason to return' and widen the column"
+   ],
+   "recommended": 0,
+   "status": "open"
+  },
+  {
+   "id": "D-18",
+   "template": [
+    "harbour",
+    "signal",
+    "corner",
+    "showcase",
+    "portfolio",
+    "clinic",
+    "launch",
+    "trades",
+    "community",
+    "writer",
+    "stay",
+    "gather",
+    "academy"
+   ],
+   "scope": "engine",
+   "page": "blog index",
+   "size": "desktop",
+   "title": "The news/journal list is a narrow column off the site grid with small thumbnails",
+   "severity": "S3",
+   "effort": "S",
+   "principle": "Alignment; consistency",
+   "evidence": "/tmp/claude-0/s/001865361954/scratchpad/audit15/shots/writer/blog-desktop.png, /tmp/claude-0/s/001865361954/scratchpad/audit15/shots/stay/blog-desktop.png, /tmp/claude-0/s/001865361954/scratchpad/audit15/shots/harbour/blog-desktop.png (checked visually on these three; same block elsewhere)",
+   "confidence": "judged",
+   "why": "The list page looks plainer than the cards on the home page.",
+   "options": [
+    "Align to the page grid and use larger images or cards",
+    "Only centre title and list on one shared column"
+   ],
+   "recommended": 0,
+   "status": "open"
+  },
+  {
+   "id": "C-01",
+   "template": [
+    "writer",
+    "academy",
+    "stay",
+    "gather"
+   ],
+   "scope": "engine",
+   "page": "forms",
+   "size": "both",
+   "title": "Message box is always required, even when its label says \"(optional)\" or invites nothing to say",
+   "severity": "S1",
+   "effort": "S",
+   "principle": "WCAG 3.3.2 Labels or Instructions",
+   "evidence": "packages/blocks/src/contact-form.tsx:164 (name=\"message\" … required). writer.ts:140 label \"Anything you'd like me to write about? (optional)\"; rendered writer/subscribe has <textarea … required>. Same required box: academy.ts:413 \"Anything we should know? (access needs, …)\", stay.ts:397, gather.ts:281 (tickets), gather.ts:484 \"Which kind of news would you like?\"",
+   "confidence": "measured",
+   "why": "A visitor who has nothing to add cannot subscribe, apply or reserve; the label tells them the opposite of what happens.",
+   "options": [
+    "Engine: add a \"message required\" switch to the Contact form block and set it to No on these five forms (label gets \"(optional)\" automatically; remove the hand-typed one). Small block change, needs test.",
+    "Template-only: reword to required questions, e.g. writer \"What made you want to subscribe?\". No code, but keeps friction."
+   ],
+   "recommended": 0,
+   "status": "fixed"
+  },
+  {
+   "id": "C-02",
+   "template": "portfolio",
+   "scope": "template",
+   "page": "contact",
+   "size": "both",
+   "title": "Phone label reads \"Phone (optional) (optional)\"",
+   "severity": "S2",
+   "effort": "S",
+   "principle": "Error prevention",
+   "evidence": "portfolio.ts:205 label: \"Phone (optional)\" plus the block adds \"(optional)\"; confirmed in rendered HTML.",
+   "confidence": "measured",
+   "why": "Visible typo on the one page meant to win clients.",
+   "options": [
+    "Current \"Phone (optional)\" → \"Phone\".",
+    "Engine also strips a trailing \"(optional)\" from labels, protecting owners who type it."
+   ],
+   "recommended": 0,
+   "status": "fixed"
+  },
+  {
+   "id": "C-03",
+   "template": [
+    "trades",
+    "gather"
+   ],
+   "scope": "engine",
+   "page": "trades/quote, trades home, gather/exhibit",
+   "size": "both",
+   "title": "Copy asks for photos but the form has nowhere to add them",
+   "severity": "S2",
+   "effort": "S",
+   "principle": "Match with the real world",
+   "evidence": "trades.ts:202 \"Tell us what needs doing and where. A photo helps.\" and trades.ts:57 \"Ring or fill in the form with a few lines and, if you can, a photo.\" gather.ts:389 \"Send a few photos of your work. We reply by 31 March.\" Neither form has a file field; the link field on exhibit is optional.",
+   "confidence": "measured",
+   "why": "Visitor looks for an upload button and may give up; gather applications arrive with no work to judge.",
+   "options": [
+    "Reword: trades \"A photo helps: email it to jobs@hartleyandpike.example after you send this.\" / \"…with a few lines, and email us a photo if you can.\" gather \"Send a link to your work, or email us three photos.\" and make the link field required.",
+    "Add a file-upload field (engine, L; storage and spam concerns)."
+   ],
+   "recommended": 0,
+   "status": "fixed"
+  },
+  {
+   "id": "C-04",
+   "template": [
+    "corner"
+   ],
+   "scope": "template",
+   "page": "every page (top bar), home, visit",
+   "size": "both",
+   "title": "Opening time: \"from 7:00, Tuesday to Sunday\" but Saturday and Sunday open at 8:00",
+   "severity": "S1",
+   "effort": "S",
+   "principle": "Consistency; error prevention",
+   "evidence": "corner.ts:355 topBar \"Fresh bread from 7:00, Tuesday to Sunday.\"; corner.ts:46 \"7:00 bread out, Tue–Sun\"; corner.ts:91 \"Tue–Sun, from 7:00\"; corner.ts:54 \"Baked before 7:00\" six days; against corner.ts:18-22 Saturday \"8:00 to 16:00\", Sunday \"8:00 to 13:00\".",
+   "confidence": "measured",
+   "why": "Someone turns up at 7:00 on a weekend to a locked door.",
+   "options": [
+    "Current \"Fresh bread from 7:00, Tuesday to Sunday.\" → \"Open Tuesday to Sunday. Weekdays from 7:00, weekends from 8:00.\" and match stat (\"7:00 bread out, Tue–Fri\") and heading.",
+    "Change the hours table to open 7:00 every day."
+   ],
+   "recommended": 0,
+   "status": "fixed"
+  },
+  {
+   "id": "C-05",
+   "template": "stay",
+   "scope": "template",
+   "page": "your-stay vs book",
+   "size": "both",
+   "title": "Two different cancellation policies",
+   "severity": "S1",
+   "effort": "S",
+   "principle": "Consistency",
+   "evidence": "stay.ts:329 \"Free up to 14 days before. After that, the deposit is kept, unless we can re-let the room.\" stay.ts:421-424 table: 7 to 14 days before \"Half returned\".",
+   "confidence": "measured",
+   "why": "Money terms contradict each other; a guest or an owner who keeps the text has a dispute.",
+   "options": [
+    "Current → \"Free up to 14 days before. 7 to 14 days before, half the deposit comes back. Later than that it is kept, unless we re-let the room. Full terms are on the booking page.\"",
+    "Drop the half-back row and keep the two-step rule."
+   ],
+   "recommended": 0,
+   "status": "fixed"
+  },
+  {
+   "id": "C-06",
+   "template": "writer",
+   "scope": "template",
+   "page": "home, subscribe, blog",
+   "size": "both",
+   "title": "Letter is \"every Thursday\" but all four posts are dated Fridays",
+   "severity": "S2",
+   "effort": "S",
+   "principle": "Consistency (Nielsen 4)",
+   "evidence": "writer.ts:195-240 dates 2026-11-06, -13, -20, -27 are Fridays (computed). writer.ts:69 \"Thursday mornings, around 7:00.\"",
+   "confidence": "measured",
+   "why": "Site looks as if it breaks its one promise.",
+   "options": [
+    "Re-date posts to 5, 12, 19, 26 November 2026.",
+    "Change copy to Friday."
+   ],
+   "recommended": 0,
+   "status": "fixed"
+  },
+  {
+   "id": "C-07",
+   "template": "writer",
+   "scope": "template",
+   "page": "home vs about",
+   "size": "both",
+   "title": "Says \"I don't track you\" and publishes an open rate",
+   "severity": "S2",
+   "effort": "S",
+   "principle": "Honesty of claims",
+   "evidence": "writer.ts:103 \"I don't sell your address, and I don't track you.\"; writer.ts:58 \"61% open it the same day\" (measuring opens needs tracking).",
+   "confidence": "measured",
+   "why": "Contradicts a privacy promise; risky if left in.",
+   "options": [
+    "Replace stat \"61% / open it the same day\" with \"1,000 / words, about six minutes\".",
+    "Change promise to \"I don't sell your address or pass it on.\""
+   ],
+   "recommended": 0,
+   "status": "fixed"
+  },
+  {
+   "id": "C-08",
+   "template": "harbour",
+   "scope": "template",
+   "page": "home",
+   "size": "both",
+   "title": "Client says \"Two years on\" about a house finished one year ago",
+   "severity": "S2",
+   "effort": "S",
+   "principle": "Consistency (Nielsen 4)",
+   "evidence": "harbour.ts:100 \"Two years on, we still find small things…\" (Owner, Valley House). Valley House is 2025; post \"Valley House, one year on\" dated 2 Sep 2026.",
+   "confidence": "measured",
+   "why": "Reads as invented testimonial.",
+   "options": [
+    "Current \"Two years on, we still find\" → \"A year on, we still find\".",
+    "Attribute to an older project (Spiral House, 2023)."
+   ],
+   "recommended": 0,
+   "status": "fixed"
+  },
+  {
+   "id": "C-09",
+   "template": "harbour",
+   "scope": "template",
+   "page": "home vs about",
+   "size": "both",
+   "title": "\"62 homes and rooms\" does not fit 8 projects a year for 14 years",
+   "severity": "S3",
+   "effort": "S",
+   "principle": "Consistency (Nielsen 4)",
+   "evidence": "harbour.ts:58 62 / 8 a year / 14 years (= about 112).",
+   "confidence": "judged",
+   "why": "A careful visitor doubts the numbers.",
+   "options": [
+    "\"62\" → \"110\".",
+    "Replace with a different fact, e.g. \"4 people\"."
+   ],
+   "recommended": 0,
+   "status": "fixed"
+  },
+  {
+   "id": "C-10",
+   "template": [
+    "harbour",
+    "portfolio",
+    "showcase"
+   ],
+   "scope": "template",
+   "page": "work",
+   "size": "both",
+   "title": "Heading date range does not match the projects shown",
+   "severity": "S3",
+   "effort": "S",
+   "principle": "Consistency (Nielsen 4)",
+   "evidence": "harbour.ts:246 \"Selected projects, 2019 to 2026\" (projects shown 2021–2025); portfolio.ts:99 \"Selected work, 2023 to 2026\" (only 2025–2026); showcase.ts:132 \"2023 to 2026\" (2023–2025).",
+   "confidence": "measured",
+   "why": "Visitor looks for missing years; goes stale when owners edit.",
+   "options": [
+    "Drop the range: \"Selected projects\" / \"Selected work\".",
+    "Correct ranges to 2021–2025, 2025–2026, 2023–2025."
+   ],
+   "recommended": 0,
+   "status": "fixed"
+  },
+  {
+   "id": "C-11",
+   "template": [
+    "harbour",
+    "signal",
+    "showcase",
+    "portfolio"
+   ],
+   "scope": "engine",
+   "page": "home, work",
+   "size": "both",
+   "title": "\"See Valley House\" style buttons lead to the list page, not that project (on /work they reload the same page)",
+   "severity": "S2",
+   "effort": "S",
+   "principle": "Link purpose (2.4.4); match between label and result",
+   "evidence": "harbour.ts:41, showcase.ts:45, portfolio.ts:48 link [`See ${title}`,\"/work\"]; signal.ts:27 \"See Northfield Festival\" → \"/work\". Rendered /work pages link to themselves.",
+   "confidence": "reproduced",
+   "why": "Button promises a project and gives nothing new; on the Work page it looks broken.",
+   "options": [
+    "Remove the buttons on /work; on home use one \"See all work\" link.",
+    "Point each to an anchor on /work (needs section ids; academy already does this) and drop the self-links."
+   ],
+   "recommended": 0,
+   "status": "fixed"
+  },
+  {
+   "id": "C-12",
+   "template": "showcase",
+   "scope": "template",
+   "page": "home",
+   "size": "both",
+   "title": "\"About architecture / interiors / dusk and detail shoots\" all go to a Studio page that describes none of them",
+   "severity": "S2",
+   "effort": "S",
+   "principle": "Link purpose (2.4.4)",
+   "evidence": "showcase.ts:97 k.link(`About ${title} shoots`, \"/studio\"); /studio has no architecture, interiors or dusk text.",
+   "confidence": "measured",
+   "why": "Three dead-end promises.",
+   "options": [
+    "Remove the three links.",
+    "Add a \"What we photograph\" section on Studio with those three headings."
+   ],
+   "recommended": 0,
+   "status": "fixed"
+  },
+  {
+   "id": "C-13",
+   "template": "clinic",
+   "scope": "template",
+   "page": "home, team, treatments, posts",
+   "size": "both",
+   "title": "\"Ring us for ten minutes\" block has a \"Book a visit\" button and no way to ring",
+   "severity": "S2",
+   "effort": "S",
+   "principle": "Button says what happens",
+   "evidence": "clinic.ts:228-229 eyebrow \"Free call\", text \"Ring us for ten minutes…\", button \"Book a visit\" → /book.",
+   "confidence": "measured",
+   "why": "The offer is a call; the button books a paid visit.",
+   "options": [
+    "Current \"Book a visit\" → \"Call 0113 555 0170\" (tel: link).",
+    "Keep button, change eyebrow/text to \"Book a visit and tell us your question.\""
+   ],
+   "recommended": 0,
+   "status": "fixed"
+  },
+  {
+   "id": "C-14",
+   "template": "launch",
+   "scope": "template",
+   "page": "pricing, home, header",
+   "size": "both",
+   "title": "\"Start Solo / Studio / Duo\" and \"Start free for 30 days\" never start anything; plan buttons open a contact form",
+   "severity": "S2",
+   "effort": "S",
+   "principle": "Match between label and result",
+   "evidence": "launch.ts:149-151 button [\"Start Solo\",\"/contact\"]; launch.ts:32 \"Start free for 30 days\" → /pricing; \"Get Tidemark\" → /pricing.",
+   "confidence": "measured",
+   "why": "Dead end at the moment of sign-up.",
+   "options": [
+    "Point plan buttons to a clearly marked sign-up link the owner replaces, e.g. https://app.tidemark.example, listed in setup steps.",
+    "Relabel \"Ask about Solo\" etc. to match the form."
+   ],
+   "recommended": 0,
+   "status": "fixed"
+  },
+  {
+   "id": "C-15",
+   "template": "launch",
+   "scope": "template",
+   "page": "pricing",
+   "size": "both",
+   "title": "Heading \"One price, no surprises\" above three prices",
+   "severity": "S3",
+   "effort": "S",
+   "principle": "Consistency (Nielsen 4)",
+   "evidence": "launch.ts:144; plans €6 / €12 / €18.",
+   "confidence": "measured",
+   "why": "Heading contradicts the page.",
+   "options": [
+    "\"One price, no surprises\" → \"Three plans, no surprises\".",
+    "\"Simple monthly prices\"."
+   ],
+   "recommended": 0,
+   "status": "fixed"
+  },
+  {
+   "id": "C-16",
+   "template": [
+    "launch"
+   ],
+   "scope": "template",
+   "page": "changelog posts",
+   "size": "both",
+   "title": "Each post shows the same sentence twice",
+   "severity": "S3",
+   "effort": "S",
+   "principle": "Minimalist design",
+   "evidence": "Rendered launch/blog/v2-4-overnight-sync: summary under the H1 repeated as first paragraph (same for 2.3, 2.2).",
+   "confidence": "reproduced",
+   "why": "Reads like a mistake.",
+   "options": [
+    "Write a different first paragraph, e.g. \"Overnight sync is on for every plan. Nothing to set up.\"",
+    "Start posts straight with the New/Fixed list."
+   ],
+   "recommended": 0,
+   "status": "fixed"
+  },
+  {
+   "id": "C-17",
+   "template": "signal",
+   "scope": "template",
+   "page": "home, services, post",
+   "size": "both",
+   "title": "\"Three senior people on every project\" vs Partner plan \"Two senior people\" and post \"three teams of two\"",
+   "severity": "S3",
+   "effort": "S",
+   "principle": "Consistency (Nielsen 4)",
+   "evidence": "signal.ts:51 and :76; :160 \"Two senior people, two days a week\"; :325 \"three teams of two each make one direction\".",
+   "confidence": "measured",
+   "why": "Undercuts the main selling point.",
+   "options": [
+    "\"on every project\" → \"on every launch\"; post \"three teams of two\" → \"each of us makes one direction\".",
+    "Change Partner to three people."
+   ],
+   "recommended": 0,
+   "status": "fixed"
+  },
+  {
+   "id": "C-18",
+   "template": "portfolio",
+   "scope": "template",
+   "page": "home vs about",
+   "size": "both",
+   "title": "Revisions: \"Weekly rounds until it's right\" vs \"two at most per stage\"",
+   "severity": "S2",
+   "effort": "S",
+   "principle": "Consistency (Nielsen 4)",
+   "evidence": "portfolio.ts:72 and :156; home stat \"2 rounds of changes at most per stage\".",
+   "confidence": "measured",
+   "why": "A buyer cannot tell whether changes are capped.",
+   "options": [
+    "Current \"Refine. Weekly rounds until it's right.\" → \"Refine. Weekly rounds, two at most per stage.\"",
+    "Remove the cap and the stat."
+   ],
+   "recommended": 0,
+   "status": "fixed"
+  },
+  {
+   "id": "C-19",
+   "template": "portfolio",
+   "scope": "template",
+   "page": "home, work",
+   "size": "both",
+   "title": "Packaging portfolio pictures are three plain museum bowls: no box, tin, label or wrap",
+   "severity": "S2",
+   "effort": "M",
+   "principle": "Match with the real world",
+   "evidence": "Photos viewed: audit15/copywork/photos.png; text says \"brand and box set\", \"Tins, labels and a tasting card\", \"wrap and label system\" (portfolio.ts:19-21).",
+   "confidence": "judged",
+   "why": "The work shown does not prove the work described.",
+   "options": [
+    "Swap for packaging photos or drawn mock-ups.",
+    "Recast the three projects as ceramics-brand stories and say \"the pots behind the brand\" in captions."
+   ],
+   "recommended": 0,
+   "status": "open"
+  },
+  {
+   "id": "C-20",
+   "template": "portfolio",
+   "scope": "template",
+   "page": "footer",
+   "size": "both",
+   "title": "Instagram link goes to \"https://example.com/replace\"",
+   "severity": "S2",
+   "effort": "S",
+   "principle": "Consistency (Nielsen 4)",
+   "evidence": "portfolio.ts:257.",
+   "confidence": "measured",
+   "why": "Visible placeholder; an owner who misses it ships a dead link.",
+   "options": [
+    "Remove the link until the owner adds one.",
+    "Keep but label \"Add your Instagram\" so it cannot be missed."
+   ],
+   "recommended": 0,
+   "status": "fixed"
+  },
+  {
+   "id": "C-21",
+   "template": "community",
+   "scope": "template",
+   "page": "header, home, get-involved",
+   "size": "both",
+   "title": "\"Donate\" goes to example.org, a dead placeholder",
+   "severity": "S2",
+   "effort": "S",
+   "principle": "Consistency (Nielsen 4)",
+   "evidence": "community.ts:20 https://donate.example.org/little-orchard.",
+   "confidence": "measured",
+   "why": "Main call to action leads nowhere; easy to publish unnoticed.",
+   "options": [
+    "Point Donate to /get-involved until a link is added.",
+    "Keep and add a required setup step \"Paste your donation link\"."
+   ],
+   "recommended": 0,
+   "status": "fixed"
+  },
+  {
+   "id": "C-22",
+   "template": "community",
+   "scope": "template",
+   "page": "footer (every page)",
+   "size": "both",
+   "title": "Made-up charity number \"Registered charity no. 1000000\" looks real",
+   "severity": "S2",
+   "effort": "S",
+   "principle": "Made-up claims",
+   "evidence": "community.ts:287; also home \"We're a registered charity and our accounts are public.\"",
+   "confidence": "judged",
+   "why": "Seven-digit numbers in this range are real registrations; an owner leaving it claims another charity's identity.",
+   "options": [
+    "\"Registered charity no. 1000000.\" → \"Registered charity no. [your number].\"",
+    "Delete the sentence and the home claim."
+   ],
+   "recommended": 0,
+   "status": "fixed"
+  },
+  {
+   "id": "C-23",
+   "template": "community",
+   "scope": "template",
+   "page": "our-work",
+   "size": "both",
+   "title": "Workshops \"One evening a month\" but \"26 workshops\" last year",
+   "severity": "S2",
+   "effort": "S",
+   "principle": "Consistency (Nielsen 4)",
+   "evidence": "community.ts:115 vs :131.",
+   "confidence": "measured",
+   "why": "Numbers look invented.",
+   "options": [
+    "\"26\" → \"12\".",
+    "\"One evening a month\" → \"Every other week\"."
+   ],
+   "recommended": 0,
+   "status": "fixed"
+  },
+  {
+   "id": "C-24",
+   "template": "gather",
+   "scope": "template",
+   "page": "tickets",
+   "size": "both",
+   "title": "Cancellation answer refunds tickets \"that were paid for\", but nothing can be paid in advance",
+   "severity": "S2",
+   "effort": "S",
+   "principle": "Consistency (Nielsen 4)",
+   "evidence": "gather.ts:302; tickets \"There is no online payment… you pay by card or cash when you arrive\".",
+   "confidence": "measured",
+   "why": "Confusing money answer.",
+   "options": [
+    "\"We have never had to. Nothing is paid in advance for tickets, so there is nothing to refund. Stallholders get their fee back in full.\"",
+    "Delete the ticket half of the sentence."
+   ],
+   "recommended": 0,
+   "status": "fixed"
+  },
+  {
+   "id": "C-25",
+   "template": "gather",
+   "scope": "template",
+   "page": "travel, news post",
+   "size": "both",
+   "title": "\"Big stone building with the round windows\" but the photo shows a brick building with arched windows (alt says \"yellow-brick\"; photo is black and white)",
+   "severity": "S2",
+   "effort": "S",
+   "principle": "WCAG 1.1.1; match with the real world",
+   "evidence": "gather.ts:344 and :571; photo-sets.ts:185 alt; photo viewed: copywork/photos.png.",
+   "confidence": "measured",
+   "why": "Directions tell visitors to look for the wrong building.",
+   "options": [
+    "\"the brick building with the tall arched windows\"; alt \"The upper floors of a brick Victorian building with tall arched windows under a cloudy sky\".",
+    "Replace the photo with a stone, round-windowed hall."
+   ],
+   "recommended": 0,
+   "status": "fixed"
+  },
+  {
+   "id": "C-26",
+   "template": "gather",
+   "scope": "template",
+   "page": "home, makers",
+   "size": "both",
+   "title": "\"Ninety presses and makers come to the hall each year\", but 90 tables is first planned for 2027 (70 in 2023)",
+   "severity": "S3",
+   "effort": "S",
+   "principle": "Consistency (Nielsen 4)",
+   "evidence": "gather.ts:72 vs history table (2023 70 tables, 2027 ninety). \"See the riso room\" under Gull Street Riso (gather.ts:76) opens the Programme.",
+   "confidence": "measured",
+   "why": "Small factual wobble and a mislabelled link.",
+   "options": [
+    "\"come to the hall each year\" → \"are coming this year\"; \"See the riso room\" → \"See riso demo times\".",
+    "Change the history table."
+   ],
+   "recommended": 0,
+   "status": "fixed"
+  },
+  {
+   "id": "C-27",
+   "template": "stay",
+   "scope": "template",
+   "page": "home",
+   "size": "both",
+   "title": "\"£78 a night at the least\" but winter is £10 lower (£68)",
+   "severity": "S2",
+   "effort": "S",
+   "principle": "Consistency (Nielsen 4)",
+   "evidence": "stay.ts:42 vs :137 and :525; The Loft is open in winter.",
+   "confidence": "measured",
+   "why": "Price stated wrongly.",
+   "options": [
+    "\"a night at the least\" → \"a night, £68 in winter\" (stat £78).",
+    "\"£68\" / \"a night from, in winter\"."
+   ],
+   "recommended": 0,
+   "status": "fixed"
+  },
+  {
+   "id": "C-28",
+   "template": "stay",
+   "scope": "template",
+   "page": "home vs the-area",
+   "size": "both",
+   "title": "Reservoir walk is \"1.5 miles … and back\" but the reservoir is \"a mile and a half from the house\"",
+   "severity": "S2",
+   "effort": "S",
+   "principle": "Consistency (Nielsen 4)",
+   "evidence": "stay.ts:69 and :244 vs :255 (would be 3 miles return); post says 45 minutes return.",
+   "confidence": "measured",
+   "why": "Walkers plan on half or double the distance.",
+   "options": [
+    "\"A mile and a half from the house.\" → \"Three quarters of a mile from the house.\"",
+    "Make return distance 3 miles and time 1 hour 30."
+   ],
+   "recommended": 0,
+   "status": "fixed"
+  },
+  {
+   "id": "C-29",
+   "template": "stay",
+   "scope": "template",
+   "page": "home, rooms",
+   "size": "both",
+   "title": "Room facts disagree: \"Each room is on its own floor\"; Long Room \"Sleeps 4\" yet takes an extra bed; \"door code\" vs \"key code\"",
+   "severity": "S3",
+   "effort": "S",
+   "principle": "Consistency (Nielsen 4)",
+   "evidence": "stay.ts:47 (four rooms, but Orchard ground floor and three up one or two flights); :147 extra bed; key code on home vs door code stay.ts:414.",
+   "confidence": "measured",
+   "why": "Guests with mobility needs or five people get mixed messages.",
+   "options": [
+    "\"Each room is on its own floor of the house\" → \"No two rooms share a wall\"; \"An extra single bed… (sleeps five)\"; use \"door code\".",
+    "Remove the extra-bed row."
+   ],
+   "recommended": 0,
+   "status": "fixed"
+  },
+  {
+   "id": "C-30",
+   "template": "corner",
+   "scope": "template",
+   "page": "workshops",
+   "size": "both",
+   "title": "Pottery pieces are \"fired and posted to you\", yet also taken home, and \"Glaze and fire\" asks you to glaze them later",
+   "severity": "S2",
+   "effort": "S",
+   "principle": "Consistency (Nielsen 4)",
+   "evidence": "corner.ts:160 \"Two pieces, fired and posted to you\"; :162 \"Glaze pieces from a pottery morning.\"; :173 \"take your work home, or leave it for the kiln\"; :27 \"You take home two pieces once they're fired\".",
+   "confidence": "measured",
+   "why": "Buyer cannot tell what €65 gets.",
+   "options": [
+    "Pottery: \"Two pieces, fired, ready to glaze or collect\"; home \"Collect two pieces once they're fired\"; rhythm \"leave your pots for the kiln\".",
+    "Drop Glaze and fire."
+   ],
+   "recommended": 0,
+   "status": "fixed"
+  },
+  {
+   "id": "C-31",
+   "template": "corner",
+   "scope": "template",
+   "page": "home, news post",
+   "size": "both",
+   "title": "\"See dates and prices\" and \"Dates and how to book\" lead to no dates",
+   "severity": "S2",
+   "effort": "S",
+   "principle": "Link purpose (2.4.4)",
+   "evidence": "corner.ts:81, :318; /workshops has prices and \"Saturdays\" only.",
+   "confidence": "measured",
+   "why": "Visitor cannot book without a date.",
+   "options": [
+    "Add a short table of next Saturday dates (like academy).",
+    "\"See dates and prices\" → \"See workshops and prices\"; post \"Prices and how to book. Email us for dates.\""
+   ],
+   "recommended": 0,
+   "status": "fixed"
+  },
+  {
+   "id": "C-32",
+   "template": "corner",
+   "scope": "template",
+   "page": "workshops",
+   "size": "both",
+   "title": "\"Every workshop\" finishes at 13:00, though one lasts 4 hours and one 2 days; button \"Book bread\"",
+   "severity": "S3",
+   "effort": "S",
+   "principle": "Consistency (Nielsen 4)",
+   "evidence": "corner.ts:160-175 prices vs step \"13:00. Finish…\"; \"Book bread\" reads like ordering a loaf.",
+   "confidence": "measured",
+   "why": "Wrong timing for two of four workshops.",
+   "options": [
+    "\"Every workshop follows\" → \"A morning workshop follows\"; \"Book bread\" → \"Book the sourdough class\".",
+    "Give times per workshop."
+   ],
+   "recommended": 0,
+   "status": "fixed"
+  },
+  {
+   "id": "C-33",
+   "template": "corner",
+   "scope": "template",
+   "page": "news post",
+   "size": "both",
+   "title": "Health claim that the bread is easier to digest for people who cannot eat ordinary loaves",
+   "severity": "S2",
+   "effort": "S",
+   "principle": "Made-up health claim",
+   "evidence": "corner.ts:310.",
+   "confidence": "judged",
+   "why": "People with coeliac disease or allergies could act on it; owner carries the risk.",
+   "options": [
+    "End the sentence at \"stays soft for days.\"",
+    "\"…and a flavour you only get from a slow rise.\""
+   ],
+   "recommended": 0,
+   "status": "fixed"
+  },
+  {
+   "id": "C-34",
+   "template": "trades",
+   "scope": "template",
+   "page": "home vs services/areas",
+   "size": "both",
+   "title": "\"No call-out surprises / No call-out charge inside it\" but price list has \"Emergency call-out £140\"",
+   "severity": "S2",
+   "effort": "S",
+   "principle": "Consistency (Nielsen 4)",
+   "evidence": "trades.ts:36, :156 vs :123.",
+   "confidence": "measured",
+   "why": "Customer disputes a £140 charge.",
+   "options": [
+    "\"No call-out charge inside it.\" → \"No call-out charge for quotes or booked jobs. Emergency call-outs start at £140.\"",
+    "Remove the emergency row."
+   ],
+   "recommended": 0,
+   "status": "fixed"
+  },
+  {
+   "id": "C-35",
+   "template": "trades",
+   "scope": "template",
+   "page": "services, post vs areas",
+   "size": "both",
+   "title": "Emergencies \"within two hours\" vs \"Usually same-day\"",
+   "severity": "S2",
+   "effort": "S",
+   "principle": "Consistency (Nielsen 4)",
+   "evidence": "trades.ts:105 and :274 vs :162.",
+   "confidence": "measured",
+   "why": "Two different promises for a burst pipe.",
+   "options": [
+    "areas: \"Usually same-day for emergencies.\" → \"Emergencies: usually with you within two hours.\"; soften \"with a plumber at your door within two hours\" to \"usually within two hours\".",
+    "Say same-day everywhere."
+   ],
+   "recommended": 0,
+   "status": "fixed"
+  },
+  {
+   "id": "C-36",
+   "template": "trades",
+   "scope": "template",
+   "page": "services vs home/footer",
+   "size": "both",
+   "title": "\"Four trades under one roof\" vs \"Plumbing, electrics and decorating\" everywhere else",
+   "severity": "S3",
+   "effort": "S",
+   "principle": "Consistency (Nielsen 4)",
+   "evidence": "trades.ts:101 vs :30, :320; garden jobs only on Services.",
+   "confidence": "measured",
+   "why": "Garden jobs look like an afterthought or an error.",
+   "options": [
+    "Add \"and garden jobs\" to hero, footer and home cards.",
+    "Remove Garden jobs."
+   ],
+   "recommended": 0,
+   "status": "fixed"
+  },
+  {
+   "id": "C-37",
+   "template": "academy",
+   "scope": "template",
+   "page": "news post, dates",
+   "size": "both",
+   "title": "\"Near the lathe\" in a hand-tools-only course; \"July open day\" is called \"open evening\" elsewhere",
+   "severity": "S3",
+   "effort": "S",
+   "principle": "Consistency (Nielsen 4)",
+   "evidence": "academy.ts:558; :213.",
+   "confidence": "measured",
+   "why": "Two small mismatches with the rest of the site.",
+   "options": [
+    "\"near the lathe\" → \"near the saws and planes\"; \"July open day\" → \"July open evening\".",
+    "Add a lathe to the course list."
+   ],
+   "recommended": 0,
+   "status": "fixed"
+  },
+  {
+   "id": "C-38",
+   "template": [
+    "clinic",
+    "trades",
+    "community",
+    "portfolio",
+    "stay"
+   ],
+   "scope": "template",
+   "page": "contact blocks, footers",
+   "size": "both",
+   "title": "Phone numbers are not reserved fictional numbers and are live tel: links",
+   "severity": "S2",
+   "effort": "S",
+   "principle": "Made-up claims; privacy",
+   "evidence": "clinic.ts:14 0113 555 0170; trades.ts:14 0118 555 0136; community.ts:16 0117 555 0134; portfolio.ts:15 +44 117 555 0138; stay.ts:17 01484 555 0172. Ofcom drama ranges are e.g. 0113 496 0xxx, 0117 496 0xxx, 0118 496 0xxx, 020 7946 0xxx, 01632 960xxx (academy uses one). From reviewer knowledge, not re-checked online.",
+   "confidence": "judged",
+   "why": "A visitor to the demo or an unedited site could ring a real person.",
+   "options": [
+    "Move all to Ofcom ranges (0113 496 0170, 0118 496 0136, 0117 496 0134/0138, 01632 960 172).",
+    "Show \"Add your phone number\" instead."
+   ],
+   "recommended": 0,
+   "status": "fixed"
+  },
+  {
+   "id": "C-39",
+   "template": [
+    "launch",
+    "clinic",
+    "trades",
+    "harbour",
+    "writer",
+    "signal"
+   ],
+   "scope": "engine",
+   "page": "home, about",
+   "size": "both",
+   "title": "Invented proof that looks real: ratings, user counts, outcomes, awards, safety assurances",
+   "severity": "S2",
+   "effort": "M",
+   "principle": "Made-up claims",
+   "evidence": "launch.ts:45 \"12,000 freelancers\", \"4.8 … 3,100 reviews\", launch.ts:41 \"We can't read your data\"; clinic.ts:66 \"1,200 people treated\", \"9 in 10 would recommend\", :105 \"Most people feel a change in two visits.\"; trades.ts:66 \"4.9 / 5\", trade page \"signed off by registered engineers\"; harbour.ts:164-170 awards table; writer.ts:58 \"9,400\"; signal.ts results \"Ticket sales were up forty per cent\".",
+   "confidence": "judged",
+   "why": "An owner who does not edit them publishes false advertising (health, data and safety claims are the worst).",
+   "options": [
+    "Keep layout, turn figures into obvious prompts (\"[number] clients\") or mark them with the existing placeholder flag so publishing warns.",
+    "Soften only the health, privacy and safety claims; keep other sample numbers."
+   ],
+   "recommended": 0,
+   "status": "open"
+  },
+  {
+   "id": "C-40",
+   "template": [
+    "clinic",
+    "community",
+    "trades",
+    "gather",
+    "academy"
+   ],
+   "scope": "engine",
+   "page": "map sections",
+   "size": "both",
+   "title": "Fictional addresses have maps and \"Directions\" pinned to real places",
+   "severity": "S3",
+   "effort": "M",
+   "principle": "Error prevention",
+   "evidence": "e.g. clinic mlat=53.7997,-1.5492 (central Leeds); gather 52.9548,-1.1581 (Nottingham, for invented Wexcombe); academy 52.205,0.121; trades 51.4543,-0.9781; community 51.4412,-2.6021.",
+   "confidence": "judged",
+   "why": "Unedited maps send people to a stranger's door.",
+   "options": [
+    "Ship maps with no coordinates and a \"Set your location\" state.",
+    "Add to setup checklist."
+   ],
+   "recommended": 0,
+   "status": "open"
+  }
+ ],
+ "strengths": [
+  {
+   "template": [
+    "harbour",
+    "signal",
+    "corner",
+    "showcase",
+    "portfolio",
+    "clinic",
+    "launch",
+    "trades",
+    "community",
+    "writer",
+    "stay",
+    "gather",
+    "academy"
+   ],
+   "text": "All 126 pages have exactly one h1, no skipped heading levels, a unique page title and lang=\"en\"; content sits inside header/main/footer landmarks and footer link groups are named by their headings.",
+   "evidence": "a11y/crawl.js, a11y/crawl.json"
+  },
+  {
+   "template": [
+    "harbour",
+    "signal",
+    "corner",
+    "showcase",
+    "portfolio",
+    "clinic",
+    "launch",
+    "trades",
+    "community",
+    "writer",
+    "stay",
+    "gather",
+    "academy"
+   ],
+   "text": "No horizontal page scroll at 390px, 320px or 200% zoom (720px), and no clipped template content with WCAG text-spacing overrides at phone width.",
+   "evidence": "a11y/crawl.js, a11y/ts.js"
+  },
+  {
+   "template": [
+    "harbour",
+    "signal",
+    "corner",
+    "showcase",
+    "portfolio",
+    "clinic",
+    "launch",
+    "trades",
+    "community",
+    "writer",
+    "stay",
+    "gather",
+    "academy"
+   ],
+   "text": "No target-size failures under WCAG 2.5.8: the only links under 24px tall (19-22px: card links, post category, 'All posts') have enough space around them; buttons and menu items are about 44px.",
+   "evidence": "a11y/crawl.json 'small'"
+  },
+  {
+   "template": [
+    "harbour",
+    "signal",
+    "corner",
+    "showcase",
+    "portfolio",
+    "clinic",
+    "launch",
+    "trades",
+    "community",
+    "writer",
+    "stay",
+    "gather",
+    "academy"
+   ],
+   "text": "Keyboard Tab walk on every page (desktop and phone) reached every visible control with a visible focus indicator and no traps; sticky headers did not cover focused items going forwards, and Shift+Tab showed no header covering.",
+   "evidence": "a11y/kb.js, a11y/ki.js"
+  },
+  {
+   "template": [
+    "harbour",
+    "signal",
+    "corner",
+    "showcase",
+    "portfolio",
+    "clinic",
+    "launch",
+    "trades",
+    "community",
+    "writer",
+    "stay",
+    "gather",
+    "academy"
+   ],
+   "text": "Reduced motion is honoured: entrance and reveal animations run by default and none run with 'reduce'.",
+   "evidence": "a11y/mo.js"
+  },
+  {
+   "template": [
+    "harbour",
+    "signal",
+    "corner",
+    "showcase",
+    "portfolio",
+    "clinic",
+    "launch",
+    "trades",
+    "community",
+    "writer",
+    "stay",
+    "gather",
+    "academy"
+   ],
+   "text": "Image alt text is specific and matches the pictures (105 distinct photo/alt pairs looked at); decorative post-list and map covers are correctly empty; no alt repeats a caption.",
+   "evidence": "a11y/sheet-0.png to sheet-4.png"
+  },
+  {
+   "template": [
+    "community",
+    "trades",
+    "clinic",
+    "stay"
+   ],
+   "text": "Tabs follow the expected pattern (arrow keys switch, Tab enters the panel).",
+   "evidence": "a11y/w.js"
+  },
+  {
+   "template": [
+    "corner",
+    "portfolio"
+   ],
+   "text": "Corner photo viewer opens with Enter, names its buttons, announces the count, closes with Esc and returns focus; Portfolio slider does not auto-advance and has 44px named buttons.",
+   "evidence": "a11y/w.js"
+  },
+  {
+   "template": [
+    "harbour",
+    "signal",
+    "corner",
+    "showcase",
+    "portfolio",
+    "clinic",
+    "launch",
+    "trades",
+    "community",
+    "writer",
+    "stay",
+    "gather",
+    "academy"
+   ],
+   "text": "Forms have visible labels, autocomplete on name/email/phone, a plain 'all fields required unless marked optional' line, field borders at 5.9:1 or better; search results are announced through a status region.",
+   "evidence": "a11y/nt.js, a11y/s.js, packages/blocks/src/contact-form.tsx"
+  },
+  {
+   "template": [
+    "harbour",
+    "signal",
+    "corner",
+    "showcase",
+    "portfolio",
+    "clinic",
+    "launch",
+    "trades",
+    "community",
+    "writer",
+    "stay",
+    "gather",
+    "academy"
+   ],
+   "text": "'Show map' is readable over its photo (solid button) and works with Space as well as Enter.",
+   "evidence": "a11y/map-gather.png, a11y/m2.js"
+  },
+  {
+   "template": "all",
+   "text": "Type hierarchy is clear and consistent: one large headline, plain sub-line, filled primary plus outlined secondary button. No horizontal page scroll, failed requests or blank photos on any of the 126 pages at either size (the only empty image is an empty lightbox slot).",
+   "evidence": "design-work/pages.json: 252 captures, 0 errors, overflow 0"
+  },
+  {
+   "template": "all",
+   "text": "Section backgrounds alternate with even spacing and end in a distinct closing call to action, so long pages stay easy to scan.",
+   "evidence": "/tmp/claude-0/s/001865361954/scratchpad/audit15/shots/harbour/home-desktop.png"
+  },
+  {
+   "template": "stay",
+   "text": "The most complete visitor journey: distinct deep-green identity, rooms with real bedroom photos, a price on the first screen, Book in the header and on every page.",
+   "evidence": "/tmp/claude-0/s/001865361954/scratchpad/audit15/shots/stay/rooms-desktop.png"
+  },
+  {
+   "template": "academy",
+   "text": "Distinct dark identity; dates, fees and deadline are tabled and Apply is obvious everywhere.",
+   "evidence": "/tmp/claude-0/s/001865361954/scratchpad/audit15/shots/academy/dates-desktop.png"
+  },
+  {
+   "template": "gather",
+   "text": "Bold condensed type and date-first headline tell what, when and where at once; programme and ticket pages are very well organised.",
+   "evidence": "/tmp/claude-0/s/001865361954/scratchpad/audit15/shots/gather/programme-desktop.png"
+  },
+  {
+   "template": "corner",
+   "text": "The best older photography: real bread, coffee, tools; menu, hours and workshop prices are practical and specific.",
+   "evidence": "/tmp/claude-0/s/001865361954/scratchpad/audit15/shots/corner/menu-desktop.png"
+  },
+  {
+   "template": "harbour",
+   "text": "Elegant display serif and varied, relevant project photos with a good large-plus-two grid.",
+   "evidence": "/tmp/claude-0/s/001865361954/scratchpad/audit15/shots/harbour/work-desktop.png"
+  },
+  {
+   "template": "signal",
+   "text": "Services page with priced plans and comparison table answers 'what does it cost' well.",
+   "evidence": "/tmp/claude-0/s/001865361954/scratchpad/audit15/shots/signal/services-desktop.png"
+  },
+  {
+   "template": "all",
+   "text": "Every internal link and #anchor resolves (no 404s).",
+   "evidence": "copywork/lk.py over all rendered pages"
+  },
+  {
+   "template": "all",
+   "text": "British spelling is consistent; no lorem or TODO text.",
+   "evidence": "grep over extracted text copywork/text/*.c2"
+  },
+  {
+   "template": "engine",
+   "text": "Form errors say what happened and how to fix it; success messages say what happens next and when.",
+   "evidence": "contact-form.tsx contactProblems; e.g. academy \"We have your application and will reply within five working days.\""
+  },
+  {
+   "template": "academy",
+   "text": "Dates, fees, instalments, bursary and term lengths all agree; every weekday matches its 2027/28 date and Monday bank holidays are handled.",
+   "evidence": "academy dates/fees pages; computed weekdays"
+  },
+  {
+   "template": "gather",
+   "text": "Six talks, two workshops, opening hours, ticket and table prices match across home, programme, tickets, exhibit and posts.",
+   "evidence": "gather programme vs posts"
+  },
+  {
+   "template": "all",
+   "text": "Buttons mostly start with a verb and name the action (Send my application, Reserve my tickets, Send for a quote).",
+   "evidence": "extracted forms"
+  }
+ ],
+ "not_checked": [
+  "The frozen site copy predates commit 8a321b4. In it, Writer's required message field is labelled '(optional)' and Portfolio shows 'Phone (optional) (optional)'; both are already changed in the starter-template sources, so they are not listed. The fix was not re-rendered or re-tested.",
+  "No real screen reader (NVDA, VoiceOver); names, roles and live regions were read from the DOM only.",
+  "Forced-colors / Windows high contrast; Firefox and Safari; real touch devices.",
+  "Contact form error and success flow with a connected Worker: demo forms are disabled, so error handling was judged from contact-form.tsx only.",
+  "Embedded map after 'Show map' (external requests blocked). No video, marquee or sideways sections appear on these pages.",
+  "Contrast over photos: only text overlapping img/background images was sampled; no failures besides a sampling false positive on 'Show map'.",
+  "Accessibility and copy (other helpers)",
+  "Hover, focus, open phone menu, accordion/tab/carousel interaction, map after 'Show map', form submission",
+  "Tablet widths, dark mode, 200% zoom",
+  "Search results (only the empty search page was captured)",
+  "Blog posts: one per template viewed on desktop, none on phone",
+  "Inner pages on phone: only about 10 viewed (tables were measured on all pages)",
+  "Screenshots have the 'Live demo' bar hidden and reduced motion on",
+  "Pages were read as extracted text; layout and visual states not viewed (other helpers).",
+  "Only 6 photos compared with their text/alt.",
+  "404 pages and JavaScript search results not rendered.",
+  "Invented company, person and domain names not searched online; Ofcom ranges not re-verified online.",
+  "Connected-form live submission."
+ ],
+ "per_template": {
+  "stay": {
+   "verdict": "(judged) Feels like a real, specific place and is the best template; fix phone tables and the oversized breakfast heading.",
+   "strongest": "rooms",
+   "weakest": "search / blog list",
+   "rank": 1
+  },
+  "academy": {
+   "verdict": "(judged) Confident and very task-clear, a little heavy and monochrome.",
+   "strongest": "dates",
+   "weakest": "apply",
+   "rank": 2
+  },
+  "corner": {
+   "verdict": "(judged) Warm, believable and practical; the hero crop is small and the header lacks an action button.",
+   "strongest": "menu",
+   "weakest": "visit",
+   "rank": 3
+  },
+  "gather": {
+   "verdict": "(judged) Great information design and typography let down by lifeless photos.",
+   "strongest": "programme",
+   "weakest": "about",
+   "rank": 4
+  },
+  "harbour": {
+   "verdict": "(judged) Refined and calm with good imagery, but it follows the standard skeleton closely.",
+   "strongest": "work",
+   "weakest": "contact",
+   "rank": 5
+  },
+  "showcase": {
+   "verdict": "(judged) Good building photos, but too close to Harbour and too text-led for a photographer.",
+   "strongest": "work",
+   "weakest": "contact",
+   "rank": 6
+  },
+  "signal": {
+   "verdict": "(judged) Strong voice and pricing; hero image is baffling.",
+   "strongest": "services",
+   "weakest": "contact",
+   "rank": 7
+  },
+  "clinic": {
+   "verdict": "(judged) Clear, friendly and easy to book; the plant photos undercut it.",
+   "strongest": "treatments",
+   "weakest": "book",
+   "rank": 8
+  },
+  "writer": {
+   "verdict": "(judged) Quiet and coherent, with small finish faults (blue link, double Subscribe, boxed post list).",
+   "strongest": "home",
+   "weakest": "subscribe",
+   "rank": 9
+  },
+  "community": {
+   "verdict": "(judged) Lovely voice and colour, starved of photos and people.",
+   "strongest": "our-work",
+   "weakest": "get-involved",
+   "rank": 10
+  },
+  "trades": {
+   "verdict": "(judged) Clear offer and quote path, but generic and oddly illustrated.",
+   "strongest": "services",
+   "weakest": "areas",
+   "rank": 11
+  },
+  "launch": {
+   "verdict": "(judged) Tidy typography but a software site with no software in it.",
+   "strongest": "pricing",
+   "weakest": "features",
+   "rank": 12
+  },
+  "portfolio": {
+   "verdict": "(judged) Elegant type, but the portfolio doesn't show the work it describes.",
+   "strongest": "home",
+   "weakest": "work",
+   "rank": 13
+  }
+ }
+}

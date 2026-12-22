@@ -55,7 +55,7 @@ function home(): Page {
           ),
         ], { paddingY: "xl" }),
         k.section("surface", [
-          k.stats([["212", "letters sent so far"], ["9,400", "people read it each week"], ["61%", "open it the same day"], ["1", "email a week, no more"]], { look: "lines", size: "lg" }),
+          k.stats([["212", "letters sent so far"], ["9,400", "people read it each week"], ["1,000", "words, more or less"], ["1", "email a week, no more"]], { look: "lines", size: "lg" }),
         ], { paddingY: "lg" }),
         k.section("background", [
           k.quote("The only newsletter I read the moment it arrives, and then again on Sunday.", "Priya N.", "Reader since 2023", { align: "center" }),
@@ -100,7 +100,7 @@ function about(): Page {
         k.section("surface", [
           k.heading("How I work", { mark: false }),
           k.spacer("xs"),
-          k.iconList(["I write by hand first, then type it up on Tuesday.", "I check every fact I can, and say so when I can't.", "I don't sell your address, and I don't track you.", "I'd rather send nothing than send something rushed."]),
+          k.iconList(["I write by hand first, then type it up on Tuesday.", "I check every fact I can, and say so when I can't.", "I don't sell your address or pass it on.", "I'd rather send nothing than send something rushed."]),
         ], { width: "narrow", paddingY: "xl" }),
         k.section("background", [
           k.heading("Elsewhere", { mark: false }),
@@ -129,7 +129,7 @@ function subscribe(): Page {
           k.columns([
             [
               k.h1("Get the letter", { eyebrow: "Subscribe" }),
-              k.text("One essay every Thursday morning. Leave your name and email and I'll add you to the list. You can leave with one click."),
+              k.text("One essay every Thursday morning. Leave your name, email and a line or two, and I'll add you to the list. You can leave with one click."),
               k.spacer("xs"),
               k.iconList(["Free, with no ads.", "Your address is never sold or shared.", "One email a week, no more."]),
             ],
@@ -137,7 +137,7 @@ function subscribe(): Page {
               k.raw("ContactForm", {
                 nameLabel: "Your name",
                 emailLabel: "Email",
-                messageLabel: "Anything you'd like me to write about? (optional)",
+                messageLabel: "Say hello, or tell me what you'd like to read about",
                 fields: [],
                 submitLabel: "Subscribe",
                 successMessage: "Thank you. You're on the list: the next letter arrives on Thursday.",
@@ -192,7 +192,7 @@ function posts(): Post[] {
   return [
     post(
       "post-window",
-      { slug: "the-window-seat-test", title: "The window seat test", description: "Why I choose a café by its window, and what two glasses of iced coffee taught me about looking.", date: "2026-11-27", photo: "window-iced-coffee.jpg" },
+      { slug: "the-window-seat-test", title: "The window seat test", description: "Why I choose a café by its window, and what two glasses of iced coffee taught me about looking.", date: "2026-11-26", photo: "window-iced-coffee.jpg" },
       (k) => [
         k.text([
           "I choose cafés by their windows. Not the coffee, not the chairs: the window. If I can sit with a drink and watch a street do its ordinary business, I'll stay for two hours and leave with a page of notes.",
@@ -204,7 +204,7 @@ function posts(): Post[] {
     ),
     post(
       "post-books",
-      { slug: "why-i-stopped-finishing-every-book", title: "Why I stopped finishing every book", description: "A stack of half-read books taught me that quitting is a way of choosing.", date: "2026-11-20", photo: "books-plant.jpg" },
+      { slug: "why-i-stopped-finishing-every-book", title: "Why I stopped finishing every book", description: "A stack of half-read books taught me that quitting is a way of choosing.", date: "2026-11-19", photo: "books-plant.jpg" },
       (k) => [
         k.text([
           "For most of my life I finished every book I started. It felt like good manners, as though the author were waiting politely at the other end.",
@@ -215,7 +215,7 @@ function posts(): Post[] {
     ),
     post(
       "post-view",
-      { slug: "a-coffee-and-a-view", title: "A coffee and a view", description: "Notes from a trip: two cups on a window ledge, and the afternoon that followed.", date: "2026-11-13", photo: "window-cappuccino.jpg" },
+      { slug: "a-coffee-and-a-view", title: "A coffee and a view", description: "Notes from a trip: two cups on a window ledge, and the afternoon that followed.", date: "2026-11-12", photo: "window-cappuccino.jpg" },
       (k) => [
         k.text([
           "The café had one table by the window and I was lucky to get it. Two cups arrived, each with a small leaf drawn in the foam, and beyond the open shutter a white dome and a thousand tiny flags moved in the wind.",
@@ -227,7 +227,7 @@ function posts(): Post[] {
     ),
     post(
       "post-field",
-      { slug: "the-path-through-the-field", title: "The path through the field", description: "A walk down a path someone else made, and what it says about how we follow each other.", date: "2026-11-06", photo: "post-cover-alt.jpg" },
+      { slug: "the-path-through-the-field", title: "The path through the field", description: "A walk down a path someone else made, and what it says about how we follow each other.", date: "2026-11-05", photo: "post-cover-alt.jpg" },
       (k) => [
         k.text([
           "There's a path through the wheat behind my sister's house, and no one can tell me who made it. It's the width of one person. It leads to a shed that has been falling down for as long as I've known it.",
