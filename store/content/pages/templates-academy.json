@@ -1,7 +1,7 @@
 {
   "path": "/templates/academy",
   "title": "Academy template",
-  "description": "Academy: Square and plain, for small schools, courses and workshops: a big headline with three facts beside one tall black-and-white photo, the courses one by one, tutors, term dates and fees in ruled tables, and an application form. Jost on a blackboard ground with a yellow.",
+  "description": "Academy: Square and plain, for small schools, courses and workshops: a big headline beside one black-and-white photo, three facts under them, the courses one by one, tutors, term dates and fees in ruled tables, and an application form. Jost on a blackboard ground with a yellow.",
   "puck": {
     "root": {
       "props": {}
@@ -40,7 +40,7 @@
                       "type": "p",
                       "children": [
                         {
-                          "text": "Square and plain, for small schools, courses and workshops: a big headline with three facts beside one tall black-and-white photo, the courses one by one, tutors, term dates and fees in ruled tables, and an application form. Jost on a blackboard ground with a yellow."
+                          "text": "Square and plain, for small schools, courses and workshops: a big headline beside one black-and-white photo, three facts under them, the courses one by one, tutors, term dates and fees in ruled tables, and an application form. Jost on a blackboard ground with a yellow."
                         }
                       ]
                     }

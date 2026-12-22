@@ -30,9 +30,9 @@ const media: MediaItem[] = [
 describe("published pages with library photos (F034)", () => {
   it("lists resized copies in srcset, with sizes per block", () => {
     const html = renderPage(site, page, "", { media });
-    expect(html).toContain('<img src="/media/harbour.jpg" srcSet="/media/harbour-480w.jpg 480w, /media/harbour-960w.jpg 960w, /media/harbour-1440w.jpg 1440w, /media/harbour.jpg 2400w" sizes="(min-width: 75rem) 75rem, 100vw" width="2400" height="1600" alt="Boats at dawn"');
+    expect(html).toContain('<img src="/media/harbour.jpg" srcSet="/media/harbour-480w.jpg 480w, /media/harbour-720w.jpg 720w, /media/harbour-960w.jpg 960w, /media/harbour-1440w.jpg 1440w, /media/harbour.jpg 2400w" sizes="(min-width: 75rem) 75rem, calc(100vw - 2rem)" width="2400" height="1600" alt="Boats at dawn"');
     // Gallery photos are a third of the page wide on big screens.
-    expect(html).toContain('sizes="(min-width: 64rem) 33vw, (min-width: 40rem) 50vw, 100vw"');
+    expect(html).toContain('sizes="(min-width: 64rem) 33vw, (min-width: 40rem) 50vw, calc(100vw - 2rem)"');
     // Web addresses still work as before.
     expect(html).toContain('<img src="https://x.dev/a.jpg" alt="A"');
     // The header logo is small: its size, no copies.

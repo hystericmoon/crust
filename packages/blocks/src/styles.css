@@ -39,6 +39,8 @@
 .cr-valign-bottom { justify-content: flex-end; }
 /* F081: a library photo is a <picture> (AVIF, WebP, then the original); it takes no box of its own. */
 .cr-picture { display: contents; }
+/* F130: with the box gone its <source>s would still take a place (and a gap) in a row of items. */
+.cr-picture > source { display: none; }
 .cr-section-media { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .cr-section-tint { position: absolute; inset: 0; background: var(--cr-sec-bg); opacity: 0.65; }
 
@@ -87,6 +89,27 @@
 .cr-site-header.cr-header-over { position: absolute; top: 0; left: 0; right: 0; background: transparent; border-bottom-color: transparent; }
 .cr-page-header-over .cr-under-header,
 .cr-page-header-over #content > section.cr-section:first-child, .cr-page-header-over #content > :first-child > section.cr-section { padding-top: calc(var(--cr-section-pad, var(--cr-space-lg)) + var(--cr-header-room, 64px)); }
+/* F130: on phones the first section starts higher, so more of it is on the first screen. Sections with a photo or
+   pulled up over another keep their own spacing. */
+@media (max-width: 639.98px) {
+  #content > section.cr-section:first-child:not([class*="cr-overlap-"], :has(> .cr-section-media, > .cr-picture, > video)),
+  #content > :first-child > section.cr-section:not([class*="cr-overlap-"], :has(> .cr-section-media, > .cr-picture, > video)) { padding-top: min(var(--cr-section-pad, var(--cr-space-lg)), var(--cr-space-md)); }
+  .cr-page-header-over #content > section.cr-section:first-child:not([class*="cr-overlap-"], :has(> .cr-section-media, > .cr-picture, > video)),
+  .cr-page-header-over #content > :first-child > section.cr-section:not([class*="cr-overlap-"], :has(> .cr-section-media, > .cr-picture, > video)) { padding-top: calc(min(var(--cr-section-pad, var(--cr-space-lg)), var(--cr-space-md)) + var(--cr-header-room, 64px)); }
+  /* Stacked columns: a heading stays with the text and button that belong to it. */
+  .cr-columns-2:not(.cr-dividers) { row-gap: min(var(--cr-columns-row-gap, var(--cr-columns-gap, var(--cr-space-md))), var(--cr-space-md)); }
+  .cr-columns-2:not(.cr-dividers):has(> .cr-column:first-child > :is(.cr-heading, .cr-hgroup):last-child) { row-gap: var(--cr-space-sm); }
+  /* A pair of buttons sits side by side when both fit, and wraps when not. */
+  .cr-columns-2:not(.cr-dividers, :has(> .cr-column > :not(.cr-button-row))) { display: flex; flex-wrap: wrap; align-items: center; gap: var(--cr-space-xs) var(--cr-columns-gap, var(--cr-space-sm)); }
+  .cr-columns-2:not(.cr-dividers, :has(> .cr-column > :not(.cr-button-row))) > .cr-column { flex: 0 0 auto; max-width: 100%; }
+  .cr-columns-2:not(.cr-dividers, :has(> .cr-column > :not(.cr-button-row))):has(.cr-button-row.cr-align-center) { justify-content: center; }
+  .cr-columns-2:not(.cr-dividers, :has(> .cr-column > :not(.cr-button-row))):has(.cr-button-row.cr-align-right) { justify-content: flex-end; }
+}
+/* F130: buttons in columns that fit their content move to a new line whole; their words never break. */
+@media (min-width: 640px) {
+  .cr-columns-2:is(.cr-t-fit, .cr-d-fit):not(.cr-dividers, :has(> .cr-column > :not(.cr-button-row))) { display: flex; flex-wrap: wrap; }
+  .cr-columns-2:is(.cr-t-fit, .cr-d-fit):not(.cr-dividers, :has(> .cr-column > :not(.cr-button-row))) > .cr-column { flex: 0 0 auto; max-width: 100%; }
+}
 .cr-bg-background { background: var(--cr-color-background); color: var(--cr-color-text); }
 .cr-bg-surface { background: var(--cr-color-surface); color: var(--cr-color-text); }
 .cr-bg-primary { background: var(--cr-color-primary); color: var(--cr-color-onPrimary); }
@@ -132,13 +155,13 @@
 .cr-rich li + li { margin-top: 0.25em; }
 .cr-rich.cr-align-center ul, .cr-rich.cr-align-center ol,
 .cr-rich.cr-align-right ul, .cr-rich.cr-align-right ol { display: inline-block; text-align: left; }
-.cr-rich a {
+.cr-rich a, .cr-latest-all a {
   color: var(--cr-sec-accent, var(--cr-color-primary));
   text-decoration: underline; text-underline-offset: 0.2em;
   text-decoration-thickness: var(--cr-link-thickness, auto);
   background: var(--cr-link-bg, none); border-radius: 2px;
 }
-.cr-rich a:focus-visible { outline: 3px solid currentColor; outline-offset: 2px; }
+.cr-rich a:focus-visible, .cr-latest-all a:focus-visible { outline: 3px solid currentColor; outline-offset: 2px; }
 .cr-align-center { text-align: center; margin-inline: auto; }
 .cr-align-right { text-align: right; margin-left: auto; }
 .cr-tone-muted { color: var(--cr-sec-muted, var(--cr-color-muted)); }
@@ -428,7 +451,7 @@ main[tabindex="-1"]:focus { outline: none; }
 .cr-header-cta { margin-left: var(--cr-space-xs); }
 .cr-header-search { display: inline-flex; align-items: center; min-height: 44px; padding: 0 2px; color: inherit; text-underline-offset: 0.3em; }
 .cr-header-search[aria-current="page"] { font-weight: 600; text-decoration-thickness: 2px; }
-.cr-nav-phone { display: none; }
+.cr-nav-phone, .cr-header-cta-phone { display: none; }
 .cr-nav-phone > summary {
   display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 14px;
   border: 2px solid currentColor; border-radius: var(--cr-button-radius, var(--cr-radius));
@@ -446,8 +469,26 @@ body:has(:is(main, .cr-site-footer) :focus-visible:not(input, textarea, select))
   body:has(:is(main, .cr-site-footer) :focus-visible) .cr-nav-phone[open] > .cr-nav { display: none; }
   body:has(:is(main, .cr-site-footer) :focus-visible) .cr-nav-phone[open] > summary::before { display: none; }
 }
+/* The same for the phone header's button, which the open menu panel would otherwise cover. */
+.cr-header-inner:has(> .cr-header-cta:focus-visible) .cr-nav-phone[open] > .cr-nav,
+.cr-header-inner:has(> .cr-header-cta:focus-visible) .cr-nav-phone[open] > summary::before,
+.cr-header-inner:has(> .cr-header-cta:focus-visible) .cr-nav-panel[open] > summary > .cr-menu-close { display: none; }
+.cr-header-inner:has(> .cr-header-cta:focus-visible) .cr-nav-panel[open] > summary > .cr-menu-open { display: inline; }
 @media (max-width: 767.98px) {
   .cr-nav-wide { display: none; }
+  /* F130: name, button and Menu on one row; a long name or label wraps, nothing runs off the screen. */
+  .cr-header-cta-phone { display: inline-flex; }
+  /* The name takes what the button and Menu leave, wrapping between words. A very long word moves Menu to a
+     second row rather than overlapping anything. */
+  .cr-header-inner { flex-wrap: wrap; justify-content: flex-end; gap: 4px max(8px, var(--cr-space-xs)); padding-block: 4px; }
+  .cr-header-inner > .cr-logo { flex: 1 1 0; max-width: 100%; font-size: 1.125rem; line-height: 1.2; overflow-wrap: break-word; }
+  .cr-logo-image { max-width: 100%; object-fit: contain; }
+  .cr-header-inner > .cr-header-cta {
+    margin-left: 0; flex: 0 1 auto; min-width: 0; max-width: min(10rem, 38vw); overflow-wrap: anywhere; padding: 4px 12px;
+    font-size: 0.9375rem; line-height: 1.2; text-align: center; text-wrap: balance;
+  }
+  .cr-nav-phone { flex: none; }
+  .cr-nav-phone > summary { padding: 0 12px; }
   .cr-nav-phone { display: block; }
   .cr-nav-phone > .cr-nav {
     position: absolute; left: 0; right: 0; top: 100%;
@@ -458,7 +499,11 @@ body:has(:is(main, .cr-site-footer) :focus-visible:not(input, textarea, select))
     box-shadow: 0 8px 16px rgb(0 0 0 / 0.12);
   }
   .cr-nav-phone .cr-menu { flex-direction: column; }
-  .cr-nav-phone .cr-header-cta { margin-left: 0; align-self: flex-start; }
+}
+@media (max-width: 359.98px) {
+  .cr-header-inner > .cr-header-cta { padding-inline: 8px; font-size: 0.875rem; }
+  .cr-header-inner > .cr-logo { font-size: 1rem; }
+  .cr-nav-phone > summary { padding-inline: 9px; gap: 6px; }
 }
 
 /* Header and footer v2 (F076): in header-v2-css.ts, added only to sites that use it. */
@@ -573,19 +618,19 @@ body:has(:is(main, .cr-site-footer) :focus-visible:not(input, textarea, select))
 .cr-post-cover { display: block; width: 100%; height: auto; border-radius: var(--cr-radius); }
 .cr-post-list { list-style: none; margin: var(--cr-space-md) 0 0; padding: 0; display: grid; gap: var(--cr-space-md); grid-template-columns: repeat(auto-fill, minmax(min(100%, 18rem), 1fr)); }
 .cr-post-item article { display: flex; flex-direction: column; gap: var(--cr-space-xs); }
-.cr-post-item :is(h2, h3) { margin: 0; }
-.cr-post-item :is(h2, h3) a { color: inherit; }
+.cr-post-item :is(h2, h3, h4) { margin: 0; }
+.cr-post-item :is(h2, h3, h4) a { color: inherit; }
 .cr-post-item p { margin: 0; }
 .cr-post-thumb { order: -1; display: block; width: 100%; aspect-ratio: 16 / 10; height: auto; object-fit: cover; border-radius: var(--cr-radius); }
 .cr-post-date { order: 0; font-size: 0.875rem; color: var(--cr-sec-muted, var(--cr-color-muted)); }
 /* F069: post titles in the list and search results follow the site's link style (F028). */
-.cr-post-item :is(h2, h3) a, .cr-search-results a {
+.cr-post-item :is(h2, h3, h4) a, .cr-search-results a {
   text-decoration: underline; text-underline-offset: 0.2em;
   text-decoration-thickness: var(--cr-link-thickness, auto);
   background: var(--cr-link-bg, none); border-radius: 2px;
 }
 .cr-search-results a { color: var(--cr-sec-accent, var(--cr-color-primary)); }
-.cr-post-item :is(h2, h3) a:focus-visible, .cr-search-results a:focus-visible { outline: 3px solid currentColor; outline-offset: 2px; }
+.cr-post-item :is(h2, h3, h4) a:focus-visible, .cr-search-results a:focus-visible { outline: 3px solid currentColor; outline-offset: 2px; }
 
 /* F082: post, blog and "Page not found" designs. */
 .cr-post-text { display: flex; flex-direction: column; gap: var(--cr-space-xs); }
@@ -609,6 +654,15 @@ body:has(:is(main, .cr-site-footer) :focus-visible:not(input, textarea, select))
 .cr-post-content-label { font-weight: 600; }
 .cr-post-empty { margin: var(--cr-space-md) 0 0; color: var(--cr-sec-muted, var(--cr-color-muted)); }
 .cr-latest-all { margin: var(--cr-space-md) 0 0; }
+/* F130: inside another section's column the list is part of that section: same edges, same colours, no second box. */
+.cr-section .cr-section.cr-latest-posts {
+  --cr-sec-bg: inherit; --cr-sec-ink: inherit; --cr-sec-muted: inherit; --cr-sec-accent: inherit; --cr-sec-soft-fg: inherit; --cr-sec-soft-bg: inherit;
+  --cr-btn-bg: inherit; --cr-btn-fg: inherit; --cr-btn-border: inherit;
+  padding-block: 0; min-height: 0; background: transparent; color: inherit; overflow: visible;
+}
+.cr-section .cr-section.cr-latest-posts > .cr-container { max-width: none; padding-inline: 0; }
+/* A list placed on the page outside any section sits in the page's column, which has the side space already. */
+.cr-page-column > .cr-latest-posts > .cr-container, .cr-page-column > .cr-show > .cr-latest-posts > .cr-container { max-width: none; padding-inline: 0; }
 .cr-post-cols-2, .cr-post-cols-3 { grid-template-columns: 1fr; }
 @media (min-width: 40rem) { .cr-post-cols-2, .cr-post-cols-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (min-width: 64rem) { .cr-post-cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
@@ -620,6 +674,13 @@ body:has(:is(main, .cr-site-footer) :focus-visible:not(input, textarea, select))
 @media (max-width: 30rem) {
   .cr-post-list-list article { flex-direction: column; }
   .cr-post-list-list .cr-post-thumb { flex: none; width: 100%; aspect-ratio: 16 / 10; }
+}
+/* F130: a list of posts in a narrow section starts on the page's own left edge, with bigger pictures. */
+.cr-width-narrow > .cr-container:has(> .cr-post-list-list) { max-width: var(--cr-max-width); }
+.cr-width-narrow > .cr-container > .cr-post-list-list { max-width: 56rem; }
+@media (min-width: 48rem) {
+  .cr-post-list-list article { gap: var(--cr-space-md); }
+  .cr-post-list-list .cr-post-thumb { flex-basis: clamp(12rem, 34%, 20rem); aspect-ratio: 3 / 2; }
 }
 .cr-post-featured { grid-column: 1 / -1; }
 .cr-post-featured .cr-post-thumb { aspect-ratio: 4 / 3; }

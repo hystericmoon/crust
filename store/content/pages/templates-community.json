@@ -1,7 +1,7 @@
 {
   "path": "/templates/community",
   "title": "Community template",
-  "description": "Community: Warm and welcoming, for charities, clubs, schools and places of worship: a big headline with three facts beside one framed photo, what you do, ways to help, a donate button and a news page. Friendly rounded type on warm cream.",
+  "description": "Community: Warm and welcoming, for charities, clubs, schools and places of worship: a large statement to open, the week at a glance, what you do, ways to help, a donate button and a news page. Friendly rounded type on warm cream.",
   "puck": {
     "root": {
       "props": {}
@@ -40,7 +40,7 @@
                       "type": "p",
                       "children": [
                         {
-                          "text": "Warm and welcoming, for charities, clubs, schools and places of worship: a big headline with three facts beside one framed photo, what you do, ways to help, a donate button and a news page. Friendly rounded type on warm cream."
+                          "text": "Warm and welcoming, for charities, clubs, schools and places of worship: a large statement to open, the week at a glance, what you do, ways to help, a donate button and a news page. Friendly rounded type on warm cream."
                         }
                       ]
                     }

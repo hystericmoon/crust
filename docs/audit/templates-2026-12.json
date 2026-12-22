@@ -106,7 +106,7 @@
     "Make the card heading the link and drop 'Read more'."
    ],
    "recommended": 0,
-   "status": "open"
+   "status": "fixed"
   },
   {
    "id": "A-05",
@@ -131,7 +131,7 @@
     "Leave as is: it is an enquiry and a person reads it."
    ],
    "recommended": 0,
-   "status": "open"
+   "status": "fixed"
   },
   {
    "id": "A-06",
@@ -165,7 +165,7 @@
     "Let the bar wrap to two lines; covers more of the page."
    ],
    "recommended": 0,
-   "status": "open"
+   "status": "fixed"
   },
   {
    "id": "D-01",
@@ -200,7 +200,7 @@
     "Keep; accept that colour and type carry the difference"
    ],
    "recommended": 0,
-   "status": "open"
+   "status": "fixed"
   },
   {
    "id": "D-02",
@@ -227,7 +227,7 @@
     "Change colours and fonts only: quick, the sameness stays"
    ],
    "recommended": 0,
-   "status": "open"
+   "status": "fixed"
   },
   {
    "id": "D-03",
@@ -262,7 +262,7 @@
     "Keep order, reduce hero top padding and stack the buttons side by side: gains about 120 px only"
    ],
    "recommended": 0,
-   "status": "open"
+   "status": "fixed"
   },
   {
    "id": "D-04",
@@ -297,7 +297,7 @@
     "Add one mid-page call to action per home page: content-only, still not always reachable"
    ],
    "recommended": 0,
-   "status": "open"
+   "status": "fixed"
   },
   {
    "id": "D-05",
@@ -322,7 +322,7 @@
     "Content fix: fewer or shorter columns: quick, returns as soon as an owner adds a column"
    ],
    "recommended": 0,
-   "status": "open"
+   "status": "fixed"
   },
   {
    "id": "D-06",
@@ -347,7 +347,7 @@
     "Fix only the padding: leaves the box on writer subscribe"
    ],
    "recommended": 0,
-   "status": "open"
+   "status": "fixed"
   },
   {
    "id": "D-07",
@@ -369,7 +369,7 @@
     "Set it only in the Writer look: may miss other unlinked cases"
    ],
    "recommended": 0,
-   "status": "open"
+   "status": "fixed"
   },
   {
    "id": "D-08",
@@ -392,7 +392,7 @@
     "Draw simple original label mock-ups as project images: consistent, more design work"
    ],
    "recommended": 0,
-   "status": "open"
+   "status": "fixed"
   },
   {
    "id": "D-09",
@@ -415,7 +415,7 @@
     "Use hands-with-phone or desk photos: related but still no product"
    ],
    "recommended": 0,
-   "status": "open"
+   "status": "fixed"
   },
   {
    "id": "D-10",
@@ -441,7 +441,7 @@
     "Remove weak images and let type carry those sections"
    ],
    "recommended": 0,
-   "status": "open"
+   "status": "fixed"
   },
   {
    "id": "D-11",
@@ -467,7 +467,7 @@
     "Show address only until a map is loaded"
    ],
    "recommended": 0,
-   "status": "open"
+   "status": "fixed"
   },
   {
    "id": "D-12",
@@ -502,7 +502,7 @@
     "Leave as is: honest, but hurts the sales demo"
    ],
    "recommended": 0,
-   "status": "open"
+   "status": "fixed"
   },
   {
    "id": "D-13",
@@ -527,7 +527,7 @@
     "Rename the link to something different (e.g. 'Ticket prices'): keeps duplication"
    ],
    "recommended": 0,
-   "status": "open"
+   "status": "fixed"
   },
   {
    "id": "D-14",
@@ -561,7 +561,7 @@
     "Fix only the closing band"
    ],
    "recommended": 0,
-   "status": "open"
+   "status": "fixed"
   },
   {
    "id": "D-15",
@@ -584,7 +584,7 @@
     "Widen the text column"
    ],
    "recommended": 0,
-   "status": "open"
+   "status": "fixed"
   },
   {
    "id": "D-16",
@@ -628,7 +628,7 @@
     "Keep the size, shorten to 'Breakfast, the reason to return' and widen the column"
    ],
    "recommended": 0,
-   "status": "open"
+   "status": "fixed"
   },
   {
    "id": "D-18",
@@ -662,7 +662,7 @@
     "Only centre title and list on one shared column"
    ],
    "recommended": 0,
-   "status": "open"
+   "status": "fixed"
   },
   {
    "id": "C-01",
@@ -1063,7 +1063,7 @@
     "Recast the three projects as ceramics-brand stories and say \"the pots behind the brand\" in captions."
    ],
    "recommended": 0,
-   "status": "open"
+   "status": "fixed"
   },
   {
    "id": "C-20",
@@ -1476,7 +1476,7 @@
     "Soften only the health, privacy and safety claims; keep other sample numbers."
    ],
    "recommended": 0,
-   "status": "open"
+   "status": "fixed"
   },
   {
    "id": "C-40",
@@ -1502,7 +1502,7 @@
     "Add to setup checklist."
    ],
    "recommended": 0,
-   "status": "open"
+   "status": "fixed"
   }
  ],
  "strengths": [

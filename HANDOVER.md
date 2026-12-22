@@ -22,14 +22,13 @@ Themes and plan: DECISIONS "Five Hallmark templates". F131 Stay, F132 Gather and
 
 **Next: F134 Bistro and F135 Counsel side by side, two helpers (owner, 2026-12-22, replaces "one helper at a time").**
 0. **In progress (2026-12-22):** as many Sonnet helpers in parallel as needed (owner), each in its own worktree.
-   - **Bistro:** he chose **C, black with ochre**. A helper is building it (still-life paintings, wide painting opening).
+   - **Bistro:** he chose **C, black with ochre**. A helper is finishing it (still-life paintings, wide painting opening).
    - **Counsel:** he asked for a more attractive colour. Four new directions made, `design/counsel-colour-2-2026-12-22.html`;
-     **waiting for his letter**. Opens on its fee table.
-   - **Audit choices: all A** (https://claude.ai/artifact/D8fr39g5pEbwLiuKLVQqYx): four openings, drawn pictures for Launch and
-     Portfolio, phone first screen and header button, plain facts instead of made-up ratings, plus the small fixes listed there.
-     Split over three helpers: shared blocks and CSS; openings and facts in the templates; Launch and Portfolio pictures.
-   - Findings: `docs/audit/templates-2026-12.json`. Pictures: `docs/bistro-counsel-pictures.md`; never run two photo searches at once.
-   - Claude rebuilds all template files once at the end (`build:starters`, `store:pictures`), runs the full checks, opens the PRs.
+     **waiting for his letter**; a helper is building it with D as a working colour that is easy to switch. Opens on its fee table.
+   - **Audit (F130): both passes built** on this branch: openings, drawn pictures, phone and form fixes, facts. 62 of 64 findings
+     fixed; open: A-02, D-16 (DECISIONS "F130 second pass"). After Bistro and Counsel are built, audit those two to finish F130.
+   - Pictures: `docs/bistro-counsel-pictures.md`; never run two photo searches at once.
+   - Helpers hit the 5-hour usage limit once (07:20 UTC); their worktrees keep the work, continue them with SendMessage.
    - The live store (published 2026-12-22 04:48) has none of this yet; ask him before publishing again.
 1. Show him the colour directions for both on one page and let him choose both in one sitting.
 2. One Sonnet helper per template, each in its own worktree, writing only its own files (`<name>.ts`, `photos/<name>/`, look

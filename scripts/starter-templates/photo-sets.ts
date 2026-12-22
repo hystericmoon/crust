@@ -48,7 +48,6 @@ export const signalFramedPhotos: Photo[] = inDir("signal", [
   { file: "cinema-curtain.jpg", alt: "An empty cinema, a gold velvet curtain across the stage under a green arch, rows of red seats and a red patterned carpet down the aisle", ...HERO },
   { file: "tiled-stair.jpg", alt: "A metal stair turning a corner, seen from above, between walls of red and orange glazed tiles", width: 1600, height: 1067 },
   { file: "deco-lobby.jpg", alt: "A tall art deco hall seen from below, hanging lanterns and skylights above timber balconies, a palm and a curved desk on a patterned floor", ...HERO },
-  { file: "ceiling-rosette.jpg", alt: "A gilded rosette set in a rust-red panel with a gold rope border, a detail of a theatre ceiling", ...TALL },
   { file: "vatican-spiral.jpg", alt: "A spiral stair seen from below, its carved dark rails curling round a glass octagon of sky against amber walls", ...HERO },
 ]);
 
@@ -58,6 +57,7 @@ export const signalFramedPhotos: Photo[] = inDir("signal", [
  */
 export const cornerPhotos: Photo[] = inDir("corner", [
   { file: "bread-display.jpg", alt: "Floury crusted baguettes lying together behind glass, a seeded loaf and a dark seeded roll stacked above them", ...HERO, focus: { x: 50, y: 55 } },
+  { file: "bread-display-wide.jpg", alt: "Floury crusted baguettes lying together behind glass, a seeded loaf and a dark seeded roll stacked above them", width: 1920, height: 540 },
   { file: "sourdough-sliced.jpg", alt: "A sourdough loaf cut in half on a dark board, a blistered golden crust around an open, airy crumb", width: 1600, height: 1200 },
   { file: "latte-pour.jpg", alt: "Steamed milk poured in a thin stream into a white cup, forming a white heart on a flat white", width: 1920, height: 1277 },
   { file: "lemon-slice.jpg", alt: "A slice of iced lemon loaf topped with a lemon slice, on a flowered plate with a fork, on a pale wooden table", width: 1920, height: 1446 },
@@ -66,7 +66,6 @@ export const cornerPhotos: Photo[] = inDir("corner", [
   { file: "stoneware-crock.jpg", alt: "A tall salt-glazed stoneware crock with two small handles, speckled grey and brown", width: 1175, height: 1600 },
   { file: "stoneware-neck.jpg", alt: "The speckled grey glaze, rim and small handles at the neck of a stoneware crock", width: 1175, height: 783 },
   { file: "tool-wall.jpg", alt: "A workshop wall of chisels, saws and hand planes in neat rows", ...HERO },
-  { file: "poppies-vase.jpg", alt: "Orange-red poppies in a tall red glass vase on a white table, a few petals fallen beside it", ...TALL },
   { file: "pottery-shelves.jpg", alt: "Shelves and heaps of hand-painted ceramic bowls, cups and tagines in blue, yellow, orange and green, stacked on a tiled floor and up the walls of a pottery shop", width: 1320, height: 880 },
   { file: "flower-garden.jpg", alt: "A garden stall of potted petunias and flowering plants in orange pots, on a wooden table and tiered metal shelves against a grey wall", width: 1420, height: 950 },
   { file: "apple-cake.jpg", alt: "A slice of apple cake with a scoop of vanilla ice cream on a white dish, on a blue gingham cloth", ...HERO },
@@ -86,6 +85,7 @@ export const signalLogos: Photo[] = inDir("signal", [
 export const showcasePhotos: Photo[] = inDir("showcase", [
   { file: "concrete-colonnade.jpg", alt: "A pale concrete building with a row of curved white fins along its front and a deep dark-ribbed entrance, a walkway and green trees stretching away under a hazy sky", width: 1440, height: 1800, focus: { x: 40, y: 55 } },
   { file: "congress-bowls.jpg", alt: "Two tall slab towers between a white dome and an upturned white bowl, on a long glass-fronted base above a reflecting pool", width: 1920, height: 1080 },
+  { file: "congress-bowls-wide.jpg", alt: "Two tall slab towers between a white dome and an upturned white bowl, on a long glass-fronted base above a reflecting pool", width: 1920, height: 640 },
   { file: "library-enclosure.jpg", alt: "A polygonal library room of dark oak shelves and stained-glass windows, a reading desk in the foreground and a red rug on a parquet floor", width: 1728, height: 1152 },
   { file: "timber-kitchen.jpg", alt: "A pine-lined room with a white kitchen along one wall, a wood stove, and glazed doors opening onto trees", width: 1920, height: 1280 },
   { file: "breeze-blocks.jpg", alt: "A veranda with a low screen wall of diamond-patterned concrete blocks, sunlight casting a dotted pattern of shadows across the walls", width: 1912, height: 1275 },
@@ -93,49 +93,52 @@ export const showcasePhotos: Photo[] = inDir("showcase", [
   { file: "tower-shadows.jpg", alt: "A pale stone tower seen straight up from below, its deep-set window bands ruled in shadow against a clear blue sky", width: 1920, height: 1280 },
   { file: "white-village.jpg", alt: "A whitewashed gable wall climbing against a deep blue sky, a row of clay roof tiles along its edge and two small deep-set windows", width: 1920, height: 1280 },
   { file: "stairwell-lamp.jpg", alt: "Looking up a stairwell of curved white landings that narrow toward a point, a round lamp glowing on the dark wall beside it", width: 1620, height: 1080 },
-  { file: "brick-windows.jpg", alt: "A dark red brick wall with a row of tall narrow windows, leaves hanging in from the top of the frame", width: 1228, height: 1536 },
   { file: "brick-corner-sky.jpg", alt: "The corner of a red brick building with a tall glazed stair tower, seen from below against a blue sky streaked with cloud", width: 1536, height: 1920, focus: { x: 55, y: 60 } },
   { file: "campus-roof.jpg", alt: "A board-marked concrete university building stepping out in heavy tiers under a grey pyramid roof, trees at its foot and a glass roof in the foreground", width: 1920, height: 1280 },
   { file: "odense-brick.jpg", alt: "The front of an old red brick manor with small-paned windows, a lamp over an arched door and a stone stair up to it, on a cobbled yard", width: 1536, height: 1024 },
 ]);
 
-/** Portfolio's photos (F124): public domain, listed in ASSET_LICENSES.md. */
+/** Portfolio's pictures (F130): packaging drawn for Crust, original work (drawn/portfolio.js). */
 export const portfolioPhotos: Photo[] = inDir("portfolio", [
-  { file: "amber-bowl.jpg", alt: "A warm amber glazed bowl on a plain grey surface, lit from the side", width: 1920, height: 1440 },
-  { file: "celadon-bowl.jpg", alt: "A pale green celadon bowl on a plain background", width: 1920, height: 1440 },
-  { file: "dark-bowl.jpg", alt: "A dark glazed bowl with a soft highlight on its rim", width: 1920, height: 1440 },
-  { file: "paper-bamboo.jpg", alt: "A sheet of handwritten paper with a painted green bamboo stem", width: 1920, height: 1080 },
-  { file: "studio-plant.jpg", alt: "A potted plant in a woven basket on a desk, with notebooks and more plants behind", width: 1280, height: 1600 },
+  { file: "packaging-group.jpg", alt: "A pale green pottery box on a plinth, a tall navy tea tin, two stacked wrapped soaps and a small glazed bowl", width: 1440, height: 1920 },
+  { file: "celadon-set.jpg", alt: "Two Celadon Pottery boxes with green ring-patterned lids, a speckled green bowl and a hang tag", width: 1920, height: 1280 },
+  { file: "dark-hours-tins.jpg", alt: "Three navy Dark Hours tea tins with gold lids, labelled Midnight, Lantern and Slow, beside a tasting card", width: 1920, height: 1280 },
+  { file: "amber-wraps.jpg", alt: "Six Amber Soap Co. bars wrapped in one pattern in six colours, next to an unwrapped amber bar", width: 1920, height: 1280 },
+  { file: "celadon-tag.jpg", alt: "Close-up of the Celadon hang tag, listing glaze, clay, firing and care, lying on a ring-patterned box lid", width: 1600, height: 1600 },
+  { file: "dark-hours-label.jpg", alt: "Close-up of the Lantern Earl Grey tin: a cream arched label with a crescent moon on a navy starry wrap", width: 1600, height: 1600 },
+  { file: "amber-label.jpg", alt: "Close-up of the Oat and honey soap wrap with its arched cream label and rows of half suns", width: 1600, height: 1600 },
+  { file: "amber-proof.jpg", alt: "A printed proof of the soap wrap laid flat with cut and fold lines, two wrapped bars and a pencil", width: 1920, height: 1280 },
+  { file: "paper-proofs.jpg", alt: "Paper samples for a label test, fanned colour swatches and a pencil on a warm grey table", width: 1920, height: 1080 },
+  { file: "desk-flatlay.jpg", alt: "A desk seen from above with a logo sheet, a tea tin, wrapped soaps, a bowl, a pencil and a tasting card", width: 1536, height: 1920 },
+  { file: "bakery-bags.jpg", alt: "Two kraft Mill Lane Bakery bags with a brick-red band and a round shop sign leaning on the wall", width: 1920, height: 1280 },
+  { file: "three-routes.jpg", alt: "Three sheets showing three different logo ideas for Fern and Ash, side by side with a pencil", width: 1920, height: 1080 },
+  { file: "visit-notes.jpg", alt: "An open notebook with pencil sketches of a bowl and a box, measurements and short notes", width: 1920, height: 1080 },
 ]);
 
 /** Clinic's photos (F125): CC0 from the WordPress Photo Directory via Openverse, listed in ASSET_LICENSES.md. The two "-tall" files are crops of their originals for the tall frame. */
 export const clinicPhotos: Photo[] = inDir("clinic", [
   { file: "reception-tall.jpg", alt: "A bright clinic room with a tan leather sofa and a wooden floor, and a glass-walled treatment room behind it", width: 1024, height: 1280 },
   { file: "reception.jpg", alt: "A bright clinic room with a tan leather sofa and a wooden floor, and a glass-walled treatment room behind it", width: 1920, height: 1280 },
-  { file: "window-plant.jpg", alt: "A pothos plant in a pot on a windowsill beside a large window", width: 1920, height: 1440 },
-  { file: "window-plant-tall.jpg", alt: "A pothos plant in a pot on a windowsill beside a large window", width: 1152, height: 1440 },
   { file: "plants-stand.jpg", alt: "Three potted plants on a black metal stand", width: 1536, height: 1152 },
 ]);
 
-/**
- * Launch's photos (F128): CC0 and public-domain photographs (ASSET_LICENSES.md); abstract, with no faces,
- * brands or readable text, because an app screenshot would carry text.
- */
+/** Launch's pictures (F130): screens of the made-up app, drawn for Crust, original work (drawn/launch.js). */
 export const launchPhotos: Photo[] = inDir("launch", [
-  { file: "tower-up.jpg", alt: "Looking straight up the glass side of a very tall tower, narrowing to a point against a clear blue sky.", width: 1536, height: 1920 },
-  { file: "glass-towers.jpg", alt: "Two glass skyscrapers of different shapes against a blue sky with thin clouds.", width: 1920, height: 1280 },
-  { file: "city-lights.jpg", alt: "City lights seen from orbit at night, a web of gold roads and towns on a dark ground.", width: 1600, height: 900 },
-  { file: "team-space.jpg", alt: "A bright office lounge with a curved white wall, an orange sofa and a wooden spiral stair.", width: 1920, height: 1280 },
-  { file: "horizon-glow.jpg", alt: "A thin glowing blue and orange line along the edge of the Earth, under a sky full of stars, seen from orbit.", width: 1920, height: 1080 },
+  { file: "one-number.jpg", alt: "The Tidemark phone app showing €1,840 yours to spend this month, after tax, savings and bills", width: 1440, height: 1920 },
+  { file: "desk-overview.jpg", alt: "Tidemark on a computer: €1,840 to spend, €2,700 waiting to be paid and €12,050 set aside for tax", width: 1920, height: 1280 },
+  { file: "tax-aside.jpg", alt: "A €1,440 payment split into €360 for tax, €144 for savings and €936 that is yours before bills", width: 1920, height: 1280 },
+  { file: "bank-sync.jpg", alt: "Two connected accounts marked read-only, and December payments matched to their invoices", width: 1920, height: 1280 },
+  { file: "invoices.jpg", alt: "The invoice list with two late invoices, and reminders sent on day 7 and day 14", width: 1920, height: 1280 },
+  { file: "year-view.jpg", alt: "The 2026 view: €48,200 in, €12,050 set aside for tax, €4,820 saved, with a bar for each month", width: 1920, height: 1200 },
+  { file: "post-overnight.jpg", alt: "Phone notifications at 03:10 saying Fernwood Studio paid €1,800 and invoices are up to date", width: 1920, height: 1080 },
+  { file: "post-shared.jpg", alt: "A read-only view of July to September totals, with a link to share with an accountant", width: 1920, height: 1080 },
+  { file: "post-currency.jpg", alt: "An invoice for £1,200 showing €1,398 in your totals and the exchange rate used", width: 1920, height: 1080 },
 ]);
 
 /** Local trades' photos (F126): CC0 from the WordPress Photo Directory via Openverse, listed in ASSET_LICENSES.md. The two "-tall" files are for the tall frame. */
 export const tradesPhotos: Photo[] = inDir("trades", [
-  { file: "paint-roller-tall.jpg", alt: "A paint roller with a red handle, loaded with beige paint, held up against a wall half painted beige and half pale blue", width: 1536, height: 1920 },
-  { file: "garden-tools-tall.jpg", alt: "Hedge shears, a sickle, a knife and a spade laid out on a lawn beside a wooden block", width: 896, height: 1120 },
   { file: "ladder-wall.jpg", alt: "Looking up an aluminium ladder leaning against a white wall, with blue sky above", width: 1920, height: 1276 },
   { file: "pipe-fitting.jpg", alt: "A hand holding a grey plastic elbow pipe fitting, on a quiet path beside a field", width: 1920, height: 1440 },
-  { file: "local-street.jpg", alt: "A narrow cobbled street between houses with iron-barred windows and flower pots on the balconies", width: 1920, height: 1280 },
 ]);
 
 
@@ -147,9 +150,8 @@ export const communityPhotos: Photo[] = inDir("community", [
 ]);
 
 
-/** Writer's photos (F129): CC0 from the WordPress Photo Directory via Openverse, listed in ASSET_LICENSES.md. "books-plant-tall" is a 4:5 crop of the portrait original of books-plant. */
+/** Writer's photos (F129): CC0 from the WordPress Photo Directory via Openverse, listed in ASSET_LICENSES.md. */
 export const writerPhotos: Photo[] = inDir("writer", [
-  { file: "books-plant-tall.jpg", alt: "A tall stack of three books on a wooden table with a green fan palm growing out of it, in front of soft pink curtains", width: 1024, height: 1280 },
   { file: "books-plant.jpg", alt: "A stack of books on a wooden table with the leaves of a green fan palm behind, soft light through pink curtains", width: 1536, height: 1024 },
   { file: "pen-notebook.jpg", alt: "A copper pen lying on a closed white notebook, in sharp focus with a blurred background", width: 1638, height: 1092 },
   { file: "window-iced-coffee.jpg", alt: "Two tall glasses of iced coffee on a ledge, with a park and a lake out of focus behind them", width: 1920, height: 1280 },
@@ -170,16 +172,16 @@ export const stayPhotos: Photo[] = inDir("stay", [
   { file: "moor-trees.jpg", alt: "Tall green trees at the edge of a field under a sky of broken cloud, bracken and grass in front", width: 1760, height: 1173 },
   { file: "moor-wall.jpg", alt: "A length of dry stone wall in long summer grass, one tall upright stone at its end", width: 1600, height: 1067 },
   { file: "hill-track.jpg", alt: "A pale stone track climbing between a steep hedged bank and a low wall, under a blue sky with small clouds", width: 1920, height: 1280 },
+  { file: "hill-track-wide.jpg", alt: "A pale stone track climbing between a steep hedged bank and a low wall, under a blue sky with small clouds", width: 1920, height: 690 },
   { file: "windfalls.jpg", alt: "Red apples lying in sunlit grass under a tree, a few brown leaves among them", width: 1500, height: 1125 },
 ]);
 
 /** Gather's photos (F132): CC0 / public domain from Wikimedia Commons, each in ASSET_LICENSES.md, made black and white with crushed greys (Hallmark "photo: mono"). Cropped where a sign, label or face would otherwise show; no readable text. */
 export const gatherPhotos: Photo[] = inDir("gather", [
-  { file: "press-tall.jpg", alt: "The wooden bed of an old iron printing press, with the edge of its great wheel at the side, in front of out-of-focus museum panels", width: 1280, height: 853, focus: { x: 62, y: 50 } },
   { file: "riso.jpg", alt: "Four ink drums from a risograph lying in a row on a wooden floor, their metal ends towards the camera, beside a dark cabinet", width: 883, height: 550 },
   { file: "ink-rollers.jpg", alt: "A set of hand inking rollers on a table, a large one resting in a wooden cradle and four smaller ones with wooden handles", width: 1280, height: 960 },
+  { file: "press-tall.jpg", alt: "The wooden bed of an old iron printing press, with the edge of its great wheel at the side, in front of out-of-focus museum panels", width: 1280, height: 853, focus: { x: 62, y: 50 } },
   { file: "stapler-green.jpg", alt: "A bright plastic desk stapler on a pale surface, its metal jaws at the front and a long shadow behind", width: 1920, height: 1440 },
-  { file: "stapler-black.jpg", alt: "A black metal desk stapler lying at an angle on a speckled desk, seen from above", width: 1200, height: 1600 },
   { file: "paper-stack.jpg", alt: "The edge of a thick block of old paper pages, bound along its back, lying on a white cloth", width: 921, height: 1920 },
   { file: "hall-interior.jpg", alt: "The iron and glass roof of a Victorian market hall: ribbed arches, skylights, round pendant lamps and slender columns", width: 1920, height: 435 },
   { file: "corn-exchange.jpg", alt: "The upper floors of a brick Victorian building with a row of arched windows near the roof and tall windows below, under a cloudy sky", width: 1440, height: 835 },
@@ -189,7 +191,7 @@ export const gatherPhotos: Photo[] = inDir("gather", [
 
 /** Academy's photos (F133): CC0 / public domain from Wikimedia Commons, each in ASSET_LICENSES.md, made black and white like Gather's. No faces, logos or readable text. */
 export const academyPhotos: Photo[] = inDir("academy", [
-  { file: "bench-tall.jpg", alt: "Three old wooden hand planes laid in a column on a speckled work surface, a chisel beside the middle one", width: 1080, height: 1920 },
+  { file: "bench-tall.jpg", alt: "Three old wooden hand planes laid in a column on a speckled work surface, a chisel beside the middle one", width: 1080, height: 1350 },
   { file: "planes.jpg", alt: "A dozen wooden and metal hand planes of different sizes lying together on a pale workbench", width: 1600, height: 982 },
   { file: "moulding-plane.jpg", alt: "A long wooden moulding plane lying on its side, its iron blade and wedge sticking up above the body", width: 1600, height: 900 },
   { file: "shavings.jpg", alt: "A heap of pale curled wood shavings on the ground beside squared offcuts of timber", width: 1500, height: 1086 },

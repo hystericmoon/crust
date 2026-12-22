@@ -1,7 +1,7 @@
 {
   "path": "/templates/stay",
   "title": "Stay template",
-  "description": "Stay: Quiet and rural, for guesthouses, B&Bs and small holiday lets: a big headline with three facts beside one tall photo, rooms with prices, breakfast, walks from the door, house rules and an enquiry form. Prata on leaf green, with one chartreuse.",
+  "description": "Stay: Quiet and rural, for guesthouses, B&Bs and small holiday lets: one wide photo with the headline beneath, rooms with prices, breakfast, walks from the door, house rules and an enquiry form. Prata on leaf green, with one chartreuse.",
   "puck": {
     "root": {
       "props": {}
@@ -40,7 +40,7 @@
                       "type": "p",
                       "children": [
                         {
-                          "text": "Quiet and rural, for guesthouses, B&Bs and small holiday lets: a big headline with three facts beside one tall photo, rooms with prices, breakfast, walks from the door, house rules and an enquiry form. Prata on leaf green, with one chartreuse."
+                          "text": "Quiet and rural, for guesthouses, B&Bs and small holiday lets: one wide photo with the headline beneath, rooms with prices, breakfast, walks from the door, house rules and an enquiry form. Prata on leaf green, with one chartreuse."
                         }
                       ]
                     }
@@ -255,7 +255,7 @@
                           "text": "Fonts: Prata and Manrope, included with Crust"
                         },
                         {
-                          "text": "12 photos to swap for your own"
+                          "text": "13 photos to swap for your own"
                         },
                         {
                           "text": "1 shared section, edited once for every page"

@@ -104,13 +104,13 @@ Direction B "Framed". CC0 from Wikimedia Commons; the full record is in ASSET_LI
 | lemon-slice.jpg | Home, lemon loaf | Lemon Cake - Olea 2025-08-17.jpg | Andy Li | CC0 | https://commons.wikimedia.org/wiki/File:Lemon_Cake_-_Olea_2025-08-17.jpg |
 | sourdough-sliced.jpg | Home, country sourdough | Sliced loaf of sourdough bread.jpg | Nutrition, Food Safety & Health | CC0 | https://commons.wikimedia.org/wiki/File:Sliced_loaf_of_sourdough_bread.jpg |
 | bread-display.jpg | Home opening photo; journal post cover | Big loaves of bread for sale.jpg | Ahmet Düz | CC0 | https://commons.wikimedia.org/wiki/File:Big_loaves_of_bread_for_sale.jpg |
+| bread-display-wide.jpg | Home opening, wide crop of bread-display.jpg | Big loaves of bread for sale.jpg | Ahmet Düz | CC0 | https://commons.wikimedia.org/wiki/File:Big_loaves_of_bread_for_sale.jpg |
 | sourdough-round.jpg | Home, about band | Sourdough bread - January 2026 - Sarah Stierch 01.jpg | Missvain | CC0 | https://commons.wikimedia.org/wiki/File:Sourdough_bread_-_January_2026_-_Sarah_Stierch_01.jpg |
 | blue-moka.jpg | Home gallery | Moka Pot (55013301353).jpg | ajay_suresh | CC0 | https://commons.wikimedia.org/wiki/File:Moka_Pot_(55013301353).jpg |
 | espresso-top.jpg | Home gallery | Espresso Coffee 01.jpg | Jubair1985 | CC0 | https://commons.wikimedia.org/wiki/File:Espresso_Coffee_01.jpg |
 | apple-cake.jpg | Home gallery | Apple cake with vanilla ice cream 2.jpg | W.carter | CC0 | https://commons.wikimedia.org/wiki/File:Apple_cake_with_vanilla_ice_cream_2.jpg |
 | stoneware-crock.jpg | About, pottery class | Glazed Ceramic Butter Churn.jpg | Unknown (Missouri History Museum) | Public domain | https://commons.wikimedia.org/wiki/File:Glazed_Ceramic_Butter_Churn.jpg |
 | stoneware-neck.jpg | Home, Pottery morning card (a crop of stoneware-crock.jpg) | Glazed Ceramic Butter Churn.jpg | Unknown (Missouri History Museum) | Public domain | https://commons.wikimedia.org/wiki/File:Glazed_Ceramic_Butter_Churn.jpg |
-| poppies-vase.jpg | Work, tall | Poppies bouquet 2017 G1.jpg | George Chernilevsky | Public domain | https://commons.wikimedia.org/wiki/File:Poppies_bouquet_2017_G1.jpg |
 | pottery-shelves.jpg | Work; journal post cover | Bowls, bowls, and more bowls - Essaouira, Marrakesh-Safi.jpg | Mustang Joe | CC0 | https://commons.wikimedia.org/wiki/File:Bowls,_bowls,_and_more_bowls_-_Essaouira,_Marrakesh-Safi.jpg |
 | flower-garden.jpg | Contact | Moscow, Volkov Lane 10c2, zoo flower shop, June 2026 06.jpg | Retired electrician | CC0 | https://commons.wikimedia.org/wiki/File:Moscow,_Volkov_Lane_10c2,_zoo_flower_shop,_June_2026_06.jpg |
 
@@ -121,6 +121,7 @@ Direction B "Framed". CC0 / public domain from Wikimedia Commons; the full recor
 | File | Used for | Original title | Author | Licence | Source |
 |---|---|---|---|---|---|
 | congress-bowls.jpg | Home image reveal | Brasilia Congresso Nacional 05 2007 221.jpg | Mario Roberto Duran Ortiz | Public domain | https://commons.wikimedia.org/wiki/File:Brasilia_Congresso_Nacional_05_2007_221.jpg |
+| congress-bowls-wide.jpg | Home opening, wide crop of congress-bowls.jpg | Brasilia Congresso Nacional 05 2007 221.jpg | Mario Roberto Duran Ortiz | Public domain | https://commons.wikimedia.org/wiki/File:Brasilia_Congresso_Nacional_05_2007_221.jpg |
 | timber-kitchen.jpg | Pine House | Timber lined house interior - Tasmanian House II.jpg | PhotoArch1 | CC0 | https://commons.wikimedia.org/wiki/File:Timber_lined_house_interior_-_Tasmanian_House_II.jpg |
 | library-enclosure.jpg | The Reading Room | The John Rylands Library Reading Room Enclosure.jpg | Michael D Beckwith | CC0 | https://commons.wikimedia.org/wiki/File:The_John_Rylands_Library_Reading_Room_Enclosure.jpg |
 | stairwell-lamp.jpg | Home journal, post cover | Staircase of the BGK Building (26620981474).jpg | Bart Lumber | CC0 | https://commons.wikimedia.org/wiki/File:Staircase_of_the_BGK_Building_(26620981474).jpg |
@@ -133,15 +134,3 @@ Direction B "Framed". CC0 / public domain from Wikimedia Commons; the full recor
 | tower-shadows.jpg | Cast House | CCviewup1973.jpg | Hmvh | CC0 | https://commons.wikimedia.org/wiki/File:CCviewup1973.jpg |
 | white-village.jpg | Orchard Studio | Tiles and white wall, Alhama de Granada, Andalusia, Spain.jpg | Jebulon | CC0 | https://commons.wikimedia.org/wiki/File:Tiles_and_white_wall,_Alhama_de_Granada,_Andalusia,_Spain.jpg |
 | campus-roof.jpg | Studio band | Brutalist Building Section at SFU.jpg | Ash-M-Bishop | CC0 | https://commons.wikimedia.org/wiki/File:Brutalist_Building_Section_at_SFU.jpg |
-
-## Portfolio (F124)
-
-Public domain (Art Institute of Chicago) or CC0 (WordPress Photo Directory via Openverse). Full ledger with source files: ASSET_LICENSES.md. Two more picks (a desk with a laptop brand mark, notebooks with an embossed logo) were removed under the no-logos rule.
-
-| File | Used for | Original title | Author | Licence | Source |
-|---|---|---|---|---|---|
-| amber-bowl.jpg | Home, framed photo; Work | Conical Bowl | Art Institute of Chicago | Public domain | https://www.artic.edu/artworks/21511 |
-| celadon-bowl.jpg | Home slider; Work; Contact | Bowl | Art Institute of Chicago | Public domain | https://www.artic.edu/artworks/130107 |
-| dark-bowl.jpg | Home slider; Work | Bowl | Art Institute of Chicago | Public domain | https://www.artic.edu/artworks/21467 |
-| paper-bamboo.jpg | Work, studio notes | Bamboo Poetry Sheet | Shibata Zeshin | Public domain | https://www.artic.edu/artworks/43735 |
-| studio-plant.jpg | About, framed photo | Potted plant in a woven basket | Tawhid Sadman | CC0 | https://wordpress.org/photos/photo/5693822c92/ |

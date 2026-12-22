@@ -31,9 +31,8 @@ export const HEADER_V2_CSS = `/* Header and footer v2 (F076) */
 .cr-header-button .cr-logo, .cr-header-button .cr-header-inner > .cr-header-cta + .cr-nav-phone { margin-right: 0; }
 @media (max-width: 767.98px) {
   .cr-header-split .cr-logo-phone { display: inline-flex; }
-  .cr-header-stacked .cr-header-inner { flex-direction: row; padding-block: 0; }
+  .cr-header-stacked .cr-header-inner { flex-direction: row; justify-content: flex-end; gap: 4px max(8px, var(--cr-space-xs)); padding-block: 4px; }
   .cr-header-stacked .cr-logo { margin-right: auto; }
-  .cr-header-button .cr-header-inner > .cr-header-cta { display: none; }
 }
 /* Dropdowns: a disclosure button; one open at a time (details name). */
 .cr-has-dropdown { position: relative; }

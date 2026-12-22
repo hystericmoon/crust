@@ -1,7 +1,7 @@
 {
   "path": "/templates/clinic",
   "title": "Clinic template",
-  "description": "Clinic: Calm and clear, for physios, dentists, therapists and yoga studios: a big headline with three facts beside one framed photo, treatments, prices, the team and an enquiry form. Plus Jakarta Sans on sage.",
+  "description": "Clinic: Calm and clear, for physios, dentists, therapists and yoga studios: a big headline beside one framed photo, three facts under them, treatments, prices, the team and an enquiry form. Plus Jakarta Sans on sage.",
   "puck": {
     "root": {
       "props": {}
@@ -40,7 +40,7 @@
                       "type": "p",
                       "children": [
                         {
-                          "text": "Calm and clear, for physios, dentists, therapists and yoga studios: a big headline with three facts beside one framed photo, treatments, prices, the team and an enquiry form. Plus Jakarta Sans on sage."
+                          "text": "Calm and clear, for physios, dentists, therapists and yoga studios: a big headline beside one framed photo, three facts under them, treatments, prices, the team and an enquiry form. Plus Jakarta Sans on sage."
                         }
                       ]
                     }
@@ -255,7 +255,7 @@
                           "text": "Fonts: Plus Jakarta Sans and DM Sans, included with Crust"
                         },
                         {
-                          "text": "5 photos to swap for your own"
+                          "text": "3 photos to swap for your own"
                         },
                         {
                           "text": "1 shared section, edited once for every page"

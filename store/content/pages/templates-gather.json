@@ -1,7 +1,7 @@
 {
   "path": "/templates/gather",
   "title": "Gather template",
-  "description": "Gather: Loud and printed, for fairs, festivals and one-off events: the date and the place as the headline beside one tall black-and-white photo, a programme by day, who is there, tickets and prices, how to get in, and a form to apply for a table. League Gothic on kraft paper.",
+  "description": "Gather: Loud and printed, for fairs, festivals and one-off events: the date and the place as the headline beside the first day's programme, who is there, tickets and prices, how to get in, and a form to apply for a table. League Gothic on kraft paper.",
   "puck": {
     "root": {
       "props": {}
@@ -40,7 +40,7 @@
                       "type": "p",
                       "children": [
                         {
-                          "text": "Loud and printed, for fairs, festivals and one-off events: the date and the place as the headline beside one tall black-and-white photo, a programme by day, who is there, tickets and prices, how to get in, and a form to apply for a table. League Gothic on kraft paper."
+                          "text": "Loud and printed, for fairs, festivals and one-off events: the date and the place as the headline beside the first day's programme, who is there, tickets and prices, how to get in, and a form to apply for a table. League Gothic on kraft paper."
                         }
                       ]
                     }
@@ -255,7 +255,7 @@
                           "text": "Fonts: League Gothic and Newsreader, included with Crust"
                         },
                         {
-                          "text": "10 photos to swap for your own"
+                          "text": "9 photos to swap for your own"
                         },
                         {
                           "text": "1 shared section, edited once for every page"

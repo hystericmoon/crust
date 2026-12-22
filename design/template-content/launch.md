@@ -1,5 +1,7 @@
 # Launch template: content plan (F128)
 
+> First draft, kept for history. The template has changed since: `scripts/starter-templates/launch.ts` is what is published.
+
 Blocks used: Section, Heading, Text, Button, Columns, Grid, Icon, IconList, Stats, Tabs, Pricing, Table, Accordion, Quote, LogoRow, Image, Slideshow, Video, ContactForm, LinkedSection; blog designs for the Changelog.
 
 ## The made-up product

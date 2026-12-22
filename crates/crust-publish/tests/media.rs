@@ -37,12 +37,13 @@ fn photos_get_resized_copies_smaller_than_themselves() {
     fs::write(media.join("notes.txt"), "not a photo").unwrap();
 
     let report = publish_media(&media, site.path()).unwrap();
-    // 3 photos + 4 resized copies; JPG and PNG each get AVIF and WebP copies.
-    assert_eq!(report, MediaReport { photos: 3, copies: 4, modern: 14 });
+    // 3 photos + 5 resized copies; JPG and PNG each get AVIF and WebP copies.
+    assert_eq!(report, MediaReport { photos: 3, copies: 5, modern: 16 });
 
     let out = site.path().join("media");
     assert_eq!(size(&out.join("harbour.jpg")), (2400, 1600));
     assert_eq!(size(&out.join("harbour-480w.jpg")), (480, 320));
+    assert_eq!(size(&out.join("harbour-720w.jpg")), (720, 480));
     assert_eq!(size(&out.join("harbour-960w.jpg")), (960, 640));
     assert_eq!(size(&out.join("harbour-1440w.jpg")), (1440, 960));
     assert_eq!(size(&out.join("logo-480w.png")), (480, 160));
@@ -89,7 +90,7 @@ fn the_cache_reuses_copies_of_unchanged_photos() {
 
     let first = tempfile::tempdir().unwrap();
     let report = publish_media_cached(content.path(), first.path(), Some(&cache)).unwrap();
-    assert_eq!(report, MediaReport { photos: 2, copies: 2, modern: 8 });
+    assert_eq!(report, MediaReport { photos: 2, copies: 3, modern: 10 });
     let entries = |c: &Path| {
         let mut e: Vec<String> = fs::read_dir(c).unwrap().map(|e| e.unwrap().file_name().to_string_lossy().into_owned()).collect();
         e.sort();
@@ -105,7 +106,7 @@ fn the_cache_reuses_copies_of_unchanged_photos() {
 
     let second = tempfile::tempdir().unwrap();
     let report = publish_media_cached(content.path(), second.path(), Some(&cache)).unwrap();
-    assert_eq!(report, MediaReport { photos: 1, copies: 2, modern: 6 });
+    assert_eq!(report, MediaReport { photos: 1, copies: 3, modern: 8 });
     let out = second.path().join("media");
     assert_eq!(fs::read(out.join("harbour.jpg.avif")).unwrap(), b"from the cache");
     assert!(out.join("harbour-960w.jpg.webp").is_file() && out.join("harbour-480w.jpg").is_file());

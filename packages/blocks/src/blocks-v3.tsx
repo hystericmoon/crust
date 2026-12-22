@@ -20,6 +20,11 @@ export const blocksV3Limits = { stats: 6, plans: 4, tableRows: 50, tableColumns:
 // --- Stats --------------------------------------------------------------------------------
 
 export type StatItem = { value: string; label: string; detail: string };
+/** Whether three figures are short enough to share one row on a phone. */
+export const statsFitRow = (list: StatItem[]): boolean => {
+  const longest = (s: string | undefined) => Math.max(0, ...(s ?? "").split(/\s+/).map((w) => w.length));
+  return list.length === 3 && list.every((s) => String(s.value).trim().length <= 9 && longest(String(s.value)) <= 6 && longest(s.label) <= 12 && longest(s.detail) <= 12);
+};
 export const statLooks = ["plain", "lines", "boxes"] as const;
 export type StatLook = (typeof statLooks)[number];
 export const statLookNames: Record<StatLook, string> = { plain: "Plain", lines: "Lines between", boxes: "Boxes" };
@@ -88,10 +93,12 @@ export const Stats: ComponentConfig<StatsProps> = {
       `cr-stats-${size === "lg" ? "lg" : "md"}`,
       `cr-stats-colour-${colour === "primary" ? "primary" : "text"}`,
       `cr-align-${pick(["left", "center", "right"] as const, align, "left")}`,
+      // F130: three short figures stay in one row on phones.
+      ...(statsFitRow(list) ? ["cr-stats-short"] : []),
     ];
     // One list item per figure: the figure and its words are read together ("300+ projects finished").
     return (
-      <ul className={classes.join(" ")} role="list" style={vars({ "--cr-stats-count": String(Math.max(1, list.length)) })}>
+      <ul className={classes.join(" ")} role="list" style={vars({ "--cr-stats-count": String(Math.max(1, list.length)), "--cr-stats-chars": String(Math.min(10, Math.max(1, ...list.map((s) => String(s.value).trim().length)))) })}>
         {list.map((it, i) => (
           <li key={i} className="cr-stat">
             <span className="cr-stat-value">{it.value}</span>
@@ -375,10 +382,14 @@ export const Table: ComponentConfig<TableProps & { id?: string }> = {
     const captionId = `${id ?? "table"}-title`;
     // A column of figures gets its heading right-aligned too, so the two line up.
     const numberColumns = Array.from({ length: Math.max(0, ...cells.map((r) => r.length)) }, (_, i) => body.length > 0 && body.every((r) => !(r[i] ?? "").trim() || isNumberCell(r[i] ?? "")) && body.some((r) => isNumberCell(r[i] ?? "")));
+    // F130: on phones a table of three or more columns becomes one small block per row, each cell under its
+    // column's name (CSS). The roles keep it a table for screen readers once CSS changes how it is laid out.
+    const stack = !!head && head.length > 2;
+    const role = (r: string) => (stack ? r : undefined);
     const cell = (text: string, col: number, key: number) => {
-      if (h === "both" && col === 0 && text) return <th key={key} scope="row">{text}</th>;
+      if (h === "both" && col === 0 && text) return <th key={key} scope="row" role={role("rowheader")}>{text}</th>;
       return (
-        <td key={key} className={[numberColumns[col] ? "cr-num" : "", isTimeRange(text) ? "cr-nowrap" : ""].filter(Boolean).join(" ") || undefined}>
+        <td key={key} role={role("cell")} data-label={stack && head![col] ? head![col] : undefined} className={[numberColumns[col] ? "cr-num" : "", isTimeRange(text) ? "cr-nowrap" : ""].filter(Boolean).join(" ") || undefined}>
           {text}
         </td>
       );
@@ -386,27 +397,27 @@ export const Table: ComponentConfig<TableProps & { id?: string }> = {
     // A focusable, named area, so the table can be scrolled sideways by keyboard on a phone (WCAG 2.1.1).
     return (
       <div className="cr-table-wrap" role="region" tabIndex={0} {...(title ? { "aria-labelledby": captionId } : { "aria-label": "Table" })}>
-        <table className={`cr-table cr-table-${pick(tableLooks, look, "lines")} cr-table-headers-${h}`}>
+        <table role={role("table")} className={`cr-table cr-table-${pick(tableLooks, look, "lines")} cr-table-headers-${h}${stack ? " cr-table-stack" : ""}`}>
           {title ? <caption id={captionId}>{title}</caption> : null}
           {head ? (
-            <thead>
-              <tr>
+            <thead role={role("rowgroup")}>
+              <tr role={role("row")}>
                 {/* An empty corner cell isn't a header. */}
                 {head.map((c, i) =>
                   c ? (
-                    <th key={i} scope="col" className={numberColumns[i] ? "cr-num" : undefined}>
+                    <th key={i} scope="col" role={role("columnheader")} className={numberColumns[i] ? "cr-num" : undefined}>
                       {c}
                     </th>
                   ) : (
-                    <td key={i} />
+                    <td key={i} role={role("cell")} />
                   ),
                 )}
               </tr>
             </thead>
           ) : null}
-          <tbody>
+          <tbody role={role("rowgroup")}>
             {body.map((r, i) => (
-              <tr key={i}>{r.map((c, j) => cell(c, j, j))}</tr>
+              <tr key={i} role={role("row")}>{r.map((c, j) => cell(c, j, j))}</tr>
             ))}
           </tbody>
         </table>

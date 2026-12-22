@@ -34,7 +34,7 @@ export const MEDIA_PREFIX = "/media/";
 /** Photos are shrunk to this many pixels on the long side before upload. */
 export const MAX_EDGE = 2400;
 /** Widths of the resized copies made at publish time (only those smaller than the photo). */
-export const VARIANT_WIDTHS = [480, 960, 1440] as const;
+export const VARIANT_WIDTHS = [480, 720, 960, 1440] as const;
 
 export const mediaLimits = {
   /** Before shrinking, in the browser. */

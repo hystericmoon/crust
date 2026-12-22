@@ -1,5 +1,7 @@
 # Writer template: content plan (F129)
 
+> First draft, kept for history. The template has changed since: `scripts/starter-templates/writer.ts` is what is published.
+
 Blocks used: Section, Heading, Text, Button, Image, Columns, Grid, Quote, IconList, Divider, Accordion, ContactForm, LinkedSection, and **LatestPosts** (F119, newest 3 posts: title, date, cover). Blog and post designs use PostList, PostHero, PostContent.
 
 ## The made-up writer

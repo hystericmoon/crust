@@ -65,7 +65,7 @@ export function lookTokens(s: Pick<StarterSpec, "look" | "motion" | "sectionStyl
 export const harbour: StarterSpec = {
   id: "harbour",
   name: "Harbour",
-  description: "Calm and editorial, for architects, interior designers and studios: a headline with one framed photo, three hard facts, projects as one large photo and two small, prices and a journal. Instrument Serif on warm stone, deep green.",
+  description: "Calm and editorial, for architects, interior designers and studios: a headline beside one framed photo, three hard facts under them, projects as one large photo and two small, prices and a journal. Instrument Serif on warm stone, deep green.",
   siteName: "Harbour Studio",
   look: { id: "gallery", variation: "moss" },
   motion: "subtle",
@@ -76,7 +76,7 @@ export const harbour: StarterSpec = {
 export const signal: StarterSpec = {
   id: "signal",
   name: "Signal",
-  description: "Bold and confident, for agencies, product studios and events: a big headline beside one framed photo, client logos, named work, services in three columns and fixed prices. Paper and signal orange, Schibsted Grotesk with mono labels.",
+  description: "Bold and confident, for agencies, product studios and events: a large statement to open, named work, client logos, services in three columns and fixed prices. Paper and signal orange, Schibsted Grotesk with mono labels.",
   siteName: "Signal & Co",
   look: { id: "nordic", variation: "flare" },
   motion: "lively",
@@ -87,7 +87,7 @@ export const signal: StarterSpec = {
 export const corner: StarterSpec = {
   id: "corner",
   name: "Corner",
-  description: "Warm and local, for bakeries, cafés, shops and makers: a headline with one framed photo, three hard facts, the menu as one large photo and two small, workshops with prices, and the address set large. Fraunces on cream, terracotta.",
+  description: "Warm and local, for bakeries, cafés, shops and makers: one wide photo with the headline beneath, the menu as one large photo and two small, workshops with prices, and the address set large. Fraunces on cream, terracotta.",
   siteName: "Corner Workshop",
   look: { id: "bistro", variation: "crust" },
   motion: "subtle",
@@ -99,7 +99,7 @@ export const corner: StarterSpec = {
 export const showcase: StarterSpec = {
   id: "showcase",
   name: "Showcase",
-  description: "Quiet and exact, for photographers, architects and studios: a headline with one framed photo, three hard facts, work as one large photo and two small, one photograph that opens as you scroll, and a clear price. Newsreader and Inter Tight on bone, in black.",
+  description: "Quiet and exact, for photographers, architects and studios: one wide photograph to open, a gallery of work, one photograph that opens as you scroll, and a clear price. Newsreader and Inter Tight on bone, in black.",
   siteName: "Northlight",
   look: { id: "journal", variation: "bone" },
   motion: "lively",
@@ -123,7 +123,7 @@ export const portfolio: StarterSpec = {
 export const clinic: StarterSpec = {
   id: "clinic",
   name: "Clinic",
-  description: "Calm and clear, for physios, dentists, therapists and yoga studios: a big headline with three facts beside one framed photo, treatments, prices, the team and an enquiry form. Plus Jakarta Sans on sage.",
+  description: "Calm and clear, for physios, dentists, therapists and yoga studios: a big headline beside one framed photo, three facts under them, treatments, prices, the team and an enquiry form. Plus Jakarta Sans on sage.",
   siteName: "Alder Row Physiotherapy",
   look: { id: "clinic", variation: "sage" },
   motion: "subtle",
@@ -147,7 +147,7 @@ export const launch: StarterSpec = {
 export const trades: StarterSpec = {
   id: "trades",
   name: "Local trades",
-  description: "Sturdy and friendly, for plumbers, electricians, cleaners, gardeners and movers: a big headline with three facts beside one framed photo, services, typical prices, the areas you cover and a quote form. Warm clay tones with a burnt-orange accent.",
+  description: "Sturdy and friendly, for plumbers, electricians, cleaners, gardeners and movers: a big headline beside what common jobs cost, services, the areas you cover and a quote form. Warm clay tones with a burnt-orange accent.",
   siteName: "Hartley & Pike",
   look: { id: "atelier", variation: "clay" },
   motion: "subtle",
@@ -158,7 +158,7 @@ export const trades: StarterSpec = {
 export const community: StarterSpec = {
   id: "community",
   name: "Community",
-  description: "Warm and welcoming, for charities, clubs, schools and places of worship: a big headline with three facts beside one framed photo, what you do, ways to help, a donate button and a news page. Friendly rounded type on warm cream.",
+  description: "Warm and welcoming, for charities, clubs, schools and places of worship: a large statement to open, the week at a glance, what you do, ways to help, a donate button and a news page. Friendly rounded type on warm cream.",
   siteName: "Little Orchard Community Garden",
   look: { id: "playground", variation: "sunny" },
   motion: "subtle",
@@ -171,7 +171,7 @@ export const community: StarterSpec = {
 export const writer: StarterSpec = {
   id: "writer",
   name: "Writer",
-  description: "For writers, journalists and newsletters, posts first: a big headline with three facts beside one framed photo, your latest posts straight away, an about page and a subscribe form. Cormorant Garamond and Lora on warm paper.",
+  description: "For writers, journalists and newsletters, posts first: a large statement, your latest posts straight away, an about page and a subscribe form. Cormorant Garamond and Lora on warm paper.",
   siteName: "The Slow Letter",
   look: { id: "heritage", variation: "parchment" },
   motion: "subtle",
@@ -183,7 +183,7 @@ export const writer: StarterSpec = {
 export const stay: StarterSpec = {
   id: "stay",
   name: "Stay",
-  description: "Quiet and rural, for guesthouses, B&Bs and small holiday lets: a big headline with three facts beside one tall photo, rooms with prices, breakfast, walks from the door, house rules and an enquiry form. Prata on leaf green, with one chartreuse.",
+  description: "Quiet and rural, for guesthouses, B&Bs and small holiday lets: one wide photo with the headline beneath, rooms with prices, breakfast, walks from the door, house rules and an enquiry form. Prata on leaf green, with one chartreuse.",
   siteName: "Wren Hollow",
   look: { id: "hedgerow", variation: "hedge" },
   motion: "subtle",
@@ -195,7 +195,7 @@ export const stay: StarterSpec = {
 export const gather: StarterSpec = {
   id: "gather",
   name: "Gather",
-  description: "Loud and printed, for fairs, festivals and one-off events: the date and the place as the headline beside one tall black-and-white photo, a programme by day, who is there, tickets and prices, how to get in, and a form to apply for a table. League Gothic on kraft paper.",
+  description: "Loud and printed, for fairs, festivals and one-off events: the date and the place as the headline beside the first day's programme, who is there, tickets and prices, how to get in, and a form to apply for a table. League Gothic on kraft paper.",
   siteName: "Folio Fair",
   look: { id: "pasteup", variation: "kraft" },
   motion: "subtle",
@@ -207,7 +207,7 @@ export const gather: StarterSpec = {
 export const academy: StarterSpec = {
   id: "academy",
   name: "Academy",
-  description: "Square and plain, for small schools, courses and workshops: a big headline with three facts beside one tall black-and-white photo, the courses one by one, tutors, term dates and fees in ruled tables, and an application form. Jost on a blackboard ground with a yellow.",
+  description: "Square and plain, for small schools, courses and workshops: a big headline beside one black-and-white photo, three facts under them, the courses one by one, tutors, term dates and fees in ruled tables, and an application form. Jost on a blackboard ground with a yellow.",
   siteName: "Kiln Lane School of Making",
   look: { id: "werkstatt", variation: "blackboard" },
   motion: "subtle",
