@@ -104,6 +104,7 @@ Direction B "Framed". CC0 from Wikimedia Commons; the full record is in ASSET_LI
 | lemon-slice.jpg | Home, lemon loaf | Lemon Cake - Olea 2025-08-17.jpg | Andy Li | CC0 | https://commons.wikimedia.org/wiki/File:Lemon_Cake_-_Olea_2025-08-17.jpg |
 | sourdough-sliced.jpg | Home, country sourdough | Sliced loaf of sourdough bread.jpg | Nutrition, Food Safety & Health | CC0 | https://commons.wikimedia.org/wiki/File:Sliced_loaf_of_sourdough_bread.jpg |
 | bread-display.jpg | Home opening photo; journal post cover | Big loaves of bread for sale.jpg | Ahmet Düz | CC0 | https://commons.wikimedia.org/wiki/File:Big_loaves_of_bread_for_sale.jpg |
+| bread-display-wide.jpg | Home opening, wide crop of bread-display.jpg | Big loaves of bread for sale.jpg | Ahmet Düz | CC0 | https://commons.wikimedia.org/wiki/File:Big_loaves_of_bread_for_sale.jpg |
 | sourdough-round.jpg | Home, about band | Sourdough bread - January 2026 - Sarah Stierch 01.jpg | Missvain | CC0 | https://commons.wikimedia.org/wiki/File:Sourdough_bread_-_January_2026_-_Sarah_Stierch_01.jpg |
 | blue-moka.jpg | Home gallery | Moka Pot (55013301353).jpg | ajay_suresh | CC0 | https://commons.wikimedia.org/wiki/File:Moka_Pot_(55013301353).jpg |
 | espresso-top.jpg | Home gallery | Espresso Coffee 01.jpg | Jubair1985 | CC0 | https://commons.wikimedia.org/wiki/File:Espresso_Coffee_01.jpg |
@@ -121,6 +122,7 @@ Direction B "Framed". CC0 / public domain from Wikimedia Commons; the full recor
 | File | Used for | Original title | Author | Licence | Source |
 |---|---|---|---|---|---|
 | congress-bowls.jpg | Home image reveal | Brasilia Congresso Nacional 05 2007 221.jpg | Mario Roberto Duran Ortiz | Public domain | https://commons.wikimedia.org/wiki/File:Brasilia_Congresso_Nacional_05_2007_221.jpg |
+| congress-bowls-wide.jpg | Home opening, wide crop of congress-bowls.jpg | Brasilia Congresso Nacional 05 2007 221.jpg | Mario Roberto Duran Ortiz | Public domain | https://commons.wikimedia.org/wiki/File:Brasilia_Congresso_Nacional_05_2007_221.jpg |
 | timber-kitchen.jpg | Pine House | Timber lined house interior - Tasmanian House II.jpg | PhotoArch1 | CC0 | https://commons.wikimedia.org/wiki/File:Timber_lined_house_interior_-_Tasmanian_House_II.jpg |
 | library-enclosure.jpg | The Reading Room | The John Rylands Library Reading Room Enclosure.jpg | Michael D Beckwith | CC0 | https://commons.wikimedia.org/wiki/File:The_John_Rylands_Library_Reading_Room_Enclosure.jpg |
 | stairwell-lamp.jpg | Home journal, post cover | Staircase of the BGK Building (26620981474).jpg | Bart Lumber | CC0 | https://commons.wikimedia.org/wiki/File:Staircase_of_the_BGK_Building_(26620981474).jpg |

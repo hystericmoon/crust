@@ -1,7 +1,7 @@
 /**
  * Corner (F084, redone in F123): a bakery, coffee bar and Saturday workshop.
- * Direction B "Framed": a type-led opening on a flat ground with one photo in
- * a tall frame and three hard facts on a hairline row; the sections below
+ * F130 (D-01): photo first. One wide photograph across the page with the
+ * headline, a line and the main button beneath it; the sections below
  * alternate flat grounds and show "one large photo, two smaller" and a grid
  * of workshops (no sliders); the page's one moment is the address set very
  * large, before the closing call to action, which is the only dark band.
@@ -38,14 +38,19 @@ function home(): Page {
     puck: {
       root: { props: {} },
       content: [
-        k.framedHero({
-          eyebrow: "Bakery · coffee · workshop",
+        ...k.photoHero({
+          photo: "bread-display-wide.jpg",
+          eyebrow: "Bakery \u00b7 coffee \u00b7 workshop",
           title: "Bakery, coffee and Saturday workshops on Mill Lane",
           line: "Sourdough out of the oven before seven, coffee roasted three streets away.",
-          buttons: [["See today's menu", "/menu"], ["Get directions", "/visit"]],
-          facts: [["7:00", "bread out, Tue–Fri"], ["€6.50", "country sourdough"], ["8", "places a workshop"]],
-          photo: "bread-display.jpg",
+          button: ["See today's menu", "/menu"],
+          layout: "split",
+          widths: "equal",
+          display: false,
         }),
+        k.section("background", [
+          k.stats([["7:00", "bread out, Tue–Fri"], ["€6.50", "country sourdough"], ["8", "places a workshop"]], { look: "lines", size: "md" }),
+        ], { paddingY: "md" }),
         k.section("surface", [
           k.heading("Why the queue starts at seven", { mark: false }),
           k.spacer("xs"),
@@ -161,7 +166,7 @@ function workshops(): Page {
             { name: "Sourdough class", price: "€55", period: "3 hours", description: "Mix, shape and bake a loaf.", features: ["A loaf to take home", "A jar of our starter", "The recipe we use"], button: ["Book sourdough", `mailto:${EMAIL}`] },
             { name: "Glaze and fire", price: "€80", period: "4 hours", description: "Glaze pieces from a pottery morning.", features: ["Glazes and firing", "A look inside the kiln", "Lunch from the counter"], button: ["Book glazing", `mailto:${EMAIL}`] },
             { name: "Woodwork weekend", price: "€180", period: "2 days", description: "Make a stool with hand tools only.", features: ["Oak and all tools", "A stool to take home", "Lunch both days"], button: ["Book woodwork", `mailto:${EMAIL}`] },
-          ], { highlight: "1", badge: "Most booked", planStyle: "background" }),
+          ], { highlight: "1", badge: "No experience", planStyle: "background" }),
         ], { paddingY: "xl", anchor: "prices" }),
         k.section("background", [
           k.columns([
@@ -348,7 +353,7 @@ function chrome(): SiteChrome {
         { label: "News", href: "/blog" },
         { label: "Visit us", href: "/visit" },
       ],
-      cta: { label: "", href: "" },
+      cta: { label: "Order ahead", href: "/visit" },
       sticky: false,
       style: "background",
       layout: "stacked",

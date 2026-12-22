@@ -191,11 +191,11 @@ describe.each(starters)("starter template $name (F049–F053, rebuilt in F084)",
 
   it.runIf(spec === harbour)("opens on a type-led split with a framed photo and three facts, and shows projects as one large photo and two small (F123)", () => {
     const home = template.pages[0]!.puck.content as Block[];
-    expect(home[0]!.props).toMatchObject({ background: "background", height: "full", entrance: "rise" });
+    expect(home[0]!.props).toMatchObject({ background: "background", entrance: "rise" });
     expect(home[0]!.props.imageSrc).toBe("");
     const opening = allBlocks([home[0]!]);
     expect(opening.find((b) => b.type === "Heading" && b.props.level === "h1")).toBeTruthy();
-    expect(opening.find((b) => b.type === "Image")!.props).toMatchObject({ shape: "tall" });
+    expect(opening.find((b) => b.type === "Image")!.props).toMatchObject({ shape: "square" });
     expect(opening.find((b) => b.type === "Stats")!.props).toMatchObject({ look: "lines" });
     expect(template.header.overHero).toBeFalsy();
     const all = allBlocks(home);
@@ -205,14 +205,12 @@ describe.each(starters)("starter template $name (F049–F053, rebuilt in F084)",
     expect(allBlocks(template.pages.find((p) => p.path === "/services")!.puck.content).some((b) => b.type === "Pricing")).toBe(true);
   });
 
-  it.runIf(spec === signal)("opens on a type-led split with a framed photo and three facts, keeps logos still, lists services in columns and closes on one big line (F123)", () => {
+  it.runIf(spec === signal)("opens words first with no picture, brings the work in next, keeps logos still, lists services in columns and closes on one big line (F123, F130)", () => {
     const home = template.pages[0]!.puck.content as Block[];
-    expect(home[0]!.props).toMatchObject({ background: "background", height: "full", entrance: "rise" });
+    expect(home[0]!.props).toMatchObject({ background: "background", height: "large", entrance: "rise" });
     expect(home[0]!.props.imageSrc).toBe("");
     const opening = allBlocks([home[0]!]);
     expect(opening.find((b) => b.type === "Heading" && b.props.level === "h1")).toBeTruthy();
-    expect(opening.find((b) => b.type === "Image")!.props).toMatchObject({ shape: "tall" });
-    expect(opening.find((b) => b.type === "Stats")!.props).toMatchObject({ look: "lines" });
     expect(template.header.overHero).toBeFalsy();
     expect(template.footer).toMatchObject({ kind: "blocks", section: "site-footer" });
     expect(template.sections.map((s) => s.id)).toContain("site-footer");
@@ -229,14 +227,13 @@ describe.each(starters)("starter template $name (F049–F053, rebuilt in F084)",
     expect(JSON.stringify([template.pages, template.sections, template.header, template.footer, template.posts])).not.toMatch(/\+44|PHONE|Unit 4/);
   });
 
-  it.runIf(spec === corner)("opens on a type-led split with a framed photo and three facts, sets the address very large, closes on the one dark band and keeps its menu and hours (F123)", () => {
+  it.runIf(spec === corner)("opens on one wide photo with the headline beneath, sets the address very large, closes on the one dark band and keeps its menu and hours (F123, F130)", () => {
     const home = template.pages[0]!.puck.content as Block[];
-    expect(home[0]!.props).toMatchObject({ background: "background", height: "full", entrance: "rise" });
-    expect(home[0]!.props.imageSrc).toBe("");
-    const opening = allBlocks([home[0]!]);
-    expect(opening.find((b) => b.type === "Heading" && b.props.level === "h1")!.props.text).toBe("Bakery, coffee and Saturday workshops on Mill Lane");
-    expect(opening.find((b) => b.type === "Image")!.props).toMatchObject({ shape: "tall" });
-    expect(opening.find((b) => b.type === "Stats")!.props).toMatchObject({ look: "lines" });
+    expect(home[0]!.props).toMatchObject({ width: "full", imageSrc: "" });
+    expect(allBlocks([home[0]!]).map((b) => b.type)).toEqual(["Section", "Image"]);
+    const under = allBlocks([home[1]!]);
+    expect(under.find((b) => b.type === "Heading" && b.props.level === "h1")!.props.text).toBe("Bakery, coffee and Saturday workshops on Mill Lane");
+    expect(under.filter((b) => b.type === "Button")).toHaveLength(1);
     expect(template.header).toMatchObject({ layout: "stacked" });
     expect(template.header.overHero).toBeFalsy();
     expect(template.header.topBar?.text).toMatch(/7:00/);
@@ -267,14 +264,13 @@ describe.each(starters)("starter template $name (F049–F053, rebuilt in F084)",
     expect(allBlocks(template.pages.find((p) => p.path === "/visit")!.puck.content).some((b) => b.type === "Table" && b.props.caption === "Opening hours")).toBe(true);
   });
 
-  it.runIf(spec === showcase)("opens on a type-led split with a framed photo and three facts, has one image reveal as its moment, shows work as one large photo and two small, and closes on the one dark band (F123)", () => {
+  it.runIf(spec === showcase)("opens on one wide photograph with the headline beneath, leads with a gallery of work, has one image reveal as its moment, and closes on the one dark band (F123, F130)", () => {
     const home = template.pages[0]!.puck.content as Block[];
-    expect(home[0]!.props).toMatchObject({ background: "background", height: "full", entrance: "rise" });
-    expect(home[0]!.props.imageSrc).toBe("");
-    const opening = allBlocks([home[0]!]);
-    expect(opening.find((b) => b.type === "Heading" && b.props.level === "h1")).toBeTruthy();
-    expect(opening.find((b) => b.type === "Image")!.props).toMatchObject({ shape: "tall" });
-    expect(opening.find((b) => b.type === "Stats")!.props).toMatchObject({ look: "lines" });
+    expect(home[0]!.props).toMatchObject({ width: "full", imageSrc: "" });
+    expect(allBlocks([home[0]!]).map((b) => b.type)).toEqual(["Section", "Image"]);
+    expect(allBlocks([home[1]!]).find((b) => b.type === "Heading" && b.props.level === "h1")).toBeTruthy();
+    // The pictures come before any long words (D-02: not Harbour's page again).
+    expect(allBlocks([home[2]!]).find((b) => b.type === "Gallery")).toBeTruthy();
     expect(template.header.overHero).toBeFalsy();
     // No carousels, tabs or scroll-driven galleries; the one moment is the image reveal.
     for (const page of template.pages) {
@@ -301,6 +297,37 @@ describe.each(starters)("starter template $name (F049–F053, rebuilt in F084)",
     expect(words).not.toMatch(/\+44|PHONE|Unit 4|\b\d+ Coal/);
     expect(words).toContain("hello@northlight.example");
     expect(words).not.toMatch(/@(?!northlight\.example)[a-z]+\.(com|co\.uk|org)/);
+  });
+
+  it("opens the way its business needs: photo, words, facts or a frame (F130, D-01)", () => {
+    const home = template.pages[0]!.puck.content as Block[];
+    const types = (i: number) => allBlocks([home[i]!]).map((b) => b.type);
+    if (["showcase", "stay", "corner"].includes(spec.id)) {
+      expect(types(0)).toEqual(["Section", "Image"]);
+      expect(home[0]!.props.width).toBe("full");
+      expect(types(1)).toContain("Heading");
+      expect(types(1)).toContain("Button");
+    } else if (["community", "signal", "writer"].includes(spec.id)) {
+      expect(types(0).filter((t) => t === "Image" || t === "Stats")).toEqual([]);
+      expect(types(0)).toContain("Button");
+      expect(["large", "full"]).toContain(home[0]!.props.height);
+    } else if (["trades", "gather"].includes(spec.id)) {
+      expect(types(0)).toContain("Table");
+      expect(types(0)).toContain("Button");
+      expect(types(0)).not.toContain("Image");
+    } else if (["clinic", "harbour", "academy"].includes(spec.id)) {
+      // The facts come after the words and the photo, so a phone shows the photo before them.
+      const order = types(0);
+      expect(order.indexOf("Image")).toBeLessThan(order.indexOf("Stats"));
+      expect(order.indexOf("Image")).toBeGreaterThan(order.indexOf("Heading"));
+    }
+  });
+
+  it("has no map pinned to a real place and no unnamed 'Read more' (F130, C-40, A-04)", () => {
+    if (spec.id === "launch" || spec.id === "portfolio") return;
+    const blocks = [...template.pages, ...template.posts].flatMap((p) => allBlocks(p.puck.content));
+    expect(blocks.filter((b) => b.type === "Map")).toEqual([]);
+    expect(JSON.stringify([template.pages, template.sections])).not.toContain('"Read more"');
   });
 
   it("shows up in the Start from a template gallery", () => {
