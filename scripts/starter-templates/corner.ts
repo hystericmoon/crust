@@ -308,18 +308,18 @@ function posts(): Post[] {
           a.section("background", [
             a.text([
               "Most bread is made in a few hours. Ours takes two days, and people ask why every week.",
-              "The short answer: time does what machines and additives do in a factory, only better. The flour and water are mixed on Tuesday afternoon, and the loaf you buy on Thursday morning has been slowly working ever since.",
+              "The short answer: time does what machines and additives do in a factory, only better. The flour and water are mixed before dawn on Tuesday, and the loaf you buy on Thursday morning has been slowly working ever since.",
             ], { tone: "default" }),
             a.heading("What happens in 48 hours", { mark: false }),
-            a.steps(["Day one, afternoon: flour, water and our starter are mixed, then left alone.", "Day one, evening: we fold the dough four times, an hour apart.", "Day two: the shaped loaves rest overnight in the cold room.", "Day three, 5:00: into the oven, and on the counter by seven."], "plain"),
+            a.steps(["Day one, 5:00: flour, water and our starter are mixed, then left alone.", "Day one, morning: we fold the dough four times, an hour apart.", "Day two: the shaped loaves rest in the cold room, all day and all night.", "Day three, 5:00: into the oven, and on the counter by seven."], "plain"),
             a.text("The result is a crust that crackles, a crumb that stays soft for days, and a flavour you only get from a slow rise.", { tone: "default" }),
           ], { width: "narrow", paddingY: "md" }),
         ],
       },
     },
     {
-      slug: "spring-workshops",
-      title: "New Saturday workshops this spring",
+      slug: "autumn-workshops",
+      title: "New Saturday workshops this autumn",
       description: "Glazing, a sourdough class and a woodwork weekend join the pottery mornings. How to book and ask for dates.",
       date: "2026-09-18",
       cover: img("pottery-shelves.jpg"),

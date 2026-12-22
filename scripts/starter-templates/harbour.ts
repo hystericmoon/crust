@@ -136,7 +136,7 @@ function about(): Page {
           k.columns([
             [
               k.h1("A small studio for houses and the rooms inside them", { eyebrow: "The studio" }),
-              k.text("Four architects and makers in a former rope works by the river. We've worked together since 2012, and we still answer our own phone."),
+              k.text("Four architects and makers in a former rope works by the river. We've worked together since 2012, and we still answer every email ourselves."),
               k.link("See the projects", "/work"),
             ],
             [k.image(PH.about, "", "portrait", { x: 45, y: 55 })],
@@ -215,7 +215,7 @@ function services(): Page {
           k.text("Fixed prices where we can, and a clear percentage where we can't. No hourly surprises.", { align: "center" }),
           k.spacer("sm"),
           k.pricing([
-            { name: "Site study", price: "€2,400", period: "fixed", description: "Two days on site and a written study of what's possible, what it costs and what needs permission.", features: ["Site visit and measured survey", "Planning check", "Three sketch options", "A cost range from a builder"], button: ["Book a site study", "/contact"] },
+            { name: "Site study", price: "€2,400", period: "fixed", description: "A day on site and a written study of what's possible, what it costs and what needs permission.", features: ["Site visit and measured survey", "Planning check", "Three sketch options", "A cost range from a builder"], button: ["Book a site study", "/contact"] },
             { name: "Full project", price: "9%", period: "of the build cost", description: "Architecture from the first sketch to the keys, for new houses and large renovations.", features: ["Everything in the site study", "Drawings and planning application", "Builder tender and contract", "Weekly site visits", "A return visit after one year"], button: ["Start a project", "/contact"] },
             { name: "Interiors", price: "from €6,500", period: "per room", description: "Rooms, joinery, lighting and furniture, for homes that already work from the outside.", features: ["Measured drawings", "Joinery and lighting design", "Materials and samples", "Makers found and managed"], button: ["Ask about a room", "/contact"] },
           ], { highlight: "2", badge: "Sketch to keys", planStyle: "surface" }),

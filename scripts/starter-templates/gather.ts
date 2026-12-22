@@ -62,7 +62,7 @@ function home(): Page {
         }),
         k.section("background", [
           k.heading("Who is on the tables", { mark: false }),
-          k.text("Ninety presses and makers are coming to the hall in 2027. These three are in the room both days. The full list is on the makers page.", { tone: "default" }),
+          k.text("Ninety tables fill the hall in 2027. These three makers have theirs already and are in the room both days. Everyone confirmed so far is on the makers page.", { tone: "default" }),
           k.spacer("xs"),
           k.largeAndTwo([
             { title: "Thistle & Tin Press", line: "Table 14. Letterpress pamphlets of poems and bus timetables, printed by hand.", photo: "ink-rollers.jpg", link: ["All the makers", "/makers"] },
@@ -168,15 +168,15 @@ function makers(): Page {
   return {
     path: "/makers",
     title: "Makers",
-    description: "Some of the ninety presses and makers at Folio Fair 2027, with their table numbers and what they make: zines, prints, and books and bindings.",
+    description: "The first presses and makers confirmed for Folio Fair 2027, with their table numbers and what they make: zines, prints, and books and bindings.",
     puck: {
       root: { props: {} },
       content: [
         k.section("background", [
           k.columns([
             [
-              k.h1("Some of the ninety tables", { mark: false }),
-              k.text("Each press has its own numbered table.", { tone: "default" }),
+              k.h1("The first of the ninety tables", { mark: false }),
+              k.text("These makers have their table for 2027. Most of the ninety go to applications, and we add the names in April.", { tone: "default" }),
             ],
             [k.image("ink-rollers.jpg", "", "wide")],
           ], { widths: "equal", valign: "middle", gap: "xl" }),
@@ -220,7 +220,7 @@ function makers(): Page {
             [k.heading("Full table plan on the day", { mark: false })],
             [
               k.text("A paper plan of the three rooms is handed out at the door, with every table number and name. It is also pinned up by the main stairs.", { tone: "default" }),
-              k.text("Want a table next year? Applications for 2027 are open until 28 February.", { tone: "default" }),
+              k.text("Want a table? Applications for the rest are open until 28 February.", { tone: "default" }),
               k.link("Apply for a table", "/exhibit"),
             ],
           ], { widths: "one-two", gap: "xl" }),
@@ -403,7 +403,7 @@ function exhibit(): Page {
         k.section("surface", [
           k.columns([
             [k.heading("How we choose", { mark: false })],
-            [k.steps(["You apply by 28 February, with a link to your work, or three photos by email.", "Four volunteers read every application, without seeing who sent it.", "We aim for a mix: new makers and old hands, zines and books, cheap things and dear ones.", "We email everyone by 31 March. If it is a yes, the fee is due by 30 April.", "If it is a no, we keep you on a waiting list for cancellations."])],
+            [k.steps(["You apply by 28 February, with a link to your work, or three photos by email.", "A few tables go to makers we invite. For all the others, four volunteers read every application without seeing who sent it.", "We aim for a mix: new makers and old hands, zines and books, cheap things and dear ones.", "We email everyone by 31 March. If it is a yes, the fee is due by 30 April.", "If it is a no, we keep you on a waiting list for cancellations."])],
           ], { widths: "one-two", gap: "xl" }),
         ], { paddingY: "xl" }),
         k.section("background", [
@@ -522,7 +522,7 @@ function posts(): Post[] {
         k.heading("What to send", { mark: false }),
         k.iconList(["The name of your press or studio", "A link to your work, or three photos of what will be on your table, sent by email", "Which table you would like, and whether you would share", "A line on what you make and how much it costs"]),
         k.text([
-          "Four volunteers read every application without seeing the names, and we try to choose a mix: new makers and old hands, zines and books, cheap things and dear ones.",
+          "A few tables go to makers we invite, and they are on the makers page. For all the others, four volunteers read every application without seeing the names, and we try to choose a mix: new makers and old hands, zines and books, cheap things and dear ones.",
           "We answer everyone by 31 March. Fees are due by 30 April, and anyone we cannot fit goes on a waiting list for cancellations.",
         ], { tone: "default" }),
         k.link("Apply for a table", "/exhibit"),

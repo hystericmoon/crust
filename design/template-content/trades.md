@@ -1,5 +1,7 @@
 # F126 Local trades: content plan
 
+> First draft, kept for history. The template has changed since: `scripts/starter-templates/trades.ts` is what is published.
+
 All words and photos are sample content, marked "replace". Photos in `scripts/starter-templates/photos/trades/`.
 
 ## The made-up business

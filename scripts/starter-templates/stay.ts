@@ -47,7 +47,7 @@ function home(): Page {
           k.text("Four rooms, sleeping one to four, from £78 a night with breakfast (£10 less in winter). Each has a window onto the hill, linen on the beds, a kettle and a shelf of local walking guides.", { tone: "default" }),
           k.spacer("xs"),
           k.largeAndTwo([
-            { title: "The Loft", line: "Under the roof, a single bed and a deep window seat. For one walker.", photo: "room-loft.jpg", link: ["See The Loft", "/rooms"] },
+            { title: "The Loft", line: "Under the roof, a single bed and old beams. For one walker.", photo: "room-loft.jpg", link: ["See The Loft", "/rooms"] },
             { title: "Orchard Room", line: "On the ground floor, with a step-free shower. Sleeps two.", photo: "room-orchard.jpg", link: ["See the Orchard Room", "/rooms"] },
             { title: "The Long Room", line: "A double and two singles, for a family or three friends. Sleeps four.", photo: "room-long.jpg", link: ["See The Long Room", "/rooms"] },
           ]),
@@ -79,7 +79,7 @@ function home(): Page {
             [
               k.tabs([
                 ["Spring", "Lambs in the top field, wild garlic along the brook, and the fire still lit in the evenings. Rooms are quieter than in summer."],
-                ["Summer", "Long light until ten, breakfast outside on the terrace, and swimming at the reservoir's shallow end. Book early for August."],
+                ["Summer", "Long light until ten, breakfast outside on the terrace, and slow walks round the reservoir. Book early for August."],
                 ["Autumn", "Windfall apples, blackberries on the lane and the moor turning rust. The best walking weather of the year."],
                 ["Winter", "Frost on the wall, soup after a short walk, and a bed with a hot water bottle. We keep two rooms open from December to February."],
               ], "underline"),
@@ -129,7 +129,7 @@ function rooms(): Page {
             [k.image("orchard-path.jpg", "", "wide")],
           ], { widths: "equal", valign: "middle", gap: "xl" }),
         ], { paddingY: "xl" }),
-        room({ name: "The Loft", line: "Up the back stairs, under the old rafters. A single bed, a window seat that looks up the valley, and a shower with a slate floor.", photo: "room-loft.jpg", facts: [["Sleeps", "1"], ["Beds", "One single bed"], ["Bathroom", "Ensuite shower"], ["Per night", "£78, breakfast included"]] }),
+        room({ name: "The Loft", line: "Up the back stairs, under the old rafters. A single bed, a window in the slope of the roof, and a shower with a slate floor.", photo: "room-loft.jpg", facts: [["Sleeps", "1"], ["Beds", "One single bed"], ["Bathroom", "Ensuite shower"], ["Per night", "£78, breakfast included"]] }),
         room({ name: "Orchard Room", line: "On the ground floor, opening onto the garden. The bed can be a king or two singles, and the shower has no step. Dogs are welcome here.", photo: "room-orchard.jpg", flip: true, facts: [["Sleeps", "2"], ["Beds", "King or two singles"], ["Bathroom", "Ensuite, step-free shower"], ["Per night", "£104, breakfast included"]] }),
         room({ name: "Brook Room", line: "The quietest room: you can hear the brook through the open window. The bathroom is private, across the landing.", photo: "room-brook.jpg", facts: [["Sleeps", "2"], ["Beds", "One double bed"], ["Bathroom", "Private, across the landing"], ["Per night", "£96, breakfast included"]] }),
         room({ name: "The Long Room", line: "Runs the length of the house, with a double bed at one end and two single beds at the other. Good for a family with older children, or three friends.", photo: "room-long.jpg", flip: true, facts: [["Sleeps", "4"], ["Beds", "One double, two singles"], ["Bathroom", "Ensuite bath and shower"], ["Per night", "£152, breakfast included"]] }),
@@ -255,7 +255,7 @@ function area(): Page {
           k.spacer("xs"),
           k.grid([
             { title: "Thornley", text: "A market town 1.2 miles down the hill, with a butcher, a bakery, a bookshop and two pubs. Market on Thursdays.", photo: "orchard-path.jpg" },
-            { title: "The reservoir", text: "Three quarters of a mile from the house. A flat path round the edge and a shallow end for swimming in summer.", photo: "moor-trees.jpg" },
+            { title: "The reservoir", text: "Three quarters of a mile from the house. A flat path round the edge and a bench at the far end.", photo: "moor-trees.jpg" },
             { title: "The old quarry", text: "A sheltered spot with a view over three valleys, and a bench. Good for a picnic when the wind is up.", photo: "hill-track.jpg" },
           ], { columns: "3", background: "surface" }),
         ], { paddingY: "xl" }),

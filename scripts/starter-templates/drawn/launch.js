@@ -91,7 +91,7 @@
   S["bank-sync"] = [1920, 1280, 720, `
     <div class="win" style="left:40px;top:40px;width:290px;height:400px;padding:24px">
       <div class="row" style="margin-bottom:18px"><span class="h">Accounts</span><span class="tag g">Read-only</span></div>
-      ${[["Business account", "•• 4021", "€6,318.40"], ["Savings account", "•• 7790", "€4,820.00"]].map(([n, a, v]) => `<div class="card" style="margin-bottom:12px;padding:16px"><div class="row" style="font-size:13px"><b style="font-weight:600">${n}</b><span class="m">${a}</span></div><div style="font-size:28px;font-weight:500;letter-spacing:-.03em;margin-top:10px">${v}</div><div class="m" style="font-size:12px;margin-top:6px">Synced today at 03:10</div></div>`).join("")}
+      ${[["Business account", "•• 4021", "€6,318.40"], ["Tax and savings", "•• 7790", "€16,870.00"]].map(([n, a, v]) => `<div class="card" style="margin-bottom:12px;padding:16px"><div class="row" style="font-size:13px"><b style="font-weight:600">${n}</b><span class="m">${a}</span></div><div style="font-size:28px;font-weight:500;letter-spacing:-.03em;margin-top:10px">${v}</div><div class="m" style="font-size:12px;margin-top:6px">Synced today at 03:10</div></div>`).join("")}
       <div style="border:1px dashed #b9bbb6;border-radius:12px;padding:13px;text-align:center;font-size:13px" class="m">+ Connect another account</div>
     </div>
     <div class="win" style="left:350px;top:50px;width:330px;height:380px;padding:22px 24px">

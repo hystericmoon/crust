@@ -129,7 +129,7 @@ function team(): Page {
   return {
     path: "/team",
     title: "Team",
-    description: "Meet the four physios at Alder Row Physiotherapy: their training, what they treat and what they like.",
+    description: "Meet the four physios at Alder Row Physiotherapy: what they treat and what they like.",
     puck: {
       root: { props: {} },
       content: [
