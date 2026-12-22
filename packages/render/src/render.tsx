@@ -90,6 +90,17 @@ export function StaticBlocks({ items }: { items: ComponentData[] }) {
 }
 
 /**
+ * F130: a picture in the page's first section loads at once and first, since it's what a visitor sees on arrival.
+ * Every later picture keeps waiting until it's near the screen.
+ */
+export function openingImageFirst(body: string): string {
+  const image = body.search(/<img\b/);
+  const second = body.indexOf("<section", body.indexOf("<section") + 1);
+  if (image < 0 || (second >= 0 && image > second)) return body;
+  return body.slice(0, image) + body.slice(image).replace(/^<img\b[^>]*>/, (tag) => tag.replace(' loading="lazy"', ' fetchpriority="high"'));
+}
+
+/**
  * Blocks as the builder draws them, for previews such as the layout
  * gallery's cards (F041): photos without an address show as placeholders
  * instead of being left out. Never used for publishing.
@@ -334,7 +345,7 @@ ${shareTags(site, doc, options)}${fontPreloads(site.tokens.fonts).map((href) => 
 </head>
 <body class="cr-page${over ? " cr-page-header-over" : ""}">
 <a class="cr-skip" href="#content">Skip to content</a>
-${top}<main id="content" tabindex="-1"${doc.searchable === false || doc.share?.noindex ? "" : " data-pagefind-body"}>${doc.body}</main>
+${top}<main id="content" tabindex="-1"${doc.searchable === false || doc.share?.noindex ? "" : " data-pagefind-body"}>${openingImageFirst(doc.body)}</main>
 ${bottom}
 </body>
 </html>

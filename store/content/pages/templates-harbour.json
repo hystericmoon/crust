@@ -1,7 +1,7 @@
 {
   "path": "/templates/harbour",
   "title": "Harbour template",
-  "description": "Harbour: Calm and editorial, for architects, interior designers and studios: a headline with one framed photo, three hard facts, projects as one large photo and two small, prices and a journal. Instrument Serif on warm stone, deep green.",
+  "description": "Harbour: Calm and editorial, for architects, interior designers and studios: a headline beside one framed photo, three hard facts under them, projects as one large photo and two small, prices and a journal. Instrument Serif on warm stone, deep green.",
   "puck": {
     "root": {
       "props": {}
@@ -40,7 +40,7 @@
                       "type": "p",
                       "children": [
                         {
-                          "text": "Calm and editorial, for architects, interior designers and studios: a headline with one framed photo, three hard facts, projects as one large photo and two small, prices and a journal. Instrument Serif on warm stone, deep green."
+                          "text": "Calm and editorial, for architects, interior designers and studios: a headline beside one framed photo, three hard facts under them, projects as one large photo and two small, prices and a journal. Instrument Serif on warm stone, deep green."
                         }
                       ]
                     }

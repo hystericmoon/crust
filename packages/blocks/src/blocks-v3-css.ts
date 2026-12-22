@@ -114,6 +114,10 @@ export const BLOCKS_V3_CSS = `/* --- F078: Stats, Video, Table, Pricing, numbere
   .cr-table.cr-table-stack tbody td[data-label] { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: var(--cr-space-sm); }
   .cr-table-stack td[data-label]::before { content: attr(data-label); content: attr(data-label) / ""; color: var(--cr-sec-muted, var(--cr-color-muted)); font-size: 0.9375rem; }
   .cr-table.cr-table-stack tbody th { position: static; background: none; font-size: 1.125rem; }
+  /* The first cell names the block; figures line up with the other values. */
+  .cr-table.cr-table-stack tbody tr > td:first-child { display: block; font-weight: 600; font-size: 1.125rem; }
+  .cr-table.cr-table-stack tbody tr > td:first-child::before { content: none; }
+  .cr-table.cr-table-stack tbody td.cr-num { text-align: left; }
   .cr-table-stack.cr-table-stripes tbody tr > * { background-image: none; padding-inline: 0.875rem; }
   .cr-table-stack.cr-table-stripes tbody tr:nth-child(odd) { background: color-mix(in srgb, currentColor 6%, transparent); }
 }

@@ -60,3 +60,15 @@ describe("framed Image blocks (F123)", () => {
     expect(html).not.toContain("object-position");
   });
 });
+
+describe("the opening picture (F130)", () => {
+  it("loads at once in the first section, and waits everywhere else", async () => {
+    const { openingImageFirst } = await import("./render");
+    const img = (n: number) => `<img src="/${n}.jpg" alt="" loading="lazy" decoding="async"/>`;
+    const out = openingImageFirst(`<section>${img(1)}${img(2)}</section><section>${img(3)}</section>`);
+    expect(out).toContain('<img src="/1.jpg" alt="" fetchpriority="high" decoding="async"/>');
+    expect(out.match(/loading="lazy"/g)).toHaveLength(2);
+    const later = `<section><h1>Words</h1></section><section>${img(1)}</section>`;
+    expect(openingImageFirst(later)).toBe(later);
+  });
+});
