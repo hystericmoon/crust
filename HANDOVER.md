@@ -23,9 +23,12 @@ Themes and plan: DECISIONS "Five Hallmark templates". F131 Stay, F132 Gather and
 **Next: F134 Bistro and F135 Counsel side by side, two helpers (owner, 2026-12-22, replaces "one helper at a time").**
 0. **In progress (2026-12-22):** owner asked for as many Sonnet helpers in parallel as needed. Colour page made
    (https://claude.ai/artifact/Nczktb1MyT86YT1kExkmWi, source `design/bistro-counsel-colour-2026-12-22.html`), **waiting for his two letters**.
-   Five helpers started: audit of the 13 finished templates (accessibility, design, copy) and photo shortlists for Bistro
-   and Counsel. Their results are in the session scratchpad only (`audit15/`, `photos-bistro/`, `photos-counsel/`); if those
-   folders are gone, run them again.
+   Audit of the 13 finished templates is done: results in `docs/audit/templates-2026-12.json`, summary in DECISIONS "F130 audit,
+   first pass". Text errors, phone-menu focus and outlined form buttons are fixed. **Next for F130:** one visual page for the
+   owner with the open design findings and drawn alternatives (first: every home page opens the same way).
+   Photo shortlists are only in the session scratchpad. Counsel's search was thin: plan it with about four photos, opening on
+   its fee table. Bistro should open on a wide photo. **Don't reuse `framedHero` for either.**
+   The live store (published 2026-12-22 04:48) doesn't have the audit fixes yet; ask him before publishing again.
 1. Show him the colour directions for both on one page and let him choose both in one sitting.
 2. One Sonnet helper per template, each in its own worktree, writing only its own files (`<name>.ts`, `photos/<name>/`, look
    and font entries). Shared steps are Opus's, one at a time: registering, `build:starters`, `store:pictures`, full checks.

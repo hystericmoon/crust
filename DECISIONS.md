@@ -800,3 +800,15 @@ The owner chose Direction B on 2026-12-10 (https://claude.ai/artifact/1mqe4gU1zj
 - Same day, owner: "Can you do things parallelly? use as much as how many helpers Sonnet 5.6 you needed." Replaces the limits of two
   and three helpers. The audit of the 13 finished templates (F130) starts now; Bistro and Counsel are audited when built.
 - Same day, owner: "yes, publish the store now." Store publish started by hand (run 50973996363), real payments off.
+
+## F130 audit, first pass (2026-12-22)
+
+- Three helpers audited the 13 finished templates: 64 findings, all in `docs/audit/templates-2026-12.json` (evidence paths in it
+  were session files). 37 wording and fact errors fixed in the templates, plus two accessibility ones in the shared CSS.
+- **Phone menu (A-01, WCAG 2.4.11):** Tab could reach links hidden behind the open menu. Fixed with CSS (`:has(:focus-visible)`),
+  not a script, because published pages work without JavaScript. Esc still closes the menu only on sites with a dropdown (A-02, open).
+- **Send, Subscribe and Search** lost their outline in outlined looks (A-03): `border: 0` removed.
+- **Every home page opens with the same `framedHero`** (D-01), Direction B of F123, which the owner chose; Claude then reused it for
+  F131 to F133. Bistro and Counsel get their own openings. Changing the finished ones waits for his choice on the audit page.
+- Waiting for the owner: D-01 to D-18, invented ratings and results (C-39), maps of real places (C-40), Portfolio's bowls (C-19).
+- Demo phone numbers now use Ofcom's ranges reserved for drama.
