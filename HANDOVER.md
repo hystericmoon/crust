@@ -24,8 +24,9 @@ Themes and plan: DECISIONS "Five Hallmark templates". F131 Stay, F132 Gather and
 0. **In progress (2026-12-22):** owner asked for as many Sonnet helpers in parallel as needed. Colour page made
    (https://claude.ai/artifact/Nczktb1MyT86YT1kExkmWi, source `design/bistro-counsel-colour-2026-12-22.html`), **waiting for his two letters**.
    Audit of the 13 finished templates is done: results in `docs/audit/templates-2026-12.json`, summary in DECISIONS "F130 audit,
-   first pass". Text errors, phone-menu focus and outlined form buttons are fixed. **Next for F130:** one visual page for the
-   owner with the open design findings and drawn alternatives (first: every home page opens the same way).
+   first pass". Text errors, phone-menu focus and outlined form buttons are fixed. **The choice page is made**
+   (https://claude.ai/artifact/D8fr39g5pEbwLiuKLVQqYx): four decisions (openings, photos, phone first screen, made-up ratings),
+   A recommended for each, **waiting for his four letters**. Its last section lists small fixes to make without asking.
    Photo shortlists are only in the session scratchpad. Counsel's search was thin: plan it with about four photos, opening on
    its fee table. Bistro should open on a wide photo. **Don't reuse `framedHero` for either.**
    The live store (published 2026-12-22 04:48) doesn't have the audit fixes yet; ask him before publishing again.
