@@ -13,16 +13,15 @@ message the owner asked for every time). Content JSON: `crust-content-format`.
 The message after every `/clear` stays the same: "Read HANDOVER.md on
 branch <branch> and continue".
 
-Last updated: 2026-12-22 (Gather passed; F136 to F138 added; app 0.1.3 on its way); branch `ccr-d50f7e80-weuq18`.
+Last updated: 2026-12-22 (F136 guided start built; app 0.1.3 on its way); branch `ccr-d50f7e80-weuq18`.
 
-## Now: F136 guided start, then F137 and F138 (owner, 2026-12-22)
+## Now: F137, then F138 (owner, 2026-12-22)
 
 He passed Gather and said yes to all (DECISIONS "Owner's answers: publish, release, three features").
 
 1. **Desktop app 0.1.3:** once its version PR is on `main`, run Actions -> Desktop installers (`platforms: all`, `downloads: true`)
    and check https://crust-downloads.pages.dev shows 0.1.3. He approved this release; a later one needs a new yes.
-2. **F136 Guided start, option C:** https://claude.ai/artifact/EpGJdb8GfmuEU3kLu2rcL1, source `design/guided-start/template.html`.
-   Today's screen is `apps/admin/src/first-run/`.
+2. **F136 Guided start** is built, waiting for his review (DECISIONS "F136 guided start"; `apps/admin/src/first-run/`, `page-first/`). It ships with the app version after 0.1.3: ask him before releasing.
 3. **F137** sample words (1A) and **F138** one Undo (2A): https://claude.ai/artifact/XbbzAiXRsqKyso1Ef8cfYE.
 - **The live store:** ask him before publishing again.
 - **F130 audit, still open:** A-02, D-16, BC-12, BC-13 (DECISIONS "F130 second pass" and "F130, Bistro and Counsel").
@@ -89,7 +88,7 @@ The main session's model per feature. Helpers always run on Sonnet 5.6 (CLAUDE.m
 
 ## Where things stand
 
-- **main** has everything through F135. **One PR per feature**; the session branch is brought up to date from main after each merge.
+- **main** has everything through F135 (F136 once its PR merges). **One PR per feature**; the session branch is brought up to date from main after each merge.
 - **Merge and publish are automatic** since 2026-11-11 (`automerge.yml`; label a PR `hold` to stop it).
 - **Live site** https://crust-site.pages.dev. **Admin** https://crust-admin.pages.dev (main). Preview of the session
   branch: https://ccr-d50f7e80-weuq18.crust-admin.pages.dev (can't save).

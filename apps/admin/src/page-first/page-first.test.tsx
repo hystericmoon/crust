@@ -19,6 +19,7 @@ import {
   skipNextSteps,
   startNextSteps,
 } from "./store";
+import { leftToReplace } from "./PageFirst";
 
 vi.mock("../api-client", async (orig) => ({
   ...(await orig<typeof import("../api-client")>()),
@@ -90,6 +91,23 @@ describe("page first: Next steps", () => {
     resetPageFirst();
     expect(nextSteps("Harbour")).toEqual({ show: false, done: ["phone"] });
   });
+
+  it("a list from before F136 keeps its ticks", () => {
+    localStorage.setItem("crust:next-steps:Old", JSON.stringify({ show: true, done: ["words", "phone"] }));
+    expect(nextSteps("Old").done).toEqual(["headline", "photos", "details", "phone"]);
+  });
+
+  it("sorts what's left of the template into the headline, the photos and the details", () => {
+    const h = (id: string, level: string, placeholder: string[]) => ({ type: "Heading", props: { id, level, text: id, placeholder } });
+    const left = leftToReplace([
+      { type: "Section", props: { id: "s", imageSrc: "/a.jpg", placeholder: ["imageSrc"], content: [h("main", "h1", ["text", "eyebrow"]), h("second", "h2", ["text"])] } },
+      { type: "Gallery", props: { id: "g", images: [{ src: "/b.jpg" }], placeholder: ["images"] } },
+    ]);
+    expect(left.headline).toMatchObject({ count: 1, first: { id: "main" } });
+    expect(left.photos).toMatchObject({ count: 2, first: { id: "s" } });
+    expect(left.details).toMatchObject({ count: 2, first: { id: "main" } });
+    expect(leftToReplace([]).headline).toEqual({ count: 0, first: null });
+  });
 });
 
 const openBuilder = async () => {
@@ -127,13 +145,18 @@ describe("page first: the right panel", () => {
     await openBuilder();
     const heading = await screen.findByRole("heading", { name: "Next steps" });
     expect(heading).toBeTruthy();
+    // F136: focus lands on the list, so it is announced; "To replace" stays closed beside it.
+    await waitFor(() => expect((document.activeElement as HTMLElement).textContent).toBe("Next steps"));
     // Searches stay inside the list: see panelShown for why.
     const steps = within(heading.closest("section")!);
     expect(panelShown()).toBe(true);
     const boxes = steps.getAllByRole("checkbox");
-    expect(boxes.length).toBe(4);
-    // Nothing marked "Replace me" on this page: that step is already ticked.
-    await waitFor(() => expect((steps.getByRole("checkbox", { name: "Replace the sample words and photos" }) as HTMLInputElement).checked).toBe(true));
+    expect(boxes.length).toBe(6);
+    // F136: making the site counts as the first step done.
+    expect(steps.getByText("Make your site")).toBeTruthy();
+    // Nothing marked "Replace me" on this page: those steps are already ticked.
+    for (const name of ["Change the headline", "Swap the photos", "Check the details"])
+      await waitFor(() => expect((steps.getByRole("checkbox", { name }) as HTMLInputElement).checked).toBe(true));
     // Steps are real checkboxes with labels, ticked by hand too.
     const publish = steps.getByRole("checkbox", { name: "Publish when you're ready" });
     fireEvent.click(publish);
@@ -141,6 +164,18 @@ describe("page first: the right panel", () => {
     // "See it on a phone" ticks itself at phone width.
     fireEvent.click(steps.getByRole("button", { name: "Switch to phone width" }));
     await waitFor(() => expect((steps.getByRole("checkbox", { name: "See it on a phone" }) as HTMLInputElement).checked).toBe(true));
+
+    // F136: picking a section shows its settings on the left; the list stays in view beside it.
+    fireEvent.click(screen.getByRole("button", { name: "This page" }));
+    fireEvent.click(
+      await waitFor(() => {
+        const row = document.querySelector<HTMLElement>('.pd-row[role="treeitem"]');
+        if (!row) throw new Error("no outline row yet");
+        return row;
+      }),
+    );
+    expect(await screen.findByRole("navigation", { name: "Path" })).toBeTruthy();
+    expect(screen.getByRole("heading", { name: "Next steps" })).toBeTruthy();
 
     fireEvent.click(steps.getByRole("button", { name: "Skip" }));
     await waitFor(() => expect(panelShown()).toBe(false));

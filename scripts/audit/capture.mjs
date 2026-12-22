@@ -54,7 +54,7 @@ const SCREENS = [
   { id: "S01-blank", area: 1, title: "First-run chooser, Blank picked", ...FIRST_RUN, steps: [{ click: 'label:has-text("Blank")' }] },
   { id: "S02", area: 1, title: "Template picked inside first run (preview)", ...FIRST_RUN, steps: [{ click: ".fr-card" }] },
   { id: "S03", area: 1, title: "Suggested name prefill", shares: "S01", note: "The name field is on the S01 screen; not captured separately." },
-  { id: "S04", area: 1, title: "Open-to-replace arrival", notReached: "Code only (first-run/arrival.ts); no control reaches it." },
+  { id: "S04", area: 1, title: "Checklist on arrival", notReached: "Shown once after the guided start (page-first/PageFirst.tsx); no control reaches it." },
 
   { id: "S14", area: 3, title: "Page editor, Home", ...EDIT_HOME, steps: [] },
   { id: "S15", area: 3, title: "There's no page at this path", hash: "/#/edit?path=/no-such-page", steps: [] },

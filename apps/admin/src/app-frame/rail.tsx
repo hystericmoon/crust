@@ -19,7 +19,7 @@ import { SIGN_OUT_URL } from "../sign-out";
 import { FrameIcon, type FrameIconName } from "./icons";
 import { placeFromHash } from "./SiteNav";
 import { isInlineEditing } from "../inline-text/store";
-import { NextStepsLink } from "../page-first/PageFirst";
+import { InLeftPanel, NextStepsLink } from "../page-first/PageFirst";
 import { PageDrawing } from "../page-drawing/PageDrawing";
 import { SettingsPath } from "../page-drawing/SettingsPath";
 import { PageDesignsPanel, SharedSectionsPanel } from "./site-places";
@@ -264,7 +264,9 @@ export function railPlugins({ pages, hrefFor, quickEdit, pagesPanel, stylesPanel
         <h2 className="af-panel-title pd-settings-title" ref={heading} tabIndex={-1}>
           {label} settings
         </h2>
-        <Puck.Fields wrapFields={false} />
+        <InLeftPanel.Provider value={true}>
+          <Puck.Fields wrapFields={false} />
+        </InLeftPanel.Provider>
       </div>
     );
   }

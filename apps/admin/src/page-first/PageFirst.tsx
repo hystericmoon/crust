@@ -5,10 +5,11 @@
  * page's settings or a new site's "Next steps" list is open.
  */
 import { isStarterDescription } from "../desktop/desktop";
-import { findPlaceholders } from "@crust/blocks";
+import { findPlaceholders, type Placeholder } from "@crust/blocks";
 import { createUsePuck, useGetPuck, type Config } from "@puckeditor/core";
-import { createContext, useContext, useEffect, useId, useRef, type ReactNode } from "react";
+import { createContext, useContext, useEffect, useId, useMemo, useRef, type ReactNode } from "react";
 import { FrameIcon } from "../app-frame/icons";
+import { focusBlock, select } from "../keyboard/KeyboardEditing";
 import { placeFromHash } from "../app-frame/SiteNav";
 import {
   fitWidth,
@@ -19,6 +20,7 @@ import {
   showNextSteps,
   skipNextSteps,
   startNextSteps,
+  takeArrival,
   useNextSteps,
   usePanelMode,
   type StepId,
@@ -31,6 +33,8 @@ export interface PageFirstInfo {
   site: string;
   /** "Page settings" or "Post settings". */
   settingsLabel: string;
+  /** F136: the Home page is open; the checklist's words and photos are about that page. */
+  home?: boolean;
 }
 
 export const PageFirstContext = createContext<PageFirstInfo>({ site: "", settingsLabel: "Page settings" });
@@ -185,8 +189,39 @@ interface Step {
   action?: { label: string; run: () => void };
 }
 
+/**
+ * F136: what is left of the template on the page, as the checklist's three
+ * steps: the headline (the first heading), the photos, and everything else.
+ */
+export function leftToReplace(content: unknown): Record<"headline" | "photos" | "details", { count: number; first: Placeholder | null }> {
+  const left = { headline: { count: 0, first: null }, photos: { count: 0, first: null }, details: { count: 0, first: null } } as ReturnType<typeof leftToReplace>;
+  const headline = firstHeading(content);
+  for (const p of findPlaceholders(content))
+    for (const f of p.fields) {
+      const step = left[f.kind === "photo" || f.field === "images" ? "photos" : p.id === headline && f.field === "text" ? "headline" : "details"];
+      step.count++;
+      step.first ??= p;
+    }
+  return left;
+}
+
+/** The id of the page's main heading. */
+function firstHeading(v: unknown): string | null {
+  if (Array.isArray(v)) {
+    for (const x of v) {
+      const id = firstHeading(x);
+      if (id) return id;
+    }
+    return null;
+  }
+  const b = v as { type?: unknown; props?: Record<string, unknown> } | null;
+  if (!b || typeof b !== "object" || !b.props) return null;
+  if (b.type === "Heading" && b.props.level === "h1") return String(b.props.id);
+  return firstHeading(Object.values(b.props).filter(Array.isArray));
+}
+
 function NextSteps() {
-  const { site, settingsLabel } = useContext(PageFirstContext);
+  const { site, settingsLabel, home = true } = useContext(PageFirstContext);
   const state = useNextSteps(site);
   const content = usePuck((s) => s.appState.data.content);
   const description = usePuck((s) => (s.appState.data.root?.props as { description?: string } | undefined)?.description);
@@ -195,12 +230,22 @@ function NextSteps() {
   const id = useId();
   const headingRef = useRef<HTMLHeadingElement>(null);
 
-  // Counted like the "To replace" list: words and photos still to change.
-  const leftToReplace = findPlaceholders(content).reduce((n, p) => n + p.fields.length, 0);
-  // Steps tick themselves when the work is visibly done.
+  // F136: from the guided start, focus lands on this list (Puck keeps a second, hidden copy of its panel).
   useEffect(() => {
-    if (leftToReplace === 0) setStepDone(site, "words", true);
-  }, [leftToReplace, site]);
+    const timer = setTimeout(() => {
+      const heading = headingRef.current;
+      if (heading && (heading.checkVisibility?.() ?? true) && takeArrival()) heading.focus();
+    }, 300);
+    return () => clearTimeout(timer);
+  }, []);
+
+  // Counted like the "To replace" list: words and photos still to change.
+  const left = useMemo(() => leftToReplace(content), [content]);
+  // Steps tick themselves when the work is visibly done.
+  const clear = (["headline", "photos", "details"] as const).filter((k) => left[k].count === 0).join();
+  useEffect(() => {
+    if (home) for (const k of clear.split(",").filter(Boolean)) setStepDone(site, k as StepId, true);
+  }, [clear, home, site]);
   useEffect(() => {
     if (description?.trim() && !isStarterDescription(description)) setStepDone(site, "page", true);
   }, [description, site]);
@@ -208,11 +253,26 @@ function NextSteps() {
     if (width === 375) setStepDone(site, "phone", true);
   }, [width, site]);
 
+  const remaining = (k: keyof typeof left, what: string) => (!home ? `${what} This is about your Home page.` : left[k].count ? `${what} ${left[k].count} left on this page.` : what);
+  const show = (k: keyof typeof left, label: string): Step["action"] => {
+    const first = left[k].first;
+    if (!home || !first) return undefined;
+    return {
+      label,
+      run: () => {
+        select(getPuck, first.id);
+        focusBlock(first.id);
+      },
+    };
+  };
   const steps: Step[] = [
+    { id: "headline", label: "Change the headline", hint: "The first words visitors read. Click them on the page and type.", action: show("headline", "Show the headline") },
+    { id: "photos", label: "Swap the photos", hint: remaining("photos", "Pick a photo on the page, then choose your own."), action: show("photos", "Show the next photo") },
     {
-      id: "words",
-      label: "Replace the sample words and photos",
-      hint: leftToReplace ? `${leftToReplace} left: see "To replace" at the top.` : "Click any words on the page to change them.",
+      id: "details",
+      label: "Check the details",
+      hint: remaining("details", "Names, prices, times and other sample words."),
+      action: show("details", "Show the next one"),
     },
     {
       id: "page",
@@ -255,9 +315,20 @@ function NextSteps() {
         </button>
       </div>
       <p className="pf-next-count" aria-live="polite">
-        {doneCount === steps.length ? "All done. Skip closes this list." : `${doneCount} of ${steps.length} done`}
+        {doneCount === steps.length ? "All done. Skip closes this list." : `${doneCount + 1} of ${steps.length + 1} done`}
       </p>
       <ul className="pf-steps">
+        {/* F136: the guided start is the first thing done, so nobody starts at nothing. */}
+        <li className="pf-step" data-done>
+          <span className="pf-made" aria-hidden="true">
+            ✓
+          </span>
+          <div>
+            <span className="pf-step-made">
+              <span className="pg-sr">Done: </span>Make your site
+            </span>
+          </div>
+        </li>
         {steps.map((s) => {
           const done = state.done.includes(s.id);
           return (
@@ -281,9 +352,17 @@ function NextSteps() {
   );
 }
 
-/** overrides.fields: Next steps in place of the page's settings while that list is open. */
-export function SettingsPanel({ children, itemSelector }: { children: ReactNode; itemSelector?: unknown }) {
+/** True around the picked section's settings in the left panel (F099). */
+export const InLeftPanel = createContext(false);
+
+/**
+ * overrides.fields: Next steps fill the right panel while that list is open.
+ * F136: also with something picked, whose settings are in the left panel, so
+ * the list stays in view while you work through it.
+ */
+export function SettingsPanel({ children }: { children: ReactNode }) {
   const mode = usePanelMode();
-  if (!itemSelector && mode === "next") return <NextSteps />;
+  const inLeft = useContext(InLeftPanel);
+  if (!inLeft && mode === "next") return <NextSteps />;
   return <>{children}</>;
 }

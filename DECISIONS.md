@@ -945,3 +945,14 @@ part of SI-7. Tests: `apps/admin/src/audit-2026-12.test.tsx`, plus one each in `
 - **Not checked:** the real desktop app, real saving to GitHub, live hosting, a screen reader, tablet width, most block side-panel fields,
   photo picking and focal point. Each results file lists its own `notChecked`.
 - Seen, not built (scope is the owner's): no way to crop a photo, or to replace one everywhere it is used.
+
+## 2026-12-22 F136 guided start (Claude, reversible)
+
+- **Kinds:** ten plain answers, each showing one to a few templates. "Something else" shows all fifteen, and "See all" is always one click away.
+- **Name:** replaces the template's made-up business name everywhere, except inside a street address ("14 Lamp Street" stays), since that is a detail to check, not the name.
+- **Phone:** optional. Replaces every sample number and its link; goes in the footer if the template shows none. Left empty, the sample stays; one on the page is on the "To replace" list, one in the footer joins it with F137.
+- **Pages left out:** Home and the page behind the header's button always stay. Links to a left-out page go too: menu, footer, buttons, cards and link-only lines, so a new site has no dead links.
+- **Colours:** the template's own first, then its look's other versions. Fixed band colours made for the first version are dropped for the others, to keep contrast safe.
+- **Checklist, not the "To replace" panel, on arrival:** both opened at once and the panel covered the checklist. "To replace" now starts closed with its count showing; focus goes to "Next steps".
+- **The checklist stays while something is picked:** its settings are in the left panel already, so the right one showed them twice and hid the list.
+- **Old ticks:** a finished "words" step counts as headline, photos and details.
