@@ -78,7 +78,7 @@ a small Team bio edit, and Claude checks that the commit reached main and Vercel
 
 ## Model plan
 
-Default since 2026-11-10: Sonnet and Haiku only, except where he allows Opus, as here.
+The main session's model per feature. Helpers always run on Sonnet 5.6 (CLAUDE.md "Helper agents").
 
 | Feature | Model |
 |---|---|

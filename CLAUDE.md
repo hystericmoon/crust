@@ -34,6 +34,13 @@ records it). One session works at a time, cleared between features with
 `/clear`; after a clear the owner sends "Read HANDOVER.md on branch
 <branch> and continue".
 
+## Helper agents
+
+- Every helper agent runs on **Sonnet 5.6** (owner, 2026-12-22): start it
+  with `model: "sonnet"` and don't use a fork, which runs on the main
+  session's model. This wins over a skill that names another helper model.
+- The main session's own model is in HANDOVER.md "Model plan".
+
 ## Decision policy
 
 - **Decide alone** on reversible, low-impact choices; log them in `DECISIONS.md`.

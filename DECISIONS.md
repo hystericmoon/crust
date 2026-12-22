@@ -795,3 +795,5 @@ The owner chose Direction B on 2026-12-10 (https://claude.ai/artifact/1mqe4gU1zj
   three for the audit; owner: "yes, use two helpers, then three for the audit". Replaces "one helper at a time" (2026-12-11).
 - Why not more: the templates share the starter list, fonts and store pages, store pictures and full checks run one at a time,
   and each template still needs its own PR and his colour choice.
+- Same day, owner: "Set the new helpers to Sonnet 5.6. Put this inside the global rule." In CLAUDE.md "Helper agents"; it also
+  replaces Haiku for the helpers in the `crust-audit` skill.
