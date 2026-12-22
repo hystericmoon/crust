@@ -20,9 +20,13 @@ Last updated: 2026-12-22 (F134 Bistro and F135 Counsel finished; the five Hallma
 "Create another 5 templates. A full multi-page template, but create it with Hallmark. I want a really complex template."
 Themes and plan: DECISIONS "Five Hallmark templates". All five are done: F131 Stay, F132 Gather, F133 Academy, F134 Bistro, F135 Counsel.
 
-**Next: ask him before publishing the store**, then his reviews (below). Every feature in `features.json` is built unless
-`npm run next` says otherwise.
-- **The live store** (published 2026-12-22 04:48) has none of the audit work, Bistro or Counsel yet.
+**Next: his answers.** Every feature in `features.json` is built.
+1. **New desktop app release (needs his yes).** The download is still 0.1.2 from 2026-11-11 with three templates, but the store says all fifteen are
+   "already in the app". Workflow: `desktop-release.yml`.
+2. **Full builder audit from a blank site, then the guided start** (DECISIONS → Proposals; options page
+   https://claude.ai/artifact/EpGJdb8GfmuEU3kLu2rcL1, C recommended). Not in `features.json` until he says yes.
+3. **His reviews** (below).
+- **The live store** was published 2026-12-22 14:18 with everything up to PR #172. Ask him before publishing again.
 - **F130 audit:** DECISIONS "F130 second pass" and "F130, Bistro and Counsel". Open: A-02, D-16, BC-12, BC-13.
 
 - **How each is made:** Opus plans and reviews, Sonnet helpers build. One PR each. 6 to 8 pages, 4 to 6
