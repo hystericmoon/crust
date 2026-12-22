@@ -3,7 +3,7 @@
  * Blocks never use raw values; they reference these through CSS variables,
  * so changing a token restyles the whole site.
  */
-import { fontFaceCss, labelFontStack } from "./fonts";
+import { bundledStack, findBundledFont, findFontPair, fontFaceCss, labelFontStack } from "./fonts";
 import { sectionStylesCss, validateSectionStyles, type SectionStyle, type SectionStyleId } from "./section-styles";
 import type { MotionLevel } from "./motion";
 import { labelsUseMono, styleOptionsCss, validateStyleOptions, type StyleOptions } from "./style-options";
@@ -67,14 +67,19 @@ export function tokensToCss(tokens: SiteTokens, selector = ":root"): string {
   // F071: Mono and Chip labels use the bundled Geist Mono.
   const monoLabels = labelsUseMono(tokens);
   if (monoLabels) lines.push(`--cr-font-label: ${labelFontStack()};`);
+  // F135: a pair with its own figure font (Almanac) sets numbers in it.
+  const figuresId = findFontPair(tokens.fonts)?.figures;
+  const figures = figuresId ? bundledStack(findBundledFont(figuresId)!) : "";
+  if (figures) lines.push(`--cr-font-figures: ${figures};`);
   for (const step of spacingSteps) lines.push(`--cr-space-${step}: ${Number(tokens.spacing[step])}rem;`);
   lines.push(`--cr-radius: ${Number(tokens.radius)}px;`);
   lines.push(`--cr-max-width: ${Number(tokens.maxWidth)}px;`);
   const scope = selector === ":root" ? "" : selector;
   const options = styleOptionsCss(tokens, scope);
   // F070: bundled fonts the site uses (nothing for sites on system fonts).
-  const faces = fontFaceCss(tokens.fonts, "/fonts/", monoLabels ? [labelFontStack()] : []);
-  return `${faces ? `${faces}\n` : ""}${selector} {\n  ${lines.join("\n  ")}\n}\n${sectionStylesCss(tokens, scope)}${options ? `\n${options}` : ""}`;
+  const faces = fontFaceCss(tokens.fonts, "/fonts/", [...(monoLabels ? [labelFontStack()] : []), ...(figures ? [figures] : [])]);
+  const figureRule = figures ? `\n${scope ? `${scope} ` : ""}:is(.cr-table td.cr-num, .cr-plan-price, .cr-stat-value) { font-family: var(--cr-font-figures); }` : "";
+  return `${faces ? `${faces}\n` : ""}${selector} {\n  ${lines.join("\n  ")}\n}\n${sectionStylesCss(tokens, scope)}${options ? `\n${options}` : ""}${figureRule}`;
 }
 
 /** What each colour role does, in the owner's words. */

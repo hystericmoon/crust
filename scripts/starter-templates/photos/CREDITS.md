@@ -135,3 +135,22 @@ Direction B "Framed". CC0 / public domain from Wikimedia Commons; the full recor
 | tower-shadows.jpg | Cast House | CCviewup1973.jpg | Hmvh | CC0 | https://commons.wikimedia.org/wiki/File:CCviewup1973.jpg |
 | white-village.jpg | Orchard Studio | Tiles and white wall, Alhama de Granada, Andalusia, Spain.jpg | Jebulon | CC0 | https://commons.wikimedia.org/wiki/File:Tiles_and_white_wall,_Alhama_de_Granada,_Andalusia,_Spain.jpg |
 | campus-roof.jpg | Studio band | Brutalist Building Section at SFU.jpg | Ash-M-Bishop | CC0 | https://commons.wikimedia.org/wiki/File:Brutalist_Building_Section_at_SFU.jpg |
+
+## Counsel (F135)
+
+Old photographs, paintings and one drawing from the Art Institute of Chicago, public domain (checked 2026-12-22), cropped and
+toned to one colour. Each is also a row in ASSET_LICENSES.md.
+
+| File | Work | Artist, date |
+| --- | --- | --- |
+| harbour-ships.jpg | Ships in the Harbor at Sète | Gustave Le Gray, 1857 |
+| boat-yard.jpg | A Norfolk Boat-Yard | Peter Henry Emerson, 1886 |
+| garden-path.jpg | Kelmscott Manor: In the Garden | Frederick H. Evans, 1896 |
+| cloud-sea.jpg | Cloudy Sky, Mediterranean Sea | Gustave Le Gray, 1857 |
+| tapestry-room.jpg | Kelmscott Manor: In the Tapestry Room | Frederick H. Evans, 1896 |
+| river-track.jpg | Kelmscott Manor: From the Thames | Frederick H. Evans, 1896 |
+| sails.jpg | Trouville (Grey and Green, the Silver Sea) | James McNeill Whistler, 1865 |
+| barges.jpg | Grey and Silver: Old Battersea Reach | James McNeill Whistler, 1863 |
+| fishing-boats.jpg | Fishing Boats in a Calm | Jan van de Cappelle, 1651 |
+| heath-road.jpg | Landscape | Jean Charles Cazin, c. 1895 |
+| house-yard.jpg | Yard of an Old House | Cornelis Saftleven, n.d. |

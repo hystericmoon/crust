@@ -24,11 +24,13 @@ import { harbourParts } from "./harbour";
 import type { StarterParts } from "./parts";
 import { launchParts } from "./launch";
 import { portfolioParts } from "./portfolio";
-import { clinicPhotos, communityPhotos, cornerPhotos, harbourPhotos, launchPhotos, portfolioPhotos, showcasePhotos, signalFramedPhotos, signalLogos, tradesPhotos, writerPhotos, stayPhotos, gatherPhotos, academyPhotos, type Photo } from "./photo-sets";
+import { clinicPhotos, communityPhotos, cornerPhotos, harbourPhotos, launchPhotos, portfolioPhotos, showcasePhotos, signalFramedPhotos, signalLogos, tradesPhotos, writerPhotos, stayPhotos, gatherPhotos, academyPhotos, counselPhotos, type Photo } from "./photo-sets";
 import { showcaseParts } from "./showcase";
 import { stayParts } from "./stay";
 import { gatherParts } from "./gather";
 import { academyParts } from "./academy";
+import { counselParts } from "./counsel";
+import { counselColour } from "./counsel-colour";
 import { tradesParts } from "./trades";
 import { signalParts } from "./signal";
 import { toBase64 } from "./standins";
@@ -40,6 +42,8 @@ export interface StarterSpec {
   name: string;
   description: string;
   siteName: string;
+  /** F135: the site language (dates follow it); "en" when not set. */
+  language?: string;
   /** The Style library look (F072) and colour variation the template uses. */
   look: { id: string; variation: string };
   motion: "off" | "subtle" | "lively";
@@ -217,14 +221,27 @@ export const academy: StarterSpec = {
   parts: academyParts,
 };
 
-export const starters: StarterSpec[] = [harbour, signal, corner, showcase, portfolio, clinic, launch, trades, community, writer, stay, gather, academy];
+/** F135: for small law and advisory practices: Almanac look, facts first (the fixed fees beside the headline). */
+export const counsel: StarterSpec = {
+  id: "counsel",
+  name: "Counsel",
+  description: "Clear and ruled, for small law, accounting and advisory practices: a headline beside a sheet of fixed fees, services and hours in ruled tables, the people, what happens at a first meeting, five guides and an enquiry form. Hanken Grotesk over Newsreader with mono figures.",
+  siteName: "Tidewell Law",
+  language: "en-GB",
+  look: { id: "almanac", variation: counselColour },
+  motion: "off",
+  photos: counselPhotos,
+  parts: counselParts,
+};
+
+export const starters: StarterSpec[] = [harbour, signal, corner, showcase, portfolio, clinic, launch, trades, community, writer, stay, gather, academy, counsel];
 
 const photoDir = join(dirname(fileURLToPath(import.meta.url)), "photos");
 
 /** The template's source, as the builder would collect it from a site. */
 export function starterSource(s: StarterSpec): TemplateSource {
   return {
-    site: { name: s.siteName, language: "en" },
+    site: { name: s.siteName, language: s.language ?? "en" },
     tokens: lookTokens(s),
     chrome: s.parts.chrome(),
     pages: s.parts.pages(),

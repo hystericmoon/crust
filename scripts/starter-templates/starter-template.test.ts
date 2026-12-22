@@ -68,6 +68,7 @@ const PAGES: Record<string, { paths: string[]; menu: string[]; contact: string; 
   stay: { paths: ["/", "/rooms", "/breakfast", "/the-area", "/your-stay", "/about", "/book"], menu: ["Rooms", "Breakfast", "The area", "Your stay", "About", "Journal"], contact: "/book", blog: "Journal", strip: "book-strip", posts: 5 },
   gather: { paths: ["/", "/programme", "/makers", "/tickets", "/travel", "/exhibit", "/about"], menu: ["Programme", "Makers", "Tickets", "Travel", "Exhibit", "About", "News"], contact: "/tickets", blog: "News", strip: "tickets-strip", posts: 5 },
   academy: { paths: ["/", "/courses", "/tutors", "/dates", "/fees", "/apply", "/visit"], menu: ["Courses", "Tutors", "Dates", "Fees", "Visit", "News"], contact: "/apply", blog: "News", strip: "apply-strip", posts: 5 },
+  counsel: { paths: ["/", "/services", "/fees", "/people", "/first-meeting", "/contact"], menu: ["Services", "Fees", "People", "First meeting", "Guides"], contact: "/contact", blog: "Guides", strip: "book-strip", posts: 5 },
   showcase: { paths: ["/", "/work", "/studio", "/contact"], menu: ["Work", "Studio", "Journal", "Contact"], contact: "/contact", blog: "Journal" },
   launch: { paths: ["/", "/features", "/pricing", "/contact"], menu: ["Features", "Pricing", "Changelog", "Contact"], contact: "/contact", blog: "Changelog", posts: 3, strip: "download-strip" },
 };
@@ -311,7 +312,7 @@ describe.each(starters)("starter template $name (F049–F053, rebuilt in F084)",
       expect(types(0).filter((t) => t === "Image" || t === "Stats")).toEqual([]);
       expect(types(0)).toContain("Button");
       expect(["large", "full"]).toContain(home[0]!.props.height);
-    } else if (["trades", "gather"].includes(spec.id)) {
+    } else if (["trades", "gather", "counsel"].includes(spec.id)) {
       expect(types(0)).toContain("Table");
       expect(types(0)).toContain("Button");
       expect(types(0)).not.toContain("Image");

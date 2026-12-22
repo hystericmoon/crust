@@ -208,6 +208,18 @@ export const styleLooks: StyleLook[] = [
       { id: "blue", name: "Blue field", colors: c("#2351DE", "#1B44C2", "#EEE7D9", "#E4DFD3", "#E4DDCE", "#14110E") },
     ],
   },
+  {
+    // F135: from Hallmark's Almanac theme: Hanken Grotesk over Newsreader with mono figures, square ruled tables. Colours are flat; four grounds.
+    id: "almanac", name: "Almanac", suits: "Law, advisory, reference", pair: "almanac",
+    style: style({ typeScale: "bold", headingWeight: 600, headingTracking: "tight", displayWeight: 600, displayTracking: "tighter", labelStyle: "plain", buttonShape: "rounded", cardStyle: "flat", linkStyle: "underline" }),
+    buttonLook: "solid", radius: 2,
+    variations: [
+      { id: "sky", name: "Sky", colors: c("#CFE1F7", "#F3F8FE", "#0B1E3F", "#34486E", "#B8290F", "#FFFFFF") },
+      { id: "midnight", name: "Midnight", colors: c("#12224A", "#1C2F5F", "#EEF1F8", "#B9C3DE", "#FFB48A", "#12224A") },
+      { id: "lilac", name: "Lilac", colors: c("#E4DAF3", "#F6F1FC", "#2A1038", "#574169", "#6A1B7A", "#FFFFFF") },
+      { id: "butter", name: "Butter", colors: c("#F6DC7A", "#FFF3C4", "#14213D", "#404A63", "#14213D", "#FFF6D6") },
+    ],
+  },
 ];
 
 export const findLook = (id: string): StyleLook | undefined => styleLooks.find((l) => l.id === id);
