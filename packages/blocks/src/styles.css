@@ -502,6 +502,8 @@ body:has(:is(main, .cr-site-footer) :focus-visible:not(input, textarea, select))
 }
 @media (max-width: 359.98px) {
   .cr-header-inner > .cr-header-cta { padding-inline: 8px; font-size: 0.875rem; }
+  .cr-header-inner > .cr-logo { font-size: 1rem; }
+  .cr-nav-phone > summary { padding-inline: 9px; gap: 6px; }
 }
 
 /* Header and footer v2 (F076): in header-v2-css.ts, added only to sites that use it. */
