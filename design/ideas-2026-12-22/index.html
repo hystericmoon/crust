@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Crust next ideas</title>
+<meta name="claude:search" content="A visual decision page for the Crust website builder. It shows three ways to add Google login and ten product ideas, each drawn as a small screen mockup with its reason, size, cost and accessibility point. The reader ticks the ideas they want and copies the list. White and navy with an amber accent. Also: roadmap, feature ideas, CMS improvements.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#101c25);--can:light-dark(#edf0f2,#0b151c);--ink:light-dark(#0d2b3e,#e6eef4);--mute:light-dark(#4f6170,#a5b5c1);--line:light-dark(#d3dae0,#2c3d49);--ctl:light-dark(#7a8a96,#6f8290);--acc:light-dark(#1d5a86,#8ec2f2);--sun:#f0a500;--sunfg:#1b1300;--soft:light-dark(#fff1cc,#3a2e0f);--ok:light-dark(#0b6b37,#6fd39c);--oks:light-dark(#e4f4ea,#15332a);--warn:light-dark(#9a3b0b,#ffb27a);--warns:light-dark(#fff1e6,#38261a);--pri:light-dark(#0d2b3e,#e6eef4);--prifg:light-dark(#fff,#0e1a22)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Schibsted Grotesk",system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(28px,4vw,60px) max(5vw,16px)}.band>*{max-width:1240px;margin-inline:auto}
+.can{background:var(--can)}
+h1{font-size:clamp(32px,4.4vw,50px);line-height:1.05;margin:0 auto 14px;font-weight:700;letter-spacing:-.02em}
+h2{font-size:clamp(26px,3vw,36px);line-height:1.1;margin:0 auto 10px;letter-spacing:-.015em}
+h3{font-size:20px;line-height:1.25;margin:0 0 6px}p{margin:0 0 10px;max-width:68ch}.lead{font-size:18px}
+.intro{max-width:1240px}.intro p{max-width:68ch}
+.g3{display:grid;gap:24px;grid-template-columns:repeat(auto-fit,minmax(min(100%,310px),1fr));margin-top:26px}
+.g2{display:grid;gap:36px 28px;grid-template-columns:repeat(auto-fit,minmax(min(100%,460px),1fr));margin-top:26px}
+.opt,.idea{display:flex;flex-direction:column;gap:14px}
+.tag{display:inline-block;background:var(--sun);color:var(--sunfg);font-weight:600;font-size:14px;padding:2px 10px;border-radius:6px;margin-bottom:8px}
+.tag.no{background:var(--can);color:var(--mute)}.can .tag.no{background:var(--bg)}
+.meta{font-size:14px;color:var(--mute);margin:0}.meta b{color:var(--ink);font-weight:600}
+@media(min-width:1040px){#more .idea:last-child{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:center}}
+/* drawn screens */
+.m{background:var(--can);border-radius:12px;padding:18px;height:300px;overflow:hidden;font-size:13px;line-height:1.35;display:grid;align-items:center}
+.can .m{background:var(--bg)}.star .m{height:330px}
+.w{background:var(--bg);border:1px solid var(--line);border-radius:10px;overflow:hidden;width:100%;box-shadow:0 8px 22px #0d2b3e1f}
+.can .m .w{background:var(--bg)}
+.bar{display:flex;align-items:center;gap:8px;padding:9px 12px;border-bottom:1px solid var(--line);font-weight:600}.bar>:last-child:not(:first-child){margin-left:auto}
+.r{display:flex;align-items:center;gap:9px;padding:8px 12px;border-bottom:1px solid var(--line)}.r:last-child{border:0}.r>i{margin-left:auto}
+i{font-style:normal;color:var(--mute)}.on{background:var(--soft);box-shadow:inset 0 0 0 1px var(--sun)}
+.b{display:inline-block;border:1px solid var(--ctl);border-radius:8px;padding:5px 11px;font-weight:600;white-space:nowrap}.b.p{background:var(--pri);color:var(--prifg);border-color:var(--pri)}.b.s{background:var(--sun);color:var(--sunfg);border-color:var(--sun)}
+.pill{border-radius:6px;padding:1px 7px;font-weight:600;white-space:nowrap;background:var(--can);color:var(--mute)}.pill.ok{background:var(--oks);color:var(--ok)}.pill.wa{background:var(--warns);color:var(--warn)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}.side{display:grid;grid-template-columns:42% 1fr}.side>*+*{border-left:1px solid var(--line)}
+.login{max-width:270px;margin:auto;padding:20px;text-align:center;display:grid;gap:10px}.login .b{padding:9px;display:block}.login strong{font-size:17px}
+.fld{border:1px solid var(--ctl);border-radius:8px;padding:8px 10px;text-align:left;color:var(--mute)}
+.pg{padding:16px;background:#f3eadc;color:#17110b}.pg b{display:block;font:700 21px/1.1 Georgia,serif;margin-bottom:6px}.pg u{text-decoration:none;display:inline-block;background:#8f2f25;color:#fff;border-radius:20px;padding:4px 11px;margin-top:9px}
+.dk{background:#17110b;color:#f3e6d0}.dk u{background:#d9a441;color:#17110b}
+.av{width:24px;height:24px;border-radius:50%;background:var(--pri);color:var(--prifg);display:inline-grid;place-items:center;font-weight:700;font-size:13px;flex:none}.av.o{background:var(--sun);color:var(--sunfg)}
+.note{background:var(--soft);border:1px solid var(--sun);border-radius:8px;padding:9px 11px;color:var(--ink)}
+.meter{height:7px;border-radius:4px;background:var(--can);flex:1}.meter span{display:block;height:100%;border-radius:4px;background:var(--acc)}
+.cal{display:grid;grid-template-columns:repeat(7,1fr)}.cal div{border:solid var(--line);border-width:0 1px 1px 0;height:51px;padding:4px;color:var(--mute)}.cal span{display:block;background:var(--oks);color:var(--ok);border-radius:4px;font-weight:600;padding:1px 3px;overflow:hidden;white-space:nowrap}.cal .d{background:var(--soft);color:var(--ink)}
+label.pick{display:flex;align-items:center;gap:10px;min-height:44px;font-weight:600;cursor:pointer;width:fit-content}
+input{width:22px;height:22px;accent-color:var(--acc);margin:0}
+button{font:600 16px "Schibsted Grotesk",system-ui,sans-serif;min-height:46px;padding:0 20px;border:0;border-radius:10px;background:var(--sun);color:var(--sunfg);cursor:pointer}
+:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
+.end{background:#0d2b3e;color:#fff}.end p{color:#dbe6ee}.end :focus-visible{outline-color:#fff}#picked{font-size:18px;color:#fff;overflow-wrap:anywhere}
+.steps{padding-left:22px;margin:0;max-width:68ch}.steps li{margin-bottom:6px}
+</style></head><body>
+
+<header class="band"><h1>Google login, and ten ideas for Crust</h1>
+<div class="intro"><p class="lead">Yes, Google login can be added, and option A is free. “Google login” can mean three different things, so each is drawn below. The ten ideas follow, with the three I would build first at the top.</p></div>
+<div class="g3" id="login"></div></header>
+
+<section class="band can"><h2>What option A asks of you</h2>
+<div class="intro"><ol class="steps"><li>Create a sign-in key in your Google account. Only you can do this, and I would write the steps for you.</li><li>Paste it into Cloudflare, where today’s sign-in is already set up.</li><li>Keep the email code as a second way in, so a Google problem can’t lock you out.</li></ol>
+<p style="margin-top:12px">It covers the web editor. The desktop app has no login, because its sites live on your own computer. Google also means there is no code to copy between apps, which helps people with memory or motor difficulties (WCAG 3.3.8, accessible authentication).</p></div></section>
+
+<section class="band"><h2>Build these three first</h2><div class="intro"><p>They fix the largest gaps: fear of breaking something, typing the same fact twice, and handing a site to a client.</p></div><div class="g3 star" id="top"></div></section>
+<section class="band can"><h2>Seven more, in the order I would consider them</h2><div class="g2" id="more"></div></section>
+<section class="band end"><h2>Your picks</h2><div class="intro"><p id="picked" role="status"></p><p>Tick ideas above, then copy the list into the chat. Nothing is added to the plan until you say so there.</p><button id="copy">Copy my picks</button> <span id="done" role="status"></span></div></section>
+
+<script>{
+const w=(t,b,x='')=>`<div class="w"><div class="bar"><span>${t}</span>${x}</div>${b}</div>`;
+const r=(a,b='',c='')=>`<div class="r ${c}">${a}${b?`<i>${b}</i>`:''}</div>`;
+const P=(t,c='')=>`<span class="pill ${c}">${t}</span>`, B=(t,c='')=>`<span class="b ${c}">${t}</span>`;
+const page=(h,p,c='',k='Book a table')=>`<div class="pg ${c}"><b>${h}</b>${p}<br><u>${k}</u></div>`;
+const L=[
+['A. You sign in with Google','Recommended','The web editor gets a Google button beside today’s email code. One tap instead of waiting for an email.','<b>Size:</b> small. <b>Cost:</b> free for up to 50 people.','Sign-in screen with a Continue with Google button above an email code option',`<div class="w login"><strong>Sign in to Crust</strong>${B('Continue with Google','p')}<i>or</i><div class="fld">Email address</div>${B('Send me a code')}</div>`],
+['B. Your clients sign in too','Pairs with idea 3','You invite people by email. Each signs in with Google and sees only what you allow.','<b>Size:</b> large, because it needs roles. <b>Cost:</b> free for up to 50 people.','People screen listing an owner and an invited client with their access',w('People',r('<span class="av">H</span> You','Everything')+r('<span class="av o">R</span> Rina','Words and photos')+r('<span class="av o">T</span> Tom',P('Invited')),B('Invite','p'))],
+['C. Visitors sign in to a site','Not now','Members-only pages on a published site, such as a club or course.','<b>Size:</b> very large. <b>Cost:</b> likely monthly as members grow, plus privacy duties.','A published page that asks visitors to sign in to read members’ notes',w('rinastable.example',`<div class="login"><strong>Members’ recipes</strong><i>Sign in to read the rest</i>${B('Continue with Google','p')}</div>`)]];
+const T=[
+[1,'Version history you can see','Slide back through earlier versions, compare them side by side and bring one back.','People explore more when mistakes are reversible (Nielsen: user control and freedom). Undo stops at a session; this covers months. On the web, Crust already keeps every saved version, but you can’t see them. The desktop app would need to start keeping them.','Medium','Free','Changes are listed in words too, not only shown in colour.','History panel with three versions beside a before and after of the page',w('History',`${r('Today, 14:20','Now')}${r('<b>Yesterday</b>','New headline','on')}${r('12 December','Menu prices')}<div class="two" style="padding:12px">${page('Supper by the oven','Then','','Book')}${page('Come and eat','Now','dk','Book')}</div>`,B('Bring back','p'))],
+[2,'Type it once, use it everywhere','Opening hours, prices, phone and team live in one place. Change one, and every page follows.','Repeated facts drift apart. The template audit found facts that disagreed between pages. One source removes that kind of error instead of warning about it.','Large','Free','Each field has one label and one error message, wherever it is used.','Business facts form, with a note that the opening hours are used in four places',w('Business facts',`${r('Phone','020 7946 0123')}${r('<b>Friday</b>','17:30 to 23:00','on')}${r('Set supper','£32')}<div style="padding:12px"><div class="note"><b>Friday is used in 4 places</b><br>Home, Visit, Book and the footer</div></div>`,P('Saved','ok'))],
+[3,'Client mode','A calmer editor for the person you hand the site to. They change words and photos; the design stays locked.','Fewer choices mean fewer errors and quicker decisions (Hick’s law). It also makes Crust something a freelancer can deliver with, which few simple builders do well.','Large','Free up to 50 people','A locked part says why it is locked, in text a screen reader can read.','Client editor with only words, photos and opening hours to edit',w('Hello Rina',`${r('Change words','›')}${r('Change photos','›')}${r('Opening hours','›')}<div style="padding:12px">${page('Supper by the oven','Tap any words to change them','dk')}</div>`,B('Send to Hosni','p'))]];
+const M=[
+[4,'One search for everything','Press Ctrl or Cmd+K, type “hours”, and jump to the page, setting or action.','Recognising beats remembering where things live. The editor now has many places, and search flattens them for beginners and experts.','Medium','Free','A full keyboard route to everything, with results announced.','Search box with results for hours: a page, a fact and an action',w('<span>hours|</span>',r('Visit, “Opening hours”','Page','on')+r('Friday hours','Business fact')+r('Add an opening hours table','Action')+r('Site settings','Setting'),P('Esc'))],
+[5,'Site health, with fixes','One list of what needs care: contrast, missing photo descriptions, dead links, out-of-date facts. Each has a Fix button.','Crust checks sites at publish, which is the worst moment for bad news. Showing it earlier, ranked and fixable, turns an error into a small task.','Medium','Free','This is the accessibility feature: it teaches WCAG while people work.','Site health list with two problems to fix and two passed checks',w('3 things to look at',r(P('Contrast','wa')+' Button on Home',B('Fix'))+r(P('Photo','wa')+' No description',B('Fix'))+r(P('Link','wa')+' “Drinks” is gone',B('Fix'))+r(P('Good','ok')+' Headings, phone view, speed'))],
+[6,'Share a draft and collect comments','Send a private link. People click the page and leave a note, without an account.','Feedback by email loses its place (“the second photo, no, the other one”). A note pinned to the page keeps the context.','Large','Likely free at small scale','Notes also appear as an ordered list, not only as pins.','Draft page with a comment pinned to the headline',w('Draft, shared with 2 people',`<div class="side">${page('Supper by the oven','Tuesday to Saturday')}<div style="padding:12px;display:grid;gap:9px;align-content:start"><div class="note"><b>Rina</b><br>Could this say “dinner”?</div><div>${B('Reply')} ${B('Done','p')}</div></div></div>`,B('Copy link'))],
+[7,'Plan ahead with a calendar','Write now, publish later. Posts, seasonal menus and notices go live and come down on their dates.','Small businesses work in seasons. Planned removal matters as much: an old “Closed for Christmas” notice costs trust.','Medium','Free','Dates can be typed or picked from a list; dragging is optional.','December calendar with a planned menu and a closing notice',w('December',`<div class="cal">${[14,15,16,17,18,19,20,21,22,23,24,25,26,27].map(d=>`<div class="${d==22?'d':''}">${d}${d==17?'<span>Menu</span>':d==24||d==25||d==26?'<span>Closed</span>':''}</div>`).join('')}</div>${r('Closed notice comes down','27 Dec, 09:00')}`,B('Plan a post','p'))],
+[8,'What visitors do, in plain words','“41 people looked at Book, and most came from the Menu.” Shown beside each page, without tracking cookies.','Charts ask people to interpret. A sentence with one suggested step is what an owner can act on. It also gives a reason to come back.','Medium','Free','Every figure is written as text; no chart is needed to understand it.','Page list with visits this week and one plain suggestion',w('This week',[['Home',90,212],['Menu',62,146],['Book',18,41]].map(([a,b,c])=>`<div class="r"><span style="width:52px">${a}</span><span class="meter"><span style="width:${b}%"></span></span><i style="width:30px;text-align:right">${c}</i></div>`).join('')+`<div style="padding:12px"><div class="note"><b>Few people reach Book.</b><br>Add its button under the menu?</div></div>`,P('Example'))],
+[9,'A second language, side by side','Each page keeps its other language next to it, and shows what is out of date after an edit.','Translations usually fail later, when one side changes. Marking the exact sentence keeps both in step.','Very large','Free if you write it','Screen readers get the right language for correct pronunciation.','English and Indonesian versions of a page side by side with one out-of-date line',w('Menu',`<div class="two" style="padding:12px;gap:9px"><b>English</b><b>Bahasa Indonesia</b><div class="fld">Supper by the oven</div><div class="fld">Makan malam di dekat oven</div><div class="fld">Open from 17:30</div><div class="note">Buka mulai 18:00<br><b>Out of date</b></div></div>`,P('1 to update','wa'))],
+[10,'A writing helper that asks first','Pick some words and get two or three versions, or a first draft of a photo description. You choose; it never changes the page alone.','The blank page is where people stall. Offering choices keeps their voice and control, unlike a tool that writes the whole site.','Medium','Usually costs per use','Photo descriptions are drafts that a person must check.','Selected headline with two suggested versions to choose from',w('Headline',`<div style="padding:12px;display:grid;gap:9px"><div class="fld">Supper by the oven</div>${['Dinner, straight from the oven','A small kitchen with a big oven'].map(t=>`<div class="r on" style="border-radius:8px">${t}<i>${B('Use')}</i></div>`).join('')}<div>${B('Shorter')} ${B('Warmer')} ${B('Keep mine')}</div></div>`)]];
+const $=i=>document.getElementById(i);
+$('login').innerHTML=L.map(([t,g,d,m,a,s],i)=>`<article class="opt"><div class="m" role="img" aria-label="${a}">${s}</div><div><span class="tag ${i?'no':''}">${g}</span><h2 style="font-size:21px">${t}</h2><p>${d}</p><p class="meta">${m}</p></div></article>`).join('');
+const idea=([n,t,d,y,s,c,x,a,m])=>`<article class="idea"><div class="m" role="img" aria-label="${a}">${m}</div><div><h3>${n}. ${t}</h3><p>${d}</p><p><b>Why:</b> ${y}</p><p class="meta"><b>Size:</b> ${s}. <b>Cost:</b> ${c}.</p><p class="meta"><b>Accessibility:</b> ${x}</p><label class="pick"><input type="checkbox" id="idea-${n}" data-t="${n}. ${t}">Add “${t}”</label></div></article>`;
+$('top').innerHTML=T.map(idea).join('');$('more').innerHTML=M.map(idea).join('');
+const all=[...document.querySelectorAll('input')],K='crust-ideas';
+try{(JSON.parse(localStorage.getItem(K))||[]).forEach(i=>{const e=$(i);if(e)e.checked=true})}catch{}
+const list=()=>all.filter(e=>e.checked).map(e=>e.dataset.t);
+const show=()=>{$('picked').textContent=list().join('; ')||'Nothing ticked yet.'};
+addEventListener('change',()=>{show();$('done').textContent='';try{localStorage.setItem(K,JSON.stringify(all.filter(e=>e.checked).map(e=>e.id)))}catch{}});
+$('copy').onclick=async()=>{const l=list();if(!l.length){$('done').textContent='Tick at least one idea first.';return}
+try{await navigator.clipboard.writeText('Add these ideas: '+l.join('; '));$('done').textContent='Copied.'}catch{$('done').textContent='Copying was blocked. Select the list above instead.'}};
+show();
+}</script></body></html>
