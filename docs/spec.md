@@ -395,6 +395,17 @@ editing a marked word or photo field drops its mark, lists (`items`,
 `images`, `logos`) are cleared with "Keep as is". Marked blocks render
 with `data-crust-placeholder`, and publishing stops while any page has one.
 
+Header and footer sample words (F137): `header.placeholder` and
+`footer.placeholder` (optional) list the exact sample words that came with a
+template, and for contact links the whole `mailto:` or `tel:` address. A
+field counts as "to replace" while it still says those words, so changing
+them clears it without another write; "Keep as is" takes the words off the
+list. Marked: the header name, top bar message and contact, the footer text
+and its phone and email links (`markChromeSamples`); never menu labels,
+buttons or the copyright line. The rendered header or footer carries
+`data-crust-placeholder` while something is left, and publishing stops on
+it. Files without the field read and render as before.
+
 `content/designs/post.json`, `blog.json` and `404.json` (optional, added
 with F082): the post page, blog page and "Page not found" designed in the
 builder. A missing file means the built-in look.

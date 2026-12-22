@@ -4,7 +4,7 @@
  * colourway of the template's own look, and only the pages that are kept.
  * Nothing here writes anything; the result is an ordinary template.
  */
-import { applyLook, chromeLimits, isRichText, matchingLook, richTextToPlain, type MenuLink, type RichBlock, type RichSpan, type RichText, type SiteTokens, type Template } from "@crust/blocks";
+import { applyLook, chromeLimits, isRichText, markChromeSamples, matchingLook, richTextToPlain, type MenuLink, type RichBlock, type RichSpan, type RichText, type SiteTokens, type Template } from "@crust/blocks";
 import { ITEM_LINK_PROPS, LINK_PROPS, relinkHref, withoutPage } from "@crust/blocks/links";
 
 export interface Answers {
@@ -134,6 +134,18 @@ function addToFooter(t: Template, phone: string): Template {
   if (at < 0) return { ...t, footer: { ...t.footer, columns: [{ title: "Contact", links: [link] }] } };
   if (columns[at]!.links.length >= chromeLimits.links) return t;
   return { ...t, footer: { ...t.footer, columns: columns.map((c, i) => (i === at ? { ...c, links: [...c.links, link] } : c)) } };
+}
+
+/**
+ * F137: header and footer marks are the sample words themselves, so they follow the words:
+ * a part that had marks is marked again as it reads now, leaving out your own name and number
+ * and what the template's maker had chosen to keep.
+ */
+function remarkChrome(t: Template, before: Template, yours: string[], words: (s: string) => string): Template {
+  const all = markChromeSamples(before);
+  const kept = [...(all.header.placeholder ?? []).filter((m) => !before.header.placeholder?.includes(m)), ...(all.footer.placeholder ?? []).filter((m) => !before.footer.placeholder?.includes(m))];
+  const marked = markChromeSamples(t, [...yours, ...kept.map(words)]);
+  return { ...t, header: before.header.placeholder ? marked.header : t.header, footer: before.footer.placeholder ? marked.footer : t.footer };
 }
 
 // --- Colours ------------------------------------------------------------------------------
@@ -276,5 +288,5 @@ export function personalise(template: Template, answers: Answers): Template {
     posts: say(t.posts),
     ...(t.designs ? { designs: say(t.designs) } : {}),
   };
-  return phone ? addToFooter(t, phone) : t;
+  return remarkChrome(phone ? addToFooter(t, phone) : t, template, [name, ...(phone ? [phone, telHref(phone)] : [])].filter(Boolean), words);
 }

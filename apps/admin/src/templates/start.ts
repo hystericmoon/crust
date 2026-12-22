@@ -91,7 +91,7 @@ export const templateSite = (t: Template): Site => ({
   footer: t.footer,
 });
 
-const PREVIEW_CSS = "<style>[data-crust-placeholder]{outline:2px dashed #b54708;outline-offset:2px}html{scroll-behavior:auto}</style>";
+const PREVIEW_CSS = "<style>[data-crust-placeholder]:not(.cr-site-header,.cr-site-footer){outline:2px dashed #b54708;outline-offset:2px}html{scroll-behavior:auto}</style>";
 
 /**
  * A page or post of the template, rendered exactly as publishing renders it.

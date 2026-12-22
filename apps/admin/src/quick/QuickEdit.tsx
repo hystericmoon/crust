@@ -4,7 +4,7 @@
  * opens the full builder. F114: the form lives in a bottom sheet over a live
  * picture of the page, beside a Pages tab and a Publish tab with this page's checks.
  */
-import { blockName, findPlaceholders, type Page, type RichText } from "@crust/blocks";
+import { blockName, findPlaceholders, type Page, type RichText, type SiteChrome } from "@crust/blocks";
 import type { Data } from "@puckeditor/core";
 import { useEffect, useId, useMemo, useState } from "react";
 import { saveContent, startPublish, type ApiResult } from "../api-client";
@@ -17,6 +17,10 @@ import { PagePreview, type PreviewSite } from "../phone-sheet/PagePreview";
 import { PhoneSheet } from "../phone-sheet/PhoneSheet";
 import { sizeForTab, type SheetSize, type SheetTab } from "../phone-sheet/sheet";
 import { PagesTab, PublishTab } from "../phone-sheet/Tabs";
+import { placeHref } from "../app-frame/SiteNav";
+import { useLinkedSections } from "../linked/store";
+import { everyPageItems } from "../placeholders/every-page";
+import { sectionEditorHref } from "../linked/fields";
 import { pageChecks, type Check } from "../publish-sidebar/checks";
 
 export const fullBuilderHref = (path: string) => `#/edit?path=${encodeURIComponent(path)}&mode=full`;
@@ -115,9 +119,13 @@ export function QuickEdit({ page: initial, githubOn, saveMessage, pages, preview
     setBusy(false);
   };
 
+  // F137: sample words in the header and footer stop publishing too.
+  const { get: sectionOf } = useLinkedSections();
+  const { header, footer } = preview?.site ?? {};
+  const everyPage = useMemo(() => (header && footer ? everyPageItems({ header, footer } as SiteChrome, sectionOf) : []), [header, footer, sectionOf]);
   const checks = useMemo(
-    () => pageChecks({ content: data.content, description: root.description ?? "", siteDescription, nameOf: blockName, placeholders: findPlaceholders(data.content) }),
-    [data.content, root.description, siteDescription],
+    () => pageChecks({ content: data.content, description: root.description ?? "", siteDescription, nameOf: blockName, placeholders: findPlaceholders(data.content), everyPage }),
+    [data.content, root.description, siteDescription, everyPage],
   );
   const todo = checks.filter((c) => !c.ok).length;
 
@@ -125,6 +133,11 @@ export function QuickEdit({ page: initial, githubOn, saveMessage, pages, preview
   const fix = (check: Check) => {
     const to = check.fix;
     if (!to) return;
+    if (to.kind === "everyPage") {
+      // The header and footer are edited in the full builder. Changes here are already kept in this browser.
+      location.hash = to.item.section ? sectionEditorHref(to.item.section) : placeHref(to.item.words!.part, initial.path);
+      return;
+    }
     setTab("edit");
     setSize((s) => sizeForTab(s));
     const find = (): HTMLElement | null => {

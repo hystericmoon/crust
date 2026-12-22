@@ -196,6 +196,12 @@ const link = (v: unknown) => (isObject(v) ? { label: String(v.label ?? ""), href
 /** A menu item, with its dropdown (F076) when it has one. */
 const menuItem = (v: unknown): MenuLink => (isObject(v) && Array.isArray(v.children) ? { ...link(v), children: v.children.map(menuItem) } : link(v));
 
+/** F137: the sample words a template's header or footer is marked with; nothing when there are none. */
+const marks = (v: unknown) => {
+  const list = Array.isArray(v) ? v.filter((m): m is string => typeof m === "string" && m.trim() !== "") : [];
+  return list.length ? { placeholder: list } : {};
+};
+
 /**
  * Copies the header field by field (the checks below then judge the values).
  * F084: also the F076 fields (layout, over the hero, top bar, dropdowns),
@@ -218,7 +224,7 @@ function pickHeader(v: unknown): SiteHeader | null {
     const t = v.topBar;
     header.topBar = { show: t.show === true, text: String(t.text ?? ""), link: link(t.link), contact: String(t.contact ?? ""), style: t.style as TopBar["style"] };
   }
-  return header;
+  return { ...header, ...marks(v.placeholder) };
 }
 
 function pickFooter(v: unknown): SiteFooter | null {
@@ -231,6 +237,7 @@ function pickFooter(v: unknown): SiteFooter | null {
     style: v.style as SiteFooter["style"],
     // F084: a footer made of a linked section's blocks (F076).
     ...(v.kind === "blocks" ? { kind: "blocks" as const, section: String(v.section ?? "") } : {}),
+    ...marks(v.placeholder),
   };
 }
 

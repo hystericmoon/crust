@@ -11,9 +11,11 @@ import { blockName, findPlaceholders } from "@crust/blocks";
 import { createUsePuck, useGetPuck } from "@puckeditor/core";
 import { useLayoutEffect, useMemo, useRef, type ReactNode } from "react";
 import { FrameIcon } from "../app-frame/icons";
+import { focusWhenDrawn, visible } from "../app-frame/open-place";
 import { setStudioFull } from "../app-frame/studio";
 import { announce, select } from "../keyboard/KeyboardEditing";
 import { setPanelMode } from "../page-first/store";
+import { useEveryPage } from "../placeholders/every-page";
 import { pageChecks, plural, type Check } from "./checks";
 import { fixOrigin, setFixOrigin, takePublishFocus, usePublishStore, wantPublishFocus } from "./store";
 import "./publish-sidebar.css";
@@ -45,23 +47,14 @@ function fieldIn(root: ParentNode, field: string, list?: { field: string; index:
 /** Runs `fn` once React and Puck have drawn the next screen. */
 const afterPaint = (fn: () => void) => requestAnimationFrame(() => requestAnimationFrame(fn));
 
-/** Focuses what `find` returns as soon as it is on screen (Puck opens a panel over a few frames); gives up after ~20. */
-function focusWhenDrawn(find: () => HTMLElement | null | undefined, tries = 20) {
-  const el = find();
-  if (el) {
-    el.focus();
-    el.scrollIntoView({ block: "center" });
-  } else if (tries > 0) requestAnimationFrame(() => focusWhenDrawn(find, tries - 1));
-}
-
 function runFix(getPuck: GetPuck, check: Check) {
   const fix = check.fix;
-  if (!fix) return;
+  if (!fix || fix.kind === "everyPage") return;
   if (fix.kind === "page") {
     // The page's settings open beside the canvas; Publish stays in the sidebar.
     setPanelMode("page");
     // The page's own description field (Puck may draw a hidden copy for small screens: take the one on screen).
-    focusWhenDrawn(() => [...document.querySelectorAll<HTMLElement>('textarea[name="description"], input[name="description"]')].find((el) => el.getClientRects().length > 0));
+    focusWhenDrawn(() => visible('textarea[name="description"], input[name="description"]'));
     announce("Page settings are open beside the page. Write the summary for search; Publish stays in the sidebar.");
     return;
   }
@@ -105,9 +98,10 @@ export function PublishPlace({ panel, siteDescription = "" }: PublishPlaceProps)
     const d = (s.appState.data.root?.props as Record<string, unknown> | undefined)?.description;
     return typeof d === "string" ? d : "";
   });
+  const everyPage = useEveryPage();
   const checks = useMemo(
-    () => pageChecks({ content, description, siteDescription, nameOf: blockName, placeholders: findPlaceholders(content) }),
-    [content, description, siteDescription],
+    () => pageChecks({ content, description, siteDescription, nameOf: blockName, placeholders: findPlaceholders(content), everyPage: everyPage.items }),
+    [content, description, siteDescription, everyPage.items],
   );
   const problems = checks.filter((c) => !c.ok).length;
   const box = useRef<HTMLDivElement>(null);
@@ -154,7 +148,7 @@ export function PublishPlace({ panel, siteDescription = "" }: PublishPlaceProps)
                 <small>{c.detail}</small>
               </span>
               {c.fix ? (
-                <button type="button" className="pb-fix" aria-label={c.fixLabel} onClick={() => runFix(getPuck, c)}>
+                <button type="button" className="pb-fix" aria-label={c.fixLabel} onClick={() => (c.fix!.kind === "everyPage" ? everyPage.change(c.fix!.item) : runFix(getPuck, c))}>
                   Fix
                 </button>
               ) : null}

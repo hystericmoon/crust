@@ -3,6 +3,8 @@
 import { readFileSync } from "node:fs";
 import { act, cleanup, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { defaultFooter, defaultHeader, markChromeSamples } from "@crust/blocks";
+import { CHROME_KEY } from "../chrome-store";
 import { App, parseRoute } from "../App";
 import { setAppFrame } from "../app-frame/AppTopBar";
 import { railPlugins } from "../app-frame/rail";
@@ -194,6 +196,18 @@ describe("page first: the right panel", () => {
     expect(await screen.findByRole("heading", { name: "Next steps" })).toBeTruthy();
     await act(async () => {});
     expect(panelShown()).toBe(true);
+  }, BUILDER_TEST_MS);
+
+  it("F137: sample words in the header keep Check the details open, and its button goes to them", async () => {
+    localStorage.setItem(CHROME_KEY, JSON.stringify(markChromeSamples({ header: defaultHeader("Corner", []), footer: { ...defaultFooter } })));
+    markNewSite();
+    await openBuilder();
+    const steps = within((await screen.findByRole("heading", { name: "Next steps" })).closest("section")!);
+    await waitFor(() => expect((steps.getByRole("checkbox", { name: "Swap the photos" }) as HTMLInputElement).checked).toBe(true));
+    expect((steps.getByRole("checkbox", { name: "Check the details" }) as HTMLInputElement).checked).toBe(false);
+    expect(steps.getByText(/1 on every page, in the header or footer/)).toBeTruthy();
+    fireEvent.click(steps.getByRole("button", { name: "Change the next one" }));
+    await waitFor(() => expect(document.querySelector('[data-chrome-field="header.logo.text"]')).toBeTruthy());
   }, BUILDER_TEST_MS);
 
   it("an older site opens with no list and no panel", async () => {

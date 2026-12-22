@@ -15,6 +15,7 @@ import {
   type SiteFooter,
   type SiteHeader,
 } from "./chrome-model";
+import { chromePlaceholderLabel, findChromePlaceholders } from "./chrome-placeholders";
 import { Img } from "./media-img";
 import { safeUrl } from "./url";
 import type { SectionStyleId } from "./section-styles";
@@ -39,6 +40,12 @@ export const hasDropdowns = (header: Pick<SiteHeader, "menu" | "show">) =>
 export const DROPDOWN_SCRIPT =
   'document.addEventListener("keydown",e=>{if(e.key!=="Escape")return;const d=document.activeElement&&document.activeElement.closest(".cr-site-header details[open]");if(d){d.open=false;d.querySelector("summary").focus()}});' +
   'document.addEventListener("click",e=>{for(const d of document.querySelectorAll(".cr-dropdown[open]"))if(!d.contains(e.target))d.open=false});';
+
+/** F137: names the sample words left in one part (undefined, so no attribute, when none are); publishing stops on it. */
+const samplesLeft = (part: { header: SiteHeader } | { footer: SiteFooter }) =>
+  findChromePlaceholders({ header: { show: false } as SiteHeader, footer: { show: false } as SiteFooter, ...part })
+    .map(chromePlaceholderLabel)
+    .join("; ") || undefined;
 
 function MenuList({
   menu,
@@ -219,7 +226,7 @@ export function SiteHeaderView({
   // F076: the phone menu slides in from the side; the classic header without dropdowns keeps its fold-down menu.
   const panel = layout !== "classic" || header.menu.some(hasChildren);
   return (
-    <header className={classes.join(" ")}>
+    <header className={classes.join(" ")} data-crust-placeholder={samplesLeft({ header })}>
       <TopBarView header={header} />
       <div className="cr-container cr-header-inner">
         {logoLink(layout === "split" ? " cr-logo-phone" : "")}
@@ -279,7 +286,7 @@ export function SiteFooterView({
     .replace(/\{name\}/g, () => siteName)
     .trim();
   return (
-    <footer className={`cr-site-footer cr-style-${footer.style}`}>
+    <footer className={`cr-site-footer cr-style-${footer.style}`} data-crust-placeholder={samplesLeft({ footer })}>
       <div className="cr-container">
         {footer.text.trim() || footer.columns.length ? (
           <div className="cr-footer-grid">

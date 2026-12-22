@@ -13,7 +13,7 @@
  * `npm run build:starters` writes templates/<id>.crust from this file; the
  * starter-template test fails if a committed file is out of date.
  */
-import { applyLook, defaultTokens, findLook, makeTemplate, type SiteTokens, type Template, type TemplateSource } from "@crust/blocks";
+import { applyLook, defaultTokens, findLook, makeTemplate, markChromeSamples, type SiteTokens, type Template, type TemplateSource } from "@crust/blocks";
 import { readFile } from "node:fs/promises";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -274,7 +274,9 @@ export function starterSource(s: StarterSpec): TemplateSource {
 
 /** The finished template. The date is fixed so a rebuilt file is identical. */
 export async function buildStarter(s: StarterSpec): Promise<Template> {
-  const { template, missing } = await makeTemplate({ name: s.name, description: s.description }, starterSource(s), async (file) => {
+  const source = starterSource(s);
+  // F137: the header, top bar and footer words about the made-up business are marked "to replace" too.
+  const { template, missing } = await makeTemplate({ name: s.name, description: s.description }, { ...source, chrome: markChromeSamples(source.chrome) }, async (file) => {
     const p = s.photos.find((x) => x.file === file);
     return p ? toBase64(await readFile(join(photoDir, p.path))) : null;
   }, new Date("2026-11-03T00:00:00Z"));

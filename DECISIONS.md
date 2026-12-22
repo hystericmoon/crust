@@ -964,3 +964,17 @@ part of SI-7. Tests: `apps/admin/src/audit-2026-12.test.tsx`, plus one each in `
 - He wrote: "add Google sign-in for me, version history and client mode". Added as F139 (login option A), F140 (idea 1) and
   F141 (idea 3) from https://claude.ai/artifact/ANAvt2ADVfaW6eJRuogAc1. Built in that order after F137 and F138.
 - Client mode needs clients to sign in, so F141 includes inviting people and roles (login option B). Visitor login (C) is not included.
+
+## 2026-12-22 F137 sample words in the header and footer (Claude, reversible)
+
+Built as he chose (1A). Closes the rest of audit finding SI-7.
+
+- The marks are the sample words themselves (`placeholder` on the header and footer), not field names: they survive a moved column, and typing clears them with no extra write.
+- One rule marks all fifteen starters. Launch and Signal have footers built from blocks; those blocks already carried marks and are listed under "On every page", with Change opening the shared section.
+- A contact whose words were changed but whose link still goes to the sample address stays listed, as "Email link" or "Phone link": visitors would reach the wrong person.
+- "Keep as is" saves the header or footer straight away, on its own; other unsaved changes stay unsaved.
+- "Show" became "Change" for every row, so both groups work the same way. On a phone the list closes on Change, so it doesn't cover the field.
+- Phone quick edit lists them in its Publish checks; Fix opens the full builder, the only place the header and footer can be edited.
+- The guided start marks again after the answers, without the owner's own name and phone and without words the template's maker kept.
+- Fixed on the way: a header or footer saved in the browser took missing optional fields from the site's own, which would have brought kept words back (`chrome-store.ts`).
+- Left alone: sites already made from a template get no marks after the fact, because Crust can't tell their words from samples.

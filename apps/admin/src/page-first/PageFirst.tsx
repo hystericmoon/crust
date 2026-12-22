@@ -9,6 +9,7 @@ import { findPlaceholders, type Placeholder } from "@crust/blocks";
 import { createUsePuck, useGetPuck, type Config } from "@puckeditor/core";
 import { createContext, useContext, useEffect, useId, useMemo, useRef, type ReactNode } from "react";
 import { FrameIcon } from "../app-frame/icons";
+import { useEveryPage } from "../placeholders/every-page";
 import { focusBlock, select } from "../keyboard/KeyboardEditing";
 import { placeFromHash } from "../app-frame/SiteNav";
 import {
@@ -241,8 +242,10 @@ function NextSteps() {
 
   // Counted like the "To replace" list: words and photos still to change.
   const left = useMemo(() => leftToReplace(content), [content]);
+  // F137: details in the header, top bar and footer are on every page, this one too.
+  const every = useEveryPage();
   // Steps tick themselves when the work is visibly done.
-  const clear = (["headline", "photos", "details"] as const).filter((k) => left[k].count === 0).join();
+  const clear = (["headline", "photos", "details"] as const).filter((k) => left[k].count === 0 && (k !== "details" || every.count === 0)).join();
   useEffect(() => {
     if (home) for (const k of clear.split(",").filter(Boolean)) setStepDone(site, k as StepId, true);
   }, [clear, home, site]);
@@ -271,8 +274,8 @@ function NextSteps() {
     {
       id: "details",
       label: "Check the details",
-      hint: remaining("details", "Names, prices, times and other sample words."),
-      action: show("details", "Show the next one"),
+      hint: `${remaining("details", "Names, prices, times and other sample words.")}${every.count ? ` ${every.count} on every page, in the header or footer.` : ""}`,
+      action: every.items[0] ? { label: "Change the next one", run: () => every.change(every.items[0]!) } : show("details", "Show the next one"),
     },
     {
       id: "page",

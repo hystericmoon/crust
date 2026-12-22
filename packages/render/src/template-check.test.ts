@@ -14,6 +14,7 @@ import {
   reportFails,
   reportHtml,
   reportText,
+  siteOf,
   speedGroup,
   stripPlaceholders,
   unpackTemplate,
@@ -209,6 +210,17 @@ describe("template check: sample content (F047)", () => {
     expect(g.items[1]!.detail).toContain("Page /services/design: Heading “Your studio name” (text)");
     expect(g.items[1]!.detail).toContain("Linked section “Contact strip”: Heading “Say hello” (text)");
     expect(placeholderGroup(sample).items[1]!.text).toMatch(/^Nothing is marked Replace me/);
+  });
+
+  it("counts and lists the header and footer marks, and renders without them (F137)", () => {
+    const t = fuller();
+    const marked: Template = { ...t, footer: { ...t.footer, show: true, text: "Since 1990", placeholder: ["Since 1990"] } };
+    const g = placeholderGroup(marked);
+    expect(g.items[1]!.text).toMatch(/^4 things marked Replace me/);
+    expect(g.items[1]!.detail).toContain("Every page: Footer text “Since 1990”");
+    expect(siteOf(marked).footer).not.toHaveProperty("placeholder");
+    expect(unpackTemplate(marked).get("site.json")).not.toContain("placeholder");
+    expect(marked.footer.placeholder).toEqual(["Since 1990"]);
   });
 
   it("fails filler in the header, footer, titles and post covers", () => {

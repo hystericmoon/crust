@@ -17,6 +17,7 @@ import { addPhoto, loadMedia, removePhoto, useMedia } from "../media/store";
 import { desktopContent } from "../desktop/content";
 import { SIGN_OUT_URL } from "../sign-out";
 import { FrameIcon, type FrameIconName } from "./icons";
+import { clearWantedPlace, OPEN_PLACE_EVENT, wantedPlace } from "./open-place";
 import { placeFromHash } from "./SiteNav";
 import { isInlineEditing } from "../inline-text/store";
 import { InLeftPanel, NextStepsLink } from "../page-first/PageFirst";
@@ -295,7 +296,14 @@ export function railPlugins({ pages, hrefFor, quickEdit, pagesPanel, stylesPanel
 
   function YourSite() {
     // F117: Layout, Styles and Settings in the site menu open the editor with this list already on their place.
-    const [place, setPlace] = useState<SitePlace | null>(() => (typeof location === "undefined" ? null : (placeFromHash(location.hash) as SitePlace | null)));
+    const [place, setPlace] = useState<SitePlace | null>(() => (wantedPlace() as SitePlace | null) ?? (typeof location === "undefined" ? null : (placeFromHash(location.hash) as SitePlace | null)));
+    // F137: another part of the builder can open a place ("Change" in the To replace list).
+    useEffect(() => {
+      clearWantedPlace();
+      const on = (e: Event) => setPlace((e as CustomEvent<SitePlace>).detail);
+      window.addEventListener(OPEN_PLACE_EVENT, on);
+      return () => window.removeEventListener(OPEN_PLACE_EVENT, on);
+    }, []);
     // F110 review: keep keyboard focus when a place opens (its heading) or closes (the row you came from). WCAG 2.4.3.
     const box = useRef<HTMLElement | null>(null);
     const left = useRef<SitePlace | null>(null);

@@ -31,6 +31,7 @@ function setup(over: Partial<StylesPanelState> = {}, style: Partial<SiteStyle> =
     chrome,
     onChromeChange: vi.fn(),
     chromeDirty: false,
+    keepSampleWords: vi.fn(),
     pages: [],
     address: "https://example.com",
     onAddressChange: vi.fn(),

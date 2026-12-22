@@ -17,7 +17,9 @@ import {
   AA,
   blockName,
   checkContrast,
+  chromePlaceholderLabel,
   cleanPlaceholder,
+  findChromePlaceholders,
   findPlaceholders,
   formatRatio,
   isRichText,
@@ -87,7 +89,8 @@ export function pageFileName(path: string): string {
   return `${clean === "" ? "index" : clean.split("/").join("__")}.json`;
 }
 
-export const siteOf = (t: Template): Site => ({ name: t.site.name, baseUrl: CHECK_BASE_URL, language: t.site.language, tokens: t.tokens, header: t.header, footer: t.footer });
+/** The template's site settings, marks off (F137), like its pages. */
+export const siteOf = (t: Template): Site => ({ name: t.site.name, baseUrl: CHECK_BASE_URL, language: t.site.language, tokens: t.tokens, header: stripPlaceholders(t.header), footer: stripPlaceholders(t.footer) });
 
 export const mediaOf = (t: Template): MediaItem[] =>
   t.media.map((m) => ({ file: m.file, alt: m.alt, width: m.width, height: m.height, bytes: Math.floor((m.data.length * 3) / 4), uploadedAt: t.exportedAt }));
@@ -327,6 +330,11 @@ export function placeholderGroup(t: Template): CheckGroup {
       count += p.fields.length;
       marked.push(`${where}: ${placeholderLabel(p.type, { ...markedProps(blocks, p.id), placeholder: p.fields.map((f) => f.field) })}`);
     }
+  }
+  // F137: the header, top bar and footer are on every page.
+  for (const p of findChromePlaceholders(t)) {
+    count += 1;
+    marked.push(`Every page: ${chromePlaceholderLabel(p)}`);
   }
   const filler: string[] = [];
   for (const { where, blocks } of places(t)) for (const f of findFiller(blocks)) filler.push(`${where}, ${f}`);

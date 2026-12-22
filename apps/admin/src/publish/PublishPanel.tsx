@@ -24,19 +24,26 @@ export interface PublishPanelProps {
   onSaveDrafts?: () => Promise<string | null>;
   /** F046: pages still holding a template's sample content; publishing waits for them. */
   placeholders?: { path: string; title: string; count: number }[];
+  /** F137: the same for the header and footer: how many, and where the first one is edited. */
+  everyPage?: { href: string; count: number };
   /** Called when a publish this panel watched finishes. */
   onFinished?: () => void;
 }
 
 /** F046: what's left of a template's sample content, with a way to each page. */
-function SampleContent({ pages }: { pages: { path: string; title: string; count: number }[] }) {
-  const total = pages.reduce((n, p) => n + p.count, 0);
+function SampleContent({ pages, everyPage }: { pages: { path: string; title: string; count: number }[]; everyPage?: { href: string; count: number } }) {
+  const total = pages.reduce((n, p) => n + p.count, everyPage?.count ?? 0);
   return (
     <div className="pg-placeholders">
       <p id="placeholders-h" tabIndex={-1}>
         <strong>Not ready to publish yet:</strong> {placeholderSummary(total)} from the template, so visitors don't see sample words or photos.
       </p>
       <ul>
+        {everyPage?.count ? (
+          <li>
+            <a href={everyPage.href}>Header and footer</a>: {placeholderSummary(everyPage.count)}
+          </li>
+        ) : null}
         {pages.map((p) => (
           <li key={p.path}>
             <a href={editHref(p.path)}>{p.title || p.path}</a>: {placeholderSummary(p.count)}
@@ -60,7 +67,7 @@ export function describeRun(run: PublishRun | undefined): { label: string; tone:
 const formatDate = (iso: string) =>
   new Intl.DateTimeFormat(undefined, { dateStyle: "medium", timeStyle: "short" }).format(new Date(iso));
 
-export function PublishPanel({ githubOn, siteUrl, changes = null, titles = new Map(), drafts = [], placeholders = [], onSaveDrafts, onFinished, title = "Publish", level = 2 }: PublishPanelProps) {
+export function PublishPanel({ githubOn, siteUrl, changes = null, titles = new Map(), drafts = [], placeholders = [], everyPage, onSaveDrafts, onFinished, title = "Publish", level = 2 }: PublishPanelProps) {
   const H = level === 3 ? "h3" : "h2";
   const [runs, setRuns] = useState<PublishRun[] | null>(null);
   const [message, setMessage] = useState("");
@@ -96,6 +103,8 @@ export function PublishPanel({ githubOn, siteUrl, changes = null, titles = new M
     if (githubOn) void refresh();
   }, [githubOn, refresh]);
 
+  const samplesLeft = placeholders.length > 0 || (everyPage?.count ?? 0) > 0;
+
   const latest = runs?.[0];
   const busy = starting || (latest !== undefined && latest.status !== "completed");
 
@@ -110,7 +119,7 @@ export function PublishPanel({ githubOn, siteUrl, changes = null, titles = new M
   const requestPublish = () => {
     if (busy) return;
     // F046: the publish would stop on sample content anyway; say so here instead of after 3 minutes.
-    if (placeholders.length) {
+    if (samplesLeft) {
       document.getElementById("placeholders-h")?.focus();
       return;
     }
@@ -203,15 +212,15 @@ export function PublishPanel({ githubOn, siteUrl, changes = null, titles = new M
               ) : null}
             </div>
           ) : null}
-          {placeholders.length ? <SampleContent pages={placeholders} /> : null}
+          {samplesLeft ? <SampleContent pages={placeholders} everyPage={everyPage} /> : null}
           <div className="pg-form-actions">
             <button
               ref={publishRef}
               type="button"
               className={`st-button${nothingNew && !busy ? "" : " st-button-primary"}`}
               onClick={requestPublish}
-              aria-disabled={busy || placeholders.length > 0 || undefined}
-              aria-describedby={placeholders.length ? "placeholders-h" : undefined}
+              aria-disabled={busy || samplesLeft || undefined}
+              aria-describedby={samplesLeft ? "placeholders-h" : undefined}
             >
               {publishLabel}
             </button>

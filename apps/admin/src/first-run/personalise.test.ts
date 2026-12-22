@@ -1,5 +1,5 @@
 /** F136: the guided start's answers, put into each of the free templates. */
-import { checkContrast, config, readTemplate, sectionStyleWarnings, validateChrome, validateTokens, type Template } from "@crust/blocks";
+import { checkContrast, config, findChromePlaceholders, readTemplate, sectionStyleWarnings, validateChrome, validateTokens, type Template } from "@crust/blocks";
 import { countLinks } from "@crust/blocks/links";
 import { readdirSync, readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
@@ -81,6 +81,46 @@ describe("guided start: the phone number", () => {
   it("a line that is now your own number is no longer marked as sample", () => {
     const marked = (t: Template) => JSON.stringify(t.pages).split('"placeholder"').length;
     expect(marked(personalise(get("community"), { ...noAnswers, phone: "020 7946 0123" }))).toBeLessThanOrEqual(marked(get("community")));
+  });
+});
+
+describe("guided start: what's left to replace in the header and footer (F137)", () => {
+  const left = (t: Template) => findChromePlaceholders(t).map((p) => p.value);
+  const community = () => get("community");
+  const sentence = "and Food Share, Marsh Lane, Bristol.";
+
+  it("leaves out your own name and number, keeps the sample sentence and email", () => {
+    const out = personalise(community(), { ...noAnswers, name: "Rina & Co", phone: "020 7946 0123" });
+    expect(left(out)).toEqual([`Rina & Co ${sentence}`, "hello@littleorchard.example"]);
+    expect(out.header.placeholder).toBeUndefined();
+  });
+
+  it("follows the new words when only the name is given", () => {
+    const out = personalise(community(), { ...noAnswers, name: "Rina & Co" });
+    expect(left(out)).toEqual([`Rina & Co ${sentence}`, "0117 496 0134", "hello@littleorchard.example"]);
+  });
+
+  it("keeps the sample name listed when only the number is given", () => {
+    const out = personalise(community(), { ...noAnswers, phone: "020 7946 0123" });
+    expect(left(out)).toEqual(["Little Orchard", `Little Orchard Community Garden ${sentence}`, "hello@littleorchard.example"]);
+  });
+
+  it.each(all)("$id: a number added to the footer is not listed, a sample email still is", ({ t }) => {
+    const out = personalise(t, { ...noAnswers, name: "Rina & Co", phone: "020 7946 0123", without: pageChoices(t).optional.map((p) => p.path) });
+    const values = left(out);
+    expect(values).not.toContain("020 7946 0123");
+    expect(values).not.toContain("02079460123");
+    expect(values).not.toContain("Rina & Co");
+    for (const p of findChromePlaceholders(t).filter((p) => p.what.startsWith("email"))) expect(values).toContain(p.value);
+    if (out.footer.kind !== "blocks") expect(values).toContain(out.footer.text);
+  });
+
+  it("changes nothing with no answers, and adds no marks to a part without them", () => {
+    expect(personalise(community(), noAnswers)).toBe(community());
+    const { placeholder: _marks, ...footer } = community().footer;
+    const out = personalise({ ...community(), footer }, { ...noAnswers, name: "Rina & Co", phone: "020 7946 0123" });
+    expect(out.footer.placeholder).toBeUndefined();
+    expect(left(out)).toEqual([]);
   });
 });
 

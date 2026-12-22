@@ -67,12 +67,15 @@ function TextField({
   onChange,
   hint,
   multiline,
+  field,
 }: {
   label: string;
   value: string;
   onChange: (v: string) => void;
   hint?: string;
   multiline?: boolean;
+  /** F137: the field's path in the header and footer, so "Change" in the To replace list can find it. */
+  field?: string;
 }) {
   const id = useId();
   return (
@@ -83,6 +86,7 @@ function TextField({
       {multiline ? (
         <textarea
           id={id}
+          data-chrome-field={field}
           className="st-input st-textarea"
           value={value}
           rows={3}
@@ -92,6 +96,7 @@ function TextField({
       ) : (
         <input
           id={id}
+          data-chrome-field={field}
           className="st-input"
           value={value}
           aria-describedby={hint ? `${id}-hint` : undefined}
@@ -135,12 +140,15 @@ export function LinkListEditor({
   onChange,
   max,
   pages,
+  path,
 }: {
   name: string;
   links: MenuLink[];
   onChange: (links: MenuLink[]) => void;
   max: number;
   pages: PageOption[];
+  /** F137: the list's path in the header and footer. */
+  path?: string;
 }) {
   const id = useId();
   const [message, setMessage] = useState("");
@@ -176,6 +184,7 @@ export function LinkListEditor({
               </label>
               <input
                 id={`${id}-${i}-label`}
+                data-chrome-field={path && `${path}.${i}.label`}
                 className="st-input"
                 placeholder="Label"
                 value={l.label}
@@ -186,6 +195,7 @@ export function LinkListEditor({
               </label>
               <input
                 id={`${id}-${i}-href`}
+                data-chrome-field={path && `${path}.${i}.href`}
                 className="st-input"
                 placeholder="/about or https://…"
                 value={l.href}
@@ -305,6 +315,7 @@ export function HeaderOptions({ chrome, onChange, tokens, pages }: Props) {
           <legend className="st-field-label">Logo</legend>
           <TextField
             label="Name"
+            field="header.logo.text"
             value={h.logo.text}
             onChange={(text) => set({ logo: { ...h.logo, text } })}
             hint="Shown when there's no logo image, and links to the home page."
@@ -434,6 +445,7 @@ export function FooterOptions({ chrome, onChange, tokens, pages }: Props) {
           <>
             <TextField
               label="Short text (optional)"
+              field="footer.text"
               value={f.text}
               onChange={(text) => set({ text })}
               multiline
@@ -452,6 +464,7 @@ export function FooterOptions({ chrome, onChange, tokens, pages }: Props) {
                   links={c.links}
                   onChange={(links) => setColumn(i, { links })}
                   max={chromeLimits.links}
+                  path={`footer.columns.${i}.links`}
                   pages={pages}
                 />
                 <button
@@ -587,6 +600,7 @@ function TopBarFields({
         <>
           <TextField
             label="Message"
+            field="header.topBar.text"
             value={t.text}
             onChange={(text) => set({ text })}
             hint="Short, e.g. “Free delivery on orders over €50”."
@@ -605,6 +619,7 @@ function TopBarFields({
           ) : null}
           <TextField
             label="Phone or email (optional)"
+            field="header.topBar.contact"
             value={t.contact}
             onChange={(contact) => set({ contact })}
             hint="Shown on the right. A phone number or email address becomes a link."
