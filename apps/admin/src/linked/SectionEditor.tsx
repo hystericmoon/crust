@@ -3,6 +3,7 @@
  * the section on the canvas. Saving updates every page that shows it, and
  * the button says so. Back returns to where you came from.
  */
+import { useLeaveGuard } from "../leave-guard";
 import { migrateRichTextBlocks, type Components } from "@crust/blocks";
 import { Puck, useGetPuck, type Config, type Data, type Overrides } from "@puckeditor/core";
 import { useEffect, useMemo, useRef, useState } from "react";
@@ -38,7 +39,7 @@ export function SectionEditor({ id, back, githubOn, config, overrides }: Props) 
   const used = linked.usage[id] ?? [];
   const status = useSaveStatus();
   const dirty = useRef(false);
-  const [warned, setWarned] = useState(false);
+  const warnAgain = useLeaveGuard(dirty, status.show);
 
   // The section's own config: no page title or description to edit here.
   const sectionConfig = useMemo(() => (config ? { ...config, root: { ...config.root, fields: {} } } : undefined), [config]);
@@ -71,7 +72,7 @@ export function SectionEditor({ id, back, githubOn, config, overrides }: Props) 
       return;
     }
     dirty.current = false;
-    setWarned(false);
+    warnAgain();
     const n = linked.usage[id]?.length ?? used.length;
     status.show(
       `“${res.name}” ${linked.where === "this browser" ? "kept in this browser" : "saved"}${n > 1 ? `, so all ${pagesLabel(n)} show the change` : n === 1 ? ", so its page shows the change" : ""}.${githubOn ? " Visitors see it after you publish." : ""}`,
@@ -90,18 +91,7 @@ export function SectionEditor({ id, back, githubOn, config, overrides }: Props) 
             headerActions: () => (
               <>
                 <span className="ls-editing">Editing a linked section · {where}</span>
-                <a
-                  className="crust-header-link"
-                  href={back}
-                  onClick={(e) => {
-                    // Unsaved changes: say so once; a second press leaves without saving.
-                    if (dirty.current && !warned) {
-                      e.preventDefault();
-                      setWarned(true);
-                      status.show(`You have changes that aren't saved. Save them, or press Back again to leave without saving.`);
-                    }
-                  }}
-                >
+                <a className="crust-header-link" href={back}>
                   Back
                 </a>
                 <PlaceholderChecklist />

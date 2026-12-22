@@ -16,7 +16,8 @@ Features Claude suggests, still open. They are not work until the owner adds the
   action: works, undo, reload, published result. Then the guided start below, then the same audit again. Waiting for his yes.
 - **Guided start (owner's idea, 2026-12-22).** A wizard after install. Options page https://claude.ai/artifact/EpGJdb8GfmuEU3kLu2rcL1
   (`design/guided-start-2026-12-22.html`). Recommended C: what for, template, name, colours and pages, then a checklist in the builder.
-  Replaces F060's single screen, which now lists 16 choices with the name field below them. Waiting for his choice.
+  Replaces F060's single screen, which now lists 16 choices with the name field below them. **He chose C on 2026-12-22 ("agree").** Not in
+  `features.json` yet.
 - **Optional message in the contact form (F130, 2026-12-22).** The form block always requires its message, so a booking form has to say "or write none".
 - **Event blocks (F132, 2026-12-18).** Ticket payment, tabs that hold blocks, a schedule block, an uppercase heading option.
   Details in "F132 Gather template".
@@ -901,3 +902,41 @@ The owner chose Direction B on 2026-12-10 (https://claude.ai/artifact/1mqe4gU1zj
   toned; grey masters are in `photos/counsel/grey/`. No portraits, no map.
 - Hallmark (theme Almanac, job "hire"): sloplint on Home leaves the reference tables' word count, the fold and section
   spacing (Crust's spacing) and, at 320px, the wrapped site name and a wrap inside the closed phone menu. Waived.
+
+## Template reviews, and new colours for Gather (2026-12-22)
+
+- The owner reviewed all fifteen templates on the review page: fourteen Pass with no notes, recorded as `reviewed: true` on F105, F123 to
+  F129, F131, F133, F134 and F135. Gather (F132): Fix, "colors are awful". F130 stays open until Gather is settled.
+- Cause: every section is on "Background" (kraft #C4A179) and the photos are black and white. Nine directions on the real pages (A to C, then D to I when he asked for "more color options"), waiting
+  for his choice: https://claude.ai/artifact/FCzeLKZJFCR535P1QvEJS3. Pictures made by `design/gather-recolour/shot.cjs` (run it from a scratch
+  folder: it writes there, and needs `dist/store-demos/gather/site`). Its `D` table holds every colour and the style of each home section.
+  Colours below: background, surface, text, muted, primary, on primary; then the "Dark" band and its text.
+  - A Riso pink and blue (recommended): #FFFFFF #EEF0FA #1B2468 #444C86 #2A37A0 #FFFFFF; band #FF9DBB, #1B2468. Photos re-exported from
+    #1B2468 to white.
+  - B Poster yellow: #FFFFFF #F3F3F1 #141414 #4A4A4A #141414 #FFFFFF; band #FFDD1F, #141414.
+  - C Tomato: #FFFFFF #FCE6DF #2A0F0B #66423B #C42F14 #FFFFFF; band is the primary, #C42F14 with white.
+  - D Green and blush, E Orange and plum, F Lilac and red, G Mint and teal, H Night print, I Butter and cobalt (second choice): values are in
+    `shot.cjs`, keys `green`, `orange`, `lilac`, `mint`, `night`, `butter`. D, H and I also need re-exported photos (`duo`). Text, link
+    and button contrast is 4.5:1 or more in all nine.
+- **He chose G, Mint and teal (2026-12-22). Built the same day.** Look `pasteup`: Mint replaces Kraft as the first colourway, Riso blue (from
+  A) replaces Sugar paper, Black wall stays (each look needs three). The template's "Dark" style is the mint band #9BE3C4 with an
+  inverse button (`sectionStyles`), used for every page's opening and Home's travel section; "Primary" is the teal #0B5C55. Header white.
+  Sites already on Kraft or Sugar paper keep their colours (a site stores the colours, not the name); the Style panel shows them as custom.
+  Photos stay black and white. Store pictures retaken. Not on the live store until he says publish.
+
+## Builder audit from a blank site (2026-12-22)
+
+Three areas, 22 findings in `docs/audit/builder-2026-12/` (CO-1 to 5, SI-1 to 9, ED-1 to 8; ED-1 is CO-1). All fixed except the sample-text
+part of SI-7. Tests: `apps/admin/src/audit-2026-12.test.tsx`, plus one each in `page-first`, `media-api` and `sections-v2-render`. Choices made alone (reversible):
+
+- **A deleted page leaves the menu**, and links under it move up one level. A dead menu link on every page is worse than a missing one, and
+  "Recently deleted" still brings the page back (not its menu link).
+- **The site's saved version beats this browser's older saved copy.** Only unsaved changes in this browser win over it.
+- **Two tabs:** a tab with nothing unsaved takes over the other's version; otherwise saving pauses and it asks. Two *devices* at once still
+  have no check: the last save wins.
+- **Desktop app: browser storage is kept per site** and swapped when a site opens. On the first start after this update, copies that are
+  already saved in the site folder are dropped; unsaved ones stay with the site that opens first.
+- **A shared section that is missing draws as nothing in quick edit's preview.** Publishing still stops on it, with its message.
+- **Not checked:** the real desktop app, real saving to GitHub, live hosting, a screen reader, tablet width, most block side-panel fields,
+  photo picking and focal point. Each results file lists its own `notChecked`.
+- Seen, not built (scope is the owner's): no way to crop a photo, or to replace one everywhere it is used.

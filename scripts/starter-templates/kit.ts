@@ -330,8 +330,8 @@ export function kit(prefix: string) {
    * F130 (D-01), facts first: headline and main button beside a short table of
    * real facts from elsewhere on the site.
    */
-  const factsHero = (o: { eyebrow?: string; title: string; line: string; button: [string, string]; caption: string; rows: string[][]; widths?: "equal" | "two-one" }): Block =>
-    section("background", [
+  const factsHero = (o: { eyebrow?: string; title: string; line: string; button: [string, string]; caption: string; rows: string[][]; widths?: "equal" | "two-one"; style?: "background" | "dark" }): Block =>
+    section(o.style ?? "background", [
       columns([
         [h1(o.title, o.eyebrow ? { eyebrow: o.eyebrow } : {}), text(o.line, { tone: "default" }), spacer("xs"), button(o.button[0], o.button[1])],
         [table(o.caption, o.rows, { look: "lines" })],

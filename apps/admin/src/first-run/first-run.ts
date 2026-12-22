@@ -112,6 +112,17 @@ export async function makeFirstSite(
   });
   // "Nothing was replaced" is about an existing site; here, the site is blank until it works.
   if (failed) return `${failed.replace(/^Nothing was replaced\. /, "")} Try again, or start blank.`;
+  // The header says the site's own name, not the template's.
+  try {
+    const text = await context.store.readFile("content/site.json");
+    const site = text ? (JSON.parse(text) as { header?: { logo?: { text?: string } } }) : null;
+    if (site?.header?.logo && site.header.logo.text !== tidy) {
+      site.header.logo.text = tidy;
+      await context.store.commitFiles([{ path: "content/site.json", content: `${JSON.stringify(site, null, 2)}\n` }], "Put the site's name in the header");
+    }
+  } catch {
+    // The template's name stays in the header; it can be changed there.
+  }
   // The template's look is saved in the site's settings already. A working copy
   // kept in the window would also show in other sites made later (they share it).
   try {

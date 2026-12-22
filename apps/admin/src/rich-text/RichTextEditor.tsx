@@ -84,7 +84,10 @@ export function RichTextEditor({ label, labelSuffix, value, onChange, id, floati
 function Field({ editorId, labelId, value, onChange, autoFocus }: { editorId: string; labelId: string; value: unknown; onChange: (v: RichText) => void; autoFocus?: boolean }) {
   const [editor] = useLexicalComposerContext();
   useEffect(() => {
-    if (autoFocus) editor.focus(undefined, { defaultSelection: "rootEnd" });
+    if (!autoFocus) return;
+    // Lexical places the caret, but on the canvas (its own document) it leaves the focus where it was: take it first.
+    editor.getRootElement()?.focus({ preventScroll: true });
+    editor.focus(undefined, { defaultSelection: "rootEnd" });
   }, [editor, autoFocus]);
   const [linkOpen, setLinkOpen] = useState(false);
   const openLink = useCallback(() => setLinkOpen(true), []);

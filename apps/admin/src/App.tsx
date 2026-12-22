@@ -1,7 +1,7 @@
 import { checkPost, config, defaultBlog, menuFromPages, migrateChrome, tokensToCss,
   HEADER_V2_CSS, ICONS_CSS, BLOCKS_V3_CSS, INTERACTIVE_CSS, SHOWPIECES_CSS, designNames, isDesignKind, type DesignKind, type BlogSettings, type MenuLink, type Page, type Post, type Site, type SiteChrome, type SiteTokens } from "@crust/blocks";
 import { Puck, type Data } from "@puckeditor/core";
-import { useCallback, useEffect, useMemo, useState, type ReactNode } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import siteJson from "../../../content/site.json";
 import {
   getPage,
@@ -27,6 +27,9 @@ import {
   bundledPages,
   fromPuckData,
   getLocalDraft,
+  loadPage,
+  pageDraftKey,
+  type Opened,
   localDrafts,
   mergePageRows,
   saveLocalDraft,
@@ -81,6 +84,10 @@ import { SiteSettingsButton } from "./styles-panel/SiteSettingsSheet";
 import "./page-first/page-first.css";
 import { PageFirstContext, PageFirstWatcher, SettingsButton, SettingsPanel, withSettingsLabel } from "./page-first/PageFirst";
 import { useAutosave, type SavePhase } from "./app-frame/autosave";
+import { useOtherTab } from "./app-frame/other-tab";
+import { relinkChrome, withoutPage } from "@crust/blocks/links";
+import { PAGES_EVENT, type PagesChange } from "./pages/pages-event";
+import { DRAFTS_EVENT } from "./publish/drafts-event";
 import { MediaFocusProvider } from "./media/FocusPicker";
 import { DesignEditor } from "./designs/DesignEditor";
 import { BlogContext, withPostEditing } from "./posts/editing";
@@ -89,7 +96,7 @@ import { PostList } from "./posts/PostList";
 import { QuickEdit } from "./quick/QuickEdit";
 import type { PreviewSite } from "./phone-sheet/PagePreview";
 import { prefersQuickEdit } from "./quick/quick";
-import { fromPuckData as postFromPuckData, loadPost, saveLocalPost, toPuckData as postToPuckData } from "./posts/store";
+import { fromPuckData as postFromPuckData, getLocalPost, loadPost, postDraftKey, saveLocalPost, toPuckData as postToPuckData } from "./posts/store";
 
 /** The site's settings: built into the web admin, or from the desktop app's site folder (F055). */
 const site = (desktopContent()?.site ?? siteJson) as Site;
@@ -189,26 +196,44 @@ function useRoute(): Route {
   return route;
 }
 
-/** Finds a page: a browser draft first, then GitHub, then the copy bundled with the app. */
-async function loadPage(path: string, githubOn: boolean): Promise<Page | null> {
-  const draft = getLocalDraft(path);
-  if (draft) return draft.page;
-  if (githubOn) {
-    const remote = await getPage(path);
-    if (remote.ok) return remote.page;
-  }
-  return bundledPages().find((p) => p.path === path) ?? null;
-}
-
 /** Pages for menus (F031): GitHub's when saving is on, plus drafts in this browser. */
 function usePageOptions(githubOn: boolean | null, active: boolean) {
-  const [pages, setPages] = useState(() => mergePageRows(bundledPages().map((p) => ({ path: p.path, title: p.title, lastEdited: null })), localDrafts()));
+  const [remote, setRemote] = useState<Parameters<typeof mergePageRows>[0]>(() => bundledPages().map((p) => ({ path: p.path, title: p.title, lastEdited: null })));
+  const [pages, setPages] = useState(() => mergePageRows(remote, localDrafts()));
+  const [version, setVersion] = useState(0);
   useEffect(() => {
     if (!active || !githubOn) return;
     void listPages().then((res) => {
-      if (res.ok) setPages(mergePageRows(res.pages, localDrafts()));
+      if (res.ok) setRemote(res.pages);
     });
-  }, [githubOn, active]);
+  }, [githubOn, active, version]);
+  // A page made, renamed or deleted shows in the menu and page lists at once, not after a reload.
+  useEffect(() => {
+    const names = (list: { path: string; title: string }[]) => JSON.stringify(list.map((p) => [p.path, p.title]));
+    const merge = () => {
+      const next = mergePageRows(remote, localDrafts());
+      setPages((now) => (names(now) === names(next) ? now : next));
+    };
+    merge();
+    let timer: ReturnType<typeof setTimeout> | undefined;
+    const soon = () => {
+      clearTimeout(timer);
+      timer = setTimeout(merge, 300);
+    };
+    const again = (e: Event) => {
+      const change = (e as CustomEvent<PagesChange>).detail;
+      if (change.kind === "moved") setRemote((list) => list.map((p) => (p.path === change.from ? { ...p, path: change.to } : p)));
+      if (change.kind === "deleted") setRemote((list) => list.filter((p) => p.path !== change.path));
+      setVersion((v) => v + 1);
+    };
+    window.addEventListener(DRAFTS_EVENT, soon);
+    window.addEventListener(PAGES_EVENT, again);
+    return () => {
+      clearTimeout(timer);
+      window.removeEventListener(DRAFTS_EVENT, soon);
+      window.removeEventListener(PAGES_EVENT, again);
+    };
+  }, [remote]);
   // F111: the same list object until the pages change. A new one on every render rebuilt the sidebar, so a style
   // change sent you back from Styles to the Your site list.
   return useMemo(() => pages.map((p) => ({ path: p.path, title: p.title })), [pages]);
@@ -228,7 +253,8 @@ function AppScreens() {
   const [saved, setSaved] = useState<SiteTokens>(() => loadSavedTokens(site.tokens));
   const [draft, setDraft] = useState<SiteTokens>(saved);
   // F031: header and footer, saved with the tokens in site.json.
-  const defaultChrome = useMemo(() => migrateChrome(site, bundledPages()), [site]);
+  const [chromeName, setChromeName] = useState(() => loadSavedDetails(detailsOf(site)).name);
+  const defaultChrome = useMemo(() => migrateChrome({ ...site, name: chromeName }, bundledPages()), [chromeName]);
   const [savedChrome, setSavedChrome] = useState<SiteChrome>(() => loadSavedChrome(defaultChrome));
   const [chromeDraft, setChromeDraft] = useState<SiteChrome>(savedChrome);
   // F044: the site's own address (site.json's baseUrl), saved with the rest of Site settings.
@@ -266,17 +292,22 @@ function AppScreens() {
   }, [route]);
 
   const saveSiteTokens = async (tokens: SiteTokens) => {
-    const chrome = chromeDraft;
+    // A new site name goes into the header too, unless the header says something else on purpose.
+    const newDefaults = migrateChrome({ ...site, name: detailsDraft.name }, bundledPages());
+    const renamed = detailsDraft.name !== savedDetails.name && chromeDraft.header.logo.text === savedDetails.name;
+    const chrome = renamed ? { ...chromeDraft, header: { ...chromeDraft.header, logo: { ...chromeDraft.header.logo, text: detailsDraft.name } } } : chromeDraft;
     const address = addressDraft;
     const details = detailsDraft;
     const local = saveTokens(tokens) && saveChrome(chrome) && saveAddress(address) && saveDetails(details);
     if (local) {
+      setChromeName(details.name);
+      setChromeDraft(chrome);
       setSaved(tokens);
       setSavedChrome(chrome);
       setSavedAddress(address);
       setSavedDetails(details);
     }
-    const result = await saveContent({ kind: "site", site: siteToSave(site, tokens, chrome, defaultChrome, address, details) });
+    const result = await saveContent({ kind: "site", site: siteToSave(site, tokens, chrome, newDefaults, address, details) });
     if (result.ok) {
       setSaved(tokens);
       setSavedChrome(chrome);
@@ -293,6 +324,11 @@ function AppScreens() {
     () => (menuIsAutomatic ? menuFromPages(pageOptions) : chromeDraft.header.menu),
     [menuIsAutomatic, pageOptions, chromeDraft.header.menu],
   );
+  // The header as it will be published: with an automatic menu, that's today's pages.
+  const shownChrome = useMemo<SiteChrome>(
+    () => (menuIsAutomatic && sameChrome(chromeDraft, savedChrome) ? { ...chromeDraft, header: { ...chromeDraft.header, menu: panelMenu } } : chromeDraft),
+    [menuIsAutomatic, chromeDraft, savedChrome, panelMenu],
+  );
   // Resolves to a message when the save to the site failed (the change itself is kept in this browser).
   const saveMenu = async (menu: MenuLink[]): Promise<string | null> => {
     const next: SiteChrome = { ...savedChrome, header: { ...savedChrome.header, menu } };
@@ -303,13 +339,36 @@ function AppScreens() {
     const res = await saveContent({ kind: "site", site: siteToSave(site, saved, next, defaultChrome, savedAddress, savedDetails) });
     return githubOn && !res.ok ? `The menu change wasn't saved to your site: ${res.error} It is kept in this browser.` : null;
   };
+  // A hand-arranged menu follows its pages: a new address is taken over, a deleted page leaves it.
+  const onPagesChange = useRef<(change: PagesChange) => void>(() => undefined);
+  onPagesChange.current = (change) => {
+    if (menuIsAutomatic) return;
+    if (change.kind === "moved") {
+      const follow = (c: SiteChrome) => relinkChrome(c, change.from, change.to).site;
+      setChromeDraft(follow);
+      const next = follow(savedChrome);
+      if (next === savedChrome) return;
+      setSavedChrome(next);
+      saveChrome(next);
+    } else if (change.kind === "deleted") {
+      const without = (menu: MenuLink[]) => withoutPage(menu, change.path);
+      const menu = without(savedChrome.header.menu);
+      setChromeDraft((c) => ({ ...c, header: { ...c.header, menu: without(c.header.menu) } }));
+      if (JSON.stringify(menu) !== JSON.stringify(savedChrome.header.menu)) void saveMenu(menu);
+    }
+  };
+  useEffect(() => {
+    const on = (e: Event) => onPagesChange.current((e as CustomEvent<PagesChange>).detail);
+    window.addEventListener(PAGES_EVENT, on);
+    return () => window.removeEventListener(PAGES_EVENT, on);
+  }, []);
   // F092: what the Styles panel and the Site settings sheet need beside the colours and type.
   const stylesPanelState = (githubOn: boolean) => ({
     site: { name: savedDetails.name, language: savedDetails.language },
     details: detailsDraft,
     onDetailsChange: setDetailsDraft,
     detailsDirty: !sameDetails(savedDetails, detailsDraft),
-    chrome: chromeDraft,
+    chrome: shownChrome,
     onChromeChange: setChromeDraft,
     chromeDirty: !sameChrome(savedChrome, chromeDraft),
     pages: pageOptions,
@@ -380,7 +439,7 @@ function AppScreens() {
     if (githubOn === null) return <Loading />;
     return (
       <SiteStyleContext.Provider value={siteStyle}>
-        <SiteChromeContext.Provider value={{ chrome: chromeDraft, siteName: site.name, path: `/blog/${route.slug}` }}>
+        <SiteChromeContext.Provider value={{ chrome: shownChrome, siteName: site.name, path: `/blog/${route.slug}` }}>
           <PostBuilder key={route.slug} slug={route.slug} githubOn={githubOn} onSaved={onSaved} />
           <MediaPicker />
         </SiteChromeContext.Provider>
@@ -392,7 +451,7 @@ function AppScreens() {
     if (githubOn === null) return <Loading />;
     return (
       <SiteStyleContext.Provider value={siteStyle}>
-        <SiteChromeContext.Provider value={{ chrome: chromeDraft, siteName: site.name, path: "/" }}>
+        <SiteChromeContext.Provider value={{ chrome: shownChrome, siteName: site.name, path: "/" }}>
           <LinkedSectionsProvider githubOn={githubOn}>
             <SectionEditor
               key={route.id}
@@ -414,7 +473,7 @@ function AppScreens() {
     const path = route.kind === "post" ? "/blog/post" : route.kind === "blog" ? "/blog" : "/404";
     return (
       <SiteStyleContext.Provider value={siteStyle}>
-        <SiteChromeContext.Provider value={{ chrome: chromeDraft, siteName: savedDetails.name, path }}>
+        <SiteChromeContext.Provider value={{ chrome: shownChrome, siteName: savedDetails.name, path }}>
           <LinkedSectionsProvider githubOn={githubOn}>
             <DesignEditor
               key={route.kind}
@@ -443,7 +502,7 @@ function AppScreens() {
             githubOn={githubOn}
             pages={pageOptions}
             siteDescription={savedDetails.seo.description ?? ""}
-            preview={{ site: { name: site.name, baseUrl: addressDraft, language: savedDetails.language, header: chromeDraft.header, footer: chromeDraft.footer }, tokens: draft }}
+            preview={{ site: { name: site.name, baseUrl: addressDraft, language: savedDetails.language, header: shownChrome.header, footer: shownChrome.footer }, tokens: draft }}
           />
           <MediaPicker />
         </>
@@ -451,7 +510,7 @@ function AppScreens() {
     }
     return (
       <SiteStyleContext.Provider value={siteStyle}>
-        <SiteChromeContext.Provider value={{ chrome: chromeDraft, siteName: site.name, path: route.path }}>
+        <SiteChromeContext.Provider value={{ chrome: shownChrome, siteName: site.name, path: route.path }}>
           <PagesMenuContext.Provider value={{ menu: panelMenu, onMenuChange: saveMenu, githubOn, currentPath: route.path }}>
             <StylesPanelContext.Provider value={stylesPanelState(githubOn)}>
               <Builder key={`${route.path}|${route.place ?? ""}`} path={route.path} githubOn={githubOn} onSaved={onSaved} pages={pageOptions} />
@@ -586,12 +645,26 @@ function phaseOf(result: ApiResult<unknown>): SavePhase {
   return saveFailed(result) ? "failed" : "local";
 }
 
+/** Changes a save never reached last time: a page that's new is saved now; otherwise the person decides, as the site's version may be newer. */
+function useUnsavedFromLastTime<T>(opened: Opened<T> | null | undefined, noun: "page" | "post", current: () => T | undefined, autosave: ReturnType<typeof useAutosave<T>>, status: ReturnType<typeof useSaveStatus>) {
+  useEffect(() => {
+    if (!opened?.unsaved) return;
+    const save = () => autosave.retry(current() ?? opened.value);
+    if (opened.unsaved === "new") save();
+    else status.show(`This ${noun} has changes from last time that aren't saved to your site yet.`, true, save, { retryLabel: "Save them now" });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [opened]);
+}
+
 function Builder({ path, githubOn, onSaved, pages }: { path: string; githubOn: boolean; onSaved: () => void; pages: { path: string; title: string }[] }) {
-  const [page, setPage] = useState<Page | null | undefined>(undefined);
+  const [opened, setOpened] = useState<Opened<Page> | null | undefined>(undefined);
+  const page = opened && opened.value;
+  // Goes up when the page is replaced by the version from another tab.
+  const [version, setVersion] = useState(0);
   const status = useSaveStatus();
 
   useEffect(() => {
-    void loadPage(path, githubOn).then(setPage);
+    void loadPage(path, githubOn).then(setOpened);
   }, [path, githubOn]);
 
   // F086: changes save on their own (grouped), so "Save draft" is gone.
@@ -611,7 +684,23 @@ function Builder({ path, githubOn, onSaved, pages }: { path: string; githubOn: b
     // eslint-disable-next-line react-hooks/exhaustive-deps
     [onSaved, status.show, status.clear],
   );
-  const autosave = useAutosave<Page>(save, (p) => JSON.stringify(p), page ?? null);
+  const autosave = useAutosave<Page>(save, (p) => JSON.stringify(p), page ?? null, opened?.unsaved ? "failed" : "saved");
+  useUnsavedFromLastTime(opened, "page", () => getLocalDraft(path)?.page, autosave, status);
+  const otherTab = useOtherTab<Page>({
+    storageKey: pageDraftKey(path),
+    read: () => {
+      const d = getLocalDraft(path);
+      return d && { value: d.page, saved: d.savedToGitHub };
+    },
+    githubOn,
+    autosave,
+    status,
+    apply: (value) => {
+      setOpened({ value });
+      setVersion((v) => v + 1);
+    },
+    noun: "page",
+  });
   const plugins = useMemo(
     () => railPlugins({ pages: () => pages, hrefFor: editHref, quickEdit: `#/edit?path=${encodeURIComponent(path)}&mode=quick`, pagesPanel: () => <PagesRail />, stylesPanel: () => <StylesPanel />, chromePanel: (part) => <ChromePanel part={part} />, siteSettings: () => <SiteSettingsButton className="st-button af-panel-link" />, publish: { panel: () => <BuilderPublish githubOn={githubOn} />, siteDescription: loadSavedDetails(detailsOf(site)).seo.description ?? "" } }),
     [pages, path, githubOn],
@@ -645,6 +734,7 @@ function Builder({ path, githubOn, onSaved, pages }: { path: string; githubOn: b
           ), heading: `Editing ${page.title || path}`, devices: viewports, publishHere: true, phase: githubOn ? autosave.phase : autosave.phase === "saved" ? "local" : autosave.phase }}
         >
           <Puck
+            key={version}
             config={pageEditorConfig}
             data={toPuckData(page)}
             viewports={viewports}
@@ -663,8 +753,9 @@ function Builder({ path, githubOn, onSaved, pages }: { path: string; githubOn: b
             // the save to GitHub (or the computer) follows when the editing pauses.
             onChange={(data) => {
               const next = fromPuckData(path, data);
+              otherTab.latest(next);
               saveLocalDraft(next, false);
-              autosave.schedule(next);
+              if (!otherTab.paused() && autosave.schedule(next) && githubOn) saveLocalDraft(next, true);
             }}
           />
         </EditorFrameContext.Provider>
@@ -678,12 +769,14 @@ function Builder({ path, githubOn, onSaved, pages }: { path: string; githubOn: b
 
 /** One post in the builder (F035). Like Builder, with the post's details in the page settings. */
 function PostBuilder({ slug, githubOn, onSaved }: { slug: string; githubOn: boolean; onSaved: () => void }) {
-  const [post, setPost] = useState<Post | null | undefined>(undefined);
+  const [opened, setOpened] = useState<Opened<Post> | null | undefined>(undefined);
+  const post = opened && opened.value;
+  const [version, setVersion] = useState(0);
   const [blog, setBlog] = useState<BlogSettings>(defaultBlog);
   const status = useSaveStatus();
 
   useEffect(() => {
-    void loadPost(slug, githubOn).then(setPost);
+    void loadPost(slug, githubOn).then(setOpened);
     if (githubOn) void listPosts().then((res) => res.ok && setBlog(res.blog));
   }, [slug, githubOn]);
 
@@ -708,7 +801,23 @@ function PostBuilder({ slug, githubOn, onSaved }: { slug: string; githubOn: bool
     // eslint-disable-next-line react-hooks/exhaustive-deps
     [onSaved, status.show, status.clear],
   );
-  const autosave = useAutosave<Post>(save, (p) => JSON.stringify(p), post ?? null);
+  const autosave = useAutosave<Post>(save, (p) => JSON.stringify(p), post ?? null, opened?.unsaved ? "failed" : "saved");
+  useUnsavedFromLastTime(opened, "post", () => getLocalPost(slug)?.post, autosave, status);
+  const otherTab = useOtherTab<Post>({
+    storageKey: postDraftKey(slug),
+    read: () => {
+      const d = getLocalPost(slug);
+      return d && { value: d.post, saved: d.savedToGitHub };
+    },
+    githubOn,
+    autosave,
+    status,
+    apply: (value) => {
+      setOpened({ value });
+      setVersion((v) => v + 1);
+    },
+    noun: "post",
+  });
   const plugins = useMemo(() => railPlugins({ pages: () => [], hrefFor: editHref, hidePages: true }), []);
 
   if (post === undefined) return <Loading />;
@@ -747,6 +856,7 @@ function PostBuilder({ slug, githubOn, onSaved }: { slug: string; githubOn: bool
           }}
         >
           <Puck
+            key={version}
             config={postEditorConfig}
             data={postToPuckData(post)}
             viewports={viewports}
@@ -763,8 +873,9 @@ function PostBuilder({ slug, githubOn, onSaved }: { slug: string; githubOn: bool
             onPublish={(data) => autosave.retry(postFromPuckData(slug, data))}
             onChange={(data) => {
               const next = postFromPuckData(slug, data);
+              otherTab.latest(next);
               saveLocalPost(next, false);
-              autosave.schedule(next);
+              if (!otherTab.paused() && autosave.schedule(next) && githubOn) saveLocalPost(next, true);
             }}
           />
         </EditorFrameContext.Provider>
@@ -780,7 +891,7 @@ function PostBuilder({ slug, githubOn, onSaved }: { slug: string; githubOn: bool
 function QuickEditScreen({ path, githubOn, pages, preview, siteDescription }: { path: string; githubOn: boolean; pages: { path: string; title: string }[]; preview: PreviewSite; siteDescription: string }) {
   const [page, setPage] = useState<Page | null | undefined>(undefined);
   useEffect(() => {
-    void loadPage(path, githubOn).then(setPage);
+    void loadPage(path, githubOn).then((found) => setPage(found && found.value));
   }, [path, githubOn]);
   if (page === undefined) return <Loading />;
   if (page === null) {
@@ -795,5 +906,9 @@ function QuickEditScreen({ path, githubOn, pages, preview, siteDescription }: { 
       </div>
     );
   }
-  return <QuickEdit page={page} githubOn={githubOn} saveMessage={saveMessage} pages={pages} preview={preview} siteDescription={siteDescription} />;
+  return (
+    <LinkedSectionsProvider githubOn={githubOn}>
+      <QuickEdit page={page} githubOn={githubOn} saveMessage={saveMessage} pages={pages} preview={preview} siteDescription={siteDescription} />
+    </LinkedSectionsProvider>
+  );
 }

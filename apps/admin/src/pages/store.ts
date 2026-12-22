@@ -8,7 +8,9 @@ import { countPlaceholders, migrateRichText, type Page } from "@crust/blocks";
 import type { Data } from "@puckeditor/core";
 import { seoFromRoot, seoToRoot } from "../seo/fields";
 import { desktopContent } from "../desktop/content";
+import { getPage } from "../api-client";
 import { templateBase } from "../templates/local-site";
+import { draftsChanged } from "../publish/drafts-event";
 
 export interface LocalDraft {
   page: Page;
@@ -34,6 +36,8 @@ export interface PageRow {
 }
 
 const PREFIX = "crust:page:";
+export const pageDraftKey = (path: string) => PREFIX + path;
+
 const LEGACY_HOME_DRAFT = "crust:draft:index";
 
 const built: Page[] = Object.values(
@@ -103,10 +107,39 @@ export function saveLocalDraft(page: Page, savedToGitHub: boolean, now = new Dat
   try {
     const draft: LocalDraft = { page, updatedAt: now.toISOString(), savedToGitHub };
     localStorage.setItem(PREFIX + page.path, JSON.stringify(draft));
+    draftsChanged();
     return true;
   } catch {
     return false;
   }
+}
+
+/** What opening a page or post found. */
+export interface Opened<T> {
+  value: T;
+  /** "new": only in this browser so far. "changed": differs from the site's version, never saved. */
+  unsaved?: "new" | "changed";
+}
+
+/**
+ * Finds a page. Changes that were never saved win; otherwise the site's own
+ * version, which may be newer than this browser's copy (edited on another
+ * device); then this browser's copy; then the one bundled with the app.
+ */
+export async function loadPage(path: string, githubOn: boolean): Promise<Opened<Page> | null> {
+  const draft = getLocalDraft(path);
+  const fallback = () => {
+    const page = draft?.page ?? bundledPages().find((p) => p.path === path);
+    return page ? { value: page } : null;
+  };
+  if (!githubOn) return fallback();
+  const remote = await getPage(path);
+  if (!draft || draft.savedToGitHub) return remote.ok ? { value: remote.page } : fallback();
+  if (remote.ok && JSON.stringify(remote.page) === JSON.stringify(draft.page)) {
+    saveLocalDraft(draft.page, true);
+    return { value: draft.page };
+  }
+  return { value: draft.page, unsaved: !remote.ok && remote.missing ? "new" : "changed" };
 }
 
 /** Forgets the browser draft of a page (F015 delete). */

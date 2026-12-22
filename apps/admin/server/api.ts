@@ -591,7 +591,7 @@ export async function handleRestore(request: Request, env: Env, fetchFn: typeof 
 // --- My layouts (F027) ---------------------------------------------------------------
 
 /** Every saved layout, newest first; unreadable files are skipped. */
-async function readLayouts(cfg: Repo, fetchFn: typeof fetch): Promise<SavedLayout[]> {
+export async function readLayouts(cfg: Repo, fetchFn: typeof fetch): Promise<SavedLayout[]> {
   const files = await listFolder(cfg, LAYOUTS_FOLDER, fetchFn);
   const layouts = await Promise.all(
     files.map(async (f) => {

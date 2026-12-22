@@ -89,6 +89,10 @@ export const chromeLimits = { menu: 8, columns: 4, links: 8, label: 40, text: 30
 /** The header's layout, classic when missing or unknown. */
 export const layoutOf = (h: Pick<SiteHeader, "layout">): HeaderLayout => (h.layout && (headerLayouts as readonly string[]).includes(h.layout) ? h.layout : "classic");
 
+/** F076: how much room (px) a header needs above a section it sits on. The published page and the builder canvas both use it. */
+export const headerRoom = (h: Pick<SiteHeader, "show" | "layout" | "topBar">): number =>
+  h.show ? (layoutOf(h) === "stacked" ? 112 : 64) + (h.topBar?.show ? 36 : 0) : 64;
+
 /** Whether a contact line is an email address or a phone number, and its link. */
 export function contactHref(contact: string): string | null {
   const c = contact.trim();

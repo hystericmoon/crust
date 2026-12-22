@@ -47,4 +47,10 @@ describe("F073 sections v2 on published pages", () => {
     const html = renderPost(site, post as never, { title: "News", intro: "" }, "", {});
     expect(html).toContain("prefers-reduced-motion");
   });
+
+  it("ED-8 (audit 2026-12): a first section with an un-resized photo stays the page's first element", () => {
+    const html = renderPage(site, page([hero({ imageSrc: "/media/still.jpg", headerOver: true })]), "");
+    expect(html).not.toContain('as="image"');
+    expect(html).toMatch(/<main id="content"[^>]*><section/);
+  });
 });

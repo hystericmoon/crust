@@ -8,6 +8,7 @@
 import { PLACEHOLDER_BASE_URL } from "@crust/blocks";
 import { LocalStore } from "../../server/local-store";
 import { newSiteFiles } from "../desktop/desktop";
+import { forgetSiteStorage, renameSiteStorage } from "../desktop/site-storage";
 import { tauriFolder, type Invoke } from "../desktop/tauri-folder";
 
 export interface SiteSummary {
@@ -120,17 +121,21 @@ export function sitesApi(invoke: Invoke, reload: () => void = reloadBuilder): Si
     deleted: () => call<DeletedSite[]>(invoke, "sites_deleted"),
     async create(name) {
       const id = await call<string>(invoke, "sites_create", { name: tidyName(name) });
+      forgetSiteStorage(id);
       await storeFor(id).commitFiles(newSiteFiles(tidyName(name)), "Start a new site");
       return id;
     },
     async rename(site, name) {
       const tidy = tidyName(name);
       await editSettings(storeFor(site.id), (s) => void (s.name = tidy), `Rename the site to “${tidy}”`);
-      return call<string>(invoke, "sites_rename", { id: site.id, name: tidy });
+      const id = await call<string>(invoke, "sites_rename", { id: site.id, name: tidy });
+      renameSiteStorage(site.id, id, tidy);
+      return id;
     },
     async duplicate(site, name) {
       const tidy = tidyName(name);
       const id = await call<string>(invoke, "sites_duplicate", { id: site.id, name: tidy });
+      forgetSiteStorage(id);
       // The copy is a new site: its own name, and no address yet, so it never publishes over the original.
       await editSettings(
         storeFor(id),

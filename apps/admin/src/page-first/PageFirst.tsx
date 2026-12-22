@@ -4,10 +4,12 @@
  * pick. With nothing picked there's no panel, unless you asked for the
  * page's settings or a new site's "Next steps" list is open.
  */
+import { isStarterDescription } from "../desktop/desktop";
 import { findPlaceholders } from "@crust/blocks";
 import { createUsePuck, useGetPuck, type Config } from "@puckeditor/core";
 import { createContext, useContext, useEffect, useId, useRef, type ReactNode } from "react";
 import { FrameIcon } from "../app-frame/icons";
+import { placeFromHash } from "../app-frame/SiteNav";
 import {
   fitWidth,
   isDesktopWidth,
@@ -66,6 +68,14 @@ export function PageFirstWatcher() {
     setPanelMode(/[?&]settings=1\b/.test(location.hash) ? "page" : site && startNextSteps(site).show ? "next" : null);
     return () => setPanelMode(null);
   }, [site]);
+
+  // Layout, Styles and Settings open the editor on their place. On a phone Puck closes the panel as it starts, right
+  // after this effect, so the panel opens again once that is done.
+  useEffect(() => {
+    if (!placeFromHash(location.hash) || window.matchMedia?.("(min-width: 638px)").matches) return;
+    const timer = setTimeout(() => getPuck().dispatch({ type: "setUi", ui: { leftSideBarVisible: true }, recordHistory: false }), 0);
+    return () => clearTimeout(timer);
+  }, [getPuck]);
 
   // Picking something shows its settings; page settings make way for it.
   useEffect(() => {
@@ -192,7 +202,7 @@ function NextSteps() {
     if (leftToReplace === 0) setStepDone(site, "words", true);
   }, [leftToReplace, site]);
   useEffect(() => {
-    if (description?.trim()) setStepDone(site, "page", true);
+    if (description?.trim() && !isStarterDescription(description)) setStepDone(site, "page", true);
   }, [description, site]);
   useEffect(() => {
     if (width === 375) setStepDone(site, "phone", true);

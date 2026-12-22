@@ -58,10 +58,21 @@ export type SavePhase = "saved" | "saving" | "local" | "held" | "failed";
  * a change when a page opens), and whatever waits is saved when the builder
  * closes, on Ctrl/Cmd+S, and before the tab goes away.
  */
-export function useAutosave<T>(save: (value: T) => Promise<SavePhase>, key: (value: T) => string, initial: T | null) {
+export function useAutosave<T>(save: (value: T) => Promise<SavePhase>, key: (value: T) => string, initial: T | null, initialPhase: SavePhase = "saved") {
   const [phase, setPhase] = useState<SavePhase>("saved");
   const last = useRef<string | null>(null);
-  if (last.current === null && initial !== null) last.current = key(initial);
+  /** How the last finished save ended: what to say again when a waiting save is called off. */
+  const settled = useRef<SavePhase>("saved");
+  const running = useRef(0);
+  if (last.current === null && initial !== null) {
+    last.current = key(initial);
+    settled.current = initialPhase;
+  }
+  // Changes that never got saved last time don't open as "Saved".
+  const opened = initial !== null;
+  useEffect(() => {
+    if (opened && settled.current !== "saved") setPhase(settled.current);
+  }, [opened]);
   const saveRef = useRef(save);
   saveRef.current = save;
   const keyRef = useRef(key);
@@ -72,12 +83,20 @@ export function useAutosave<T>(save: (value: T) => Promise<SavePhase>, key: (val
       createAutosaver<T>((value) => {
         const k = keyRef.current(value);
         if (k === last.current) {
-          setPhase((p) => (p === "saving" ? p : "saved"));
+          if (!running.current) setPhase(settled.current);
           return;
         }
         last.current = k;
         setPhase("saving");
-        void saveRef.current(value).then(setPhase, () => setPhase("failed"));
+        running.current++;
+        const done = (ended: SavePhase) => {
+          running.current--;
+          // An older save that ends late says nothing about what's on screen now.
+          if (last.current !== k) return;
+          settled.current = ended;
+          if (!saver.pending()) setPhase(ended);
+        };
+        void saveRef.current(value).then(done, () => done("failed"));
       }, autosaveDelay()),
     [],
   );
@@ -100,11 +119,18 @@ export function useAutosave<T>(save: (value: T) => Promise<SavePhase>, key: (val
     };
   }, [saver]);
 
+  /** Returns true when `value` is exactly what's already saved. */
   const schedule = useCallback(
-    (value: T) => {
-      if (keyRef.current(value) === last.current) return;
+    (value: T): boolean => {
+      if (keyRef.current(value) === last.current) {
+        // Undone back to the last save: the edit still waiting must not be saved after all.
+        saver.cancel();
+        setPhase(running.current ? "saving" : settled.current);
+        return !running.current && settled.current === "saved";
+      }
       setPhase("saving");
       saver.schedule(value);
+      return false;
     },
     [saver],
   );
@@ -117,5 +143,23 @@ export function useAutosave<T>(save: (value: T) => Promise<SavePhase>, key: (val
     },
     [saver],
   );
-  return { phase, schedule, flush: saver.flush, retry, setPhase };
+  /** Start again from `value`, which is saved already (it came from another tab). */
+  const reset = useCallback(
+    (value: T) => {
+      saver.cancel();
+      last.current = keyRef.current(value);
+      settled.current = "saved";
+      setPhase("saved");
+    },
+    [saver],
+  );
+  /** Stop the waiting save until the person chooses (two tabs changed the same thing). */
+  const hold = useCallback(() => {
+    saver.cancel();
+    setPhase("held");
+  }, [saver]);
+  const isLast = useCallback((value: T) => keyRef.current(value) === last.current, []);
+  /** True while this tab has something that isn't saved. */
+  const unsaved = useCallback(() => saver.pending() || running.current > 0 || settled.current !== "saved", [saver]);
+  return { phase, schedule, flush: saver.flush, retry, setPhase, reset, hold, isLast, unsaved };
 }

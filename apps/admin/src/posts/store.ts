@@ -3,13 +3,16 @@
  * saving is switched on, otherwise the posts bundled into the app, plus
  * drafts kept in this browser, which win until they're saved.
  */
-import { checkPost, defaultBlog, migrateRichTextBlocks, sortPosts, type BlogSettings, type Post } from "@crust/blocks";
+import { defaultBlog, migrateRichTextBlocks, sortPosts, type BlogSettings, type Post } from "@crust/blocks";
 import type { Data } from "@puckeditor/core";
 import { getPost, listPosts, type PostSummary } from "../api-client";
 import { desktopContent } from "../desktop/content";
+import type { Opened } from "../pages/store";
+import { draftsChanged } from "../publish/drafts-event";
 import { templateBase } from "../templates/local-site";
 
 const PREFIX = "crust:post:";
+export const postDraftKey = (slug: string) => PREFIX + slug;
 
 interface LocalPost {
   post: Post;
@@ -28,7 +31,10 @@ function read(slug: string): LocalPost | null {
     const raw = localStorage.getItem(PREFIX + slug);
     if (!raw) return null;
     const v = JSON.parse(raw) as LocalPost;
-    return checkPost(v.post).length ? null : v;
+    // A draft that can't be saved yet (its title is empty, say) is still the person's work: keep it.
+    const p = v.post;
+    if (p?.slug !== slug || !Array.isArray(p.puck?.content)) return null;
+    return { ...v, post: { ...p, title: p.title ?? "", description: p.description ?? "", date: p.date ?? "", cover: p.cover ?? "", coverAlt: p.coverAlt ?? "" } };
   } catch {
     return null;
   }
@@ -40,6 +46,7 @@ export const getLocalPost = read;
 export function saveLocalPost(post: Post, savedToGitHub: boolean): boolean {
   try {
     localStorage.setItem(PREFIX + post.slug, JSON.stringify({ post, updatedAt: new Date().toISOString(), savedToGitHub }));
+    draftsChanged();
     return true;
   } catch {
     return false;
@@ -97,14 +104,20 @@ export async function loadPostRows(githubOn: boolean): Promise<{ rows: PostRow[]
 }
 
 /** A browser draft that isn't on GitHub wins; then GitHub; then the bundled copy. */
-export async function loadPost(slug: string, githubOn: boolean): Promise<Post | null> {
+export async function loadPost(slug: string, githubOn: boolean): Promise<Opened<Post> | null> {
   const local = read(slug);
-  if (local && !local.savedToGitHub) return local.post;
-  if (githubOn) {
-    const res = await getPost(slug);
-    if (res.ok) return res.post;
+  const fallback = () => {
+    const post = local?.post ?? bundledPosts().find((p) => p.slug === slug);
+    return post ? { value: post } : null;
+  };
+  if (!githubOn) return fallback();
+  const res = await getPost(slug);
+  if (!local || local.savedToGitHub) return res.ok ? { value: res.post } : fallback();
+  if (res.ok && JSON.stringify(res.post) === JSON.stringify(local.post)) {
+    saveLocalPost(local.post, true);
+    return { value: local.post };
   }
-  return local?.post ?? bundledPosts().find((p) => p.slug === slug) ?? null;
+  return { value: local.post, unsaved: !res.ok && res.missing ? "new" : "changed" };
 }
 
 /** The post's details live in Puck's root props while editing. */

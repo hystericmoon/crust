@@ -9,6 +9,7 @@ import { setDesktopContent, type DesktopContent } from "./content";
 import { localApi, routedFetch } from "./local-api";
 import { localPublisher, setDesktopPublisher } from "./local-publish";
 import { hostsApi, setDesktopHosts, type Listen } from "../publish/hosts";
+import { openSiteStorage } from "./site-storage";
 import { tauriFolder, type Invoke } from "./tauri-folder";
 import { setSitesInvoke } from "../sites/sites";
 import { setDesktopUpdates, startUpdates, Updater, updatesApi } from "../updates/updates";
@@ -19,13 +20,17 @@ export const isDesktop = (): boolean => typeof window !== "undefined" && "__TAUR
 
 const json = (v: unknown) => `${JSON.stringify(v, null, 2)}\n`;
 
+/** The description a blank site's Home page starts with; still to be written by its owner. */
+const starterDescription = (name: string) => `The home page of ${name}.`;
+export const isStarterDescription = (text: string) => /^The home page of .+\.$/.test(text.trim());
+
 /** A new, nearly empty site: its settings and a Home page to start from. */
 export function newSiteFiles(name = "My site"): { path: string; content: string }[] {
   const site: Site = { name, baseUrl: "https://example.pages.dev", language: "en", tokens: defaultTokens };
   const home: Page = {
     path: "/",
     title: name,
-    description: `The home page of ${name}.`,
+    description: starterDescription(name),
     puck: {
       root: { props: {} },
       content: [
@@ -39,7 +44,7 @@ export function newSiteFiles(name = "My site"): { path: string; content: string 
               { type: "Heading", props: { id: "Heading-start", text: name, level: "h1", align: "left" } },
               {
                 type: "Text",
-                props: { id: "Text-start", text: "Your new site. Add blocks from the left, or start from a template.", align: "left", tone: "muted" },
+                props: { id: "Text-start", text: "Your new site. Add blocks from the left, or start from a template.", align: "left", tone: "muted", placeholder: ["text"] },
               },
             ],
           },
@@ -97,6 +102,7 @@ export async function startDesktop(invoke?: Invoke, listen?: Listen): Promise<De
   const store = new LocalStore(tauriFolder(call));
   // F057: several sites; a new one starts with its folder's name.
   const { folder, id } = (await call("site_info")) as { folder: string; id?: string };
+  openSiteStorage(id ?? "");
   const opened = await openSite(store, id || "My site");
   const content = { ...opened, folder, siteId: id ?? "" };
   setDesktopContent(content);
@@ -125,6 +131,7 @@ export async function launchDesktop(invoke?: Invoke, listen?: Listen): Promise<{
   const store = new LocalStore(tauriFolder(call));
   const { folder, id } = (await call("site_info")) as { folder: string; id?: string };
   if (await checkFirstRun(store, call, id ?? "")) {
+    openSiteStorage(id ?? "");
     const firstRun: FirstRunContext = { invoke: call, store, id: id ?? "", folder };
     setFirstRunContext(firstRun);
     setSitesInvoke(call);
