@@ -27,8 +27,9 @@ Themes and plan: DECISIONS "Five Hallmark templates". F131 Stay, F132 Gather and
    first pass". Text errors, phone-menu focus and outlined form buttons are fixed. **The choice page is made**
    (https://claude.ai/artifact/D8fr39g5pEbwLiuKLVQqYx): four decisions (openings, photos, phone first screen, made-up ratings),
    A recommended for each, **waiting for his four letters**. Its last section lists small fixes to make without asking.
-   Photo shortlists are only in the session scratchpad. Counsel's search was thin: plan it with about four photos, opening on
-   its fee table. Bistro should open on a wide photo. **Don't reuse `framedHero` for either.**
+   **Pictures:** `docs/bistro-counsel-pictures.md` (public-domain still-life paintings for Bistro, a few old photographs toned to slate
+   for Counsel), shown on the colour page; he hasn't agreed yet. Bistro opens on a wide painting, Counsel on its fee table.
+   **Don't reuse `framedHero` for either.** Never run two photo searches at once: the sites block both.
    The live store (published 2026-12-22 04:48) doesn't have the audit fixes yet; ask him before publishing again.
 1. Show him the colour directions for both on one page and let him choose both in one sitting.
 2. One Sonnet helper per template, each in its own worktree, writing only its own files (`<name>.ts`, `photos/<name>/`, look
