@@ -24,11 +24,12 @@ import { harbourParts } from "./harbour";
 import type { StarterParts } from "./parts";
 import { launchParts } from "./launch";
 import { portfolioParts } from "./portfolio";
-import { clinicPhotos, communityPhotos, cornerPhotos, harbourPhotos, launchPhotos, portfolioPhotos, showcasePhotos, signalFramedPhotos, signalLogos, tradesPhotos, writerPhotos, stayPhotos, gatherPhotos, academyPhotos, type Photo } from "./photo-sets";
+import { clinicPhotos, communityPhotos, cornerPhotos, harbourPhotos, launchPhotos, portfolioPhotos, showcasePhotos, signalFramedPhotos, signalLogos, tradesPhotos, writerPhotos, stayPhotos, gatherPhotos, academyPhotos, bistroPhotos, type Photo } from "./photo-sets";
 import { showcaseParts } from "./showcase";
 import { stayParts } from "./stay";
 import { gatherParts } from "./gather";
 import { academyParts } from "./academy";
+import { bistroParts } from "./bistro";
 import { tradesParts } from "./trades";
 import { signalParts } from "./signal";
 import { toBase64 } from "./standins";
@@ -217,7 +218,21 @@ export const academy: StarterSpec = {
   parts: academyParts,
 };
 
-export const starters: StarterSpec[] = [harbour, signal, corner, showcase, portfolio, clinic, launch, trades, community, writer, stay, gather, academy];
+/** F134: a restaurant: the Spore look in its Lamp colourway (warm near-black, one ochre), Young Serif over Instrument Sans, public-domain paintings, booking by form. Opens on the widest painting, then tonight's menu. */
+export const bistro: StarterSpec = {
+  id: "bistro",
+  name: "Bistro",
+  description: "Warm and dark, for neighbourhood restaurants: a wide painting with the headline and booking button under it, tonight's menu as rows with prices, menus with allergens written out, drinks, the kitchen, a private room and a booking form. Young Serif on near-black with ochre.",
+  siteName: "Lamp Street",
+  look: { id: "spore", variation: "lamp" },
+  motion: "subtle",
+  // One raised warm band for "Dark" sections; "Primary" stays the ochre.
+  sectionStyles: { dark: { bg: "#1D1611", button: "solid" } },
+  photos: bistroPhotos,
+  parts: bistroParts,
+};
+
+export const starters: StarterSpec[] = [harbour, signal, corner, showcase, portfolio, clinic, launch, trades, community, writer, stay, gather, academy, bistro];
 
 const photoDir = join(dirname(fileURLToPath(import.meta.url)), "photos");
 

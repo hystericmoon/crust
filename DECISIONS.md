@@ -737,6 +737,38 @@ The owner chose Direction B on 2026-12-10 (https://claude.ai/artifact/1mqe4gU1zj
 - Reversible: remove `academy.ts`, `photos/academy/`, its ASSET_LICENSES.md rows, the store entry and
   `templates/academy.crust`. The Werkstatt look and fonts can stay.
 
+## F134 Bistro template (2026-12-22)
+
+- New template `templates/bistro.crust` ("Lamp Street", a made-up restaurant with a wood oven in the made-up town of
+  Brackenford; every name, price and picture is a stand-in): Home, Menu, Drinks, The kitchen, Private dining, Visit and
+  Book, a "Notes" list with five posts, and the linked section `book-strip`. Existing blocks only, no content-format
+  change. Store entry, free, store page and pictures added.
+- Made with the Hallmark skill: job "book" (Book in the header, the opening and beside the menu), theme Spore.
+- Look "Spore" (new Style library look, pair `spore`: Young Serif over Instrument Sans, both already bundled): weight 400,
+  "bold" type scale (the theme's larger scale put the opening below the fold), pill buttons, 14px corners, flat cards,
+  sentence case. Owner chose colour direction C "Lamp" (`design/bistro-counsel-colour-2026-12-22.html`).
+  - Lamp (default): bg #080504, surface #130E0A, text #F1E7D2, muted #9D9388, primary #D5A13C with #080504.
+  - Cellar (the theme's oyster pink) and Cream (terracotta, direction B) are the other colourways.
+  - The "Dark" section style is a raised warm band, #1D1611. Contrast is checked by the look tests and check:template.
+- The home page does not use `framedHero`: a full-width painting (Claesz, cropped to 2.2:1), headline "Supper by the
+  oven" and "Book a table" beneath it, then tonight's menu as ruled rows.
+- Pictures: eight public-domain works from the Art Institute of Chicago (`source.py get aic`), in ASSET_LICENSES.md, each
+  credited by painter and year on the page or at the end of the post; described as paintings (the Bonvin as a drawing),
+  never as the restaurant. 131407 and 84709 skipped, as agreed. The Moillon only downloaded at 843x607, so it is used
+  at half width or smaller.
+- Departures: "Notes" is in the footer and on Home but not the header menu (six items wrapped at tablet width). No Map
+  block (no pin on a real place). Hours are a two-column table so nothing scrolls at 390px.
+- Facts kept consistent: supper Tue to Sat 17:30 to 22:00 (last table 21:00, last orders 21:15), lunch Fri and Sat 12:00
+  to 14:30 (13:45, 14:00), tables to 8, back room 9 to 18 at £42 supper and £30 lunch, deposit £10 a head, oven lit 09:00.
+- Waived, as for Academy: the CSS stamp and tokens; engine-CSS sloplint findings; words-per-screen on the menu, table and
+  form pages; short inner pages and narrow reading sections; "Book a table" wrapping in the closed phone menu at 320px.
+- Gaps found (Proposals): 1. A menu block (dish, description, dietary words, price). 2. A real booking picker (party, date,
+  time) and date fields in the form. 3. The "All posts" link of Latest posts is browser blue, unreadable on dark looks
+  (engine bug; the template leaves the label empty and adds its own link). 4. Captions or credits on post covers.
+  5. A site language choice in templates, so dates read "15 December 2026".
+- Reversible: remove `bistro.ts`, `photos/bistro/`, its ASSET_LICENSES.md rows, the store entry and
+  `templates/bistro.crust`. The Spore look can stay.
+
 ## Button gap in template openings (2026-12-17)
 
 - All ten templates' openings (kit `framedHero`) put the two buttons in a

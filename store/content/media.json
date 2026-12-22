@@ -1330,5 +1330,113 @@
       "x": 50,
       "y": 0
     }
+  },
+  {
+    "file": "bistro-home-desktop.jpg",
+    "alt": "The Bistro template's Home page on a computer screen",
+    "width": 1280,
+    "height": 1600,
+    "bytes": 129121,
+    "uploadedAt": "2026-11-03T00:00:00.000Z",
+    "focus": {
+      "x": 50,
+      "y": 0
+    }
+  },
+  {
+    "file": "bistro-home-tablet.jpg",
+    "alt": "The Bistro template's Home page on a tablet",
+    "width": 768,
+    "height": 1536,
+    "bytes": 99916,
+    "uploadedAt": "2026-11-03T00:00:00.000Z",
+    "focus": {
+      "x": 50,
+      "y": 0
+    }
+  },
+  {
+    "file": "bistro-home-phone.jpg",
+    "alt": "The Bistro template's Home page on a phone",
+    "width": 780,
+    "height": 2340,
+    "bytes": 109173,
+    "uploadedAt": "2026-11-03T00:00:00.000Z",
+    "focus": {
+      "x": 50,
+      "y": 0
+    }
+  },
+  {
+    "file": "bistro-menu-desktop.jpg",
+    "alt": "The Bistro template's Menu page on a computer screen",
+    "width": 1280,
+    "height": 1600,
+    "bytes": 128133,
+    "uploadedAt": "2026-11-03T00:00:00.000Z",
+    "focus": {
+      "x": 50,
+      "y": 0
+    }
+  },
+  {
+    "file": "bistro-menu-tablet.jpg",
+    "alt": "The Bistro template's Menu page on a tablet",
+    "width": 768,
+    "height": 1536,
+    "bytes": 82589,
+    "uploadedAt": "2026-11-03T00:00:00.000Z",
+    "focus": {
+      "x": 50,
+      "y": 0
+    }
+  },
+  {
+    "file": "bistro-menu-phone.jpg",
+    "alt": "The Bistro template's Menu page on a phone",
+    "width": 780,
+    "height": 2340,
+    "bytes": 97877,
+    "uploadedAt": "2026-11-03T00:00:00.000Z",
+    "focus": {
+      "x": 50,
+      "y": 0
+    }
+  },
+  {
+    "file": "bistro-book-desktop.jpg",
+    "alt": "The Bistro template's Book page on a computer screen",
+    "width": 1280,
+    "height": 1600,
+    "bytes": 95056,
+    "uploadedAt": "2026-11-03T00:00:00.000Z",
+    "focus": {
+      "x": 50,
+      "y": 0
+    }
+  },
+  {
+    "file": "bistro-book-tablet.jpg",
+    "alt": "The Bistro template's Book page on a tablet",
+    "width": 768,
+    "height": 1536,
+    "bytes": 77232,
+    "uploadedAt": "2026-11-03T00:00:00.000Z",
+    "focus": {
+      "x": 50,
+      "y": 0
+    }
+  },
+  {
+    "file": "bistro-book-phone.jpg",
+    "alt": "The Bistro template's Book page on a phone",
+    "width": 780,
+    "height": 2340,
+    "bytes": 85575,
+    "uploadedAt": "2026-11-03T00:00:00.000Z",
+    "focus": {
+      "x": 50,
+      "y": 0
+    }
   }
 ]

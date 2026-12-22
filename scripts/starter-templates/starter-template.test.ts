@@ -68,6 +68,7 @@ const PAGES: Record<string, { paths: string[]; menu: string[]; contact: string; 
   stay: { paths: ["/", "/rooms", "/breakfast", "/the-area", "/your-stay", "/about", "/book"], menu: ["Rooms", "Breakfast", "The area", "Your stay", "About", "Journal"], contact: "/book", blog: "Journal", strip: "book-strip", posts: 5 },
   gather: { paths: ["/", "/programme", "/makers", "/tickets", "/travel", "/exhibit", "/about"], menu: ["Programme", "Makers", "Tickets", "Travel", "Exhibit", "About", "News"], contact: "/tickets", blog: "News", strip: "tickets-strip", posts: 5 },
   academy: { paths: ["/", "/courses", "/tutors", "/dates", "/fees", "/apply", "/visit"], menu: ["Courses", "Tutors", "Dates", "Fees", "Visit", "News"], contact: "/apply", blog: "News", strip: "apply-strip", posts: 5 },
+  bistro: { paths: ["/", "/menu", "/drinks", "/kitchen", "/private-dining", "/visit", "/book"], menu: ["Menu", "Drinks", "The kitchen", "Private dining", "Visit"], contact: "/book", blog: "Notes", strip: "book-strip", posts: 5 },
   showcase: { paths: ["/", "/work", "/studio", "/contact"], menu: ["Work", "Studio", "Journal", "Contact"], contact: "/contact", blog: "Journal" },
   launch: { paths: ["/", "/features", "/pricing", "/contact"], menu: ["Features", "Pricing", "Changelog", "Contact"], contact: "/contact", blog: "Changelog", posts: 3, strip: "download-strip" },
 };

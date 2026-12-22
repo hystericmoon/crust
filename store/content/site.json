@@ -156,6 +156,10 @@
           {
             "label": "Academy",
             "href": "/templates/academy"
+          },
+          {
+            "label": "Bistro",
+            "href": "/templates/bistro"
           }
         ]
       },

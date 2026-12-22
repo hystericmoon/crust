@@ -199,4 +199,16 @@ export const academyPhotos: Photo[] = inDir("academy", [
   { file: "kiln.jpg", alt: "The open chamber of a brick-lined car kiln under an arched roof, with the car rolled out so that its rails show", width: 1240, height: 1440 },
 ]);
 
-export const allPhotos: Photo[] = [...harbourFramed, ...signalFramedPhotos, ...signalLogos, ...cornerPhotos, ...showcasePhotos, ...portfolioPhotos, ...clinicPhotos, ...launchPhotos, ...tradesPhotos, ...communityPhotos, ...writerPhotos, ...stayPhotos, ...gatherPhotos, ...academyPhotos];
+/** Bistro's pictures (F134): public-domain still lifes from the Art Institute of Chicago, each in ASSET_LICENSES.md and credited on the page. Paintings (one chalk drawing), never passed off as photos of the restaurant. */
+export const bistroPhotos: Photo[] = inDir("bistro", [
+  { file: "laid-table.jpg", alt: "A painting of a laid table against a dark wall: a pie with a slice cut away, lemons, bread, olives, nuts, wine glasses and a pewter jug", width: 1920, height: 872 },
+  { file: "kitchen-mushrooms.jpg", alt: "A painting of a wooden table with three white mushrooms, a basket full of chestnuts, black grapes, two small cakes and a plate of almonds", width: 1600, height: 1317 },
+  { file: "fish-and-pot.jpg", alt: "A painting of a large fish, a red mullet, oysters, an eel and a lemon on a white cloth beside a copper pot", width: 1600, height: 1267 },
+  { file: "fruit-asparagus.jpg", alt: "A painting of a basket of plums, apricots and cherries with a tied bunch of asparagus and pea pods on a table", width: 843, height: 607 },
+  { file: "white-tablecloth.jpg", alt: "A painting of a small round table with a white cloth, a loaf of bread, a glass of red wine and a plate, a wooden bucket beside it", width: 1600, height: 1237 },
+  { file: "oysters-pewter.jpg", alt: "A painting of opened oysters, pewter jugs, a tall glass and a green wine glass on a rumpled white cloth", width: 1600, height: 1030 },
+  { file: "table-corner.jpg", alt: "A painting of the corner of a white-clothed table with a glass carafe, a glass of red wine, a silver pot, lemons in a bowl and pink rhododendrons", width: 1600, height: 1224 },
+  { file: "copper-pot.jpg", alt: "A chalk drawing of a lidded copper cooking pot with a ladle and a cloth, a root of ginger lying in front", width: 1400, height: 1030 },
+]);
+
+export const allPhotos: Photo[] = [...harbourFramed, ...signalFramedPhotos, ...signalLogos, ...cornerPhotos, ...showcasePhotos, ...portfolioPhotos, ...clinicPhotos, ...launchPhotos, ...tradesPhotos, ...communityPhotos, ...writerPhotos, ...stayPhotos, ...gatherPhotos, ...academyPhotos, ...bistroPhotos];

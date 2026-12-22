@@ -208,6 +208,17 @@ export const styleLooks: StyleLook[] = [
       { id: "blue", name: "Blue field", colors: c("#2351DE", "#1B44C2", "#EEE7D9", "#E4DFD3", "#E4DDCE", "#14110E") },
     ],
   },
+  {
+    // F134: from Hallmark's Spore theme: warm near-black, parchment ink, Young Serif over Instrument Sans, pills and 14px corners. The owner chose Lamp (one ochre); Cellar keeps the theme's oyster pink, Cream is for daytime.
+    id: "spore", name: "Spore", suits: "Restaurants, wine bars, growers", pair: "spore",
+    style: style({ typeScale: "bold", headingWeight: 400, headingTracking: "snug", displayWeight: 400, displayTracking: "snug", labelStyle: "plain", buttonShape: "pill", cardStyle: "flat", linkStyle: "underline" }),
+    buttonLook: "solid", radius: 14,
+    variations: [
+      { id: "lamp", name: "Lamp", colors: c("#080504", "#130E0A", "#F1E7D2", "#9D9388", "#D5A13C", "#080504") },
+      { id: "cellar", name: "Cellar", colors: c("#0F0A06", "#19120E", "#EFE7D8", "#A2978A", "#E89F92", "#0F0A06") },
+      { id: "cream", name: "Cream", colors: c("#F1EADC", "#E6DDCD", "#140E09", "#574B40", "#933428", "#F8F5EE") },
+    ],
+  },
 ];
 
 export const findLook = (id: string): StyleLook | undefined => styleLooks.find((l) => l.id === id);
