@@ -157,7 +157,7 @@ function workshops(): Page {
           k.text("All materials, tools, coffee and a pastry are included. Book at the counter or by email.", { align: "center" }),
           k.spacer("sm"),
           k.pricing([
-            { name: "Pottery morning", price: "€65", period: "3 hours", description: "Throw your first pots at the wheel.", features: ["Two pieces, fired, to collect or glaze", "Aprons and tools", "Coffee and a pastry"], button: ["Book pottery", `mailto:${EMAIL}`] },
+            { name: "Pottery morning", price: "€65", period: "3 hours", description: "Throw your first pots at the wheel.", features: ["Two pieces, fired for you to collect", "Aprons and tools", "Coffee and a pastry"], button: ["Book pottery", `mailto:${EMAIL}`] },
             { name: "Sourdough class", price: "€55", period: "3 hours", description: "Mix, shape and bake a loaf.", features: ["A loaf to take home", "A jar of our starter", "The recipe we use"], button: ["Book sourdough", `mailto:${EMAIL}`] },
             { name: "Glaze and fire", price: "€80", period: "4 hours", description: "Glaze pieces from a pottery morning.", features: ["Glazes and firing", "A look inside the kiln", "Lunch from the counter"], button: ["Book glazing", `mailto:${EMAIL}`] },
             { name: "Woodwork weekend", price: "€180", period: "2 days", description: "Make a stool with hand tools only.", features: ["Oak and all tools", "A stool to take home", "Lunch both days"], button: ["Book woodwork", `mailto:${EMAIL}`] },

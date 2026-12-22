@@ -4,7 +4,7 @@
     "alt": "The Harbour template's Home page on a computer screen",
     "width": 1280,
     "height": 1600,
-    "bytes": 128409,
+    "bytes": 128276,
     "uploadedAt": "2026-11-03T00:00:00.000Z",
     "focus": {
       "x": 50,
@@ -16,7 +16,7 @@
     "alt": "The Harbour template's Home page on a tablet",
     "width": 768,
     "height": 1536,
-    "bytes": 67836,
+    "bytes": 67831,
     "uploadedAt": "2026-11-03T00:00:00.000Z",
     "focus": {
       "x": 50,
@@ -28,7 +28,7 @@
     "alt": "The Harbour template's Home page on a phone",
     "width": 780,
     "height": 2340,
-    "bytes": 134050,
+    "bytes": 134364,
     "uploadedAt": "2026-11-03T00:00:00.000Z",
     "focus": {
       "x": 50,
@@ -76,7 +76,7 @@
     "alt": "The Harbour template's Projects page on a computer screen",
     "width": 1280,
     "height": 1600,
-    "bytes": 143794,
+    "bytes": 139097,
     "uploadedAt": "2026-11-03T00:00:00.000Z",
     "focus": {
       "x": 50,
@@ -88,7 +88,7 @@
     "alt": "The Harbour template's Projects page on a tablet",
     "width": 768,
     "height": 1536,
-    "bytes": 92638,
+    "bytes": 85951,
     "uploadedAt": "2026-11-03T00:00:00.000Z",
     "focus": {
       "x": 50,
@@ -100,7 +100,7 @@
     "alt": "The Harbour template's Projects page on a phone",
     "width": 780,
     "height": 2340,
-    "bytes": 132802,
+    "bytes": 137893,
     "uploadedAt": "2026-11-03T00:00:00.000Z",
     "focus": {
       "x": 50,
@@ -112,7 +112,7 @@
     "alt": "The Signal template's Home page on a computer screen",
     "width": 1280,
     "height": 1600,
-    "bytes": 134099,
+    "bytes": 133823,
     "uploadedAt": "2026-11-03T00:00:00.000Z",
     "focus": {
       "x": 50,
@@ -124,7 +124,7 @@
     "alt": "The Signal template's Home page on a tablet",
     "width": 768,
     "height": 1536,
-    "bytes": 72050,
+    "bytes": 71909,
     "uploadedAt": "2026-11-03T00:00:00.000Z",
     "focus": {
       "x": 50,
@@ -136,7 +136,7 @@
     "alt": "The Signal template's Home page on a phone",
     "width": 780,
     "height": 2340,
-    "bytes": 160195,
+    "bytes": 159979,
     "uploadedAt": "2026-11-03T00:00:00.000Z",
     "focus": {
       "x": 50,
@@ -148,7 +148,7 @@
     "alt": "The Signal template's Work page on a computer screen",
     "width": 1280,
     "height": 1600,
-    "bytes": 156294,
+    "bytes": 159845,
     "uploadedAt": "2026-11-03T00:00:00.000Z",
     "focus": {
       "x": 50,
@@ -160,7 +160,7 @@
     "alt": "The Signal template's Work page on a tablet",
     "width": 768,
     "height": 1536,
-    "bytes": 96282,
+    "bytes": 98476,
     "uploadedAt": "2026-11-03T00:00:00.000Z",
     "focus": {
       "x": 50,
@@ -172,7 +172,7 @@
     "alt": "The Signal template's Work page on a phone",
     "width": 780,
     "height": 2340,
-    "bytes": 133040,
+    "bytes": 134545,
     "uploadedAt": "2026-11-03T00:00:00.000Z",
     "focus": {
       "x": 50,
@@ -220,7 +220,7 @@
     "alt": "The Corner template's Home page on a computer screen",
     "width": 1280,
     "height": 1600,
-    "bytes": 131781,
+    "bytes": 132832,
     "uploadedAt": "2026-11-03T00:00:00.000Z",
     "focus": {
       "x": 50,
@@ -232,7 +232,7 @@
     "alt": "The Corner template's Home page on a tablet",
     "width": 768,
     "height": 1536,
-    "bytes": 87655,
+    "bytes": 88540,
     "uploadedAt": "2026-11-03T00:00:00.000Z",
     "focus": {
       "x": 50,
@@ -244,7 +244,7 @@
     "alt": "The Corner template's Home page on a phone",
     "width": 780,
     "height": 2340,
-    "bytes": 128128,
+    "bytes": 130105,
     "uploadedAt": "2026-11-03T00:00:00.000Z",
     "focus": {
       "x": 50,
@@ -256,7 +256,7 @@
     "alt": "The Corner template's Menu page on a computer screen",
     "width": 1280,
     "height": 1600,
-    "bytes": 111557,
+    "bytes": 112607,
     "uploadedAt": "2026-11-03T00:00:00.000Z",
     "focus": {
       "x": 50,
@@ -268,7 +268,7 @@
     "alt": "The Corner template's Menu page on a tablet",
     "width": 768,
     "height": 1536,
-    "bytes": 81610,
+    "bytes": 82493,
     "uploadedAt": "2026-11-03T00:00:00.000Z",
     "focus": {
       "x": 50,
@@ -280,7 +280,7 @@
     "alt": "The Corner template's Menu page on a phone",
     "width": 780,
     "height": 2340,
-    "bytes": 99572,
+    "bytes": 101889,
     "uploadedAt": "2026-11-03T00:00:00.000Z",
     "focus": {
       "x": 50,
@@ -292,7 +292,7 @@
     "alt": "The Corner template's Visit us page on a computer screen",
     "width": 1280,
     "height": 1600,
-    "bytes": 141368,
+    "bytes": 142235,
     "uploadedAt": "2026-11-03T00:00:00.000Z",
     "focus": {
       "x": 50,
@@ -304,7 +304,7 @@
     "alt": "The Corner template's Visit us page on a tablet",
     "width": 768,
     "height": 1536,
-    "bytes": 91044,
+    "bytes": 91995,
     "uploadedAt": "2026-11-03T00:00:00.000Z",
     "focus": {
       "x": 50,
@@ -316,7 +316,7 @@
     "alt": "The Corner template's Visit us page on a phone",
     "width": 780,
     "height": 2340,
-    "bytes": 213923,
+    "bytes": 216098,
     "uploadedAt": "2026-11-03T00:00:00.000Z",
     "focus": {
       "x": 50,
@@ -400,7 +400,7 @@
     "alt": "The Portfolio template's Work page on a computer screen",
     "width": 1280,
     "height": 1600,
-    "bytes": 75828,
+    "bytes": 78783,
     "uploadedAt": "2026-11-03T00:00:00.000Z",
     "focus": {
       "x": 50,
@@ -412,7 +412,7 @@
     "alt": "The Portfolio template's Work page on a tablet",
     "width": 768,
     "height": 1536,
-    "bytes": 60731,
+    "bytes": 59610,
     "uploadedAt": "2026-11-03T00:00:00.000Z",
     "focus": {
       "x": 50,
@@ -424,7 +424,7 @@
     "alt": "The Portfolio template's Work page on a phone",
     "width": 780,
     "height": 2340,
-    "bytes": 77287,
+    "bytes": 70949,
     "uploadedAt": "2026-11-03T00:00:00.000Z",
     "focus": {
       "x": 50,
@@ -544,7 +544,7 @@
     "alt": "The Clinic template's Book page on a computer screen",
     "width": 1280,
     "height": 1600,
-    "bytes": 127695,
+    "bytes": 127682,
     "uploadedAt": "2026-11-03T00:00:00.000Z",
     "focus": {
       "x": 50,
@@ -556,7 +556,7 @@
     "alt": "The Clinic template's Book page on a tablet",
     "width": 768,
     "height": 1536,
-    "bytes": 92380,
+    "bytes": 92396,
     "uploadedAt": "2026-11-03T00:00:00.000Z",
     "focus": {
       "x": 50,
@@ -568,7 +568,7 @@
     "alt": "The Clinic template's Book page on a phone",
     "width": 780,
     "height": 2340,
-    "bytes": 94970,
+    "bytes": 94975,
     "uploadedAt": "2026-11-03T00:00:00.000Z",
     "focus": {
       "x": 50,
@@ -580,7 +580,7 @@
     "alt": "The Launch template's Home page on a computer screen",
     "width": 1280,
     "height": 1600,
-    "bytes": 136621,
+    "bytes": 136357,
     "uploadedAt": "2026-11-03T00:00:00.000Z",
     "focus": {
       "x": 50,
@@ -592,7 +592,7 @@
     "alt": "The Launch template's Home page on a tablet",
     "width": 768,
     "height": 1536,
-    "bytes": 74923,
+    "bytes": 74474,
     "uploadedAt": "2026-11-03T00:00:00.000Z",
     "focus": {
       "x": 50,
@@ -604,7 +604,7 @@
     "alt": "The Launch template's Home page on a phone",
     "width": 780,
     "height": 2340,
-    "bytes": 111779,
+    "bytes": 111539,
     "uploadedAt": "2026-11-03T00:00:00.000Z",
     "focus": {
       "x": 50,
@@ -616,7 +616,7 @@
     "alt": "The Launch template's Features page on a computer screen",
     "width": 1280,
     "height": 1600,
-    "bytes": 136439,
+    "bytes": 136216,
     "uploadedAt": "2026-11-03T00:00:00.000Z",
     "focus": {
       "x": 50,
@@ -628,7 +628,7 @@
     "alt": "The Launch template's Features page on a tablet",
     "width": 768,
     "height": 1536,
-    "bytes": 96495,
+    "bytes": 96269,
     "uploadedAt": "2026-11-03T00:00:00.000Z",
     "focus": {
       "x": 50,
@@ -652,7 +652,7 @@
     "alt": "The Launch template's Pricing page on a computer screen",
     "width": 1280,
     "height": 1600,
-    "bytes": 94489,
+    "bytes": 96408,
     "uploadedAt": "2026-11-03T00:00:00.000Z",
     "focus": {
       "x": 50,
@@ -664,7 +664,7 @@
     "alt": "The Launch template's Pricing page on a tablet",
     "width": 768,
     "height": 1536,
-    "bytes": 67296,
+    "bytes": 68554,
     "uploadedAt": "2026-11-03T00:00:00.000Z",
     "focus": {
       "x": 50,
@@ -676,7 +676,7 @@
     "alt": "The Launch template's Pricing page on a phone",
     "width": 780,
     "height": 2340,
-    "bytes": 87891,
+    "bytes": 89721,
     "uploadedAt": "2026-11-03T00:00:00.000Z",
     "focus": {
       "x": 50,
@@ -688,7 +688,7 @@
     "alt": "The Local trades template's Home page on a computer screen",
     "width": 1280,
     "height": 1600,
-    "bytes": 101827,
+    "bytes": 102635,
     "uploadedAt": "2026-11-03T00:00:00.000Z",
     "focus": {
       "x": 50,
@@ -700,7 +700,7 @@
     "alt": "The Local trades template's Home page on a tablet",
     "width": 768,
     "height": 1536,
-    "bytes": 59556,
+    "bytes": 60368,
     "uploadedAt": "2026-11-03T00:00:00.000Z",
     "focus": {
       "x": 50,
@@ -712,7 +712,7 @@
     "alt": "The Local trades template's Home page on a phone",
     "width": 780,
     "height": 2340,
-    "bytes": 106005,
+    "bytes": 105871,
     "uploadedAt": "2026-11-03T00:00:00.000Z",
     "focus": {
       "x": 50,
@@ -724,7 +724,7 @@
     "alt": "The Local trades template's Services page on a computer screen",
     "width": 1280,
     "height": 1600,
-    "bytes": 88837,
+    "bytes": 89274,
     "uploadedAt": "2026-11-03T00:00:00.000Z",
     "focus": {
       "x": 50,
@@ -736,7 +736,7 @@
     "alt": "The Local trades template's Services page on a tablet",
     "width": 768,
     "height": 1536,
-    "bytes": 66429,
+    "bytes": 66764,
     "uploadedAt": "2026-11-03T00:00:00.000Z",
     "focus": {
       "x": 50,
@@ -748,7 +748,7 @@
     "alt": "The Local trades template's Services page on a phone",
     "width": 780,
     "height": 2340,
-    "bytes": 106149,
+    "bytes": 104425,
     "uploadedAt": "2026-11-03T00:00:00.000Z",
     "focus": {
       "x": 50,
@@ -760,7 +760,7 @@
     "alt": "The Local trades template's Get a quote page on a computer screen",
     "width": 1280,
     "height": 1600,
-    "bytes": 109726,
+    "bytes": 111073,
     "uploadedAt": "2026-11-03T00:00:00.000Z",
     "focus": {
       "x": 50,
@@ -772,7 +772,7 @@
     "alt": "The Local trades template's Get a quote page on a tablet",
     "width": 768,
     "height": 1536,
-    "bytes": 78691,
+    "bytes": 80387,
     "uploadedAt": "2026-11-03T00:00:00.000Z",
     "focus": {
       "x": 50,
@@ -784,7 +784,7 @@
     "alt": "The Local trades template's Get a quote page on a phone",
     "width": 780,
     "height": 2340,
-    "bytes": 100603,
+    "bytes": 102398,
     "uploadedAt": "2026-11-03T00:00:00.000Z",
     "focus": {
       "x": 50,
@@ -868,7 +868,7 @@
     "alt": "The Community template's Get involved page on a computer screen",
     "width": 1280,
     "height": 1600,
-    "bytes": 93918,
+    "bytes": 97814,
     "uploadedAt": "2026-11-03T00:00:00.000Z",
     "focus": {
       "x": 50,
@@ -880,7 +880,7 @@
     "alt": "The Community template's Get involved page on a tablet",
     "width": 768,
     "height": 1536,
-    "bytes": 70525,
+    "bytes": 72331,
     "uploadedAt": "2026-11-03T00:00:00.000Z",
     "focus": {
       "x": 50,
@@ -892,7 +892,7 @@
     "alt": "The Community template's Get involved page on a phone",
     "width": 780,
     "height": 2340,
-    "bytes": 106849,
+    "bytes": 106744,
     "uploadedAt": "2026-11-03T00:00:00.000Z",
     "focus": {
       "x": 50,
@@ -904,7 +904,7 @@
     "alt": "The Writer template's Home page on a computer screen",
     "width": 1280,
     "height": 1600,
-    "bytes": 136169,
+    "bytes": 136126,
     "uploadedAt": "2026-11-03T00:00:00.000Z",
     "focus": {
       "x": 50,
@@ -916,7 +916,7 @@
     "alt": "The Writer template's Home page on a tablet",
     "width": 768,
     "height": 1536,
-    "bytes": 85344,
+    "bytes": 85360,
     "uploadedAt": "2026-11-03T00:00:00.000Z",
     "focus": {
       "x": 50,
@@ -940,7 +940,7 @@
     "alt": "The Writer template's About page on a computer screen",
     "width": 1280,
     "height": 1600,
-    "bytes": 88244,
+    "bytes": 87687,
     "uploadedAt": "2026-11-03T00:00:00.000Z",
     "focus": {
       "x": 50,
@@ -952,7 +952,7 @@
     "alt": "The Writer template's About page on a tablet",
     "width": 768,
     "height": 1536,
-    "bytes": 76125,
+    "bytes": 75579,
     "uploadedAt": "2026-11-03T00:00:00.000Z",
     "focus": {
       "x": 50,
@@ -976,7 +976,7 @@
     "alt": "The Writer template's Subscribe page on a computer screen",
     "width": 1280,
     "height": 1600,
-    "bytes": 95370,
+    "bytes": 96177,
     "uploadedAt": "2026-11-03T00:00:00.000Z",
     "focus": {
       "x": 50,
@@ -988,7 +988,7 @@
     "alt": "The Writer template's Subscribe page on a tablet",
     "width": 768,
     "height": 1536,
-    "bytes": 80656,
+    "bytes": 81204,
     "uploadedAt": "2026-11-03T00:00:00.000Z",
     "focus": {
       "x": 50,
@@ -1000,7 +1000,7 @@
     "alt": "The Writer template's Subscribe page on a phone",
     "width": 780,
     "height": 2340,
-    "bytes": 87707,
+    "bytes": 87560,
     "uploadedAt": "2026-11-03T00:00:00.000Z",
     "focus": {
       "x": 50,
@@ -1012,7 +1012,7 @@
     "alt": "The Stay template's Home page on a computer screen",
     "width": 1280,
     "height": 1600,
-    "bytes": 160508,
+    "bytes": 158263,
     "uploadedAt": "2026-11-03T00:00:00.000Z",
     "focus": {
       "x": 50,
@@ -1024,7 +1024,7 @@
     "alt": "The Stay template's Home page on a tablet",
     "width": 768,
     "height": 1536,
-    "bytes": 88999,
+    "bytes": 88027,
     "uploadedAt": "2026-11-03T00:00:00.000Z",
     "focus": {
       "x": 50,
@@ -1036,7 +1036,7 @@
     "alt": "The Stay template's Home page on a phone",
     "width": 780,
     "height": 2340,
-    "bytes": 116770,
+    "bytes": 110043,
     "uploadedAt": "2026-11-03T00:00:00.000Z",
     "focus": {
       "x": 50,
@@ -1084,7 +1084,7 @@
     "alt": "The Stay template's Book page on a computer screen",
     "width": 1280,
     "height": 1600,
-    "bytes": 92874,
+    "bytes": 92792,
     "uploadedAt": "2026-11-03T00:00:00.000Z",
     "focus": {
       "x": 50,
@@ -1096,7 +1096,7 @@
     "alt": "The Stay template's Book page on a tablet",
     "width": 768,
     "height": 1536,
-    "bytes": 61488,
+    "bytes": 61334,
     "uploadedAt": "2026-11-03T00:00:00.000Z",
     "focus": {
       "x": 50,
@@ -1120,7 +1120,7 @@
     "alt": "The Gather template's Home page on a computer screen",
     "width": 1280,
     "height": 1600,
-    "bytes": 129653,
+    "bytes": 130129,
     "uploadedAt": "2026-11-03T00:00:00.000Z",
     "focus": {
       "x": 50,
@@ -1132,7 +1132,7 @@
     "alt": "The Gather template's Home page on a tablet",
     "width": 768,
     "height": 1536,
-    "bytes": 70505,
+    "bytes": 70857,
     "uploadedAt": "2026-11-03T00:00:00.000Z",
     "focus": {
       "x": 50,
@@ -1300,7 +1300,7 @@
     "alt": "The Academy template's Apply page on a computer screen",
     "width": 1280,
     "height": 1600,
-    "bytes": 141133,
+    "bytes": 141377,
     "uploadedAt": "2026-11-03T00:00:00.000Z",
     "focus": {
       "x": 50,
@@ -1312,7 +1312,7 @@
     "alt": "The Academy template's Apply page on a tablet",
     "width": 768,
     "height": 1536,
-    "bytes": 90119,
+    "bytes": 90179,
     "uploadedAt": "2026-11-03T00:00:00.000Z",
     "focus": {
       "x": 50,

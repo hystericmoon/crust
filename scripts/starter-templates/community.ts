@@ -284,7 +284,7 @@ function chrome(): SiteChrome {
     },
     footer: {
       show: true,
-      text: "Little Orchard Community Garden and Food Share, Marsh Lane, Bristol. Add your charity number here.",
+      text: "Little Orchard Community Garden and Food Share, Marsh Lane, Bristol.",
       columns: [
         { title: "Visit", links: [{ label: "Our work", href: "/our-work" }, { label: "Get involved", href: "/get-involved" }, { label: "News", href: "/blog" }] },
         { title: "Contact", links: [{ label: PHONE, href: `tel:${PHONE.replace(/\s/g, "")}` }, { label: EMAIL, href: `mailto:${EMAIL}` }] },
