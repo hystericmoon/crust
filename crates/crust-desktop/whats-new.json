@@ -1,5 +1,16 @@
 [
   {
+    "version": "0.1.3",
+    "date": "2026-12-22",
+    "notes": [
+      "Fifteen free templates are now in the app, up from three.",
+      "The editor has a new layout: every tool sits in one sidebar, with your page drawn in it and your site beside it. On a phone it opens as a sheet at the bottom.",
+      "Your text is safer: undone changes stay undone, and if a save fails your text is still there next time.",
+      "Each site on your computer keeps its own name, colours and unsaved text.",
+      "Published photos load faster on many phones."
+    ]
+  },
+  {
     "version": "0.1.2",
     "date": "2026-11-11",
     "notes": [
