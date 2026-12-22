@@ -767,6 +767,8 @@ The owner chose Direction B on 2026-12-10 (https://claude.ai/artifact/1mqe4gU1zj
   time) and date fields in the form. 3. Captions or credits on post covers.
 - After the F130 merge: Bistro is in the photo-first group of openings; the private-dining prices sit across the full width
   (in a column, "£30" broke in two at tablet width).
+- Build time: each store demo keeps its own photo copies (`.crust-cache/demos/<id>`); before, every demo cleared the last one's,
+  so each run encoded all photos again. CI's template check may take 30 minutes (was 20): it now covers fifteen templates.
 - Reversible: remove `bistro.ts`, `photos/bistro/`, its ASSET_LICENSES.md rows, the store entry and
   `templates/bistro.crust`. The Spore look can stay.
 
