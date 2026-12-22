@@ -38,11 +38,17 @@ const PROJECTS = {
   orchard: { title: "Orchard Studio", client: "Field Architects", year: "2023", photo: "white-village.jpg", line: "A whitewashed painter's studio under a hard blue sky, its walls left bare but for two small windows. For Field Architects, 2023." },
 } as const;
 
-const card = (p: { title: string; photo: string; line: string }): { title: string; line: string; photo: string; link: [string, string] } => ({
+/** Each link says what it opens: the project's own post if it has one, else the work page (from that page, the booking form). */
+const card = (p: { title: string; photo: string; line: string }, on: "home" | "work" = "home"): { title: string; line: string; photo: string; link: [string, string] } => ({
   title: p.title,
   line: p.line,
   photo: p.photo,
-  link: [`See ${p.title}`, "/work"],
+  link:
+    p.title === PROJECTS.library.title
+      ? [`Read about ${p.title}`, "/blog/the-week-we-waited"]
+      : on === "home"
+        ? [`${p.title} on the work page`, "/work"]
+        : [`Book a shoot like ${p.title}`, "/contact"],
 });
 
 function home(): Page {
@@ -69,7 +75,7 @@ function home(): Page {
         k.section("background", [
           k.columns([[k.heading("Selected work", { mark: false })], [k.link("All the work", "/work", "right")]], { widths: "two-one", valign: "bottom", gap: "sm" }),
           k.spacer("sm"),
-          k.largeAndTwo([PROJECTS.reading, PROJECTS.timber, PROJECTS.screen].map(card)),
+          k.largeAndTwo([PROJECTS.reading, PROJECTS.timber, PROJECTS.screen].map((p) => card(p))),
         ], { paddingY: "xl" }),
         k.section("surface", [
           k.columns([
@@ -91,10 +97,10 @@ function home(): Page {
           k.spacer("xs"),
           k.columns(
             [
-              ["building", "Architecture", "Whole buildings, inside and out, for portfolios, awards and the press."],
-              ["house", "Interiors", "Rooms, joinery and the details that took the longest to get right."],
-              ["moon", "Dusk and detail", "The building lit from inside at blue hour, then the stair, the handle and the join."],
-            ].map(([ic, title, body]) => [k.icon(ic!, "circle"), k.heading(title!, { level: "h3" }), k.text(body!), k.link(`About ${title!.toLowerCase()} shoots`, "/studio")]),
+              ["building", "Architecture", "Whole buildings, inside and out, for portfolios, awards and the press.", "See architecture work", "/work"],
+              ["house", "Interiors", "Rooms, joinery and the details that took the longest to get right.", "See interiors work", "/work"],
+              ["moon", "Dusk and detail", "The building lit from inside at blue hour, then the stair, the handle and the join.", "How dusk shoots are priced", "/studio"],
+            ].map(([ic, title, body, label, href]) => [k.icon(ic!, "circle"), k.heading(title!, { level: "h3" }), k.text(body!), k.link(label!, href!)]),
             { gap: "xl", dividers: true },
           ),
         ], { paddingY: "xl" }),
@@ -124,17 +130,17 @@ function work(): Page {
   return {
     path: "/work",
     title: "Work",
-    description: "Houses, libraries and stairs photographed by Northlight for architects and designers, 2023 to 2026.",
+    description: "Houses, libraries and stairs photographed by Northlight for architects and designers.",
     puck: {
       root: { props: {} },
       content: [
         k.section("background", [
-          k.h1("Selected work, 2023 to 2026", { eyebrow: "Work" }),
+          k.h1("Selected work", { eyebrow: "Work" }),
           k.text("Every building here was photographed on a day we chose for its light, for the studio that designed it."),
         ], { paddingY: "xl", entrance: "rise" }),
-        k.section("surface", [k.largeAndTwo([PROJECTS.reading, PROJECTS.timber, PROJECTS.screen].map(card), "h2")], { paddingY: "xl" }),
+        k.section("surface", [k.largeAndTwo([PROJECTS.reading, PROJECTS.timber, PROJECTS.screen].map((p) => card(p, "work")), "h2")], { paddingY: "xl" }),
         k.section("background", [k.heading("We would rather wait a week for the right light than shoot a building badly.", { display: true, align: "center", mark: false })], { width: "narrow", paddingY: "xl" }),
-        k.section("surface", [k.largeAndTwo([PROJECTS.library, PROJECTS.cast, PROJECTS.orchard].map(card), "h2")], { paddingY: "xl" }),
+        k.section("surface", [k.largeAndTwo([PROJECTS.library, PROJECTS.cast, PROJECTS.orchard].map((p) => card(p, "work")), "h2")], { paddingY: "xl" }),
         k.linkedSection("contact-strip"),
       ],
     },

@@ -14,7 +14,7 @@ import { img, altOf, kit, type Block } from "./kit";
 import type { StarterParts } from "./parts";
 
 const EMAIL = "stay@wrenhollow.example";
-const PHONE = "01484 555 0172";
+const PHONE = "01632 960 172";
 const ADDRESS = "Wren Hollow, Combe Lane, Thornley, HD9 0XX";
 
 const roomFacts = [
@@ -39,12 +39,12 @@ function home(): Page {
           title: "Four quiet rooms in the hills.",
           line: "A small stone guesthouse above Thornley, with breakfast at one long table.",
           buttons: [["Ask about a date", "/book"], ["See the rooms", "/rooms"]],
-          facts: [["4", "rooms, sleeping one to four"], ["8:00", "breakfast, every morning"], ["£78", "a night at the least, breakfast included"]],
+          facts: [["4", "rooms, sleeping one to four"], ["8:00", "breakfast, every morning"], ["£78", "a night and up, breakfast included, £10 less in winter"]],
           photo: "hills-tall.jpg",
         }),
         k.section("background", [
           k.heading("The rooms", { mark: false }),
-          k.text("Each room is on its own floor of the house, with a window that opens onto the hill. Beds are made with linen, and every room has a kettle and a shelf of local walking guides.", { tone: "default" }),
+          k.text("Each room has a window that opens onto the hill. Beds are made with linen, and every room has a kettle and a shelf of local walking guides.", { tone: "default" }),
           k.spacer("xs"),
           k.largeAndTwo([
             { title: "The Loft", line: "Under the roof, a single bed and a deep window seat. For one walker.", photo: "room-loft.jpg", link: ["See The Loft", "/rooms"] },
@@ -88,7 +88,7 @@ function home(): Page {
         k.section("surface", [
           k.columns([
             [k.heading("Booking, in four steps", { mark: false }), k.button("Ask about a date", "/book")],
-            [k.steps(["Tell us the dates, how many of you, and any room you like the sound of.", "We reply within a day with what is free and the price.", "A 25% deposit holds the room. The rest is paid when you arrive.", "We send directions, and the key code, a week before."])],
+            [k.steps(["Tell us the dates, how many of you, and any room you like the sound of.", "We reply within a day with what is free and the price.", "A 25% deposit holds the room. The rest is paid when you arrive.", "We send directions, and the door code, a week before."])],
           ], { widths: "one-two", gap: "xl", valign: "middle" }),
         ], { paddingY: "xl" }),
         k.linkedSection("book-strip"),
@@ -144,7 +144,7 @@ function rooms(): Page {
             ],
             [
               k.heading("Small extras", { mark: false }),
-              k.table("Extras and what they cost", [["Extra", "Cost"], ["A well-behaved dog, Orchard Room only", "£12 a stay"], ["A cot, with bedding", "Free"], ["An extra single bed in The Long Room", "£25 a night"], ["A packed lunch for the hill", "£9 each"]], { look: "lines" }),
+              k.table("Extras and what they cost", [["Extra", "Cost"], ["A well-behaved dog, Orchard Room only", "£12 a stay"], ["A cot, with bedding", "Free"], ["A packed lunch for the hill", "£9 each"]], { look: "lines" }),
             ],
           ], { widths: "equal", gap: "xl" }),
         ], { paddingY: "xl" }),
@@ -252,7 +252,7 @@ function area(): Page {
           k.spacer("xs"),
           k.grid([
             { title: "Thornley", text: "A market town 1.2 miles down the hill, with a butcher, a bakery, a bookshop and two pubs. Market on Thursdays.", photo: "orchard-path.jpg" },
-            { title: "The reservoir", text: "A mile and a half from the house. A flat path round the edge and a shallow end for swimming in summer.", photo: "moor-trees.jpg" },
+            { title: "The reservoir", text: "Three quarters of a mile from the house. A flat path round the edge and a shallow end for swimming in summer.", photo: "moor-trees.jpg" },
             { title: "The old quarry", text: "A sheltered spot with a view over three valleys, and a bench. Good for a picnic when the wind is up.", photo: "hill-track.jpg" },
           ], { columns: "3", background: "surface" }),
         ], { paddingY: "xl" }),
@@ -326,7 +326,7 @@ function yourStay(): Page {
             ["Can I charge an electric car?", "There is one socket in the yard. Ask us before you come, and bring your own cable."],
             ["What if the weather turns?", "We'll watch the forecast with you and suggest a shorter walk or a day in town. Nobody has to climb a hill in a gale."],
             ["Do you do weddings, or groups?", "No, the house is small. But the whole of it can be booked for a weekend; ask for a quote."],
-            ["What is your cancellation policy?", "Free up to 14 days before. After that, the deposit is kept, unless we can re-let the room. Full terms are on the booking page."],
+            ["What is your cancellation policy?", "Free up to 14 days before. From 7 to 14 days before, half the deposit comes back. Later than that it is kept, unless we re-let the room. Full terms are on the booking page."],
           ]),
         ], { paddingY: "xl" }),
         k.linkedSection("book-strip"),
@@ -394,7 +394,7 @@ function book(): Page {
               k.raw("ContactForm", {
                 nameLabel: "Your name",
                 emailLabel: "Email",
-                messageLabel: "Anything we should know? (dogs, diets, stairs, a birthday)",
+                messageLabel: "A line about your visit (the occasion, dogs, diets, stairs)",
                 fields: [
                   { label: "Arrival date", kind: "text", required: "yes" },
                   { label: "Number of nights", kind: "text", required: "yes" },

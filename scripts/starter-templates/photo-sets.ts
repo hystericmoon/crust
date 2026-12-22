@@ -182,7 +182,7 @@ export const gatherPhotos: Photo[] = inDir("gather", [
   { file: "stapler-black.jpg", alt: "A black metal desk stapler lying at an angle on a speckled desk, seen from above", width: 1200, height: 1600 },
   { file: "paper-stack.jpg", alt: "The edge of a thick block of old paper pages, bound along its back, lying on a white cloth", width: 921, height: 1920 },
   { file: "hall-interior.jpg", alt: "The iron and glass roof of a Victorian market hall: ribbed arches, skylights, round pendant lamps and slender columns", width: 1920, height: 435 },
-  { file: "corn-exchange.jpg", alt: "The upper floors of a yellow-brick Victorian building with tall arched windows, under a dark cloudy sky", width: 1440, height: 835 },
+  { file: "corn-exchange.jpg", alt: "The upper floors of a brick Victorian building with a row of arched windows near the roof and tall windows below, under a cloudy sky", width: 1440, height: 835 },
   { file: "bike-racks.jpg", alt: "A row of empty galvanised steel bicycle racks on gravel, against a wooden fence with ivy", width: 1600, height: 1068 },
   { file: "bike-hoops.jpg", alt: "A line of empty steel hoop bicycle stands on a paved square, with new houses and a green hedge beyond", width: 1600, height: 1068 },
 ]);

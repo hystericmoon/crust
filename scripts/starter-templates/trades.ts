@@ -11,7 +11,7 @@ import { img, altOf, kit, type Block } from "./kit";
 import type { StarterParts } from "./parts";
 
 const EMAIL = "jobs@hartleyandpike.example";
-const PHONE = "0118 555 0136";
+const PHONE = "0118 496 0136";
 const ADDRESS = "Unit 4, Cobbler's Yard, Reading RG1 2XX";
 const HOURS = "Mon to Fri 7:30 to 18:00, Sat 8:00 to 13:00, emergencies 24 hours";
 
@@ -20,14 +20,14 @@ function home(): Page {
   return {
     path: "/",
     title: "Home",
-    description: "Hartley & Pike, plumbers, electricians and decorators in Reading. Fixed quotes, tidy work and a call back the same day.",
+    description: "Hartley & Pike, plumbers, electricians, decorators and garden help in Reading. Fixed quotes, tidy work and a call back the same day.",
     puck: {
       root: { props: {} },
       content: [
         k.framedHero({
           eyebrow: "Home repairs in Reading",
           title: "Fixed right. Left tidy.",
-          line: "Plumbing, electrics and decorating from one small team. You get a fixed price before we start, and the same two faces on the doorstep.",
+          line: "Plumbing, electrics, decorating and garden jobs from one small team. You get a fixed price before we start, and the same two faces on the doorstep.",
           buttons: [["Get a quote", "/quote"], ["See what we do", "/services"]],
           facts: [["Same day", "call back, every time"], ["Fixed", "price before we start"], ["12 months", "guarantee on all work"]],
           photo: "paint-roller-tall.jpg",
@@ -54,7 +54,7 @@ function home(): Page {
             [
               k.heading("Four steps, no surprises", { eyebrow: "Your job", mark: false }),
               k.steps([
-                "Tell us. Ring or fill in the form with a few lines and, if you can, a photo.",
+                "Tell us. Ring, or fill in the form with a few lines. If you can, email us a photo too.",
                 "Quote. A fixed price in writing, usually within a day.",
                 "Do it. We arrive on time, protect your floors and get on.",
                 "Tidy. We clear up, show you the work and leave a guarantee.",
@@ -102,7 +102,7 @@ function services(): Page {
         ], { width: "narrow", paddingY: "xl" }),
         k.section("background", [
           k.tabs([
-            ["Plumbing", "Leaking pipes, dripping taps, blocked sinks, new radiators, boiler servicing and bathroom fits.\n\nEmergency call-outs, any hour, with a plumber at your door within two hours in the Reading area."],
+            ["Plumbing", "Leaking pipes, dripping taps, blocked sinks, new radiators, boiler servicing and bathroom fits.\n\nEmergency call-outs, any hour, with a plumber usually at your door within two hours in the Reading area."],
             ["Electrics", "Extra sockets, new lights, outdoor power, fuse box upgrades and safety reports for landlords.\n\nAll fixed work is tested and certified."],
             ["Decorating", "Painting, filling, papering and woodwork. We move the furniture, cover the floors and leave the room ready to use."],
             ["Garden jobs", "Hedges, fences, patios and tidy-ups. Weekly or one-off, you choose."],
@@ -153,13 +153,13 @@ function areas(): Page {
       content: [
         k.section("background", [
           k.h1("Where we work", { eyebrow: "Areas" }),
-          k.text("We're based in central Reading and cover about fifteen minutes' drive in every direction. No call-out charge inside it."),
+          k.text("We're based in central Reading and cover about fifteen minutes' drive in every direction. No call-out charge for quotes or booked jobs inside it; emergency call-outs start at £140."),
         ], { width: "narrow", paddingY: "xl" }),
         k.section("surface", [
           k.heading("Our patch", { mark: false }),
           k.spacer("xs"),
           k.columns([
-            town(["Reading and Caversham", "Our home turf. Usually same-day for emergencies."]),
+            town(["Reading and Caversham", "Our home turf. Emergencies: usually with you within two hours."]),
             town(["Woodley and Earley", "Regular rounds on Tuesdays and Thursdays."]),
           ], { dividers: true, gap: "xl", rowGap: "lg" }),
           k.spacer("md"),
@@ -199,7 +199,7 @@ function quote(): Page {
           k.columns([
             [
               k.h1("Get a quote", { eyebrow: "Free and fixed" }),
-              k.text("Tell us what needs doing and where. A photo helps. We'll reply by the end of the same working day with a price or a time to visit."),
+              k.text("Tell us what needs doing and where. A photo helps: email it to us after you send the form. We'll reply by the end of the same working day with a price or a time to visit."),
               k.spacer("xs"),
               k.iconList([[ADDRESS, "map-pin"], [PHONE, "phone"], [EMAIL, "mail"], [HOURS, "clock"]]),
             ],
@@ -271,7 +271,7 @@ function posts(): Post[] {
               "Second, open the cold taps to drain the pipes, and switch off the electrics near the leak if water is close to sockets.",
             ], { tone: "default" }),
             a.heading("Then call us", { mark: false }),
-            a.text("Tell us where the leak is and how fast it's running. If it's an emergency we'll be with you within two hours.", { tone: "default" }),
+            a.text("Tell us where the leak is and how fast it's running. If it's an emergency we'll usually be with you within two hours.", { tone: "default" }),
           ], { width: "narrow", paddingY: "md" }),
         ],
       },
@@ -317,7 +317,7 @@ function chrome(): SiteChrome {
     },
     footer: {
       show: true,
-      text: "Plumbing, electrics and decorating, Cobbler's Yard, Reading. Insured and guaranteed.",
+      text: "Plumbing, electrics, decorating and garden jobs, Cobbler's Yard, Reading. Insured and guaranteed.",
       columns: [
         { title: "Visit", links: [{ label: "Services", href: "/services" }, { label: "Areas", href: "/areas" }, { label: "Get a quote", href: "/quote" }, { label: "Tips", href: "/blog" }] },
         { title: "Contact", links: [{ label: PHONE, href: `tel:${PHONE.replace(/\s/g, "")}` }, { label: EMAIL, href: `mailto:${EMAIL}` }] },

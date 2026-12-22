@@ -210,7 +210,7 @@ function courses(): Page {
           k.columns([
             [k.heading("Autumn", { level: "h3", mark: false }), k.text("Tool care, timber and the basic joints. You finish a bench of your own to work at.", { tone: "default" })],
             [k.heading("Spring", { level: "h3", mark: false }), k.text("Frames, drawers and doors. You make a cabinet from drawings you have helped to draw.", { tone: "default" })],
-            [k.heading("Summer", { level: "h3", mark: false }), k.text("One piece of your own design, from sketch to finish, shown at the July open day.", { tone: "default" })],
+            [k.heading("Summer", { level: "h3", mark: false }), k.text("One piece of your own design, from sketch to finish, shown at the July open evening.", { tone: "default" })],
           ], { gap: "xl", dividers: true }),
           k.spacer("xs"),
           k.text("The next year starts on Tuesday 7 September 2027 and ends on Thursday 13 July 2028. Apply by Friday 7 May.", { tone: "default" }),
@@ -410,7 +410,7 @@ function apply(): Page {
               k.raw("ContactForm", {
                 nameLabel: "Your name",
                 emailLabel: "Email",
-                messageLabel: "Anything we should know? (access needs, a bursary place, who to invoice)",
+                messageLabel: "A line about you (why this course, access needs, a bursary place, who to invoice)",
                 fields: [
                   { label: "Course, taster or bench programme", kind: "text", required: "yes" },
                   { label: "Term or Saturday you want", kind: "text", required: "yes" },
@@ -555,7 +555,7 @@ function posts(): Post[] {
       (k) => [
         k.text("People ask this more than anything else. The short answer is closed shoes and clothes you do not mind marking. We lend aprons.", { tone: "default" }),
         k.heading("By shop", { mark: false }),
-        k.iconList([["Woodwork: no loose sleeves or long necklaces near the lathe", "check"], ["Letterpress: dark clothes, because ink finds its way", "check"], ["Ceramics: short nails, and a towel for your knees at the wheel", "check"]], "check"),
+        k.iconList([["Woodwork: no loose sleeves or long necklaces around the saws and planes", "check"], ["Letterpress: dark clothes, because ink finds its way", "check"], ["Ceramics: short nails, and a towel for your knees at the wheel", "check"]], "check"),
         k.text("Workshops are warm in spring and cold on January evenings until the stove catches up. Bring a layer.", { tone: "default" }),
       ],
     ),
