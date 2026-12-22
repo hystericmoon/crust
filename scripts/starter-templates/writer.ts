@@ -36,7 +36,7 @@ function home(): Page {
             [k.image("pen-notebook.jpg", "", "wide")],
             [
               k.heading("Written slowly, by one person", { eyebrow: "About", mark: false }),
-              k.text("Hello, I'm Tessa. I've been a newspaper features writer for twelve years, and this letter is the thing I write when nobody has given me a word count.", { tone: "default" }),
+              k.text("Hello, I'm Tessa. I was a newspaper features writer for twelve years, and this letter is the thing I write when nobody has given me a word count.", { tone: "default" }),
               k.link("More about me", "/about"),
             ],
           ], { widths: "equal", valign: "middle", gap: "xl" }),
@@ -246,7 +246,6 @@ function chrome(): SiteChrome {
       menu: [
         { label: "Posts", href: "/blog" },
         { label: "About", href: "/about" },
-        { label: "Subscribe", href: "/subscribe" },
       ],
       cta: { label: "Subscribe", href: "/subscribe" },
       sticky: true,

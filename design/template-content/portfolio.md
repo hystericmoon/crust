@@ -1,5 +1,7 @@
 # F124 Personal portfolio: content plan
 
+> First draft, kept for history. The template has changed since: `scripts/starter-templates/portfolio.ts` is what is published.
+
 Every word and photo below is sample content, marked "replace" in the builder (kit `placeholder`). Photos live in `scripts/starter-templates/photos/portfolio/`. Block names are Crust block types. Helper shortcuts (`k.h1`, `k.columns`) map to Heading and Columns.
 
 ## The made-up business

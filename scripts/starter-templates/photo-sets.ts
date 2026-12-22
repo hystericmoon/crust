@@ -57,7 +57,7 @@ export const signalFramedPhotos: Photo[] = inDir("signal", [
  */
 export const cornerPhotos: Photo[] = inDir("corner", [
   { file: "bread-display.jpg", alt: "Floury crusted baguettes lying together behind glass, a seeded loaf and a dark seeded roll stacked above them", ...HERO, focus: { x: 50, y: 55 } },
-  { file: "bread-display-wide.jpg", alt: "Floury crusted baguettes lying together behind glass, a seeded loaf and a dark seeded roll stacked above them", width: 1920, height: 640 },
+  { file: "bread-display-wide.jpg", alt: "Floury crusted baguettes lying together behind glass, a seeded loaf and a dark seeded roll stacked above them", width: 1920, height: 540 },
   { file: "sourdough-sliced.jpg", alt: "A sourdough loaf cut in half on a dark board, a blistered golden crust around an open, airy crumb", width: 1600, height: 1200 },
   { file: "latte-pour.jpg", alt: "Steamed milk poured in a thin stream into a white cup, forming a white heart on a flat white", width: 1920, height: 1277 },
   { file: "lemon-slice.jpg", alt: "A slice of iced lemon loaf topped with a lemon slice, on a flowered plate with a fork, on a pale wooden table", width: 1920, height: 1446 },
@@ -66,7 +66,6 @@ export const cornerPhotos: Photo[] = inDir("corner", [
   { file: "stoneware-crock.jpg", alt: "A tall salt-glazed stoneware crock with two small handles, speckled grey and brown", width: 1175, height: 1600 },
   { file: "stoneware-neck.jpg", alt: "The speckled grey glaze, rim and small handles at the neck of a stoneware crock", width: 1175, height: 783 },
   { file: "tool-wall.jpg", alt: "A workshop wall of chisels, saws and hand planes in neat rows", ...HERO },
-  { file: "poppies-vase.jpg", alt: "Orange-red poppies in a tall red glass vase on a white table, a few petals fallen beside it", ...TALL },
   { file: "pottery-shelves.jpg", alt: "Shelves and heaps of hand-painted ceramic bowls, cups and tagines in blue, yellow, orange and green, stacked on a tiled floor and up the walls of a pottery shop", width: 1320, height: 880 },
   { file: "flower-garden.jpg", alt: "A garden stall of potted petunias and flowering plants in orange pots, on a wooden table and tiered metal shelves against a grey wall", width: 1420, height: 950 },
   { file: "apple-cake.jpg", alt: "A slice of apple cake with a scoop of vanilla ice cream on a white dish, on a blue gingham cloth", ...HERO },
@@ -85,7 +84,8 @@ export const signalLogos: Photo[] = inDir("signal", [
 /** Showcase's photos (F123, Direction B): CC0 / public domain from Wikimedia Commons, each in ASSET_LICENSES.md. */
 export const showcasePhotos: Photo[] = inDir("showcase", [
   { file: "concrete-colonnade.jpg", alt: "A pale concrete building with a row of curved white fins along its front and a deep dark-ribbed entrance, a walkway and green trees stretching away under a hazy sky", width: 1440, height: 1800, focus: { x: 40, y: 55 } },
-  { file: "congress-bowls-wide.jpg", alt: "Two tall slab towers between a white dome and an upturned white bowl, on a long glass-fronted base above a reflecting pool", width: 1920, height: 760 },
+  { file: "congress-bowls.jpg", alt: "Two tall slab towers between a white dome and an upturned white bowl, on a long glass-fronted base above a reflecting pool", width: 1920, height: 1080 },
+  { file: "congress-bowls-wide.jpg", alt: "Two tall slab towers between a white dome and an upturned white bowl, on a long glass-fronted base above a reflecting pool", width: 1920, height: 640 },
   { file: "library-enclosure.jpg", alt: "A polygonal library room of dark oak shelves and stained-glass windows, a reading desk in the foreground and a red rug on a parquet floor", width: 1728, height: 1152 },
   { file: "timber-kitchen.jpg", alt: "A pine-lined room with a white kitchen along one wall, a wood stove, and glazed doors opening onto trees", width: 1920, height: 1280 },
   { file: "breeze-blocks.jpg", alt: "A veranda with a low screen wall of diamond-patterned concrete blocks, sunlight casting a dotted pattern of shadows across the walls", width: 1912, height: 1275 },
@@ -119,7 +119,6 @@ export const portfolioPhotos: Photo[] = inDir("portfolio", [
 export const clinicPhotos: Photo[] = inDir("clinic", [
   { file: "reception-tall.jpg", alt: "A bright clinic room with a tan leather sofa and a wooden floor, and a glass-walled treatment room behind it", width: 1024, height: 1280 },
   { file: "reception.jpg", alt: "A bright clinic room with a tan leather sofa and a wooden floor, and a glass-walled treatment room behind it", width: 1920, height: 1280 },
-  { file: "window-plant.jpg", alt: "A pothos plant in a pot on a windowsill beside a large window", width: 1920, height: 1440 },
   { file: "plants-stand.jpg", alt: "Three potted plants on a black metal stand", width: 1536, height: 1152 },
 ]);
 
@@ -181,8 +180,8 @@ export const stayPhotos: Photo[] = inDir("stay", [
 export const gatherPhotos: Photo[] = inDir("gather", [
   { file: "riso.jpg", alt: "Four ink drums from a risograph lying in a row on a wooden floor, their metal ends towards the camera, beside a dark cabinet", width: 883, height: 550 },
   { file: "ink-rollers.jpg", alt: "A set of hand inking rollers on a table, a large one resting in a wooden cradle and four smaller ones with wooden handles", width: 1280, height: 960 },
+  { file: "press-tall.jpg", alt: "The wooden bed of an old iron printing press, with the edge of its great wheel at the side, in front of out-of-focus museum panels", width: 1280, height: 853, focus: { x: 62, y: 50 } },
   { file: "stapler-green.jpg", alt: "A bright plastic desk stapler on a pale surface, its metal jaws at the front and a long shadow behind", width: 1920, height: 1440 },
-  { file: "stapler-black.jpg", alt: "A black metal desk stapler lying at an angle on a speckled desk, seen from above", width: 1200, height: 1600 },
   { file: "paper-stack.jpg", alt: "The edge of a thick block of old paper pages, bound along its back, lying on a white cloth", width: 921, height: 1920 },
   { file: "hall-interior.jpg", alt: "The iron and glass roof of a Victorian market hall: ribbed arches, skylights, round pendant lamps and slender columns", width: 1920, height: 435 },
   { file: "corn-exchange.jpg", alt: "The upper floors of a brick Victorian building with a row of arched windows near the roof and tall windows below, under a cloudy sky", width: 1440, height: 835 },

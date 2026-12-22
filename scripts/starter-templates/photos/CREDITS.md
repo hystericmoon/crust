@@ -111,7 +111,6 @@ Direction B "Framed". CC0 from Wikimedia Commons; the full record is in ASSET_LI
 | apple-cake.jpg | Home gallery | Apple cake with vanilla ice cream 2.jpg | W.carter | CC0 | https://commons.wikimedia.org/wiki/File:Apple_cake_with_vanilla_ice_cream_2.jpg |
 | stoneware-crock.jpg | About, pottery class | Glazed Ceramic Butter Churn.jpg | Unknown (Missouri History Museum) | Public domain | https://commons.wikimedia.org/wiki/File:Glazed_Ceramic_Butter_Churn.jpg |
 | stoneware-neck.jpg | Home, Pottery morning card (a crop of stoneware-crock.jpg) | Glazed Ceramic Butter Churn.jpg | Unknown (Missouri History Museum) | Public domain | https://commons.wikimedia.org/wiki/File:Glazed_Ceramic_Butter_Churn.jpg |
-| poppies-vase.jpg | Work, tall | Poppies bouquet 2017 G1.jpg | George Chernilevsky | Public domain | https://commons.wikimedia.org/wiki/File:Poppies_bouquet_2017_G1.jpg |
 | pottery-shelves.jpg | Work; journal post cover | Bowls, bowls, and more bowls - Essaouira, Marrakesh-Safi.jpg | Mustang Joe | CC0 | https://commons.wikimedia.org/wiki/File:Bowls,_bowls,_and_more_bowls_-_Essaouira,_Marrakesh-Safi.jpg |
 | flower-garden.jpg | Contact | Moscow, Volkov Lane 10c2, zoo flower shop, June 2026 06.jpg | Retired electrician | CC0 | https://commons.wikimedia.org/wiki/File:Moscow,_Volkov_Lane_10c2,_zoo_flower_shop,_June_2026_06.jpg |
 

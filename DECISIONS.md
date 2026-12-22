@@ -816,6 +816,13 @@ The owner chose Direction B on 2026-12-10 (https://claude.ai/artifact/1mqe4gU1zj
   first (Community, Signal, Writer), facts first (Trades, Gather, Counsel), framed (Clinic, Harbour, Academy, Portfolio, Launch);
   (2) drawn pictures for Launch and Portfolio; (3) phones: photo on the first screen, header button beside Menu; (4) plain facts
   instead of made-up ratings and results. "Bistro: C" (black with ochre). "Counsel: find more attractive color".
+- **F130 second pass, 2026-12-22 (Claude):** the four choices are built. Openings: `photoHero`, `wordsHero`, `factsHero` and `framedHero` in
+  `kit.ts`; photo-first pages show a 3:2 photo on phones and the wide crop on larger screens. Packaging (Portfolio) and app screens (Launch) are
+  original drawings, sources in `scripts/starter-templates/drawn/`. For every Crust site: header button beside Menu on phones, tables of three or
+  more columns become one block per row on phones, a figure in Stats shrinks to its column instead of breaking, the first section's photo loads
+  first, latest posts take the colours of the section around them. Three fresh checks followed (design, facts, shared code and accessibility: axe,
+  146 pages at two widths, no violations before the last fixes). Left open: A-02 (Esc closes the phone menu only where a script exists) and
+  D-16 (Gather's photos are quiet objects, no crowd: needs other photos). Community's Donate button stays on a page that explains how to give.
 
 ## F135 Counsel template (2026-12-22)
 
@@ -823,12 +830,9 @@ The owner chose Direction B on 2026-12-10 (https://claude.ai/artifact/1mqe4gU1zj
   every name, price and picture marked to replace): Home, Services, Fees, People, First meeting, Contact, a "Guides" list
   with five guides, and the linked section `book-strip`. Existing blocks only; no content-format change. Not yet in the
   store (entry, pages and pictures to be added when the store is rebuilt).
-- **Colour is open.** `sky` is only the working colour. The four directions of
-  `design/counsel-colour-2-2026-12-22.html` are the four variations of the new "Almanac" look: Sky, Midnight, Lilac,
-  Butter. To switch: set `counselColour` in `scripts/starter-templates/counsel-colour.ts`, run
-  `python3 -I scripts/starter-templates/tone-counsel.py DARK MID LIGHT` with that colour's three values from the same
-  file, then `npm run build:starters`. In each, text, muted text, links and button labels are at least 4.5:1 on both the
-  page and the sheet (lowest: Sky link on page, 4.68:1); axe passes in all four.
+- **Colour (owner, 2026-12-22): "D and E is dope".** Both are kept: Sky (D) is the template's default, Midnight (E) the look's second
+  variation, one click away in the Style settings. The pictures are toned blue and suit both. Lilac and Butter were dropped.
+  Every pair is at least 4.5:1 (lowest: Sky link on page, 4.68:1); axe passes in both. Almanac is the only look with two variations.
 - **Mono figures.** The look's font pair carries `figures: "ibm-plex-mono"`, so table figures, prices and Figures numbers
   are set in IBM Plex Mono. It is read from the two fonts already stored (Hanken Grotesk over Newsreader), so no new field.
   A site that had picked exactly those two fonts by hand would also get mono figures. Reversible.

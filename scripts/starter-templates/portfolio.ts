@@ -219,7 +219,7 @@ function contact(): Page {
             ],
           ], { widths: "equal", gap: "xl" }),
         ], { paddingY: "xl" }),
-        k.section("surface", [k.image("bakery-bags.jpg", "Visitors are welcome by appointment. The studio is a short walk from the harbour.")], {}),
+        k.section("surface", [k.image("bakery-bags.jpg", "Bags and a shop sign for Mill Lane Bakery. To see more in person, visit the studio by appointment.")], {}),
       ],
     },
   };

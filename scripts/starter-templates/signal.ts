@@ -76,7 +76,7 @@ function home(): Page {
           k.columns([
             [k.heading("From brief to launch in six weeks", { eyebrow: "How we work", mark: false }), k.text("The same three people run your project from the first call to the launch. You'll never be handed to a junior team after the pitch."), k.button("See prices", "/services", "arrow")],
             [k.steps([
-              "Brief and research. A day with your team, then a week of listening to your customers.",
+              "Brief and research. Two days with your team, then four days of interviews with your customers.",
               "First ideas on day nine. Three directions, each one shown as it would look on launch day.",
               "Design and build. One direction, made real across every place it needs to appear.",
               "Launch, then measure. We're there on the night, and we report back a month later.",

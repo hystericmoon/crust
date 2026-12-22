@@ -1,5 +1,7 @@
 # Community template: content plan (F127)
 
+> First draft, kept for history. The template has changed since: `scripts/starter-templates/community.ts` is what is published.
+
 Block names are Crust's own (Section, Heading, Text, Button, Columns, Grid, Stats, IconList, Quote, Accordion, Gallery, ImageOverlay, Image, Table, Map, ContactForm, LinkedSection). Every word and photo below is sample content, marked "to replace".
 
 ## The made-up organisation
