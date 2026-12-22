@@ -191,7 +191,7 @@ export const gatherPhotos: Photo[] = inDir("gather", [
 
 /** Academy's photos (F133): CC0 / public domain from Wikimedia Commons, each in ASSET_LICENSES.md, made black and white like Gather's. No faces, logos or readable text. */
 export const academyPhotos: Photo[] = inDir("academy", [
-  { file: "bench-tall.jpg", alt: "Three old wooden hand planes laid in a column on a speckled work surface, a chisel beside the middle one", width: 1080, height: 1920 },
+  { file: "bench-tall.jpg", alt: "Three old wooden hand planes laid in a column on a speckled work surface, a chisel beside the middle one", width: 1080, height: 1350 },
   { file: "planes.jpg", alt: "A dozen wooden and metal hand planes of different sizes lying together on a pale workbench", width: 1600, height: 982 },
   { file: "moulding-plane.jpg", alt: "A long wooden moulding plane lying on its side, its iron blade and wedge sticking up above the body", width: 1600, height: 900 },
   { file: "shavings.jpg", alt: "A heap of pale curled wood shavings on the ground beside squared offcuts of timber", width: 1500, height: 1086 },

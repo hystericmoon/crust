@@ -16,12 +16,12 @@ export const MediaContext = createContext<ReadonlyMap<string, MediaItem> | null>
 /** F081: focal points by file name, for the builder (which has no MediaContext). */
 export const MediaFocusContext = createContext<ReadonlyMap<string, FocalPoint> | null>(null);
 
-/** How wide an image shows, for the browser to pick a copy. */
+/** How wide an image shows, for the browser to pick a copy. Content has a 1rem margin on each side; `wide` is for pictures edge to edge. */
 export const imageSizes = {
-  full: "(min-width: 75rem) 75rem, 100vw",
+  full: "(min-width: 75rem) 75rem, calc(100vw - 2rem)",
   wide: "100vw",
-  half: "(min-width: 48rem) 50vw, 100vw",
-  third: "(min-width: 64rem) 33vw, (min-width: 40rem) 50vw, 100vw",
+  half: "(min-width: 48rem) 50vw, calc(100vw - 2rem)",
+  third: "(min-width: 64rem) 33vw, (min-width: 40rem) 50vw, calc(100vw - 2rem)",
   small: "12rem",
 } as const;
 

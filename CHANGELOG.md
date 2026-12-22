@@ -4,6 +4,7 @@ User-visible changes, newest first, in plain language.
 
 ## Unreleased
 
+- **Photos load faster on many phones (2026-12-22).** Published photos now also come 720 pixels wide, so many phones download about half as much for each picture. Nothing to do: it applies the next time you publish.
 - **Every template improved after the audit (2026-12-22, F130).** The thirteen home pages no longer open the same way: some start with one wide photo, some with a large statement, some with prices or a programme, some with a framed photo. Portfolio now shows drawn packaging and Launch shows its app. Made-up ratings and customer numbers are gone, and facts that disagreed between pages are corrected.
 - **Better phone pages on every site (2026-12-22, F130).** The header's main button now sits beside Menu. Tables with three or more columns turn into one small block per row, so no column is cut off. Pages start higher on the screen, buttons sit side by side when they fit, large figures never break in the middle, and the first photo loads sooner.
 - **Store demos feel finished (2026-12-22, F130).** Forms in a demo look ready to use and say "Demo: nothing is sent."
