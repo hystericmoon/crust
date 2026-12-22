@@ -1,0 +1,539 @@
+{
+  "path": "/templates/bistro",
+  "title": "Bistro template",
+  "description": "Bistro: Warm and dark, for neighbourhood restaurants: a wide painting with the headline and booking button under it, tonight's menu as rows with prices, menus with allergens written out, drinks, the kitchen, a private room and a booking form. Young Serif on near-black with ochre.",
+  "puck": {
+    "root": {
+      "props": {}
+    },
+    "content": [
+      {
+        "type": "Section",
+        "props": {
+          "id": "t-bistro-section-8",
+          "background": "background",
+          "paddingY": "lg",
+          "height": "auto",
+          "valign": "center",
+          "imageSrc": "",
+          "tint": "medium",
+          "content": [
+            {
+              "type": "Heading",
+              "props": {
+                "id": "t-bistro-heading-3",
+                "text": "Bistro",
+                "level": "h1",
+                "align": "left",
+                "size": "display",
+                "eyebrow": "Restaurants, wine bars and suppers"
+              }
+            },
+            {
+              "type": "Text",
+              "props": {
+                "id": "t-bistro-text-4",
+                "text": {
+                  "rich": 1,
+                  "blocks": [
+                    {
+                      "type": "p",
+                      "children": [
+                        {
+                          "text": "Warm and dark, for neighbourhood restaurants: a wide painting with the headline and booking button under it, tonight's menu as rows with prices, menus with allergens written out, drinks, the kitchen, a private room and a booking form. Young Serif on near-black with ochre."
+                        }
+                      ]
+                    }
+                  ]
+                },
+                "align": "left",
+                "tone": "default"
+              }
+            },
+            {
+              "type": "Heading",
+              "props": {
+                "id": "t-bistro-heading-5",
+                "text": "Free",
+                "level": "h2",
+                "align": "left",
+                "size": "normal",
+                "eyebrow": "Price",
+                "hideOn": [
+                  "desktop",
+                  "tablet"
+                ]
+              }
+            },
+            {
+              "type": "Button",
+              "props": {
+                "id": "t-bistro-button-6",
+                "label": "How to open it",
+                "href": "/help#questions",
+                "variant": "secondary",
+                "align": "left",
+                "hideOn": [
+                  "desktop",
+                  "tablet"
+                ]
+              }
+            },
+            {
+              "type": "Button",
+              "props": {
+                "id": "t-bistro-button-7",
+                "label": "Try the live demo",
+                "href": "/demos/bistro/",
+                "variant": "secondary",
+                "align": "left",
+                "icon": "external-link",
+                "iconAt": "after",
+                "hideOn": [
+                  "desktop",
+                  "tablet"
+                ]
+              }
+            }
+          ]
+        }
+      },
+      {
+        "type": "Section",
+        "props": {
+          "id": "t-bistro-section-23",
+          "background": "background",
+          "paddingY": "sm",
+          "height": "auto",
+          "valign": "center",
+          "imageSrc": "",
+          "tint": "medium",
+          "content": [
+            {
+              "type": "Columns",
+              "props": {
+                "id": "t-bistro-columns-22",
+                "count": "2",
+                "gap": "xl",
+                "column1": [
+                  {
+                    "type": "Image",
+                    "props": {
+                      "id": "t-bistro-image-9",
+                      "src": "/media/bistro-home-desktop.jpg",
+                      "alt": "The Bistro template's Home page on a computer screen",
+                      "caption": "Home page"
+                    }
+                  },
+                  {
+                    "type": "Spacer",
+                    "props": {
+                      "id": "t-bistro-spacer-10",
+                      "size": "sm"
+                    }
+                  },
+                  {
+                    "type": "Image",
+                    "props": {
+                      "id": "t-bistro-image-11",
+                      "src": "/media/bistro-menu-desktop.jpg",
+                      "alt": "The Bistro template's Menu page on a computer screen",
+                      "caption": "Menu page"
+                    }
+                  },
+                  {
+                    "type": "Spacer",
+                    "props": {
+                      "id": "t-bistro-spacer-12",
+                      "size": "sm"
+                    }
+                  },
+                  {
+                    "type": "Image",
+                    "props": {
+                      "id": "t-bistro-image-13",
+                      "src": "/media/bistro-book-desktop.jpg",
+                      "alt": "The Bistro template's Book page on a computer screen",
+                      "caption": "Book page"
+                    }
+                  }
+                ],
+                "column2": [
+                  {
+                    "type": "Heading",
+                    "props": {
+                      "id": "t-bistro-heading-14",
+                      "text": "Free",
+                      "level": "h2",
+                      "align": "left",
+                      "size": "normal",
+                      "eyebrow": "Price"
+                    }
+                  },
+                  {
+                    "type": "Text",
+                    "props": {
+                      "id": "t-bistro-text-1",
+                      "text": {
+                        "rich": 1,
+                        "blocks": [
+                          {
+                            "type": "p",
+                            "children": [
+                              {
+                                "text": "It's already in the app: open Crust and choose Pages → Start from a template."
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      "align": "left",
+                      "tone": "muted"
+                    }
+                  },
+                  {
+                    "type": "Button",
+                    "props": {
+                      "id": "t-bistro-button-2",
+                      "label": "How to open it",
+                      "href": "/help#questions",
+                      "variant": "secondary",
+                      "align": "left"
+                    }
+                  },
+                  {
+                    "type": "Button",
+                    "props": {
+                      "id": "t-bistro-button-15",
+                      "label": "Try the live demo",
+                      "href": "/demos/bistro/",
+                      "variant": "secondary",
+                      "align": "left",
+                      "icon": "external-link",
+                      "iconAt": "after"
+                    }
+                  },
+                  {
+                    "type": "Divider",
+                    "props": {
+                      "id": "t-bistro-divider-16",
+                      "kind": "line",
+                      "label": "",
+                      "width": "full",
+                      "space": "sm",
+                      "align": "left"
+                    }
+                  },
+                  {
+                    "type": "Heading",
+                    "props": {
+                      "id": "t-bistro-heading-17",
+                      "text": "What's included",
+                      "level": "h3",
+                      "align": "left",
+                      "size": "normal",
+                      "eyebrow": ""
+                    }
+                  },
+                  {
+                    "type": "IconList",
+                    "props": {
+                      "id": "t-bistro-iconlist-18",
+                      "icon": "check",
+                      "iconColor": "primary",
+                      "items": [
+                        {
+                          "text": "7 pages: Home, Menu, Drinks, The kitchen, Private dining, Visit and Book"
+                        },
+                        {
+                          "text": "A blog with 5 finished posts"
+                        },
+                        {
+                          "text": "Designs for the post page, blog page and “Page not found”"
+                        },
+                        {
+                          "text": "Fonts: Young Serif and Instrument Sans, included with Crust"
+                        },
+                        {
+                          "text": "9 photos to swap for your own"
+                        },
+                        {
+                          "text": "1 shared section, edited once for every page"
+                        },
+                        {
+                          "text": "Header, footer and colours set up in Site settings"
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "type": "Heading",
+                    "props": {
+                      "id": "t-bistro-heading-19",
+                      "text": "Licence",
+                      "level": "h3",
+                      "align": "left",
+                      "size": "normal",
+                      "eyebrow": ""
+                    }
+                  },
+                  {
+                    "type": "Text",
+                    "props": {
+                      "id": "t-bistro-text-20",
+                      "text": {
+                        "rich": 1,
+                        "blocks": [
+                          {
+                            "type": "p",
+                            "children": [
+                              {
+                                "text": "Free with Crust. Use it for as many sites as you like."
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      "align": "left",
+                      "tone": "muted"
+                    }
+                  },
+                  {
+                    "type": "Text",
+                    "props": {
+                      "id": "t-bistro-text-21",
+                      "text": {
+                        "rich": 1,
+                        "blocks": [
+                          {
+                            "type": "p",
+                            "children": [
+                              {
+                                "text": "Read the full licence",
+                                "href": "/licence"
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      "align": "left",
+                      "tone": "default"
+                    }
+                  }
+                ],
+                "column3": [],
+                "column4": [],
+                "widths": {
+                  "desktop": "two-one",
+                  "tablet": "two-one",
+                  "phone": "stack"
+                },
+                "box": {
+                  "style": "none",
+                  "padding": "md",
+                  "rounded": true
+                },
+                "highlight": {
+                  "column": 2,
+                  "style": "surface"
+                },
+                "sticky": 2
+              }
+            }
+          ]
+        }
+      },
+      {
+        "type": "Section",
+        "props": {
+          "id": "t-bistro-section-26",
+          "background": "surface",
+          "paddingY": "xl",
+          "height": "auto",
+          "valign": "center",
+          "imageSrc": "",
+          "tint": "medium",
+          "content": [
+            {
+              "type": "Heading",
+              "props": {
+                "id": "t-bistro-heading-24",
+                "text": "On a phone",
+                "level": "h2",
+                "align": "left",
+                "size": "normal",
+                "eyebrow": ""
+              }
+            },
+            {
+              "type": "Gallery",
+              "props": {
+                "id": "t-bistro-gallery-25",
+                "columns": "3",
+                "shape": "original",
+                "lightbox": "yes",
+                "images": [
+                  {
+                    "src": "/media/bistro-home-phone.jpg",
+                    "alt": "The Bistro template's Home page on a phone",
+                    "caption": "Home page"
+                  },
+                  {
+                    "src": "/media/bistro-menu-phone.jpg",
+                    "alt": "The Bistro template's Menu page on a phone",
+                    "caption": "Menu page"
+                  },
+                  {
+                    "src": "/media/bistro-book-phone.jpg",
+                    "alt": "The Bistro template's Book page on a phone",
+                    "caption": "Book page"
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      },
+      {
+        "type": "Section",
+        "props": {
+          "id": "t-bistro-section-29",
+          "background": "background",
+          "paddingY": "xl",
+          "height": "auto",
+          "valign": "center",
+          "imageSrc": "",
+          "tint": "medium",
+          "content": [
+            {
+              "type": "Heading",
+              "props": {
+                "id": "t-bistro-heading-27",
+                "text": "Other templates",
+                "level": "h2",
+                "align": "left",
+                "size": "normal",
+                "eyebrow": ""
+              }
+            },
+            {
+              "type": "Grid",
+              "props": {
+                "id": "t-bistro-grid-28",
+                "columns": "3",
+                "titleLevel": "h3",
+                "background": "background",
+                "items": [
+                  {
+                    "title": "Harbour",
+                    "text": "Architects, interiors and studios. Free with Crust.",
+                    "imageSrc": "/media/harbour-home-desktop.jpg",
+                    "imageAlt": "The Harbour template's Home page on a computer screen",
+                    "linkLabel": "See Harbour",
+                    "linkHref": "/templates/harbour"
+                  },
+                  {
+                    "title": "Signal",
+                    "text": "Agencies, product studios and events. Free with Crust.",
+                    "imageSrc": "/media/signal-home-desktop.jpg",
+                    "imageAlt": "The Signal template's Home page on a computer screen",
+                    "linkLabel": "See Signal",
+                    "linkHref": "/templates/signal"
+                  },
+                  {
+                    "title": "Corner",
+                    "text": "Bakeries, cafés, shops and makers. Free with Crust.",
+                    "imageSrc": "/media/corner-home-desktop.jpg",
+                    "imageAlt": "The Corner template's Home page on a computer screen",
+                    "linkLabel": "See Corner",
+                    "linkHref": "/templates/corner"
+                  },
+                  {
+                    "title": "Showcase",
+                    "text": "Photographers, studios and portfolios. Free with Crust.",
+                    "imageSrc": "/media/showcase-home-desktop.jpg",
+                    "imageAlt": "The Showcase template's Home page on a computer screen",
+                    "linkLabel": "See Showcase",
+                    "linkHref": "/templates/showcase"
+                  },
+                  {
+                    "title": "Portfolio",
+                    "text": "Freelance designers, developers and writers. Free with Crust.",
+                    "imageSrc": "/media/portfolio-home-desktop.jpg",
+                    "imageAlt": "The Portfolio template's Home page on a computer screen",
+                    "linkLabel": "See Portfolio",
+                    "linkHref": "/templates/portfolio"
+                  },
+                  {
+                    "title": "Clinic",
+                    "text": "Physios, dentists, therapists and yoga studios. Free with Crust.",
+                    "imageSrc": "/media/clinic-home-desktop.jpg",
+                    "imageAlt": "The Clinic template's Home page on a computer screen",
+                    "linkLabel": "See Clinic",
+                    "linkHref": "/templates/clinic"
+                  },
+                  {
+                    "title": "Launch",
+                    "text": "Apps, software and side projects. Free with Crust.",
+                    "imageSrc": "/media/launch-home-desktop.jpg",
+                    "imageAlt": "The Launch template's Home page on a computer screen",
+                    "linkLabel": "See Launch",
+                    "linkHref": "/templates/launch"
+                  },
+                  {
+                    "title": "Local trades",
+                    "text": "Plumbers, electricians, cleaners and gardeners. Free with Crust.",
+                    "imageSrc": "/media/trades-home-desktop.jpg",
+                    "imageAlt": "The Local trades template's Home page on a computer screen",
+                    "linkLabel": "See Local trades",
+                    "linkHref": "/templates/trades"
+                  },
+                  {
+                    "title": "Community",
+                    "text": "Charities, clubs, schools and places of worship. Free with Crust.",
+                    "imageSrc": "/media/community-home-desktop.jpg",
+                    "imageAlt": "The Community template's Home page on a computer screen",
+                    "linkLabel": "See Community",
+                    "linkHref": "/templates/community"
+                  },
+                  {
+                    "title": "Writer",
+                    "text": "Writers, journalists and newsletters. Free with Crust.",
+                    "imageSrc": "/media/writer-home-desktop.jpg",
+                    "imageAlt": "The Writer template's Home page on a computer screen",
+                    "linkLabel": "See Writer",
+                    "linkHref": "/templates/writer"
+                  },
+                  {
+                    "title": "Stay",
+                    "text": "Guesthouses, B&Bs and holiday lets. Free with Crust.",
+                    "imageSrc": "/media/stay-home-desktop.jpg",
+                    "imageAlt": "The Stay template's Home page on a computer screen",
+                    "linkLabel": "See Stay",
+                    "linkHref": "/templates/stay"
+                  },
+                  {
+                    "title": "Gather",
+                    "text": "Fairs, festivals and one-off events. Free with Crust.",
+                    "imageSrc": "/media/gather-home-desktop.jpg",
+                    "imageAlt": "The Gather template's Home page on a computer screen",
+                    "linkLabel": "See Gather",
+                    "linkHref": "/templates/gather"
+                  },
+                  {
+                    "title": "Academy",
+                    "text": "Schools, courses and workshops. Free with Crust.",
+                    "imageSrc": "/media/academy-home-desktop.jpg",
+                    "imageAlt": "The Academy template's Home page on a computer screen",
+                    "linkLabel": "See Academy",
+                    "linkHref": "/templates/academy"
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      }
+    ]
+  }
+}

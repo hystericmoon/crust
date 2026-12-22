@@ -129,8 +129,10 @@ jobs:
   template-check:
     # F047: every template in templates/ (or the sample site) must pass the
     # template quality check. The readable report is a download on the run.
+    # 30 min (F134): fifteen templates take about 14 min, and a slow Chromium
+    # install has taken 5 more.
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
 
