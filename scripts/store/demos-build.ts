@@ -29,7 +29,8 @@ for (const { item, template } of loadStore().templates) {
     await mkdir(dirname(join(content, path)), { recursive: true });
     await writeFile(join(content, path), body);
   }
-  const env = { ...process.env, BASE_URL: CHECK_BASE_URL };
+  // Demos are never connected to a real contact Worker, whatever this machine has set.
+  const env = { ...process.env, BASE_URL: CHECK_BASE_URL, CONTACT_FORM_URL: "", TURNSTILE_SITE_KEY: "" };
   const render = spawnSync(join(ROOT, "node_modules/.bin/tsx"), ["packages/render/src/cli.ts", content, site], { cwd: ROOT, encoding: "utf8", env });
   if (render.status !== 0) throw new Error(`${template.name} didn't render:\n${render.stdout}${render.stderr}`);
   run("cargo", ["run", "-q", "-p", "crust-publish", "--", site, "--base-url", CHECK_BASE_URL, "--media", join(content, "media"), "--photo-cache", join(ROOT, ".crust-cache/photos"), "--fonts", join(ROOT, "packages/blocks/fonts")]);

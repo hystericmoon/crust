@@ -1,7 +1,7 @@
 {
   "path": "/templates/showcase",
   "title": "Showcase template",
-  "description": "Showcase: Quiet and exact, for photographers, architects and studios: a headline with one framed photo, three hard facts, work as one large photo and two small, one photograph that opens as you scroll, and a clear price. Newsreader and Inter Tight on bone, in black.",
+  "description": "Showcase: Quiet and exact, for photographers, architects and studios: one wide photograph to open, a gallery of work, one photograph that opens as you scroll, and a clear price. Newsreader and Inter Tight on bone, in black.",
   "puck": {
     "root": {
       "props": {}
@@ -40,7 +40,7 @@
                       "type": "p",
                       "children": [
                         {
-                          "text": "Quiet and exact, for photographers, architects and studios: a headline with one framed photo, three hard facts, work as one large photo and two small, one photograph that opens as you scroll, and a clear price. Newsreader and Inter Tight on bone, in black."
+                          "text": "Quiet and exact, for photographers, architects and studios: one wide photograph to open, a gallery of work, one photograph that opens as you scroll, and a clear price. Newsreader and Inter Tight on bone, in black."
                         }
                       ]
                     }
@@ -223,7 +223,7 @@
                           "text": "Fonts: Newsreader and Inter Tight, included with Crust"
                         },
                         {
-                          "text": "13 photos to swap for your own"
+                          "text": "12 photos to swap for your own"
                         },
                         {
                           "text": "1 shared section, edited once for every page"
@@ -378,7 +378,7 @@
               "type": "Grid",
               "props": {
                 "id": "t-showcase-grid-24",
-                "columns": "3",
+                "columns": "2",
                 "titleLevel": "h3",
                 "background": "background",
                 "items": [
@@ -477,14 +477,6 @@
                     "imageAlt": "The Academy template's Home page on a computer screen",
                     "linkLabel": "See Academy",
                     "linkHref": "/templates/academy"
-                  },
-                  {
-                    "title": "Bistro",
-                    "text": "Restaurants, wine bars and suppers. Free with Crust.",
-                    "imageSrc": "/media/bistro-home-desktop.jpg",
-                    "imageAlt": "The Bistro template's Home page on a computer screen",
-                    "linkLabel": "See Bistro",
-                    "linkHref": "/templates/bistro"
                   }
                 ]
               }

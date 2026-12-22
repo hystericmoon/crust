@@ -7,7 +7,7 @@ import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { CHECK_BASE_URL, unpackTemplate } from "../../packages/render/src/template-check";
 import { readSiteContent, renderSite } from "../../packages/render/src/site";
-import { demoBar, demoFiles, demoPage, demoPath, demoUrl, moveAddress, moveAddresses } from "./demos";
+import { DEMO_FORM_NOTE, demoBar, demoFiles, demoForms, demoPage, demoPath, demoUrl, moveAddress, moveAddresses } from "./demos";
 import { loadStore, ROOT, storeContentFiles } from "./load";
 import { STORE_URL } from "./model";
 
@@ -89,6 +89,22 @@ describe("a demo page", () => {
   });
 });
 
+describe("forms in a demo (F130)", () => {
+  const off = `<form class="cr-form" id="f" method="post"><p class="cr-form-off">This form isn&#x27;t connected yet. Please contact us another way.</p><fieldset class="cr-form-fields" disabled=""><input name="name"/><button type="submit" class="cr-button">Send</button></fieldset></form>`;
+  it("looks ready, says nothing is sent, and has nowhere to send to", () => {
+    const out = demoForms(off.replace('method="post"', 'action="https://forms.example.com/" method="post"'));
+    expect(out).toContain('method="dialog"');
+    expect(out).not.toContain("action=");
+    expect(out).not.toContain("disabled");
+    expect(out).not.toContain("connected yet");
+    expect(out).toContain(`<p class="cr-form-off">${DEMO_FORM_NOTE}</p><button type="submit"`);
+  });
+  it("changes nothing else", () => {
+    const other = '<form class="cr-search" action="/search/"><input disabled=""/></form>';
+    expect(demoForms(other)).toBe(other);
+  });
+});
+
 describe("every listed template as a demo", () => {
   for (const { item } of templates) {
     it(`${item.id}: every address starts inside its folder, and it has the bar`, async () => {
@@ -105,6 +121,8 @@ describe("every listed template as a demo", () => {
         if (path.endsWith(".html")) {
           expect(body, path).toContain("crust-demo-bar");
           expect(body, path).toContain('content="noindex"');
+          expect(body, path).not.toContain("connected yet");
+          for (const form of body.match(/<form\b[^>]*class="cr-form"[^>]*>/g) ?? []) expect(form, path).toContain('method="dialog"');
         }
         for (const m of body.matchAll(/\b(?:href|src|action)="(\/(?!\/)[^"]*)"|\burl\((\/(?!\/)[^)]*)\)/g)) {
           const a = m[1] ?? m[2]!;

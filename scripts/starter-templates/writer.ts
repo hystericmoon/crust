@@ -1,8 +1,8 @@
 /**
- * Writer and newsletter (F129): a weekly letter by a made-up essayist, in
- * Direction B "Framed" (F123): a big headline and three short facts on a plain
- * ground, one photo in a tall frame beside them, text never on a photo. Posts
- * come first: the Latest posts block (F119) sits right under the opening.
+ * Writer and newsletter (F129): a weekly letter by a made-up essayist.
+ * F130 (D-01): words first. A large statement opens the page with no picture,
+ * and posts come first: the Latest posts block (F119) sits right under it and
+ * brings the pictures in. Text never on a photo.
  * Look: Heritage · Parchment from the Style library (Cormorant Garamond over
  * Lora, warm paper, a deep brown): a reading look. Subscribing uses the form
  * block, which already says "not connected yet" until the owner connects it.
@@ -23,13 +23,12 @@ function home(): Page {
     puck: {
       root: { props: {} },
       content: [
-        k.framedHero({
+        k.wordsHero({
           eyebrow: "A weekly letter",
           title: "Notes on paying attention, every Thursday.",
           line: "One short essay a week about books, walks and the small ordinary things that deserve a second look. Free, with no ads.",
-          buttons: [["Subscribe, it's free", "/subscribe"], ["Read the latest", "/blog"]],
-          facts: [["Weekly", "every Thursday morning"], ["6 min", "an average read"], ["Free", "no ads, ever"]],
-          photo: "books-plant-tall.jpg",
+          button: ["Subscribe, it's free", "/subscribe"],
+          layout: "split",
         }),
         k.raw("LatestPosts", { heading: "Latest posts", headingLevel: "h2", count: 3, cover: "yes", linkLabel: "All posts" }),
         k.section("surface", [
@@ -37,7 +36,7 @@ function home(): Page {
             [k.image("pen-notebook.jpg", "", "wide")],
             [
               k.heading("Written slowly, by one person", { eyebrow: "About", mark: false }),
-              k.text("Hello, I'm Tessa. I've been a newspaper features writer for twelve years, and this letter is the thing I write when nobody has given me a word count.", { tone: "default" }),
+              k.text("Hello, I'm Tessa. I was a newspaper features writer for twelve years, and this letter is the thing I write when nobody has given me a word count.", { tone: "default" }),
               k.link("More about me", "/about"),
             ],
           ], { widths: "equal", valign: "middle", gap: "xl" }),
@@ -55,7 +54,7 @@ function home(): Page {
           ),
         ], { paddingY: "xl" }),
         k.section("surface", [
-          k.stats([["212", "letters sent so far"], ["9,400", "people read it each week"], ["1,000", "words, more or less"], ["1", "email a week, no more"]], { look: "lines", size: "lg" }),
+          k.stats([["1", "email a week, on Thursdays"], ["6 min", "an average read"], ["1,000", "words, more or less"], ["3", "things I read, at the end"]], { look: "lines", size: "lg" }),
         ], { paddingY: "lg" }),
         k.section("background", [
           k.quote("The only newsletter I read the moment it arrives, and then again on Sunday.", "Priya N.", "Reader since 2023", { align: "center" }),
@@ -100,7 +99,7 @@ function about(): Page {
         k.section("surface", [
           k.heading("How I work", { mark: false }),
           k.spacer("xs"),
-          k.iconList(["I write by hand first, then type it up on Tuesday.", "I check every fact I can, and say so when I can't.", "I don't sell your address or pass it on.", "I'd rather send nothing than send something rushed."]),
+          k.iconList(["I write by hand first, then type it up on Tuesday.", "I check every fact I can, and say so when I can't.", "I answer replies myself when I can.", "I'd rather send nothing than send something rushed."]),
         ], { width: "narrow", paddingY: "xl" }),
         k.section("background", [
           k.heading("Elsewhere", { mark: false }),
@@ -131,7 +130,7 @@ function subscribe(): Page {
               k.h1("Get the letter", { eyebrow: "Subscribe" }),
               k.text("One essay every Thursday morning. Leave your name, email and a line or two, and I'll add you to the list. You can leave with one click."),
               k.spacer("xs"),
-              k.iconList(["Free, with no ads.", "Your address is never sold or shared.", "One email a week, no more."]),
+              k.iconList(["Free, with no ads.", "Every letter is also a post on this site.", "One email a week, no more."]),
             ],
             [
               k.raw("ContactForm", {

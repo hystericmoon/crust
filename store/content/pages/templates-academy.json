@@ -1,7 +1,7 @@
 {
   "path": "/templates/academy",
   "title": "Academy template",
-  "description": "Academy: Square and plain, for small schools, courses and workshops: a big headline with three facts beside one tall black-and-white photo, the courses one by one, tutors, term dates and fees in ruled tables, and an application form. Jost on a blackboard ground with a yellow.",
+  "description": "Academy: Square and plain, for small schools, courses and workshops: a big headline beside one black-and-white photo, three facts under them, the courses one by one, tutors, term dates and fees in ruled tables, and an application form. Jost on a blackboard ground with a yellow.",
   "puck": {
     "root": {
       "props": {}
@@ -40,7 +40,7 @@
                       "type": "p",
                       "children": [
                         {
-                          "text": "Square and plain, for small schools, courses and workshops: a big headline with three facts beside one tall black-and-white photo, the courses one by one, tutors, term dates and fees in ruled tables, and an application form. Jost on a blackboard ground with a yellow."
+                          "text": "Square and plain, for small schools, courses and workshops: a big headline beside one black-and-white photo, three facts under them, the courses one by one, tutors, term dates and fees in ruled tables, and an application form. Jost on a blackboard ground with a yellow."
                         }
                       ]
                     }
@@ -420,7 +420,7 @@
               "type": "Grid",
               "props": {
                 "id": "t-academy-grid-28",
-                "columns": "3",
+                "columns": "2",
                 "titleLevel": "h3",
                 "background": "background",
                 "items": [
@@ -519,14 +519,6 @@
                     "imageAlt": "The Gather template's Home page on a computer screen",
                     "linkLabel": "See Gather",
                     "linkHref": "/templates/gather"
-                  },
-                  {
-                    "title": "Bistro",
-                    "text": "Restaurants, wine bars and suppers. Free with Crust.",
-                    "imageSrc": "/media/bistro-home-desktop.jpg",
-                    "imageAlt": "The Bistro template's Home page on a computer screen",
-                    "linkLabel": "See Bistro",
-                    "linkHref": "/templates/bistro"
                   }
                 ]
               }

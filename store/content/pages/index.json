@@ -155,7 +155,7 @@
               "type": "Grid",
               "props": {
                 "id": "home-grid-11",
-                "columns": "2",
+                "columns": "3",
                 "titleLevel": "h3",
                 "background": "background",
                 "items": [
@@ -262,14 +262,6 @@
                     "imageAlt": "The Academy template's Home page on a computer screen",
                     "linkLabel": "See Academy",
                     "linkHref": "/templates/academy"
-                  },
-                  {
-                    "title": "Bistro",
-                    "text": "Restaurants, wine bars and suppers. Free with Crust.",
-                    "imageSrc": "/media/bistro-home-desktop.jpg",
-                    "imageAlt": "The Bistro template's Home page on a computer screen",
-                    "linkLabel": "See Bistro",
-                    "linkHref": "/templates/bistro"
                   }
                 ]
               }

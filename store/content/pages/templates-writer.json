@@ -1,7 +1,7 @@
 {
   "path": "/templates/writer",
   "title": "Writer template",
-  "description": "Writer: For writers, journalists and newsletters, posts first: a big headline with three facts beside one framed photo, your latest posts straight away, an about page and a subscribe form. Cormorant Garamond and Lora on warm paper.",
+  "description": "Writer: For writers, journalists and newsletters, posts first: a large statement, your latest posts straight away, an about page and a subscribe form. Cormorant Garamond and Lora on warm paper.",
   "puck": {
     "root": {
       "props": {}
@@ -40,7 +40,7 @@
                       "type": "p",
                       "children": [
                         {
-                          "text": "For writers, journalists and newsletters, posts first: a big headline with three facts beside one framed photo, your latest posts straight away, an about page and a subscribe form. Cormorant Garamond and Lora on warm paper."
+                          "text": "For writers, journalists and newsletters, posts first: a large statement, your latest posts straight away, an about page and a subscribe form. Cormorant Garamond and Lora on warm paper."
                         }
                       ]
                     }
@@ -255,7 +255,7 @@
                           "text": "Fonts: Cormorant Garamond and Lora, included with Crust"
                         },
                         {
-                          "text": "6 photos to swap for your own"
+                          "text": "5 photos to swap for your own"
                         },
                         {
                           "text": "1 shared section, edited once for every page"
@@ -420,7 +420,7 @@
               "type": "Grid",
               "props": {
                 "id": "t-writer-grid-28",
-                "columns": "3",
+                "columns": "2",
                 "titleLevel": "h3",
                 "background": "background",
                 "items": [
@@ -519,14 +519,6 @@
                     "imageAlt": "The Academy template's Home page on a computer screen",
                     "linkLabel": "See Academy",
                     "linkHref": "/templates/academy"
-                  },
-                  {
-                    "title": "Bistro",
-                    "text": "Restaurants, wine bars and suppers. Free with Crust.",
-                    "imageSrc": "/media/bistro-home-desktop.jpg",
-                    "imageAlt": "The Bistro template's Home page on a computer screen",
-                    "linkLabel": "See Bistro",
-                    "linkHref": "/templates/bistro"
                   }
                 ]
               }

@@ -3,7 +3,8 @@
  * for woodwork, letterpress and ceramics, made with the Hallmark skill (job
  * "join", theme Werkstatt): blackboard ground with a yellow, a putty band and
  * a blue field, Jost over Karla, square ruled cells, black-and-white
- * photographs of the shops. The opening is Direction B "Framed" (F123). Seven
+ * photographs of the shops. The opening is Direction B "Framed" (F123), the
+ * facts in a row under the words and photo (F130). Seven
  * pages (Home, Courses, Tutors, Dates, Fees and funding, Apply, Visit) plus
  * the automatic News list and five posts. There is no payment in Crust: fees
  * are paid against an invoice; the application form says "not connected yet"
@@ -96,6 +97,7 @@ function home(): Page {
           buttons: [[APPLY[0], APPLY[1]], ["See the courses", "/courses"]],
           facts: [["8", "people in a class"], ["10", "weeks a term"], ["£480", "a course, materials in"]],
           photo: "bench-tall.jpg",
+          shape: "portrait",
         }),
         k.section("surface", [
           k.heading("What an evening is like", { mark: false }),
@@ -365,7 +367,7 @@ function feesPage(): Page {
         ], { paddingY: "xl" }),
         k.section("background", [
           k.heading("Bursary places", { mark: false }),
-          k.text(["Four places a term at £240, half the fee, are kept for people on a low income.", "There is no paperwork. Write a few lines on the application form about why the full fee is hard for you. Only the two people who handle places read it.", "Bursary places are given in the order people apply. If they have gone, we tell you, and you can wait for the next term."], { tone: "default" }),
+          k.text(["Four places a term at £240, half the fee, are kept for people on a low income.", "There is no paperwork. Write a few lines on the application form about why the full fee is hard for you.", "Bursary places are given in the order people apply. If they have gone, we tell you, and you can wait for the next term."], { tone: "default" }),
           k.button("Ask for a bursary place", "/apply", "secondary"),
         ], { paddingY: "xl", width: "narrow", anchor: "bursary" }),
         k.section("surface", [
@@ -412,8 +414,8 @@ function apply(): Page {
                 emailLabel: "Email",
                 messageLabel: "A line about you (why this course, access needs, a bursary place, who to invoice)",
                 fields: [
-                  { label: "Course, taster or bench programme", kind: "text", required: "yes" },
-                  { label: "Term or Saturday you want", kind: "text", required: "yes" },
+                  { label: "Course, for example Letterpress or a taster", kind: "text", required: "yes" },
+                  { label: "Term or date, for example spring 2027 or 23 January", kind: "text", required: "yes" },
                   { label: "Have you done this craft before?", kind: "text", required: "no" },
                   { label: "Phone", kind: "tel", required: "no" },
                 ],
@@ -457,8 +459,7 @@ function visit(): Page {
         k.section("surface", [
           k.heading("The address", { mark: false }),
           k.text(ADDRESS, { tone: "default" }),
-          k.spacer("xs"),
-          k.raw("Map", { place: NAME, address: "Kiln Lane\nArdenham AD2 6QH", pin: { lat: 52.205, lng: 0.121 }, zoom: "street", ratio: "16:9", imageSrc: img("wheel.jpg"), placeholder: ["place", "address", "imageSrc"] }),
+          k.text("Look for the green gate into the yard. The three workshops open straight off it.", { tone: "default" }),
         ], { paddingY: "xl" }),
         k.section("background", [
           k.heading("Getting here", { mark: false }),

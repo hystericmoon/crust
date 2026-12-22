@@ -1,7 +1,7 @@
 {
   "path": "/templates/harbour",
   "title": "Harbour template",
-  "description": "Harbour: Calm and editorial, for architects, interior designers and studios: a headline with one framed photo, three hard facts, projects as one large photo and two small, prices and a journal. Instrument Serif on warm stone, deep green.",
+  "description": "Harbour: Calm and editorial, for architects, interior designers and studios: a headline beside one framed photo, three hard facts under them, projects as one large photo and two small, prices and a journal. Instrument Serif on warm stone, deep green.",
   "puck": {
     "root": {
       "props": {}
@@ -40,7 +40,7 @@
                       "type": "p",
                       "children": [
                         {
-                          "text": "Calm and editorial, for architects, interior designers and studios: a headline with one framed photo, three hard facts, projects as one large photo and two small, prices and a journal. Instrument Serif on warm stone, deep green."
+                          "text": "Calm and editorial, for architects, interior designers and studios: a headline beside one framed photo, three hard facts under them, projects as one large photo and two small, prices and a journal. Instrument Serif on warm stone, deep green."
                         }
                       ]
                     }
@@ -420,7 +420,7 @@
               "type": "Grid",
               "props": {
                 "id": "t-harbour-grid-28",
-                "columns": "3",
+                "columns": "2",
                 "titleLevel": "h3",
                 "background": "background",
                 "items": [
@@ -519,14 +519,6 @@
                     "imageAlt": "The Academy template's Home page on a computer screen",
                     "linkLabel": "See Academy",
                     "linkHref": "/templates/academy"
-                  },
-                  {
-                    "title": "Bistro",
-                    "text": "Restaurants, wine bars and suppers. Free with Crust.",
-                    "imageSrc": "/media/bistro-home-desktop.jpg",
-                    "imageAlt": "The Bistro template's Home page on a computer screen",
-                    "linkLabel": "See Bistro",
-                    "linkHref": "/templates/bistro"
                   }
                 ]
               }

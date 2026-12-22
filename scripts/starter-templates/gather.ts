@@ -2,9 +2,9 @@
  * Gather (F132): an event, Folio Fair, a made-up two-day small-press fair in a
  * corn exchange, made with the Hallmark skill (job "attend", theme Paste-up):
  * kraft-paper ground, copy-white cards, toner-black buttons, League Gothic
- * over Newsreader, black-and-white photographs. The opening is Direction B
- * "Framed" (F123): the date and the place are the headline, three hard facts
- * beside one tall photo. Seven pages (Home, Programme, Makers, Tickets,
+ * over Newsreader, black-and-white photographs. The opening is facts first
+ * (F130, D-01): the date and the place are the headline, beside Saturday's
+ * programme. Seven pages (Home, Programme, Makers, Tickets,
  * Travel, Exhibit, About) plus the automatic News list and five posts.
  * There is no payment in Crust: tickets are reserved on a form and paid at
  * the door; the form block says "not connected yet" until the owner connects
@@ -41,14 +41,8 @@ const sunday = [
   ["16:00", "Talk: comics, pages and the order things happen in", "Back room"],
 ];
 
-const highlights = [
-  ["When", "What", "Where"],
-  ["Sat 11:30", "Risograph demo: one drawing, three colours", "Riso room"],
-  ["Sat 13:30", "Swap table hour: bring a zine, take a zine", "Main hall"],
-  ["Sat 14:30", "Workshop: fold and staple a zine (12 places)", "Back room"],
-  ["Sun 10:00", "Quiet hour: music off, seats out, fewer people", "Main hall"],
-  ["Sun 14:00", "Talk: running a fair with volunteers", "Back room"],
-];
+/** Rows of a day's programme for the home page: time and what, straight from the full list. */
+const pick = (day: string[][], times: string[]) => [["Time", "What"], ...day.filter((r) => times.includes(r[0]!)).map((r) => [r[0]!, r[1]!])];
 
 function home(): Page {
   const k = kit("home");
@@ -59,17 +53,16 @@ function home(): Page {
     puck: {
       root: { props: {} },
       content: [
-        k.framedHero({
-          eyebrow: "",
+        k.factsHero({
           title: "Ninety small presses. 12\u00a0and\u00a013\u00a0June, Wexcombe.",
-          line: "Zines, prints and books, sold by the people who made them.",
-          buttons: [["Get tickets", "/tickets"], ["See the programme", "/programme"]],
-          facts: [["90", "tables of zines, prints and books"], ["£6", "a day, under-16s free"], ["10 to 5", "Saturday and Sunday"]],
-          photo: "press-tall.jpg",
+          line: "Zines, prints and books, sold by the people who made them. £6 a day, under-16s free.",
+          button: ["Get tickets", "/tickets"],
+          caption: "Saturday 12 June, 10:00 to 17:00",
+          rows: pick(saturday, ["10:00", "10:30", "11:30", "13:30", "14:30", "16:15"]),
         }),
         k.section("background", [
           k.heading("Who is on the tables", { mark: false }),
-          k.text("Ninety presses and makers are coming to the hall in 2027. These three are in the room both days. The full list is on the makers page.", { tone: "default" }),
+          k.text("Ninety tables fill the hall in 2027. These three makers have theirs already and are in the room both days. Everyone confirmed so far is on the makers page.", { tone: "default" }),
           k.spacer("xs"),
           k.largeAndTwo([
             { title: "Thistle & Tin Press", line: "Table 14. Letterpress pamphlets of poems and bus timetables, printed by hand.", photo: "ink-rollers.jpg", link: ["All the makers", "/makers"] },
@@ -85,11 +78,11 @@ function home(): Page {
         k.section("background", [
           k.columns([
             [
-              k.heading("A few things to put in the diary", { mark: false }),
-              k.text("The full programme is on its own page. These are the five things most people plan their day around.", { tone: "default" }),
+              k.heading("And on Sunday", { mark: false }),
+              k.text("Sunday starts with a quiet hour. Talks and demos run through the afternoon.", { tone: "default" }),
               k.link("Read the whole programme", "/programme"),
             ],
-            [k.table("Programme highlights", highlights, { look: "lines" })],
+            [k.table("Sunday 13 June, 10:00 to 17:00", pick(sunday, ["10:00", "11:00", "12:00", "13:00", "14:00", "15:00"]), { look: "lines" })],
           ], { widths: "one-two", gap: "xl" }),
         ], { paddingY: "xl" }),
         k.section("surface", [
@@ -175,15 +168,15 @@ function makers(): Page {
   return {
     path: "/makers",
     title: "Makers",
-    description: "Some of the ninety presses and makers at Folio Fair 2027, with their table numbers and what they make: zines, prints, and books and bindings.",
+    description: "The first presses and makers confirmed for Folio Fair 2027, with their table numbers and what they make: zines, prints, and books and bindings.",
     puck: {
       root: { props: {} },
       content: [
         k.section("background", [
           k.columns([
             [
-              k.h1("Some of the ninety tables", { mark: false }),
-              k.text("Each press has its own numbered table.", { tone: "default" }),
+              k.h1("The first of the ninety tables", { mark: false }),
+              k.text("These makers have their table for 2027. Most of the ninety go to applications, and we add the names in April.", { tone: "default" }),
             ],
             [k.image("ink-rollers.jpg", "", "wide")],
           ], { widths: "equal", valign: "middle", gap: "xl" }),
@@ -227,7 +220,7 @@ function makers(): Page {
             [k.heading("Full table plan on the day", { mark: false })],
             [
               k.text("A paper plan of the three rooms is handed out at the door, with every table number and name. It is also pinned up by the main stairs.", { tone: "default" }),
-              k.text("Want a table next year? Applications for 2027 are open until 28 February.", { tone: "default" }),
+              k.text("Want a table? Applications for the rest are open until 28 February.", { tone: "default" }),
               k.link("Apply for a table", "/exhibit"),
             ],
           ], { widths: "one-two", gap: "xl" }),
@@ -280,8 +273,8 @@ function tickets(): Page {
                 emailLabel: "Email",
                 messageLabel: "Who is coming? (names, access needs, a carer)",
                 fields: [
-                  { label: "Which day: Saturday, Sunday or both", kind: "text", required: "yes" },
-                  { label: "How many tickets, and which kind", kind: "text", required: "yes" },
+                  { label: "Which day, for example Saturday or both", kind: "text", required: "yes" },
+                  { label: "How many tickets, for example 2 day tickets", kind: "text", required: "yes" },
                   { label: "Phone", kind: "tel", required: "no" },
                 ],
                 submitLabel: "Reserve my tickets",
@@ -299,7 +292,7 @@ function tickets(): Page {
                 ["Can I bring a bag?", "Yes. Small bags are fine. Large bags and suitcases go in the cloakroom, for free, to keep the aisles clear."],
                 ["Are children welcome?", "Yes, and under-16s are free. There is a drawing table in the Back room both days, and the workshops are open to children."],
                 ["Can I bring a dog?", "Assistance dogs are welcome. Other dogs have to stay at home, because the aisles are narrow and the hall is busy."],
-                ["What if the fair is cancelled?", "We have never had to. Tickets are paid for at the door, so there is nothing to refund, and stallholders get their fee back in full."],
+                ["What if the fair is cancelled?", "Tickets are paid for at the door, so there is nothing to refund, and stallholders get their fee back in full."],
                 ["Is the hall accessible?", "Yes. Entry is step-free from Market Place, there is a lift to the gallery, and an accessible toilet on the ground floor."],
                 ["What is the quiet hour?", "From 10:00 to 11:00 on Sunday the music is off, the hall is less crowded, and seats are put out along the walls."],
                 ["Will there be somewhere to sit?", "Yes. Seats are along the walls of the Main hall, in the Back room and the Riso room, and in the cafe."],
@@ -335,7 +328,7 @@ function travel(): Page {
         k.section("surface", [
           k.heading("Find us", { mark: false }),
           k.spacer("xs"),
-          k.raw("Map", { place: "The Corn Exchange", address: "Market Place\nWexcombe WX1 2XX", pin: { lat: 52.9548, lng: -1.1581 }, zoom: "street", ratio: "16:9", imageSrc: img("corn-exchange.jpg"), placeholder: ["place", "address", "imageSrc"] }),
+          k.text([ADDRESS, "Come to Market Place and look for the tall brick building. The wide doors on the left are step-free."], { tone: "default" }),
         ], { paddingY: "xl" }),
         k.section("background", [
           k.columns([
@@ -345,7 +338,7 @@ function travel(): Page {
             ],
             [
               k.heading("By bus, bike or car", { mark: false }),
-              k.iconList([["Bus 7 and 12 stop on Market Place, outside the door", "bus"], ["Bike racks for 60 bikes by the side entrance, free and watched", "bike"], ["Castle Street car park, 4 minutes' walk, £3 for the day", "car"], ["Mill Lane car park, 6 minutes' walk, free on Sundays", "car"], ["Blue badge spaces on Market Place, ask a steward", "check"]], "check"),
+              k.iconList([["Bus 7 and 12 stop on Market Place, outside the door", "bus"], ["Bike racks for 60 bikes by the side entrance, free", "bike"], ["Castle Street car park, 4 minutes' walk, £3 for the day", "car"], ["Mill Lane car park, 6 minutes' walk, free on Sundays", "car"], ["Blue badge spaces on Market Place, ask a steward", "check"]], "check"),
             ],
           ], { widths: "equal", gap: "xl" }),
         ], { paddingY: "xl" }),
@@ -410,7 +403,7 @@ function exhibit(): Page {
         k.section("surface", [
           k.columns([
             [k.heading("How we choose", { mark: false })],
-            [k.steps(["You apply by 28 February, with a link to your work, or three photos by email.", "Four volunteers read every application, without seeing who sent it.", "We aim for a mix: new makers and old hands, zines and books, cheap things and dear ones.", "We email everyone by 31 March. If it is a yes, the fee is due by 30 April.", "If it is a no, we keep you on a waiting list for cancellations."])],
+            [k.steps(["You apply by 28 February, with a link to your work, or three photos by email.", "A few tables go to makers we invite. For all the others, four volunteers read every application without seeing who sent it.", "We aim for a mix: new makers and old hands, zines and books, cheap things and dear ones.", "We email everyone by 31 March. If it is a yes, the fee is due by 30 April.", "If it is a no, we keep you on a waiting list for cancellations."])],
           ], { widths: "one-two", gap: "xl" }),
         ], { paddingY: "xl" }),
         k.section("background", [
@@ -426,7 +419,7 @@ function exhibit(): Page {
                 messageLabel: "What do you make, and what will be on your table?",
                 fields: [
                   { label: "Name of your press or studio", kind: "text", required: "yes" },
-                  { label: "Which table: half, full or riso room", kind: "text", required: "yes" },
+                  { label: "Which table, for example half, full or riso room", kind: "text", required: "yes" },
                   { label: "A link to your work", kind: "text", required: "no" },
                   { label: "Phone", kind: "tel", required: "no" },
                 ],
@@ -529,7 +522,7 @@ function posts(): Post[] {
         k.heading("What to send", { mark: false }),
         k.iconList(["The name of your press or studio", "A link to your work, or three photos of what will be on your table, sent by email", "Which table you would like, and whether you would share", "A line on what you make and how much it costs"]),
         k.text([
-          "Four volunteers read every application without seeing the names, and we try to choose a mix: new makers and old hands, zines and books, cheap things and dear ones.",
+          "A few tables go to makers we invite, and they are on the makers page. For all the others, four volunteers read every application without seeing the names, and we try to choose a mix: new makers and old hands, zines and books, cheap things and dear ones.",
           "We answer everyone by 31 March. Fees are due by 30 April, and anyone we cannot fit goes on a waiting list for cancellations.",
         ], { tone: "default" }),
         k.link("Apply for a table", "/exhibit"),
@@ -570,7 +563,7 @@ function posts(): Post[] {
         k.heading("By train", { mark: false }),
         k.text("Trains to Wexcombe run twice an hour from the city. Walk out of the station, turn left along Station Road, cross the bridge and keep going to the clock. Market Place is on your right and the Corn Exchange is the tall brick building with a row of arched windows near the roof. It takes about ten minutes. The last train home leaves at 22:40.", { tone: "default" }),
         k.heading("By bus or bike", { mark: false }),
-        k.iconList([["Buses 7 and 12 stop outside the door on Market Place", "bus"], ["There are racks for 60 bikes at the side entrance, free and watched", "bike"], ["Bring a lock, and leave bags with the cloakroom rather than on the bike", "check"]], "check"),
+        k.iconList([["Buses 7 and 12 stop outside the door on Market Place", "bus"], ["There are racks for 60 bikes at the side entrance, free", "bike"], ["Bring a lock, and leave bags with the cloakroom rather than on the bike", "check"]], "check"),
         k.text("If you must drive, Castle Street car park is four minutes away and costs £3 for the day. Mill Lane is a little further and free on Sundays.", { tone: "default" }),
         k.link("Travel and access", "/travel"),
       ],

@@ -1,8 +1,8 @@
 /**
  * Local trades (F126): a small home-repairs firm (plumbing, electrics,
- * decorating, garden jobs), in Direction B "Framed" (F123): a big headline
- * and three short facts on a plain ground, one photo in a tall frame beside
- * them, text never on a photo. Look: Atelier · Clay from the Style
+ * decorating, garden jobs). F130 (D-01, D-02): facts first. The headline and
+ * the quote button sit beside what common jobs cost, so it opens and reads
+ * unlike Clinic. Text never on a photo. Look: Atelier · Clay from the Style
  * library (warm clay ground, burnt-orange accent). No portraits. Every
  * made-up word, price, name, phone number and photo is marked "to replace".
  */
@@ -15,6 +15,15 @@ const PHONE = "0118 496 0136";
 const ADDRESS = "Unit 4, Cobbler's Yard, Reading RG1 2XX";
 const HOURS = "Mon to Fri 7:30 to 18:00, Sat 8:00 to 13:00, emergencies 24 hours";
 
+const PRICES = [
+  ["Job", "From"],
+  ["Fix a dripping tap", "£85"],
+  ["Unblock a sink", "£95"],
+  ["Fit a new socket", "£110"],
+  ["Paint a room (walls and ceiling)", "£320"],
+  ["Emergency call-out", "£140"],
+];
+
 function home(): Page {
   const k = kit("home");
   return {
@@ -24,35 +33,32 @@ function home(): Page {
     puck: {
       root: { props: {} },
       content: [
-        k.framedHero({
+        k.factsHero({
           eyebrow: "Home repairs in Reading",
           title: "Fixed right. Left tidy.",
-          line: "Plumbing, electrics, decorating and garden jobs from one small team. You get a fixed price before we start, and the same two faces on the doorstep.",
-          buttons: [["Get a quote", "/quote"], ["See what we do", "/services"]],
-          facts: [["Same day", "call back, every time"], ["Fixed", "price before we start"], ["12 months", "guarantee on all work"]],
-          photo: "paint-roller-tall.jpg",
+          line: "Plumbing, electrics, decorating and garden jobs from one small team, with a fixed price before we start.",
+          button: ["Get a quote", "/quote"],
+          caption: "What common jobs cost, including VAT",
+          rows: PRICES,
         }),
         k.section("surface", [
-          k.heading("No call-out surprises. We tell you the price first, and we stick to it.", { eyebrow: "How we work" }),
-          k.link("What we do", "/services"),
-        ], { width: "narrow", paddingY: "xl" }),
+          k.stats([["Same day", "call back, every time"], ["Fixed", "price before we start"], ["12 months", "guarantee on all work"], ["2", "familiar faces on your doorstep"]], { look: "lines", size: "md" }),
+        ], { paddingY: "lg" }),
         k.section("background", [
-          k.heading("What we do", { mark: false }),
-          k.spacer("xs"),
-          k.columns(
-            [
-              ["wrench", "Plumbing", "Leaks, taps, toilets, radiators and boilers. Emergency call-outs too."],
-              ["zap", "Electrics", "Sockets, lighting, fuse boxes and safety checks, signed off."],
-              ["paintbrush", "Decorating", "Painting, filling and papering, with dust sheets and a clean finish."],
-            ].map(([ic, title, body]) => [k.icon(ic!, "circle"), k.heading(title!, { level: "h3" }), k.text(body!), k.link("Read more", "/services")]),
-            { gap: "xl", dividers: true },
-          ),
+          k.columns([[k.heading("What we do", { mark: false })], [k.link("All services and prices", "/services", "right")]], { widths: "two-one", valign: "bottom", gap: "sm" }),
+          k.spacer("sm"),
+          k.grid([
+            { title: "Plumbing", text: "Leaks, taps, toilets, radiators and boilers. Emergency call-outs too.", link: ["Plumbing jobs", "/services"] },
+            { title: "Electrics", text: "Sockets, lighting, fuse boxes and checks for landlords.", link: ["Electrical jobs", "/services"] },
+            { title: "Decorating", text: "Painting, filling and papering, with dust sheets and a clean finish.", link: ["Decorating jobs", "/services"] },
+            { title: "Garden jobs", text: "Hedges, fences, patios and tidy-ups. Weekly or one-off.", link: ["Jobs in the garden", "/services"] },
+          ], { columns: "2", background: "surface" }),
         ], { paddingY: "xl" }),
         k.section("surface", [
           k.columns([
-            [k.image("garden-tools-tall.jpg")],
             [
               k.heading("Four steps, no surprises", { eyebrow: "Your job", mark: false }),
+              k.text("No call-out surprises. We tell you the price first, and we stick to it."),
               k.steps([
                 "Tell us. Ring, or fill in the form with a few lines. If you can, email us a photo too.",
                 "Quote. A fixed price in writing, usually within a day.",
@@ -60,13 +66,17 @@ function home(): Page {
                 "Tidy. We clear up, show you the work and leave a guarantee.",
               ]),
             ],
-          ], { widths: "equal", valign: "middle", gap: "xl" }),
+            [k.image("pipe-fitting.jpg", "", "portrait")],
+          ], { widths: "two-one", valign: "middle", gap: "xl" }),
         ], { paddingY: "xl" }),
         k.section("background", [
-          k.stats([["2,400", "jobs finished"], ["26 years", "in Reading"], ["4.9 / 5", "from local customers"], ["0", "jobs left half done"]], { look: "lines", size: "lg" }),
-        ], { paddingY: "lg" }),
+          k.columns([
+            [k.heading("Where we work", { mark: false }), k.text("Based in central Reading, about fifteen minutes' drive in every direction."), k.link("All the areas", "/areas")],
+            [k.table("Our patch and when we're there", [["Area", "When"], ["Reading and Caversham", "Any weekday"], ["Woodley and Earley", "Tuesdays and Thursdays"], ["Tilehurst and Calcot", "Wednesdays and Fridays"], ["Wokingham and Winnersh", "By arrangement, small travel charge"]], { look: "lines" })],
+          ], { widths: "one-two", gap: "xl" }),
+        ], { paddingY: "xl" }),
         k.section("surface", [
-          k.quote("They turned up when they said, fixed the leak in an hour and wiped the floor on the way out.", "Priya M.", "Customer, Caversham, 2026", { align: "center" }),
+          k.quote("They explained the price first, sorted the leak and wiped the floor on the way out.", "Priya M.", "Customer, Caversham, 2026", { align: "center" }),
         ], { width: "narrow", paddingY: "xl" }),
         k.section("background", [
           k.columns([
@@ -74,7 +84,7 @@ function home(): Page {
             [
               k.accordion([
                 ["Do you charge to quote?", "No. Quotes are free, and fixed once you accept."],
-                ["Are you insured and registered?", "Yes. We are fully insured, and our gas and electrical work is signed off by registered engineers."],
+                ["Who does the gas and electrical work?", "Tell us about the job and we'll say who will do it and what paperwork comes with it."],
                 ["Do you do small jobs?", "Yes. A dripping tap or a loose socket is just as welcome."],
                 ["Can you come at the weekend?", "Saturday mornings, and any time for emergencies."],
               ]),
@@ -102,8 +112,8 @@ function services(): Page {
         ], { width: "narrow", paddingY: "xl" }),
         k.section("background", [
           k.tabs([
-            ["Plumbing", "Leaking pipes, dripping taps, blocked sinks, new radiators, boiler servicing and bathroom fits.\n\nEmergency call-outs, any hour, with a plumber usually at your door within two hours in the Reading area."],
-            ["Electrics", "Extra sockets, new lights, outdoor power, fuse box upgrades and safety reports for landlords.\n\nAll fixed work is tested and certified."],
+            ["Plumbing", "Leaking pipes, dripping taps, blocked sinks, new radiators, boiler servicing and bathroom fits.\n\nEmergency call-outs, any hour, ring us and we'll say when we can be with you."],
+            ["Electrics", "Extra sockets, new lights, outdoor power, fuse box upgrades and reports for landlords.\n\nWe tell you what paperwork comes with the job before we start."],
             ["Decorating", "Painting, filling, papering and woodwork. We move the furniture, cover the floors and leave the room ready to use."],
             ["Garden jobs", "Hedges, fences, patios and tidy-ups. Weekly or one-off, you choose."],
           ], "underline", "h2"),
@@ -114,14 +124,7 @@ function services(): Page {
             [
               k.heading("Typical prices", { mark: false }),
               k.text("Every job is quoted, but these will give you an idea."),
-              k.table("Typical prices, including VAT", [
-                ["Job", "From"],
-                ["Fix a dripping tap", "£85"],
-                ["Unblock a sink", "£95"],
-                ["Fit a new socket", "£110"],
-                ["Paint a room (walls and ceiling)", "£320"],
-                ["Emergency call-out", "£140"],
-              ], { headers: "top", look: "lines" }),
+              k.table("Typical prices, including VAT", PRICES, { headers: "top", look: "lines" }),
             ],
           ], { widths: "equal", valign: "middle", gap: "xl" }),
         ], { paddingY: "xl" }),
@@ -131,8 +134,8 @@ function services(): Page {
           k.pricing([
             { name: "Quick fix", price: "£85", period: "per visit", description: "One small job, done properly, in an hour.", features: ["Up to one hour", "Parts at cost", "12-month guarantee"], button: ["Book a quick fix", "/quote"] },
             { name: "Half day", price: "£240", period: "four hours", description: "A handful of jobs, or one that needs time.", features: ["Up to four hours", "Parts at cost", "Clear-up included"], button: ["Book a half day", "/quote"] },
-            { name: "Landlord care", price: "£19", period: "per month", description: "Yearly safety checks and priority call-outs.", features: ["Gas and electrical checks", "Priority booking", "One call-out included"], button: ["Ask about care", "/quote"] },
-          ], { highlight: "2", badge: "Most booked", planStyle: "background" }),
+            { name: "Landlord care", price: "£19", period: "per month", description: "Yearly checks and priority call-outs.", features: ["Gas and electrical checks", "Priority booking", "One call-out included"], button: ["Ask about care", "/quote"] },
+          ], { highlight: "2", badge: "Four hours", planStyle: "background" }),
         ], { paddingY: "xl" }),
         k.section("surface", [k.image("ladder-wall.jpg", "Ladders, dust sheets and a van full of parts: we arrive ready.")], { width: "narrow", paddingY: "md" }),
         k.linkedSection("quote-strip"),
@@ -159,7 +162,7 @@ function areas(): Page {
           k.heading("Our patch", { mark: false }),
           k.spacer("xs"),
           k.columns([
-            town(["Reading and Caversham", "Our home turf. Emergencies: usually with you within two hours."]),
+            town(["Reading and Caversham", "Our home turf, and where we are most days."]),
             town(["Woodley and Earley", "Regular rounds on Tuesdays and Thursdays."]),
           ], { dividers: true, gap: "xl", rowGap: "lg" }),
           k.spacer("md"),
@@ -172,10 +175,10 @@ function areas(): Page {
           k.columns([
             [
               k.heading("Why local matters", { mark: false }),
-              k.iconList(["Short drive, so emergencies get fast answers.", "We know the older houses and their pipes.", "Neighbours recommend us, so we turn up and do it well.", "If it's outside our patch, we'll point you to someone good."]),
+              k.iconList(["A short drive between jobs.", "Older houses and their pipes are our everyday work.", "The same two people on your doorstep.", "If it's outside our patch, we'll say so."]),
             ],
-            [k.image("local-street.jpg")],
-          ], { widths: "equal", valign: "middle", gap: "xl" }),
+            [k.heading("Call us", { level: "h3", mark: false }), k.text(`${PHONE}. ${HOURS}.`), k.link("Get a quote", "/quote")],
+          ], { widths: "two-one", valign: "middle", gap: "xl" }),
         ], { paddingY: "xl" }),
         k.section("surface", [
           k.heading("If you're in our patch, you're a neighbour.", { display: true, align: "center", mark: false, level: "h2" }),
@@ -221,7 +224,7 @@ function quote(): Page {
         ], { paddingY: "xl" }),
         k.section("surface", [
           k.heading("Find us", { mark: false }),
-          k.raw("Map", { place: "Hartley & Pike", address: "Unit 4, Cobbler's Yard\nReading RG1 2XX", pin: { lat: 51.4543, lng: -0.9781 }, zoom: "street", ratio: "16:9", imageSrc: img("local-street.jpg"), placeholder: ["place", "address", "imageSrc"] }),
+          k.text([ADDRESS, "We're the green door at the far end of Cobbler's Yard. Ring before you come: we're often out on jobs."], { tone: "default" }),
         ], { paddingY: "xl" }),
         k.section("background", [
           k.heading("Good to know", { mark: false }),
@@ -271,7 +274,7 @@ function posts(): Post[] {
               "Second, open the cold taps to drain the pipes, and switch off the electrics near the leak if water is close to sockets.",
             ], { tone: "default" }),
             a.heading("Then call us", { mark: false }),
-            a.text("Tell us where the leak is and how fast it's running. If it's an emergency we'll usually be with you within two hours.", { tone: "default" }),
+            a.text("Tell us where the leak is and how fast it's running, and we'll say when we can be with you.", { tone: "default" }),
           ], { width: "narrow", paddingY: "md" }),
         ],
       },
@@ -317,7 +320,7 @@ function chrome(): SiteChrome {
     },
     footer: {
       show: true,
-      text: "Plumbing, electrics, decorating and garden jobs, Cobbler's Yard, Reading. Insured and guaranteed.",
+      text: "Plumbing, electrics, decorating and garden jobs, Cobbler's Yard, Reading. A fixed price before we start.",
       columns: [
         { title: "Visit", links: [{ label: "Services", href: "/services" }, { label: "Areas", href: "/areas" }, { label: "Get a quote", href: "/quote" }, { label: "Tips", href: "/blog" }] },
         { title: "Contact", links: [{ label: PHONE, href: `tel:${PHONE.replace(/\s/g, "")}` }, { label: EMAIL, href: `mailto:${EMAIL}` }] },

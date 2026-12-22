@@ -1,5 +1,7 @@
 # F125 Clinic and wellness: content plan
 
+> First draft, kept for history. The template has changed since: `scripts/starter-templates/clinic.ts` is what is published.
+
 All words and photos are sample content, marked "replace". Photos in `scripts/starter-templates/photos/clinic/`.
 
 ## The made-up business

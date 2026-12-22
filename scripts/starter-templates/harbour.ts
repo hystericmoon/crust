@@ -1,7 +1,7 @@
 /**
  * Harbour (F084, redone in F123): an architecture and interiors studio.
- * Direction B "Framed": a type-led opening on a flat ground with one photo
- * in a tall frame and three hard facts on a hairline row; the sections
+ * Direction B "Framed": a type-led opening on a flat ground beside one photo
+ * in a square frame, three hard facts on a hairline row under both; the sections
  * below alternate flat grounds and show "one large photo, two smaller";
  * the closing call to action is the page's only dark band. Look: Gallery ·
  * Moss from the Style library (Instrument Serif + Instrument Sans, 2px
@@ -63,6 +63,8 @@ function home(): Page {
           buttons: [["See the projects", "/work"], ["Start a project", "/contact"]],
           facts: [["4", "architects and makers"], ["8", "projects a year"], ["14", "years in practice"]],
           photo: PH.hero,
+          shape: "square",
+          widths: "equal",
         }),
         k.section("surface", [
           k.heading("We take on eight projects a year and see each one through, from the first walk around the site to the last shelf.", { eyebrow: "The studio" }),
@@ -126,7 +128,7 @@ function about(): Page {
   return {
     path: "/about",
     title: "Studio",
-    description: "Harbour Studio is four architects and makers in a former rope works in Rotterdam. Who we are, how we work and what we've been recognised for.",
+    description: "Harbour Studio is four architects and makers in a former rope works in Rotterdam. Who we are, how we work and what you get from us.",
     puck: {
       root: { props: {} },
       content: [
@@ -134,7 +136,7 @@ function about(): Page {
           k.columns([
             [
               k.h1("A small studio for houses and the rooms inside them", { eyebrow: "The studio" }),
-              k.text("Four architects and makers in a former rope works by the river. We've worked together since 2012, and we still answer our own phone."),
+              k.text("Four architects and makers in a former rope works by the river. We've worked together since 2012, and we still answer every email ourselves."),
               k.link("See the projects", "/work"),
             ],
             [k.image(PH.about, "", "portrait", { x: 45, y: 55 })],
@@ -167,16 +169,15 @@ function about(): Page {
         ], { paddingY: "xl" }),
         k.section("background", [
           k.columns([
-            [k.heading("Recognition", { mark: false }), k.text("Awards matter less to us than a client who calls back five years later. These ones we're glad of.")],
+            [k.heading("The studio in brief", { mark: false }), k.text("The plain facts, for anyone deciding whether to write to us.")],
             [
-              k.table("Awards and shortlists", [
-                ["Year", "Award", "Project"],
-                ["2026", "Houses of the Year, winner", "Valley House"],
-                ["2025", "Interior Design Awards, residential", "Spiral House"],
-                ["2024", "Public Building Prize, shortlist", "The Long Room"],
-                ["2022", "Timber in Architecture, winner", "Orchard Studio"],
-                ["2019", "Young Practice Award", "Harbour Studio"],
-              ]),
+              k.table("The studio at a glance", [
+                ["Founded", "2012"],
+                ["People", "Four architects and makers"],
+                ["Projects", "Eight a year"],
+                ["Where", ADDRESS],
+                ["Office hours", "Monday to Friday, 9:00 to 17:30"],
+              ], { headers: "none" }),
             ],
           ], { widths: "one-two", gap: "xl" }),
         ], { paddingY: "xl" }),
@@ -214,10 +215,10 @@ function services(): Page {
           k.text("Fixed prices where we can, and a clear percentage where we can't. No hourly surprises.", { align: "center" }),
           k.spacer("sm"),
           k.pricing([
-            { name: "Site study", price: "€2,400", period: "fixed", description: "Two days on site and a written study of what's possible, what it costs and what needs permission.", features: ["Site visit and measured survey", "Planning check", "Three sketch options", "A cost range from a builder"], button: ["Book a site study", "/contact"] },
+            { name: "Site study", price: "€2,400", period: "fixed", description: "A day on site and a written study of what's possible, what it costs and what needs permission.", features: ["Site visit and measured survey", "Planning check", "Three sketch options", "A cost range from a builder"], button: ["Book a site study", "/contact"] },
             { name: "Full project", price: "9%", period: "of the build cost", description: "Architecture from the first sketch to the keys, for new houses and large renovations.", features: ["Everything in the site study", "Drawings and planning application", "Builder tender and contract", "Weekly site visits", "A return visit after one year"], button: ["Start a project", "/contact"] },
             { name: "Interiors", price: "from €6,500", period: "per room", description: "Rooms, joinery, lighting and furniture, for homes that already work from the outside.", features: ["Measured drawings", "Joinery and lighting design", "Materials and samples", "Makers found and managed"], button: ["Ask about a room", "/contact"] },
-          ], { highlight: "2", badge: "Most chosen", planStyle: "surface" }),
+          ], { highlight: "2", badge: "Sketch to keys", planStyle: "surface" }),
         ], { paddingY: "xl" }),
         k.section("surface", [
           k.columns([
@@ -318,7 +319,7 @@ function posts(): Post[] {
     {
       slug: "why-we-walk-first",
       title: "Why every project starts with a walk",
-      description: "Before we draw a line, we spend a day on the site. What we look for, and why it saves our clients money.",
+      description: "Before we draw a line, we spend a day on the site. What we look for, and why we do it before drawing anything.",
       date: "2026-10-14",
       cover: img(PH.journal),
       coverAlt: altOf(PH.journal),
@@ -328,7 +329,7 @@ function posts(): Post[] {
           a.section("background", [
             a.text([
               "Every project we take on starts the same way: a whole day on the site, with the client if they can spare it, and without a sketchbook for the first hour.",
-              "It sounds slow. It's the fastest thing we do. Almost every expensive change we've seen on a building site goes back to something nobody noticed at the start.",
+              "It sounds slow. It's worth it: many late changes on a building site go back to something nobody noticed at the start.",
             ], { tone: "default" }),
             a.heading("What we look for", { mark: false }),
             a.text([
@@ -378,7 +379,7 @@ function chrome(): SiteChrome {
         { label: "Journal", href: "/blog" },
         { label: "Contact", href: "/contact" },
       ],
-      cta: { label: "", href: "" },
+      cta: { label: "Start a project", href: "/contact" },
       sticky: false,
       style: "background",
       layout: "classic",

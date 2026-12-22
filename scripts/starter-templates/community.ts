@@ -1,8 +1,8 @@
 /**
  * Community (F127): a small charity, Little Orchard Community Garden and
- * Food Share, in Direction B "Framed" (F123): a big headline and three short
- * facts on a plain ground, one photo in a tall frame beside them, text never
- * on a photo. Look: Playground · Sunny from the Style library (warm cream,
+ * Food Share. F130 (D-01, D-02): words first. A large statement fills the
+ * first screen, the next section brings a photo in, and the week is set out as
+ * a table, so it reads unlike Clinic. Text never on a photo. Look: Playground · Sunny from the Style library (warm cream,
  * rounded shapes, friendly type). No faces: the photos are a food pantry,
  * a market table and a book stack. Donations have no payment feature, so the
  * Donate buttons go to Get involved until the owner adds a donation link. Every made-up
@@ -28,19 +28,33 @@ function home(): Page {
     puck: {
       root: { props: {} },
       content: [
-        k.framedHero({
+        k.wordsHero({
           eyebrow: "A community garden in Bristol",
           title: "Good food, grown together, shared with everyone.",
-          line: "Little Orchard is a garden, a food share and a place to sit down. Come and dig, come and collect, or come for a cup of tea.",
-          buttons: [["Get involved", "/get-involved"], ["See our work", "/our-work"]],
-          facts: [["240", "households fed each week"], ["38", "growing beds, tended by neighbours"], ["Free", "to join, no sign-up needed"]],
-          photo: "pantry-tall.jpg",
+          line: "Come and dig, come and collect, or come for a cup of tea.",
+          button: ["Get involved", "/get-involved"],
+          layout: "centred",
         }),
         k.section("surface", [
-          k.heading("We started with one patch of waste ground and a wheelbarrow. Now it feeds a street.", { eyebrow: "Who we are" }),
-          k.link("Read about our work", "/our-work"),
-        ], { width: "narrow", paddingY: "xl" }),
+          k.columns([
+            [k.image("pantry-tall.jpg", "", "tall")],
+            [
+              k.heading("We started with one patch of waste ground and a wheelbarrow. Now it's a garden and a food share.", { eyebrow: "Who we are" }),
+              k.text("Little Orchard is a garden, a food share and a place to sit down. There's a wooden larder by the gate, open every day."),
+              k.link("Read about our work", "/our-work"),
+            ],
+          ], { widths: "one-two", valign: "middle", gap: "xl" }),
+        ], { paddingY: "xl" }),
         k.section("background", [
+          k.heading("A week at Little Orchard", { mark: false }),
+          k.table("When to come", [
+            ["When", "What", "Cost"],
+            ["Wednesdays, 16:00 to 18:30", "Food share", "Pay what you can, or nothing"],
+            ["Saturdays, 10:00 to 13:00", "Garden session", "Free"],
+            ["One evening a month", "Workshop", "Free, with a short sign-up"],
+          ], { look: "lines" }),
+        ], { width: "narrow", paddingY: "xl" }),
+        k.section("surface", [
           k.heading("What we do", { mark: false }),
           k.spacer("xs"),
           k.columns(
@@ -48,13 +62,12 @@ function home(): Page {
               ["leaf", "Grow", "Saturday sessions in the garden. Tools, gloves and tea provided, no experience needed."],
               ["apple", "Share", "Every Wednesday we give out fresh vegetables and store cupboard food. Pay what you can, or nothing."],
               ["book-open", "Learn", "Workshops on seeds, compost and cooking on a budget, plus a swap shelf for seeds and seedlings."],
-            ].map(([ic, title, body]) => [k.icon(ic!, "circle"), k.heading(title!, { level: "h3" }), k.text(body!), k.link("Find out more", "/our-work")]),
+            ].map(([ic, title, body]) => [k.icon(ic!, "circle"), k.heading(title!, { level: "h3" }), k.text(body!), k.link(`More about ${title === "Grow" ? "the garden" : title === "Share" ? "the food share" : "workshops"}`, "/our-work")]),
             { gap: "xl", dividers: true },
           ),
         ], { paddingY: "xl" }),
-        k.section("surface", [
+        k.section("background", [
           k.columns([
-            [k.image("village-market.jpg", "", "wide")],
             [
               k.heading("A Wednesday at the food share", { eyebrow: "How it works", mark: false }),
               k.steps([
@@ -64,19 +77,20 @@ function home(): Page {
                 "Stay for a cup of tea if you have time.",
               ]),
             ],
+            [k.image("village-market.jpg", "", "wide")],
           ], { widths: "equal", valign: "middle", gap: "xl" }),
         ], { paddingY: "xl" }),
-        k.section("background", [
-          k.stats([["4.2 tonnes", "of vegetables grown last year"], ["1 in 3", "visitors came back to volunteer"], ["62", "regular volunteers"], ["0", "food wasted from our tables"]], { look: "lines", size: "lg" }),
-        ], { paddingY: "lg" }),
         k.section("surface", [
+          k.stats([["38", "growing beds"], ["12", "beds grown for the food share"], ["Free", "to join, no sign-up needed"], ["1", "shelf for swapping seeds"]], { look: "lines", size: "lg" }),
+        ], { paddingY: "lg" }),
+        k.section("background", [
           k.quote("I came for the cabbages and stayed for the people. Now I run the Saturday tea rota.", "Mira K.", "Volunteer since 2025", { align: "center" }),
         ], { width: "narrow", paddingY: "xl" }),
-        k.section("background", [
+        k.section("surface", [
           k.columns([
             [
               k.heading("Give what you can", { mark: false }),
-              k.text("Every pound buys seeds, tools and compost. Our accounts are public."),
+              k.text("Gifts buy seeds, tools and compost. Ask us how to give."),
               k.button("Donate", DONATE, "secondary"),
             ],
             [
@@ -126,13 +140,13 @@ function ourWork(): Page {
           ], { widths: "equal", valign: "middle", gap: "xl" }),
         ], { paddingY: "xl" }),
         k.section("background", [
-          k.heading("Last year in numbers", { align: "center", mark: false }),
+          k.heading("At a glance", { align: "center", mark: false }),
           k.spacer("sm"),
-          k.stats([["4.2 tonnes", "of vegetables grown", "Beans, squash, kale and plenty of potatoes"], ["11,800", "bags given out", "On 48 Wednesdays"], ["12", "workshops", "Run by volunteers"], ["62", "regular volunteers", "Aged 9 to 84"]], { look: "boxes", size: "lg" }),
+          k.stats([["38", "raised beds", "12 grown for the food share"], ["2", "open sessions a week", "Wednesdays and Saturdays"], ["1", "workshop evening a month", "Free, with a short sign-up"], ["All", "ages welcome", "Child-sized tools provided"]], { look: "boxes", size: "lg" }),
         ], { paddingY: "xl" }),
         k.section("surface", [
           k.columns([
-            [k.heading("Seed and plant swap", { eyebrow: "Learn", mark: false }), k.text("A shelf in the shed for spare seeds and young plants. Bring some, take some, and ask a volunteer what grows well here. Every spring we pot up hundreds of seedlings to give away.")],
+            [k.heading("Seed and plant swap", { eyebrow: "Learn", mark: false }), k.text("A shelf in the shed for spare seeds and young plants. Bring some, take some, and ask a volunteer what grows well here. Every spring we pot up seedlings to give away.")],
             [k.image("seedling-pot.jpg", "", "wide")],
           ], { widths: "equal", valign: "middle", gap: "xl" }),
         ], { paddingY: "xl" }),
@@ -177,7 +191,7 @@ function getInvolved(): Page {
           k.columns(
             [
               ["leaf", "Volunteer", "Come on a Saturday. Gloves, tools and tea are waiting. Give an hour or the whole morning."],
-              ["gift", "Donate", "Gifts pay for seeds, tools and compost. Every pound goes into the garden and the larder. Email us and we'll tell you how to give."],
+              ["gift", "Donate", "Gifts pay for seeds, tools and compost. Email us and we'll tell you how to give."],
               ["handshake", "Partner with us", "Shops, schools and firms: we'd love to hear from you about surplus food, tools or a team day."],
             ].map(([ic, title, body]) => [k.icon(ic!, "circle"), k.heading(title!, { level: "h3" }), k.text(body!)]),
             { gap: "xl", dividers: true },
@@ -187,7 +201,7 @@ function getInvolved(): Page {
         ], { paddingY: "xl" }),
         k.section("background", [
           k.heading("Find us", { mark: false }),
-          k.raw("Map", { place: "Little Orchard Community Garden", address: "The Old Orchard\nMarsh Lane\nBristol BS3 1XX", pin: { lat: 51.4412, lng: -2.6021 }, zoom: "street", ratio: "16:9", imageSrc: img("village-market.jpg"), placeholder: ["place", "address", "imageSrc"] }),
+          k.text([ADDRESS, "Follow Marsh Lane to the green gate, with the wooden larder beside it. The main path from the gate is level."], { tone: "default" }),
         ], { paddingY: "xl" }),
         k.section("surface", [
           k.heading("Good to know", { mark: false }),

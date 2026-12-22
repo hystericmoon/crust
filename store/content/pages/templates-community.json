@@ -1,7 +1,7 @@
 {
   "path": "/templates/community",
   "title": "Community template",
-  "description": "Community: Warm and welcoming, for charities, clubs, schools and places of worship: a big headline with three facts beside one framed photo, what you do, ways to help, a donate button and a news page. Friendly rounded type on warm cream.",
+  "description": "Community: Warm and welcoming, for charities, clubs, schools and places of worship: a large statement to open, the week at a glance, what you do, ways to help, a donate button and a news page. Friendly rounded type on warm cream.",
   "puck": {
     "root": {
       "props": {}
@@ -40,7 +40,7 @@
                       "type": "p",
                       "children": [
                         {
-                          "text": "Warm and welcoming, for charities, clubs, schools and places of worship: a big headline with three facts beside one framed photo, what you do, ways to help, a donate button and a news page. Friendly rounded type on warm cream."
+                          "text": "Warm and welcoming, for charities, clubs, schools and places of worship: a large statement to open, the week at a glance, what you do, ways to help, a donate button and a news page. Friendly rounded type on warm cream."
                         }
                       ]
                     }
@@ -420,7 +420,7 @@
               "type": "Grid",
               "props": {
                 "id": "t-community-grid-28",
-                "columns": "3",
+                "columns": "2",
                 "titleLevel": "h3",
                 "background": "background",
                 "items": [
@@ -519,14 +519,6 @@
                     "imageAlt": "The Academy template's Home page on a computer screen",
                     "linkLabel": "See Academy",
                     "linkHref": "/templates/academy"
-                  },
-                  {
-                    "title": "Bistro",
-                    "text": "Restaurants, wine bars and suppers. Free with Crust.",
-                    "imageSrc": "/media/bistro-home-desktop.jpg",
-                    "imageAlt": "The Bistro template's Home page on a computer screen",
-                    "linkLabel": "See Bistro",
-                    "linkHref": "/templates/bistro"
                   }
                 ]
               }

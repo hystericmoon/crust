@@ -26,10 +26,10 @@ function home(): Page {
       content: [
         k.framedHero({
           eyebrow: "Physiotherapy in Leeds",
-          title: "Less pain. More of what you like doing.",
+          title: "Physiotherapy that starts by listening.",
           line: "Four physios, one calm clinic. We listen first, then treat, then show you what to do at home.",
           buttons: [["Book a visit", "/book"], ["See treatments", "/treatments"]],
-          facts: [["4", "physios on the team"], ["45 min", "at a first visit"], ["7 days", "to most first appointments"]],
+          facts: [["4", "physios on the team"], ["45 min", "at a first visit"], ["6 days", "a week, Monday to Saturday"]],
           photo: "reception-tall.jpg",
         }),
         k.section("surface", [
@@ -41,18 +41,17 @@ function home(): Page {
           k.spacer("xs"),
           k.columns(
             [
-              ["heart-pulse", "Back and neck pain", "Stiff mornings, sore shoulders, a back that goes after lifting."],
-              ["dumbbell", "Sports injuries", "Runners' knees, tennis elbow, a sprain that won't settle."],
-              ["leaf", "Long-term aches", "Pain that's been there for months. We build a plan that holds."],
-            ].map(([ic, title, body]) => [k.icon(ic!, "circle"), k.heading(title!, { level: "h3" }), k.text(body!), k.link("Read more", "/treatments")]),
+              ["heart-pulse", "Back and neck pain", "Stiff mornings, sore shoulders, a back that goes after lifting.", "Back and neck treatment"],
+              ["dumbbell", "Sports injuries", "Runners' knees, tennis elbow, a sprain that won't settle.", "Sports injury treatment"],
+              ["leaf", "Long-term aches", "Pain that's been there for months. We build a plan with you.", "Help with long-term pain"],
+            ].map(([ic, title, body, label]) => [k.icon(ic!, "circle"), k.heading(title!, { level: "h3" }), k.text(body!), k.link(label!, "/treatments")]),
             { gap: "xl", dividers: true },
           ),
         ], { paddingY: "xl" }),
         k.section("surface", [
           k.columns([
-            [k.image("window-plant-tall.jpg")],
+            [k.heading("Four steps, no surprises", { eyebrow: "Your visit", mark: false }), k.text("The same four steps whatever brings you in.")],
             [
-              k.heading("Four steps, no surprises", { eyebrow: "Your visit", mark: false }),
               k.steps([
                 "Talk. We hear your story and ask what matters to you.",
                 "Check. We test movement and strength, gently.",
@@ -60,13 +59,13 @@ function home(): Page {
                 "Plan. A short home plan you can keep up.",
               ]),
             ],
-          ], { widths: "equal", valign: "middle", gap: "xl" }),
+          ], { widths: "one-two", gap: "xl" }),
         ], { paddingY: "xl" }),
         k.section("background", [
-          k.stats([["1,200", "people treated last year"], ["3 to 6", "visits for most people"], ["9 in 10", "would recommend us"], ["1", "plan you can actually follow"]], { look: "lines", size: "lg" }),
+          k.stats([["30 min", "a follow-up visit"], ["£65", "a first visit"], ["8", "places in the Thursday class"], ["1", "home plan, written down"]], { look: "lines", size: "lg" }),
         ], { paddingY: "lg" }),
         k.section("surface", [
-          k.quote("I'd lived with my back for six years. Three visits in, I'd stopped thinking about it.", "Dan R.", "Patient, 2026", { align: "center" }),
+          k.quote("Nobody rushed me. They explained what they were doing, and the home plan fits on one page.", "Dan R.", "Patient, 2026", { align: "center" }),
         ], { width: "narrow", paddingY: "xl" }),
         k.section("background", [
           k.columns([
@@ -98,11 +97,11 @@ function treatments(): Page {
       content: [
         k.section("surface", [
           k.h1("Treatments", { eyebrow: "What we do" }),
-          k.text("Most people need between three and six visits. We'll tell you our honest guess at your first one."),
+          k.text("We'll tell you our honest guess at how many visits you need at your first one."),
         ], { width: "narrow", paddingY: "xl" }),
         k.section("background", [
           k.tabs([
-            ["Back and neck", "We look at how you sit, lift and sleep, then treat the sore area and the cause. Hands-on work, plus a few exercises.\n\nMost people feel a change in two visits."],
+            ["Back and neck", "We look at how you sit, lift and sleep, then treat the sore area and the cause. Hands-on work, plus a few exercises."],
             ["Sports injuries", "Return-to-play plans for runners, cyclists and team players. We test strength before you go back, not after."],
             ["Long-term pain", "Pain that has lasted over three months needs patience. We pace the plan, explain what is happening and keep you moving."],
             ["Movement class", "A gentle class, Thursdays 18:30, for up to eight people. Led by a physio."],
@@ -115,7 +114,7 @@ function treatments(): Page {
             { name: "First visit", price: "£65", period: "45 minutes", description: "Time to listen, test and start treatment.", features: ["Full assessment", "First treatment", "Home plan"], button: ["Book a first visit", "/book"] },
             { name: "Follow-up", price: "£50", period: "30 minutes", description: "Treatment and a check on how you're doing.", features: ["Treatment", "Exercise review", "Notes sent to you"], button: ["Book a follow-up", "/book"] },
             { name: "Movement class", price: "£12", period: "per class", description: "Gentle movement with a physio, in a small group.", features: ["Thursday 18:30", "Up to eight people", "Mats provided"], button: ["Join a class", "/book"] },
-          ], { highlight: "2", badge: "Most booked", planStyle: "background" }),
+          ], { highlight: "2", badge: "After a first visit", planStyle: "background" }),
         ], { paddingY: "xl" }),
         k.section("background", [k.image("reception.jpg", "The treatment room is on the first floor, with step-free access by lift.")], { width: "narrow", paddingY: "md" }),
         k.linkedSection("book-strip"),
@@ -130,7 +129,7 @@ function team(): Page {
   return {
     path: "/team",
     title: "Team",
-    description: "Meet the four physios at Alder Row Physiotherapy: their training, what they treat and what they like.",
+    description: "Meet the four physios at Alder Row Physiotherapy: what they treat and what they like.",
     puck: {
       root: { props: {} },
       content: [
@@ -157,8 +156,8 @@ function team(): Page {
               k.heading("What we all agree on", { mark: false }),
               k.iconList(["You know best how your body feels.", "We explain before we treat.", "You leave with a plan, not a mystery.", "We'll say so if you don't need us."]),
             ],
-            [k.image("window-plant.jpg")],
-          ], { widths: "equal", valign: "middle", gap: "xl" }),
+            [k.heading("Come and see us", { level: "h3", mark: false }), k.text(HOURS), k.link("Book a visit", "/book")],
+          ], { widths: "two-one", valign: "middle", gap: "xl" }),
         ], { paddingY: "xl" }),
         k.section("surface", [
           k.heading("We'd rather see you three times than ten.", { display: true, align: "center", mark: false, level: "h2" }),
@@ -203,7 +202,7 @@ function book(): Page {
         ], { paddingY: "xl" }),
         k.section("surface", [
           k.heading("Find us", { mark: false }),
-          k.raw("Map", { place: "Alder Row Physiotherapy", address: "6 Alder Row\nLeeds LS1 4XX", pin: { lat: 53.7997, lng: -1.5492 }, zoom: "street", ratio: "16:9", imageSrc: img("plants-stand.jpg"), placeholder: ["place", "address", "imageSrc"] }),
+          k.text([ADDRESS, "Look for the green door halfway along Alder Row. The treatment room is on the first floor, with step-free access by lift."], { tone: "default" }),
         ], { paddingY: "xl" }),
         k.section("background", [
           k.heading("Good to know", { mark: false }),
@@ -261,7 +260,7 @@ function posts(): Post[] {
     {
       slug: "a-sore-back-at-a-desk",
       title: "Three small changes for a sore back at a desk",
-      description: "You don't need a new chair. You need to move more often. Three changes that help most people.",
+      description: "You don't need a new chair. You need to move more often. Three small changes to try.",
       date: "2026-09-08",
       cover: img("plants-stand.jpg"),
       coverAlt: altOf("plants-stand.jpg"),
@@ -273,7 +272,7 @@ function posts(): Post[] {
               "Most desk-job back pain isn't from sitting wrong. It's from sitting still.",
               "Stand up every half hour, even for a minute. Move your screen to eye height. Walk to someone's desk instead of sending a message once a day.",
             ], { tone: "default" }),
-            b.text("If it still hurts after two weeks, come and see us. It's usually quick to sort out.", { tone: "default" }),
+            b.text("If it still hurts after two weeks, come and see us.", { tone: "default" }),
           ], { width: "narrow", paddingY: "md" }),
         ],
       },
