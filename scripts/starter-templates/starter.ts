@@ -24,10 +24,11 @@ import { harbourParts } from "./harbour";
 import type { StarterParts } from "./parts";
 import { launchParts } from "./launch";
 import { portfolioParts } from "./portfolio";
-import { clinicPhotos, communityPhotos, cornerPhotos, harbourPhotos, launchPhotos, portfolioPhotos, showcasePhotos, signalFramedPhotos, signalLogos, tradesPhotos, writerPhotos, stayPhotos, gatherPhotos, type Photo } from "./photo-sets";
+import { clinicPhotos, communityPhotos, cornerPhotos, harbourPhotos, launchPhotos, portfolioPhotos, showcasePhotos, signalFramedPhotos, signalLogos, tradesPhotos, writerPhotos, stayPhotos, gatherPhotos, academyPhotos, type Photo } from "./photo-sets";
 import { showcaseParts } from "./showcase";
 import { stayParts } from "./stay";
 import { gatherParts } from "./gather";
+import { academyParts } from "./academy";
 import { tradesParts } from "./trades";
 import { signalParts } from "./signal";
 import { toBase64 } from "./standins";
@@ -42,17 +43,23 @@ export interface StarterSpec {
   /** The Style library look (F072) and colour variation the template uses. */
   look: { id: string; variation: string };
   motion: "off" | "subtle" | "lively";
+  /** F133: section styles this template sets beyond the look's (a band colour of its own). */
+  sectionStyles?: Partial<NonNullable<SiteTokens["sectionStyles"]>>;
   photos: Photo[];
   parts: StarterParts;
 }
 
 /** A Style library look applied to the default tokens, with the template's motion. */
-export function lookTokens(s: Pick<StarterSpec, "look" | "motion">): SiteTokens {
+export function lookTokens(s: Pick<StarterSpec, "look" | "motion" | "sectionStyles">): SiteTokens {
   const look = findLook(s.look.id);
   const variation = look?.variations.find((v) => v.id === s.look.variation);
   if (!look || !variation) throw new Error(`No look ${s.look.id} · ${s.look.variation}`);
   const tokens = applyLook(defaultTokens, look, variation);
-  return { ...tokens, style: { ...tokens.style!, motion: s.motion } };
+  return {
+    ...tokens,
+    style: { ...tokens.style!, motion: s.motion },
+    ...(s.sectionStyles ? { sectionStyles: { ...tokens.sectionStyles!, ...s.sectionStyles } } : {}),
+  };
 }
 
 export const harbour: StarterSpec = {
@@ -196,7 +203,21 @@ export const gather: StarterSpec = {
   parts: gatherParts,
 };
 
-export const starters: StarterSpec[] = [harbour, signal, corner, showcase, portfolio, clinic, launch, trades, community, writer, stay, gather];
+/** F133: Direction B "Framed" for schools, courses and workshops: Werkstatt look (Jost over Karla), a blackboard base with a putty band and a blue field, applications by form. */
+export const academy: StarterSpec = {
+  id: "academy",
+  name: "Academy",
+  description: "Square and plain, for small schools, courses and workshops: a big headline with three facts beside one tall black-and-white photo, the courses one by one, tutors, term dates and fees in ruled tables, and an application form. Jost on a blackboard ground with a yellow.",
+  siteName: "Kiln Lane School of Making",
+  look: { id: "werkstatt", variation: "blackboard" },
+  motion: "subtle",
+  // Two bands of their own: Putty for "Dark" sections, a blue field for "Primary" ones.
+  sectionStyles: { dark: { bg: "#D2C9B9", button: "inverse" }, primary: { bg: "#2351DE", button: "inverse" } },
+  photos: academyPhotos,
+  parts: academyParts,
+};
+
+export const starters: StarterSpec[] = [harbour, signal, corner, showcase, portfolio, clinic, launch, trades, community, writer, stay, gather, academy];
 
 const photoDir = join(dirname(fileURLToPath(import.meta.url)), "photos");
 

@@ -14,6 +14,9 @@ Features Claude suggests, still open. They are not work until the owner adds the
   block that reads prices from one place, a how-to-find-us block. Details in "F131 Stay template".
 - **Event blocks (F132, 2026-12-18).** Ticket payment, tabs that hold blocks, a schedule block, an uppercase heading option.
   Details in "F132 Gather template".
+- **Course and school gaps (F133, 2026-12-22).** A brand colour per card or section (one per workshop), a term or schedule
+  block, fees typed once and reused, payment, and a phone padding bug in left-aligned boxed Figures. Details in "F133
+  Academy template".
 - **Faster site checks (F132).** Build only the demos whose template changed, or give the store's axe run its own CI job.
 - **Video uploads (F073).** Background videos are linked by address. Uploading needs size limits (a 10 s loop is 2 to 8 MB)
   and maybe Git LFS or Cloudflare R2, which may cost money. Owner's call.
@@ -691,6 +694,48 @@ The owner chose Direction B on 2026-12-10 (https://claude.ai/artifact/1mqe4gU1zj
   4. A schedule block (time, title, place, with a filter by day or room).
 - Reversible: remove `gather.ts`, `photos/gather/`, its rows in ASSET_LICENSES.md, the store entry and `templates/gather.crust`.
   The Paste-up look and League Gothic stay as they cost nothing to keep.
+
+## F133 Academy template (2026-12-22)
+
+- New template `templates/academy.crust` ("Kiln Lane School of Making", a made-up school of woodwork, letterpress and
+  ceramics; every name, price, date and photo is a stand-in to replace): Home, Courses, Tutors, Dates, Fees and funding,
+  Apply and Visit, a "News" list with five posts, and the linked section `apply-strip`. Built only from existing blocks;
+  no content-format change, no migration. Store entry, free, store page and pictures added.
+- Made with the Hallmark skill: job "join" (Apply in the header and the opening; an evening class hour by hour; courses
+  with prices; first-visit questions; ends on applying), theme Werkstatt. Sentence case: Crust has no uppercase heading
+  option.
+- Look "Werkstatt" (new Style library look, pair `werkstatt`: Jost over Karla, both SIL OFL 1.1 via @fontsource-variable):
+  square buttons, radius 0, weight 700 headings, underlined links, flat cards, plain labels.
+  Owner chose colour direction C (Claude recommended A; snapshot `design/academy-colour-2026-12-21.html`,
+  https://claude.ai/artifact/7kDMPS2roes3iBeWJpNp8A).
+  - Blackboard (default, template base): bg #110F0D, surface #1D1A16, text #E3DDD3, muted #A69D90, primary #F4C929 with
+    #14110E. Text 14.16:1 on bg, 12.83:1 on surface; muted 7.15 and 6.48; primary 12.05 and 10.92; button label 11.85.
+  - Putty: bg #D2C9B9, surface #E2DCCF, text and primary #14110E, muted #4B433E, button label #F6F1E9. Text 11.46 / 13.77;
+    muted 5.89 / 7.08; button label 16.73.
+  - Blue field: bg #2351DE, surface #1B44C2, text #EEE7D9, muted #E4DFD3, primary #E4DDCE with #14110E. Text 5.17 / 6.43;
+    muted 4.78 / 5.95; primary 4.70 / 5.86; button label 13.91. The agreed putty (#D2C9B9) as primary on blue is only
+    3.87:1, under the 4.5 needed for links, so it was lightened to #E4DDCE.
+- Bands: the template sets two section styles itself (`sectionStyles` is now an optional field of a starter): "Dark" is
+  Putty (the Apply band) and "Primary" is Blue field (the open evening band), so "Primary" is blue here, not yellow.
+- Photos (8, all in ASSET_LICENSES.md, CC0 or public domain from Wikimedia Commons, each under 400 KB, no faces, logos or
+  readable text, made black and white with `-colorspace Gray -sigmoidal-contrast 4,50%`): bench planes (three from one
+  shoot), wood shavings, a type case, a hand press, potter's wheels and a car kiln. No good hand-building photo arrived
+  (Commons refused further downloads for a while), so that course shows the kiln. The Visit map's picture is the wheels
+  photo. Replace them all with the school's own.
+- Facts kept consistent: £480 for ten weeks with materials, eight to a class, bursary £240, bench year £6,900. All dates
+  are 2027 (bench year to July 2028). The bench closing date is Friday 7 May (short enough for the Figures box).
+- No payment in Crust: the pages say an invoice is sent. The form shows "not connected yet" until it is connected. No
+  testimonials, accreditation or real organisations.
+- Waived, as for Stay and Gather: the CSS stamp and `tokens.css`; engine-CSS sloplint findings (opening past the fold at
+  1920 and 1440, inner openings shorter than the screen, four font weights); "about 80 words a screen" and section counts
+  on the table, form, question and Home pages; narrow reading sections. The "Apply for a place" wraps at 320px report is
+  the button inside the closed phone menu (open, it is one line).
+- Gaps found (Proposals): 1. A brand colour per card or section, for Hallmark's yellow / red / blue shop coding. 2. A term
+  or schedule block, and prices typed once and reused. 3. Payment and places left. 4. An uppercase heading option.
+  5. Engine bug: left-aligned Figures in the "boxes" look lose their left padding in the first column on phones
+  (`blocks-v3-css.ts`, max-width 767px rule); this template centres them to avoid it.
+- Reversible: remove `academy.ts`, `photos/academy/`, its ASSET_LICENSES.md rows, the store entry and
+  `templates/academy.crust`. The Werkstatt look and fonts can stay.
 
 ## Button gap in template openings (2026-12-17)
 

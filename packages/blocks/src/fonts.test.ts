@@ -25,10 +25,10 @@ const fraunces = findBundledFont("fraunces")!;
 const geist = findBundledFont("geist")!;
 
 describe("fonts: the bundled set", () => {
-  it("has 34 families with unique ids and names", () => {
-    expect(bundledFonts).toHaveLength(34);
-    expect(new Set(bundledFonts.map((f) => f.id)).size).toBe(34);
-    expect(new Set(bundledFonts.map((f) => f.family)).size).toBe(34);
+  it("has 36 families with unique ids and names", () => {
+    expect(bundledFonts).toHaveLength(36);
+    expect(new Set(bundledFonts.map((f) => f.id)).size).toBe(36);
+    expect(new Set(bundledFonts.map((f) => f.family)).size).toBe(36);
     expect(bundledFonts.filter((f) => f.category === "mono").length).toBeGreaterThanOrEqual(4);
   });
 
@@ -109,7 +109,7 @@ describe("fonts: CSS", () => {
 
   it("gives the admin a preview rule per font, Latin upright only", () => {
     const css = allFontsPreviewCss();
-    expect(css.match(/@font-face/g)).toHaveLength(34);
+    expect(css.match(/@font-face/g)).toHaveLength(36);
     expect(css).not.toContain("italic.woff2");
   });
 
@@ -123,8 +123,8 @@ describe("fonts: CSS", () => {
 });
 
 describe("fonts: pairs", () => {
-  it("has 15 pairs of real fonts, with headings-only fonts never used for body text", () => {
-    expect(fontPairs).toHaveLength(15);
+  it("has 16 pairs of real fonts, with headings-only fonts never used for body text", () => {
+    expect(fontPairs).toHaveLength(16);
     for (const p of fontPairs) {
       const h = findBundledFont(p.heading);
       const b = findBundledFont(p.body);

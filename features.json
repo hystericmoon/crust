@@ -1402,7 +1402,7 @@
       "description": "For a school or workshop programme: courses, tutors, dates, fees, how to apply. Full multi-page template, 6 to 8 pages and 4 to 6 posts, rich sections. Designed with the Hallmark skill (.claude/skills/hallmark, MIT): theme Werkstatt mapped to a Style library look, its job anatomy, Floor rules and sloplint on the rendered pages; project rules win (CC0 or public-domain photos, WCAG 2.2 AA, existing Crust sections only, anything more to Proposals). New template in templates/, listed free in store/list.json. Owner asked on 2026-12-17: \"Create another 5 templates. A full multi-page template, but create it with Hallmark. I want a really complex template.\"",
       "depends_on": ["F132"],
       "done_check": "npm run check:template && npm test -- store && npm run check:a11y",
-      "passes": false,
+      "passes": true,
       "needs_review": true
     },
     {

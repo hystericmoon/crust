@@ -1222,5 +1222,113 @@
       "x": 50,
       "y": 0
     }
+  },
+  {
+    "file": "academy-home-desktop.jpg",
+    "alt": "The Academy template's Home page on a computer screen",
+    "width": 1280,
+    "height": 1600,
+    "bytes": 109796,
+    "uploadedAt": "2026-11-03T00:00:00.000Z",
+    "focus": {
+      "x": 50,
+      "y": 0
+    }
+  },
+  {
+    "file": "academy-home-tablet.jpg",
+    "alt": "The Academy template's Home page on a tablet",
+    "width": 768,
+    "height": 1536,
+    "bytes": 74197,
+    "uploadedAt": "2026-11-03T00:00:00.000Z",
+    "focus": {
+      "x": 50,
+      "y": 0
+    }
+  },
+  {
+    "file": "academy-home-phone.jpg",
+    "alt": "The Academy template's Home page on a phone",
+    "width": 780,
+    "height": 2340,
+    "bytes": 148567,
+    "uploadedAt": "2026-11-03T00:00:00.000Z",
+    "focus": {
+      "x": 50,
+      "y": 0
+    }
+  },
+  {
+    "file": "academy-courses-desktop.jpg",
+    "alt": "The Academy template's Courses page on a computer screen",
+    "width": 1280,
+    "height": 1600,
+    "bytes": 170866,
+    "uploadedAt": "2026-11-03T00:00:00.000Z",
+    "focus": {
+      "x": 50,
+      "y": 0
+    }
+  },
+  {
+    "file": "academy-courses-tablet.jpg",
+    "alt": "The Academy template's Courses page on a tablet",
+    "width": 768,
+    "height": 1536,
+    "bytes": 109013,
+    "uploadedAt": "2026-11-03T00:00:00.000Z",
+    "focus": {
+      "x": 50,
+      "y": 0
+    }
+  },
+  {
+    "file": "academy-courses-phone.jpg",
+    "alt": "The Academy template's Courses page on a phone",
+    "width": 780,
+    "height": 2340,
+    "bytes": 173801,
+    "uploadedAt": "2026-11-03T00:00:00.000Z",
+    "focus": {
+      "x": 50,
+      "y": 0
+    }
+  },
+  {
+    "file": "academy-apply-desktop.jpg",
+    "alt": "The Academy template's Apply page on a computer screen",
+    "width": 1280,
+    "height": 1600,
+    "bytes": 141133,
+    "uploadedAt": "2026-11-03T00:00:00.000Z",
+    "focus": {
+      "x": 50,
+      "y": 0
+    }
+  },
+  {
+    "file": "academy-apply-tablet.jpg",
+    "alt": "The Academy template's Apply page on a tablet",
+    "width": 768,
+    "height": 1536,
+    "bytes": 90119,
+    "uploadedAt": "2026-11-03T00:00:00.000Z",
+    "focus": {
+      "x": 50,
+      "y": 0
+    }
+  },
+  {
+    "file": "academy-apply-phone.jpg",
+    "alt": "The Academy template's Apply page on a phone",
+    "width": 780,
+    "height": 2340,
+    "bytes": 201409,
+    "uploadedAt": "2026-11-03T00:00:00.000Z",
+    "focus": {
+      "x": 50,
+      "y": 0
+    }
   }
 ]

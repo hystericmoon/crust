@@ -6,8 +6,9 @@ entry to docs/archive/progress-history.md.
 
 ## Current
 
-- **2026-12-18, F132: new Gather template.** The second Hallmark template: "Folio Fair", a made-up two-day small-press fair in a corn exchange. Seven pages (Home, Programme, Makers, Tickets, Travel, Exhibit, About) and a News list with five posts. New look Paste-up (kraft paper, black buttons, League Gothic headings; variations Black wall with fluorescent yellow, and Sugar paper), the owner's choice A. Ten CC0/public-domain photos, black and white. Tickets: reserve on the form, pay at the door. Review fix for every template: a header or footer button's keyboard focus ring now shows in the header's text colour (it was white on white). Waits for the owner's review: open the store, pick Gather, look at Tickets and Programme on phone and desktop, and press Tab on a page to see the ring on the header Tickets button.
-- Next: F133 Academy, then F134 Bistro, F135 Counsel, then the F130 audit of all fifteen templates.
+- **2026-12-22, F133: new Academy template.** The third Hallmark template: "Kiln Lane School of Making", a made-up school for woodwork, letterpress and ceramics. Seven pages (Home, Courses, Tutors, Dates, Fees and funding, Apply, Visit) and a News list with five posts. New look Werkstatt (Blackboard with yellow, the owner's choice C; variations Putty and Blue field), fonts Jost and Karla. Eight CC0 or public-domain photos, black and white. Fees are paid by invoice; there is no online payment. Waits for the owner's review: open the store, pick Academy, look at Home, Courses and Dates on phone and desktop, and check the blue open-evening band and the putty Apply band.
+- **2026-12-22, documents tidied (owner asked).** Handover and progress shortened, decisions before December archived word for word, 87 old progress screenshots removed (still in git history).
+- Next: F134 Bistro, then F135 Counsel, then the F130 audit of all fifteen templates.
 
 ## Waiting on the owner
 

@@ -152,6 +152,10 @@
           {
             "label": "Gather",
             "href": "/templates/gather"
+          },
+          {
+            "label": "Academy",
+            "href": "/templates/academy"
           }
         ]
       },
