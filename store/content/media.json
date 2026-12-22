@@ -1438,5 +1438,113 @@
       "x": 50,
       "y": 0
     }
+  },
+  {
+    "file": "counsel-home-desktop.jpg",
+    "alt": "The Counsel template's Home page on a computer screen",
+    "width": 1280,
+    "height": 1600,
+    "bytes": 178415,
+    "uploadedAt": "2026-11-03T00:00:00.000Z",
+    "focus": {
+      "x": 50,
+      "y": 0
+    }
+  },
+  {
+    "file": "counsel-home-tablet.jpg",
+    "alt": "The Counsel template's Home page on a tablet",
+    "width": 768,
+    "height": 1536,
+    "bytes": 113374,
+    "uploadedAt": "2026-11-03T00:00:00.000Z",
+    "focus": {
+      "x": 50,
+      "y": 0
+    }
+  },
+  {
+    "file": "counsel-home-phone.jpg",
+    "alt": "The Counsel template's Home page on a phone",
+    "width": 780,
+    "height": 2340,
+    "bytes": 131486,
+    "uploadedAt": "2026-11-03T00:00:00.000Z",
+    "focus": {
+      "x": 50,
+      "y": 0
+    }
+  },
+  {
+    "file": "counsel-fees-desktop.jpg",
+    "alt": "The Counsel template's Fees page on a computer screen",
+    "width": 1280,
+    "height": 1600,
+    "bytes": 117773,
+    "uploadedAt": "2026-11-03T00:00:00.000Z",
+    "focus": {
+      "x": 50,
+      "y": 0
+    }
+  },
+  {
+    "file": "counsel-fees-tablet.jpg",
+    "alt": "The Counsel template's Fees page on a tablet",
+    "width": 768,
+    "height": 1536,
+    "bytes": 87100,
+    "uploadedAt": "2026-11-03T00:00:00.000Z",
+    "focus": {
+      "x": 50,
+      "y": 0
+    }
+  },
+  {
+    "file": "counsel-fees-phone.jpg",
+    "alt": "The Counsel template's Fees page on a phone",
+    "width": 780,
+    "height": 2340,
+    "bytes": 113629,
+    "uploadedAt": "2026-11-03T00:00:00.000Z",
+    "focus": {
+      "x": 50,
+      "y": 0
+    }
+  },
+  {
+    "file": "counsel-contact-desktop.jpg",
+    "alt": "The Counsel template's Contact page on a computer screen",
+    "width": 1280,
+    "height": 1600,
+    "bytes": 101949,
+    "uploadedAt": "2026-11-03T00:00:00.000Z",
+    "focus": {
+      "x": 50,
+      "y": 0
+    }
+  },
+  {
+    "file": "counsel-contact-tablet.jpg",
+    "alt": "The Counsel template's Contact page on a tablet",
+    "width": 768,
+    "height": 1536,
+    "bytes": 79678,
+    "uploadedAt": "2026-11-03T00:00:00.000Z",
+    "focus": {
+      "x": 50,
+      "y": 0
+    }
+  },
+  {
+    "file": "counsel-contact-phone.jpg",
+    "alt": "The Counsel template's Contact page on a phone",
+    "width": 780,
+    "height": 2340,
+    "bytes": 94317,
+    "uploadedAt": "2026-11-03T00:00:00.000Z",
+    "focus": {
+      "x": 50,
+      "y": 0
+    }
   }
 ]

@@ -378,7 +378,7 @@
               "type": "Grid",
               "props": {
                 "id": "t-showcase-grid-24",
-                "columns": "3",
+                "columns": "2",
                 "titleLevel": "h3",
                 "background": "background",
                 "items": [
@@ -485,6 +485,14 @@
                     "imageAlt": "The Bistro template's Home page on a computer screen",
                     "linkLabel": "See Bistro",
                     "linkHref": "/templates/bistro"
+                  },
+                  {
+                    "title": "Counsel",
+                    "text": "Law, accounting and advice. Free with Crust.",
+                    "imageSrc": "/media/counsel-home-desktop.jpg",
+                    "imageAlt": "The Counsel template's Home page on a computer screen",
+                    "linkLabel": "See Counsel",
+                    "linkHref": "/templates/counsel"
                   }
                 ]
               }
