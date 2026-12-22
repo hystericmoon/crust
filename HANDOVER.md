@@ -13,7 +13,7 @@ message the owner asked for every time). Content JSON: `crust-content-format`.
 The message after every `/clear` stays the same: "Read HANDOVER.md on
 branch <branch> and continue".
 
-Last updated: 2026-12-22 (F133 Academy finished, third of the five Hallmark templates; documents tidied; next F134 Bistro); branch `ccr-d50f7e80-weuq18`.
+Last updated: 2026-12-22 (F133 Academy merged, PR #168; documents tidied; next F134 Bistro and F135 Counsel side by side); branch `ccr-d50f7e80-weuq18`.
 
 ## Now: five Hallmark templates (owner, 2026-12-17), then the audit
 
