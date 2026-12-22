@@ -12,6 +12,9 @@ Features Claude suggests, still open. They are not work until the owner adds the
 
 - **Blocks for guesthouses and other booking sites (F131, 2026-12-18).** Live availability with a deposit link, a rate-table
   block that reads prices from one place, a how-to-find-us block. Details in "F131 Stay template".
+- **Google login and ten ideas (2026-12-22, he asked).** Drawn on https://claude.ai/artifact/ANAvt2ADVfaW6eJRuogAc1, source
+  `design/ideas-2026-12-22/`. Login: A Google in Cloudflare Access (recommended), B clients too, C visitors. First three ideas:
+  version history, facts typed once, client mode. Waiting for his picks.
 - **Optional message in the contact form (F130, 2026-12-22).** The form block always requires its message, so a booking form has to say "or write none".
 - **Event blocks (F132, 2026-12-18).** Ticket payment, tabs that hold blocks, a schedule block, an uppercase heading option.
   Details in "F132 Gather template".
