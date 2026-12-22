@@ -812,3 +812,7 @@ The owner chose Direction B on 2026-12-10 (https://claude.ai/artifact/1mqe4gU1zj
   F131 to F133. Bistro and Counsel get their own openings. Changing the finished ones waits for his choice on the audit page.
 - Waiting for the owner: D-01 to D-18, invented ratings and results (C-39), maps of real places (C-40), Portfolio's bowls (C-19).
 - Demo phone numbers now use Ofcom's ranges reserved for drama.
+- **Owner's answers, 2026-12-22:** "Template audit choices all A": (1) four openings: photo first (Showcase, Stay, Corner, Bistro), words
+  first (Community, Signal, Writer), facts first (Trades, Gather, Counsel), framed (Clinic, Harbour, Academy, Portfolio, Launch);
+  (2) drawn pictures for Launch and Portfolio; (3) phones: photo on the first screen, header button beside Menu; (4) plain facts
+  instead of made-up ratings and results. "Bistro: C" (black with ochre). "Counsel: find more attractive color".
