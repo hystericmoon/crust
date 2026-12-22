@@ -187,14 +187,14 @@ export const styleLooks: StyleLook[] = [
     ],
   },
   {
-    // F132: from Hallmark's Paste-up theme (oklch tokens converted to hex): kraft paper, copy-white cards, toner-black buttons; League Gothic over Newsreader. The fluorescent yellow lives in Black wall, because primary is also the link colour in Crust.
+    // F132: from Hallmark's Paste-up theme (League Gothic over Newsreader). Mint is the owner's choice (2026-12-22); it replaced Kraft, and Riso blue replaced Sugar paper. Black wall keeps the theme's fluorescent yellow.
     id: "pasteup", name: "Paste-up", suits: "Fairs, festivals, zines", pair: "pasteup",
     style: style({ typeScale: "dramatic", headingWeight: 400, headingTracking: "normal", displayWeight: 400, displayTracking: "normal", labelStyle: "plain", buttonShape: "square", cardStyle: "shadow", linkStyle: "underline" }),
     buttonLook: "solid", radius: 0,
     variations: [
-      { id: "kraft", name: "Kraft", colors: c("#C4A179", "#F7F5EF", "#130E0B", "#32261C", "#130E0B", "#F7F5EF") },
+      { id: "mint", name: "Mint", colors: c("#FFFFFF", "#EAF7F1", "#0F2A2E", "#40595C", "#0B5C55", "#FFFFFF") },
       { id: "wall", name: "Black wall", colors: c("#1D1713", "#2B241F", "#EEEBE2", "#A39E94", "#ECF423", "#130E0B") },
-      { id: "sugar", name: "Sugar paper", colors: c("#BBD1BF", "#F7F5EF", "#121E17", "#3F5247", "#121E17", "#F7F5EF") },
+      { id: "riso", name: "Riso blue", colors: c("#FFFFFF", "#EEF0FA", "#1B2468", "#444C86", "#2A37A0", "#FFFFFF") },
     ],
   },
   {

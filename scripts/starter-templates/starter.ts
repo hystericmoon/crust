@@ -200,10 +200,12 @@ export const stay: StarterSpec = {
 export const gather: StarterSpec = {
   id: "gather",
   name: "Gather",
-  description: "Loud and printed, for fairs, festivals and one-off events: the date and the place as the headline beside the first day's programme, who is there, tickets and prices, how to get in, and a form to apply for a table. League Gothic on kraft paper.",
+  description: "Loud and printed, for fairs, festivals and one-off events: the date and the place as the headline beside the first day's programme, who is there, tickets and prices, how to get in, and a form to apply for a table. League Gothic on white with mint bands and teal buttons.",
   siteName: "Folio Fair",
-  look: { id: "pasteup", variation: "kraft" },
+  look: { id: "pasteup", variation: "mint" },
   motion: "subtle",
+  // Mint bands for the openings and "Dark" sections; "Primary" stays the teal.
+  sectionStyles: { dark: { bg: "#9BE3C4", button: "inverse" } },
   photos: gatherPhotos,
   parts: gatherParts,
 };

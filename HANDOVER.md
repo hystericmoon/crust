@@ -13,7 +13,7 @@ message the owner asked for every time). Content JSON: `crust-content-format`.
 The message after every `/clear` stays the same: "Read HANDOVER.md on
 branch <branch> and continue".
 
-Last updated: 2026-12-22 (template reviews recorded, guided start C chosen, Gather colour options drawn); branch `ccr-d50f7e80-weuq18`.
+Last updated: 2026-12-22 (template reviews recorded, guided start C chosen, Gather recoloured in Mint); branch `ccr-d50f7e80-weuq18`.
 
 ## Now: five Hallmark templates (owner, 2026-12-17), then the audit
 
@@ -21,12 +21,12 @@ Last updated: 2026-12-22 (template reviews recorded, guided start C chosen, Gath
 Themes and plan: DECISIONS "Five Hallmark templates". All five are done: F131 Stay, F132 Gather, F133 Academy, F134 Bistro, F135 Counsel.
 
 **Next: his answers.** Every feature in `features.json` is built; no work is half done.
-1. **Gather's new colours: one of A to I?** He marked Gather Fix ("colors are awful"); the other fourteen templates passed. Options page
-   https://claude.ai/artifact/FCzeLKZJFCR535P1QvEJS3 (A, Riso pink and blue, recommended). Values and build steps: DECISIONS "Template reviews, and new
-   colours for Gather". Build it as soon as he picks.
+1. **Gather is recoloured** in Mint and teal, his choice from nine (DECISIONS "Template reviews, and new colours for Gather"). Ask for his
+   Pass on F132, then F130 (the audit) can close. The live store still shows the brown one: publishing needs his yes.
 2. **New desktop app release (needs his yes; asked 2026-12-22, not answered).** The download is still 0.1.2 from 2026-11-11 with three
-   templates, but the store says all fifteen are "already in the app". Workflow: `desktop-release.yml`. Better after Gather's colours.
-3. **Full builder audit from a blank site (needs his yes; asked 2026-12-22, not answered).** Before the guided start.
+   templates, but the store says all fifteen are "already in the app". Workflow: `desktop-release.yml`. Gather's new colours are in.
+3. **Full builder audit from a blank site: start here.** He said on 2026-12-22 "run autonomously ... until you cannot do anything on your
+   own", so do it without asking. Scope: DECISIONS -> Proposals, and the options page below ("the full audit from a blank site").
 4. **Guided start: he chose C** (2026-12-22, https://claude.ai/artifact/EpGJdb8GfmuEU3kLu2rcL1). Ask him to confirm adding it to
    `features.json`, then build it after the audit.
 - **The live store** was published 2026-12-22 14:18 with everything up to PR #172. Ask him before publishing again.
@@ -47,7 +47,7 @@ Themes and plan: DECISIONS "Five Hallmark templates". All five are done: F131 St
 
 ## Waiting on the owner
 
-- **Reviews:** `npm run next` lists what waits. The fifteen templates are answered (2026-12-22; only Gather is a Fix), on
+- **Reviews:** `npm run next` lists what waits. The fifteen templates are answered (2026-12-22; Gather was a Fix, now recoloured), on
   https://claude.ai/artifact/4LAPH3eKfWSBt81QnPRdAn (collection `reviews`, one document per template id). F100 to F106 are on https://claude.ai/artifact/X3puhYhyddNqW68nRD6CHi
   (ArtifactData `list`, collection `reviews`, doc id = feature id: `verdict` pass/fix, `note`). Record each pass as
   `reviewed: true`; list each fix for him and ask before reworking. No alert arrives for answers.

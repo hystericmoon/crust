@@ -918,6 +918,8 @@ The owner chose Direction B on 2026-12-10 (https://claude.ai/artifact/1mqe4gU1zj
   - D Green and blush, E Orange and plum, F Lilac and red, G Mint and teal, H Night print, I Butter and cobalt (second choice): values are in
     `shot.cjs`, keys `green`, `orange`, `lilac`, `mint`, `night`, `butter`. D, H and I also need re-exported photos (`duo`). Text, link
     and button contrast is 4.5:1 or more in all nine.
-- To build it: new variations on the `pasteup` look (`packages/blocks/src/style-library.ts`) replacing Kraft and Sugar paper, `sectionStyles.dark`
-  on the `gather` starter, section styles in `scripts/starter-templates/gather.ts` (inner pages too), the words "on kraft paper" in its
-  description, then store pictures and demo. Check that sites already using Kraft keep their colours.
+- **He chose G, Mint and teal (2026-12-22). Built the same day.** Look `pasteup`: Mint replaces Kraft as the first colourway, Riso blue (from
+  A) replaces Sugar paper, Black wall stays (each look needs three). The template's "Dark" style is the mint band #9BE3C4 with an
+  inverse button (`sectionStyles`), used for every page's opening and Home's travel section; "Primary" is the teal #0B5C55. Header white.
+  Sites already on Kraft or Sugar paper keep their colours (a site stores the colours, not the name); the Style panel shows them as custom.
+  Photos stay black and white. Store pictures retaken. Not on the live store until he says publish.

@@ -1,8 +1,9 @@
 /**
  * Gather (F132): an event, Folio Fair, a made-up two-day small-press fair in a
  * corn exchange, made with the Hallmark skill (job "attend", theme Paste-up):
- * kraft-paper ground, copy-white cards, toner-black buttons, League Gothic
- * over Newsreader, black-and-white photographs. The opening is facts first
+ * white pages with mint bands (the "Dark" section style) and teal buttons, the
+ * owner's choice on 2026-12-22 over the first kraft brown, League Gothic over
+ * Newsreader, black-and-white photographs. The opening is facts first
  * (F130, D-01): the date and the place are the headline, beside Saturday's
  * programme. Seven pages (Home, Programme, Makers, Tickets,
  * Travel, Exhibit, About) plus the automatic News list and five posts.
@@ -59,6 +60,7 @@ function home(): Page {
           button: ["Get tickets", "/tickets"],
           caption: "Saturday 12 June, 10:00 to 17:00",
           rows: pick(saturday, ["10:00", "10:30", "11:30", "13:30", "14:30", "16:15"]),
+          style: "dark",
         }),
         k.section("background", [
           k.heading("Who is on the tables", { mark: false }),
@@ -85,7 +87,7 @@ function home(): Page {
             [k.table("Sunday 13 June, 10:00 to 17:00", pick(sunday, ["10:00", "11:00", "12:00", "13:00", "14:00", "15:00"]), { look: "lines" })],
           ], { widths: "one-two", gap: "xl" }),
         ], { paddingY: "xl" }),
-        k.section("surface", [
+        k.section("dark", [
           k.columns([
             [k.image("bike-racks.jpg", "", "wide")],
             [
@@ -126,7 +128,7 @@ function programme(): Page {
     puck: {
       root: { props: {} },
       content: [
-        k.section("background", [
+        k.section("dark", [
           k.columns([
             [
               k.h1("Two days, three rooms, ninety tables", { mark: false }),
@@ -172,7 +174,7 @@ function makers(): Page {
     puck: {
       root: { props: {} },
       content: [
-        k.section("background", [
+        k.section("dark", [
           k.columns([
             [
               k.h1("The first of the ninety tables", { mark: false }),
@@ -240,7 +242,7 @@ function tickets(): Page {
     puck: {
       root: { props: {} },
       content: [
-        k.section("background", [
+        k.section("dark", [
           k.columns([
             [
               k.h1("Tickets: £6 a day, £10 for both", { mark: false }),
@@ -315,7 +317,7 @@ function travel(): Page {
     puck: {
       root: { props: {} },
       content: [
-        k.section("background", [
+        k.section("dark", [
           k.columns([
             [
               k.h1("The Corn Exchange, Market Place, Wexcombe", { mark: false }),
@@ -375,7 +377,7 @@ function exhibit(): Page {
     puck: {
       root: { props: {} },
       content: [
-        k.section("background", [
+        k.section("dark", [
           k.columns([
             [
               k.h1("Applications close 28 February 2027", { mark: false }),
@@ -444,7 +446,7 @@ function about(): Page {
     puck: {
       root: { props: {} },
       content: [
-        k.section("background", [
+        k.section("dark", [
           k.columns([
             [
               k.h1("A fair run by volunteers", { mark: false }),
@@ -598,7 +600,7 @@ function chrome(): SiteChrome {
       ],
       cta: { label: "Tickets", href: "/tickets" },
       sticky: true,
-      style: "surface",
+      style: "background",
       layout: "classic",
       overHero: false,
     },
