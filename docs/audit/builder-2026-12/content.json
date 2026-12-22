@@ -1,0 +1,368 @@
+{
+ "actions": [
+  {
+   "id": "A01",
+   "screen": "Posts",
+   "action": "New post (title, address, date, required marks, duplicate address)",
+   "works": "yes",
+   "undo": "n/a",
+   "reload": "yes",
+   "published": "n/a",
+   "keyboard": "yes",
+   "note": ""
+  },
+  {
+   "id": "A02",
+   "screen": "Post editor",
+   "action": "Summary and date",
+   "works": "yes",
+   "undo": "n/a",
+   "reload": "yes",
+   "published": "n/a",
+   "keyboard": "not checked",
+   "note": ""
+  },
+  {
+   "id": "A03",
+   "screen": "Post editor",
+   "action": "Choose cover + cover alt",
+   "works": "yes",
+   "undo": "yes",
+   "reload": "yes",
+   "published": "n/a",
+   "keyboard": "not checked",
+   "note": ""
+  },
+  {
+   "id": "A04",
+   "screen": "Post editor",
+   "action": "Clear title, keep editing",
+   "works": "no",
+   "undo": "n/a",
+   "reload": "no",
+   "published": "n/a",
+   "keyboard": "not checked",
+   "note": "CO-2"
+  },
+  {
+   "id": "A05",
+   "screen": "Posts",
+   "action": "Delete post (confirm)",
+   "works": "yes",
+   "undo": "n/a",
+   "reload": "yes",
+   "published": "n/a",
+   "keyboard": "yes",
+   "note": ""
+  },
+  {
+   "id": "A06",
+   "screen": "Posts",
+   "action": "Blog page title and intro",
+   "works": "yes",
+   "undo": "n/a",
+   "reload": "yes",
+   "published": "n/a",
+   "keyboard": "not checked",
+   "note": ""
+  },
+  {
+   "id": "A07",
+   "screen": "Media picker",
+   "action": "Upload jpg, png, large (9000x6000), odd name; reject svg, gif, fake jpg",
+   "works": "yes",
+   "undo": "n/a",
+   "reload": "n/a",
+   "published": "n/a",
+   "keyboard": "not checked",
+   "note": ""
+  },
+  {
+   "id": "A08",
+   "screen": "Media picker",
+   "action": "Alt text required, save alt",
+   "works": "yes",
+   "undo": "n/a",
+   "reload": "yes",
+   "published": "n/a",
+   "keyboard": "not checked",
+   "note": ""
+  },
+  {
+   "id": "A09",
+   "screen": "Media picker",
+   "action": "Focal point (arrows, Shift+arrows)",
+   "works": "yes",
+   "undo": "n/a",
+   "reload": "yes",
+   "published": "n/a",
+   "keyboard": "yes",
+   "note": ""
+  },
+  {
+   "id": "A10",
+   "screen": "Media picker",
+   "action": "Search and no-result message",
+   "works": "yes",
+   "undo": "n/a",
+   "reload": "n/a",
+   "published": "n/a",
+   "keyboard": "not checked",
+   "note": ""
+  },
+  {
+   "id": "A11",
+   "screen": "Media picker",
+   "action": "Delete a photo used as a post cover",
+   "works": "no",
+   "undo": "n/a",
+   "reload": "n/a",
+   "published": "n/a",
+   "keyboard": "not checked",
+   "note": "CO-4"
+  },
+  {
+   "id": "A12",
+   "screen": "Media picker",
+   "action": "Open, arrow through grid, Escape, focus returns",
+   "works": "yes",
+   "undo": "n/a",
+   "reload": "n/a",
+   "published": "n/a",
+   "keyboard": "yes",
+   "note": ""
+  },
+  {
+   "id": "A13",
+   "screen": "Editor",
+   "action": "Add Contact form from layout gallery",
+   "works": "yes",
+   "undo": "n/a",
+   "reload": "yes",
+   "published": "n/a",
+   "keyboard": "not checked",
+   "note": ""
+  },
+  {
+   "id": "A14",
+   "screen": "Contact form",
+   "action": "Add, relabel, required, move, remove extra fields",
+   "works": "yes",
+   "undo": "yes",
+   "reload": "yes",
+   "published": "n/a",
+   "keyboard": "yes",
+   "note": "Undo after a quick remove did not persist: CO-1"
+  },
+  {
+   "id": "A15",
+   "screen": "Page editor",
+   "action": "Type then Undo before the autosave fires",
+   "works": "no",
+   "undo": "no",
+   "reload": "no",
+   "published": "n/a",
+   "keyboard": "not checked",
+   "note": "CO-1"
+  },
+  {
+   "id": "A16",
+   "screen": "Page editor",
+   "action": "Failed save: message and Try again",
+   "works": "yes",
+   "undo": "n/a",
+   "reload": "no",
+   "published": "n/a",
+   "keyboard": "not checked",
+   "note": "CO-3; Try again button shown, not pressed"
+  },
+  {
+   "id": "A17",
+   "screen": "Two tabs",
+   "action": "Edit same page in two tabs",
+   "works": "no",
+   "undo": "n/a",
+   "reload": "no",
+   "published": "n/a",
+   "keyboard": "not checked",
+   "note": "CO-5"
+  },
+  {
+   "id": "A18",
+   "screen": "Publish sidebar",
+   "action": "Checks and Export site folder (fake host)",
+   "works": "yes",
+   "undo": "n/a",
+   "reload": "n/a",
+   "published": "n/a",
+   "keyboard": "not checked",
+   "note": "Stale content after failed save: CO-3"
+  },
+  {
+   "id": "P01",
+   "screen": "Published",
+   "action": "Skip link, menu on phone, Escape",
+   "works": "yes",
+   "undo": "n/a",
+   "reload": "n/a",
+   "published": "yes",
+   "keyboard": "yes",
+   "note": ""
+  },
+  {
+   "id": "P02",
+   "screen": "Published",
+   "action": "Tabs, accordion, slideshow next/pause, lightbox",
+   "works": "yes",
+   "undo": "n/a",
+   "reload": "n/a",
+   "published": "yes",
+   "keyboard": "yes",
+   "note": ""
+  },
+  {
+   "id": "P03",
+   "screen": "Published",
+   "action": "Contact form validation and send to a mock endpoint",
+   "works": "yes",
+   "undo": "n/a",
+   "reload": "n/a",
+   "published": "yes",
+   "keyboard": "yes",
+   "note": ""
+  },
+  {
+   "id": "P04",
+   "screen": "Published",
+   "action": "Search (Pagefind), 404 page, blog list, video play, map fallback links",
+   "works": "yes",
+   "undo": "n/a",
+   "reload": "n/a",
+   "published": "yes",
+   "keyboard": "not checked",
+   "note": ""
+  },
+  {
+   "id": "P05",
+   "screen": "Published",
+   "action": "JavaScript off: tabs text, search message",
+   "works": "yes",
+   "undo": "n/a",
+   "reload": "n/a",
+   "published": "yes",
+   "keyboard": "not checked",
+   "note": ""
+  }
+ ],
+ "findings": [
+  {
+   "id": "CO-1",
+   "title": "Undo made before the autosave fires is not saved; the undone change comes back",
+   "severity": "S1 lost work or blocked",
+   "steps": [
+    "Open a page, make one edit and let it save",
+    "Change a heading, then press Undo within 1 s (desktop) or 3 s (web)",
+    "Wait, reload"
+   ],
+   "expected": "Reload shows the undone state",
+   "actual": "Screen shows the undone text, reload shows the undone mistake (seen in web and fake-desktop)",
+   "screenshot": "shots/s19bweb.png",
+   "cause": "apps/admin/src/app-frame/autosave.ts:105: schedule() returns early when the value equals the last saved one, but leaves the pending timer holding the older edit, which then saves (and overwrites the browser draft)",
+   "fix": "In that branch cancel the waiting save (saver.cancel(), phase 'saved') unless a save is in flight; then also rewrite the draft"
+  },
+  {
+   "id": "CO-2",
+   "title": "Post with empty title (or other invalid field): all edits since are thrown away although it says 'Kept in this browser'",
+   "severity": "S1 lost work or blocked",
+   "steps": [
+    "Open a post",
+    "Clear the title, then write a new summary",
+    "Leave or reload, open the post again"
+   ],
+   "expected": "The draft with the summary comes back",
+   "actual": "Old title and old summary; the new text is gone",
+   "screenshot": "shots/s8held.png",
+   "cause": "apps/admin/src/posts/store.ts:31 read() returns null for any draft that fails checkPost; message at apps/admin/src/App.tsx:696",
+   "fix": "Let read() return invalid unsaved drafts to the editor (validate only on save/publish/list)"
+  },
+  {
+   "id": "CO-3",
+   "title": "After a failed save, reload shows 'Saved' and publish/export silently leaves the change out",
+   "severity": "S1 lost work or blocked",
+   "steps": [
+    "Desktop (fake host): make site_write fail ('disk is full'), change the form button label: 'Not saved' shows",
+    "Reload",
+    "Status says Saved, checks say ready; press Export site folder"
+   ],
+   "expected": "Editor says not saved and retries, or publish warns",
+   "actual": "'Saved'; exported index.html has the old text. Pages screen alone says 'Changes not saved'",
+   "screenshot": "shots/s22.png",
+   "cause": "apps/admin/src/app-frame/autosave.ts:62 phase always starts 'saved'; App.tsx:193-195 loads the unsaved draft as if saved; App.tsx:543 DesktopPublishPanel gets no drafts list",
+   "fix": "On load, if the draft has savedToGitHub=false, save it again (or start in 'failed' with Try again); show unsaved drafts in DesktopPublishPanel"
+  },
+  {
+   "id": "CO-4",
+   "title": "A photo used as a post cover can be deleted; picker says 'No pages yet'",
+   "severity": "S2 wrong",
+   "steps": [
+    "Set a library photo as a post's cover",
+    "Open Change photo: 'Used on: No pages yet'",
+    "Delete from library"
+   ],
+   "expected": "Delete refused, 'Used on' names the post",
+   "actual": "Deleted; cover shows a broken image (alt text only), still referenced after reload",
+   "screenshot": "shots/s6deleted2.png",
+   "cause": "apps/admin/server/media.ts:37-65 usage() reads pages, designs and the site header only; not posts (by code reading, also not linked sections, saved layouts, footer or share images)",
+   "fix": "Add posts and linked sections (and the other site.json image fields) to usage()"
+  },
+  {
+   "id": "CO-5",
+   "title": "Two tabs on one page: the second tab silently overwrites the first tab's saved change",
+   "severity": "S1 lost work or blocked",
+   "steps": [
+    "Open the same page in two tabs",
+    "Change the heading in tab A, wait for Saved",
+    "Change the form button in tab B, wait"
+   ],
+   "expected": "Warning, or tab B picks up A's change",
+   "actual": "Both say Saved; heading from tab A is gone",
+   "screenshot": "shots/s20b.png",
+   "cause": "No conflict check: each tab saves its whole page (apps/admin/server/api.ts:181 putFile; no 'storage' listener in the editor)",
+   "fix": "Listen for the draft's 'storage' event and warn/reload, or send the base version with the save and refuse a stale one"
+  }
+ ],
+ "notChecked": [
+  {
+   "what": "Real GitHub saving, real publishing to a host, real desktop app",
+   "why": "Offline; used an in-memory copy of scripts/fake-tauri.js made persistent, so desktop results rest on that fake"
+  },
+  {
+   "what": "'To replace' placeholder list and template content",
+   "why": "Started from a blank site"
+  },
+  {
+   "what": "Image crop and replace-in-place",
+   "why": "No such control found in the picker (focal point only)"
+  },
+  {
+   "what": "Drag-and-drop upload, photo alt checks for missing alt",
+   "why": "Time"
+  },
+  {
+   "what": "Contact form real delivery, Turnstile, and connected state in the builder",
+   "why": "Needs the Worker; desktop builds render the form as not connected"
+  },
+  {
+   "what": "Web-mode offline with GitHub saving on",
+   "why": "No /api mock in existing scripts"
+  },
+  {
+   "what": "Right-hand settings panel showed an old button label after reload/edit in another panel (s20b.png)",
+   "why": "Seen once, not reproduced; page editor area"
+  },
+  {
+   "what": "Published video captions, map click-to-load, lightbox arrows, screen reader output",
+   "why": "Fixture files missing or time"
+  }
+ ]
+}
