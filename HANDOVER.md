@@ -19,9 +19,10 @@ Last updated: 2026-12-22 (F137 sample words built; app 0.1.3 on its way); branch
 
 He passed Gather and said yes to all (DECISIONS "Owner's answers: publish, release, three features").
 
-1. **Desktop app 0.1.3:** releasing now, run 51171582886 (Desktop installers). Windows and Linux are built; the Mac job kept being
-   dropped because GitHub had no free Mac machine. Re-run the failed jobs, or build on an Intel Mac runner (the build is universal).
-   Done when https://crust-downloads.pages.dev shows 0.1.3. He approved this release; a later one needs a new yes.
+1. **Desktop app 0.1.3:** approved, not out yet. Run 51171582886 built Windows and Linux, but GitHub never had an Apple chip Mac free (4 tries).
+   The workflow now builds on an Intel Mac and can build an exact commit. Once that is on `main`, start "Desktop installers" with
+   platforms `all`, downloads `true`, commit = the full id of `229a638` (what he approved; `main` now also holds F136 and F137, which he has not approved for release).
+   Done when https://crust-downloads.pages.dev shows 0.1.3. A later version needs a new yes.
 2. **F136 Guided start** is built, waiting for his review (DECISIONS "F136 guided start"; `apps/admin/src/first-run/`, `page-first/`). It ships with the app version after 0.1.3: ask him before releasing.
 3. **F137** sample words (1A) is built, waiting for his review (DECISIONS "F137"). Next is **F138** one Undo (2A): https://claude.ai/artifact/XbbzAiXRsqKyso1Ef8cfYE.
 4. **F139** Google sign-in (waits for his setup, BLOCKED.md), **F140** version history, **F141** client mode: https://claude.ai/artifact/ANAvt2ADVfaW6eJRuogAc1.

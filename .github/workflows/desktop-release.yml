@@ -1,7 +1,6 @@
 # F055: Mac, Windows and Linux installers for the desktop app, built only when
 # started by hand (Actions → Desktop installers → Run workflow). The
-# repository is private, so Mac minutes count 10× and Windows 2× against
-# the free monthly minutes; Linux counts 1×. One run is roughly 150 counted minutes. Builds
+# repository is public, so the build minutes are free. Builds
 # are unsigned until the owner sets up signing (BLOCKED.md).
 #
 # F061: with the update key set (secret TAURI_SIGNING_PRIVATE_KEY, its
@@ -24,6 +23,10 @@ on:
         description: "Put on the downloads site (needs all three; everyone with Crust gets this version)"
         type: boolean
         default: false
+      commit:
+        description: "Build this exact commit (full id). Empty: the branch as it is now"
+        type: string
+        default: ""
 
 permissions:
   contents: read
@@ -44,7 +47,9 @@ jobs:
       matrix:
         include:
           - name: mac
-            os: macos-latest
+            # Intel on purpose (2026-12-22): the Apple chip machines behind macos-latest were never free (4 tries, 15 minutes
+            # each). The build is universal, so it opens on both kinds of Mac whichever machine makes it.
+            os: macos-26-intel
             target: universal-apple-darwin
             rust-targets: aarch64-apple-darwin,x86_64-apple-darwin
           - name: windows
@@ -58,7 +63,7 @@ jobs:
             rust-targets: x86_64-unknown-linux-gnu
     name: ${{ matrix.name }}
     runs-on: ${{ matrix.os }}
-    timeout-minutes: 60
+    timeout-minutes: 90
     steps:
       - name: Skip if not asked for
         id: wanted
@@ -76,6 +81,8 @@ jobs:
 
       - uses: actions/checkout@v4
         if: steps.wanted.outputs.build == 'true'
+        with:
+          ref: ${{ inputs.commit || github.sha }}
 
       - uses: actions/setup-node@v4
         if: steps.wanted.outputs.build == 'true'
@@ -176,6 +183,8 @@ jobs:
       CRUST_UPDATE_FEED: ${{ vars.CRUST_UPDATE_FEED }}
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.commit || github.sha }}
 
       - uses: actions/setup-node@v4
         with:
@@ -231,6 +240,7 @@ jobs:
       - name: Put the installers on a GitHub release
         env:
           GH_TOKEN: ${{ github.token }}
+          BUILT: ${{ inputs.commit || github.sha }}
         run: |
           # Pages takes nothing over 25 MB a file, so the installers and update files live on the version's
           # release (free, the repository is public). The feed and the download page point there.
@@ -241,7 +251,7 @@ jobs:
           if gh release view "v$version" >/dev/null 2>&1; then
             gh release upload "v$version" $files --clobber
           else
-            gh release create "v$version" $files --target "$GITHUB_SHA" --title "Crust $version" --notes "Installers and update files for Crust $version. The download page has what's new: https://crust-downloads.pages.dev"
+            gh release create "v$version" $files --target "$BUILT" --title "Crust $version" --notes "Installers and update files for Crust $version. The download page has what's new: https://crust-downloads.pages.dev"
           fi
 
       - name: Put together the downloads site
