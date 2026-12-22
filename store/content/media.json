@@ -1336,7 +1336,7 @@
     "alt": "The Bistro template's Home page on a computer screen",
     "width": 1280,
     "height": 1600,
-    "bytes": 129121,
+    "bytes": 129555,
     "uploadedAt": "2026-11-03T00:00:00.000Z",
     "focus": {
       "x": 50,
@@ -1348,7 +1348,7 @@
     "alt": "The Bistro template's Home page on a tablet",
     "width": 768,
     "height": 1536,
-    "bytes": 99916,
+    "bytes": 99968,
     "uploadedAt": "2026-11-03T00:00:00.000Z",
     "focus": {
       "x": 50,
@@ -1360,7 +1360,7 @@
     "alt": "The Bistro template's Home page on a phone",
     "width": 780,
     "height": 2340,
-    "bytes": 129520,
+    "bytes": 129587,
     "uploadedAt": "2026-11-03T00:00:00.000Z",
     "focus": {
       "x": 50,
@@ -1372,7 +1372,7 @@
     "alt": "The Bistro template's Menu page on a computer screen",
     "width": 1280,
     "height": 1600,
-    "bytes": 128133,
+    "bytes": 128995,
     "uploadedAt": "2026-11-03T00:00:00.000Z",
     "focus": {
       "x": 50,
@@ -1384,7 +1384,7 @@
     "alt": "The Bistro template's Menu page on a tablet",
     "width": 768,
     "height": 1536,
-    "bytes": 82589,
+    "bytes": 83016,
     "uploadedAt": "2026-11-03T00:00:00.000Z",
     "focus": {
       "x": 50,
@@ -1433,6 +1433,114 @@
     "width": 780,
     "height": 2340,
     "bytes": 91080,
+    "uploadedAt": "2026-11-03T00:00:00.000Z",
+    "focus": {
+      "x": 50,
+      "y": 0
+    }
+  },
+  {
+    "file": "counsel-home-desktop.jpg",
+    "alt": "The Counsel template's Home page on a computer screen",
+    "width": 1280,
+    "height": 1600,
+    "bytes": 178415,
+    "uploadedAt": "2026-11-03T00:00:00.000Z",
+    "focus": {
+      "x": 50,
+      "y": 0
+    }
+  },
+  {
+    "file": "counsel-home-tablet.jpg",
+    "alt": "The Counsel template's Home page on a tablet",
+    "width": 768,
+    "height": 1536,
+    "bytes": 113374,
+    "uploadedAt": "2026-11-03T00:00:00.000Z",
+    "focus": {
+      "x": 50,
+      "y": 0
+    }
+  },
+  {
+    "file": "counsel-home-phone.jpg",
+    "alt": "The Counsel template's Home page on a phone",
+    "width": 780,
+    "height": 2340,
+    "bytes": 131486,
+    "uploadedAt": "2026-11-03T00:00:00.000Z",
+    "focus": {
+      "x": 50,
+      "y": 0
+    }
+  },
+  {
+    "file": "counsel-fees-desktop.jpg",
+    "alt": "The Counsel template's Fees page on a computer screen",
+    "width": 1280,
+    "height": 1600,
+    "bytes": 117616,
+    "uploadedAt": "2026-11-03T00:00:00.000Z",
+    "focus": {
+      "x": 50,
+      "y": 0
+    }
+  },
+  {
+    "file": "counsel-fees-tablet.jpg",
+    "alt": "The Counsel template's Fees page on a tablet",
+    "width": 768,
+    "height": 1536,
+    "bytes": 86910,
+    "uploadedAt": "2026-11-03T00:00:00.000Z",
+    "focus": {
+      "x": 50,
+      "y": 0
+    }
+  },
+  {
+    "file": "counsel-fees-phone.jpg",
+    "alt": "The Counsel template's Fees page on a phone",
+    "width": 780,
+    "height": 2340,
+    "bytes": 113225,
+    "uploadedAt": "2026-11-03T00:00:00.000Z",
+    "focus": {
+      "x": 50,
+      "y": 0
+    }
+  },
+  {
+    "file": "counsel-contact-desktop.jpg",
+    "alt": "The Counsel template's Contact page on a computer screen",
+    "width": 1280,
+    "height": 1600,
+    "bytes": 102035,
+    "uploadedAt": "2026-11-03T00:00:00.000Z",
+    "focus": {
+      "x": 50,
+      "y": 0
+    }
+  },
+  {
+    "file": "counsel-contact-tablet.jpg",
+    "alt": "The Counsel template's Contact page on a tablet",
+    "width": 768,
+    "height": 1536,
+    "bytes": 78827,
+    "uploadedAt": "2026-11-03T00:00:00.000Z",
+    "focus": {
+      "x": 50,
+      "y": 0
+    }
+  },
+  {
+    "file": "counsel-contact-phone.jpg",
+    "alt": "The Counsel template's Contact page on a phone",
+    "width": 780,
+    "height": 2340,
+    "bytes": 94317,
     "uploadedAt": "2026-11-03T00:00:00.000Z",
     "focus": {
       "x": 50,

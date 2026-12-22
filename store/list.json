@@ -100,6 +100,13 @@
       "kind": "Restaurants, wine bars and suppers",
       "price": "Free",
       "show": ["/", "/menu", "/book"]
+    },
+    {
+      "id": "counsel",
+      "file": "templates/counsel.crust",
+      "kind": "Law, accounting and advice",
+      "price": "Free",
+      "show": ["/", "/fees", "/contact"]
     }
   ]
 }

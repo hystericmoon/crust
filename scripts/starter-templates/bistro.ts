@@ -5,7 +5,7 @@
  * Serif over Instrument Sans, pill buttons, 14px corners, public-domain
  * still-life paintings from the Art Institute of Chicago, each credited. The
  * opening is the widest painting across the screen with the headline and the
- * booking button under it, then tonight's menu as rows with prices. Seven
+ * booking button under it, then this week's menu as rows with prices. Seven
  * pages (Home, Menu, Drinks, The kitchen, Private dining, Visit, Book) plus
  * the automatic Notes list and five posts. There is no payment and no live
  * booking in Crust: the Book form sends a request and says "not connected yet"
@@ -55,7 +55,7 @@ const STARTERS = [
 
 const MAINS = [
   ["Dish", "Price"],
-  ["Lamb shoulder with white beans, salsa verde. Celery, sulphites.", "£21"],
+  ["Lamb shoulder with white beans, salsa verde. Fish, celery, mustard, sulphites.", "£21"],
   ["Whole fish from the oven, brown butter and capers. Fish, milk.", "£23"],
   ["Half a chicken, bread sauce, pan juices. Gluten, milk.", "£19"],
   ["Roast celeriac, lentils, green herb sauce. Vegan. Celery, mustard.", "£16"],
@@ -111,8 +111,8 @@ function home(): Page {
         ], { paddingY: "xs" }),
         k.section("surface", [
           k.columns([
-            [k.heading("Tonight's supper", { mark: false }), k.text("Kitchen open from 17:30, last orders 21:15.", { tone: "muted" }), k.link("Full menu, with allergens", "/menu")],
-            [k.table("On the menu this evening", [
+            [k.heading("This week's supper", { mark: false }), k.text("Kitchen open from 17:30, last orders 21:15.", { tone: "muted" }), k.link("Full menu, with allergens", "/menu")],
+            [k.table("On the menu this week", [
               ["Dish", "Price"],
               ["Bread from the oven, cultured butter", "£4"],
               ["Mushrooms on toast", "£9"],
@@ -146,7 +146,7 @@ function home(): Page {
             [k.heading("Before you come", { mark: false })],
             [k.accordion([
               ["Is there food without meat?", "Yes. Every course has vegetarian dishes, and the menu says which are vegan."],
-              ["Can you cook around an allergy?", "Tell us when you book. One small kitchen handles gluten, nuts, fish and milk, so we cannot promise there are no traces."],
+              ["Can you cook around an allergy?", "Tell us when you book. One small kitchen handles every allergen named on the menu, so we cannot promise there are no traces."],
               ["Can we bring children?", "Yes, at lunch and supper. We have highchairs and smaller plates."],
             ])],
           ], { widths: "one-two", gap: "xl" }),
@@ -312,10 +312,10 @@ function privateDining(): Page {
         k.section("background", [painting(k, "table-corner.jpg")], { width: "narrow", paddingY: "sm" }),
         k.section("surface", [
           k.columns([
-            [k.heading("What the table eats", { mark: false }), k.text("One menu for everyone. Tell us about anything a guest cannot eat and we will cook for them separately.", { tone: "muted" })],
+            [k.heading("What the table eats", { mark: false }), k.text("One menu for everyone. The leeks have anchovy and the potatoes lamb fat, so tell us about vegetarian guests and allergies. We will cook for them separately.", { tone: "muted" })],
             [k.table("Set supper, £42 a head", [["Course", "Dishes"], ["To start", "Bread and olives"], ["Then", "Mushrooms on toast and leeks in the ash, to share"], ["Main", "Lamb shoulder with white beans, or roast celeriac"], ["With it", "Potatoes and winter greens"], ["Pudding", "Burnt honey tart"]], { look: "lines" }),
              k.spacer("sm"),
-             k.table("Set lunch, £30 a head", [["Course", "Dishes"], ["To start", "Soup and bread"], ["Main", "Lamb or squash flatbread"], ["Pudding", "Burnt honey tart"]], { look: "lines" })],
+             k.table("Set lunch, £30 a head", [["Course", "Dishes"], ["To start", "Olives, then soup and bread"], ["Main", "Lamb or squash flatbread"], ["Pudding", "Burnt honey tart"]], { look: "lines" })],
           ], { widths: "one-two", gap: "xl" }),
         ], { paddingY: "xl" }),
         k.section("background", [

@@ -1,7 +1,7 @@
 {
   "path": "/templates/bistro",
   "title": "Bistro template",
-  "description": "Bistro: Warm and dark, for neighbourhood restaurants: a wide painting with the headline and booking button under it, tonight's menu as rows with prices, menus with allergens written out, drinks, the kitchen, a private room and a booking form. Young Serif on near-black with ochre.",
+  "description": "Bistro: Warm and dark, for neighbourhood restaurants: a wide painting with the headline and booking button under it, this week's menu as rows with prices, menus with allergens written out, drinks, the kitchen, a private room and a booking form. Young Serif on near-black with ochre.",
   "puck": {
     "root": {
       "props": {}
@@ -40,7 +40,7 @@
                       "type": "p",
                       "children": [
                         {
-                          "text": "Warm and dark, for neighbourhood restaurants: a wide painting with the headline and booking button under it, tonight's menu as rows with prices, menus with allergens written out, drinks, the kitchen, a private room and a booking form. Young Serif on near-black with ochre."
+                          "text": "Warm and dark, for neighbourhood restaurants: a wide painting with the headline and booking button under it, this week's menu as rows with prices, menus with allergens written out, drinks, the kitchen, a private room and a booking form. Young Serif on near-black with ochre."
                         }
                       ]
                     }
@@ -420,7 +420,7 @@
               "type": "Grid",
               "props": {
                 "id": "t-bistro-grid-28",
-                "columns": "3",
+                "columns": "2",
                 "titleLevel": "h3",
                 "background": "background",
                 "items": [
@@ -527,6 +527,14 @@
                     "imageAlt": "The Academy template's Home page on a computer screen",
                     "linkLabel": "See Academy",
                     "linkHref": "/templates/academy"
+                  },
+                  {
+                    "title": "Counsel",
+                    "text": "Law, accounting and advice. Free with Crust.",
+                    "imageSrc": "/media/counsel-home-desktop.jpg",
+                    "imageAlt": "The Counsel template's Home page on a computer screen",
+                    "linkLabel": "See Counsel",
+                    "linkHref": "/templates/counsel"
                   }
                 ]
               }

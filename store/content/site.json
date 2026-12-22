@@ -160,6 +160,10 @@
           {
             "label": "Bistro",
             "href": "/templates/bistro"
+          },
+          {
+            "label": "Counsel",
+            "href": "/templates/counsel"
           }
         ]
       },

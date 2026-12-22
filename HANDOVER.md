@@ -13,20 +13,17 @@ message the owner asked for every time). Content JSON: `crust-content-format`.
 The message after every `/clear` stays the same: "Read HANDOVER.md on
 branch <branch> and continue".
 
-Last updated: 2026-12-22 (F134 Bistro finished; F135 Counsel built, follows in its own PR); branch `ccr-d50f7e80-weuq18`.
+Last updated: 2026-12-22 (F134 Bistro and F135 Counsel finished; the five Hallmark templates are done); branch `ccr-d50f7e80-weuq18`.
 
 ## Now: five Hallmark templates (owner, 2026-12-17), then the audit
 
 "Create another 5 templates. A full multi-page template, but create it with Hallmark. I want a really complex template."
-Themes and plan: DECISIONS "Five Hallmark templates". F131 Stay, F132 Gather, F133 Academy and F134 Bistro are done.
+Themes and plan: DECISIONS "Five Hallmark templates". All five are done: F131 Stay, F132 Gather, F133 Academy, F134 Bistro, F135 Counsel.
 
-**Next: F135 Counsel, then finish F130.**
-1. **Counsel is built** in the worktree `.claude/worktrees/agent-a6fb197bcf30e7ccc` (branch `worktree-agent-a6fb197bcf30e7ccc`):
-   Sky by default, Midnight as the second colour (owner: "D and E is dope"). Still to do: store pictures, checks, its own PR.
-2. **F130:** both passes are done for the thirteen older templates (62 of 64 findings fixed; open: A-02, D-16, DECISIONS "F130
-   second pass"). Left: audit Bistro and Counsel, then mark it done.
-3. **The live store** (published 2026-12-22 04:48) has none of this yet; ask him before publishing again.
-4. Helpers hit the 5-hour usage limit once; their worktrees keep the work, continue them with SendMessage. Watch the weekly limit.
+**Next: ask him before publishing the store**, then his reviews (below). Every feature in `features.json` is built unless
+`npm run next` says otherwise.
+- **The live store** (published 2026-12-22 04:48) has none of the audit work, Bistro or Counsel yet.
+- **F130 audit:** DECISIONS "F130 second pass" and "F130, Bistro and Counsel". Open: A-02, D-16, BC-12, BC-13.
 
 - **How each is made:** Opus plans and reviews, Sonnet helpers build. One PR each. 6 to 8 pages, 4 to 6
   posts, one Hallmark theme mapped to a Style library look, sloplint on the rendered pages (engine-CSS findings are waived,
@@ -37,13 +34,14 @@ Themes and plan: DECISIONS "Five Hallmark templates". F131 Stay, F132 Gather, F1
   "Dark" and "Primary" sections their own colours). Set a time limit on the photo search: it took over an hour for F133.
 - **Photos:** Wikimedia Commons with `source.py` (standard 1920px thumbnail; other widths get 429). No Unsplash-origin files,
   faces, logos or readable text.
-- **Notes for F130:** left-aligned Figures in the "boxes" look lose left padding in the first column on phones
+- **Small shared-style notes, not fixed:** left-aligned Figures in the "boxes" look lose left padding in the first column on phones
   (`blocks-v3-css.ts`; Academy centres them); the Latest posts "All posts" link has no colour rule (`.cr-latest-all a`; templates avoid it with an
   empty label); that block sits inset from the page edge (Writer's and Gather's Home); Writer's main button has no fill.
 
 ## Waiting on the owner
 
-- **Reviews:** `npm run next` lists what waits. F100 to F106 are on https://claude.ai/artifact/X3puhYhyddNqW68nRD6CHi
+- **Reviews:** `npm run next` lists what waits. The fifteen templates (F105, F123 to F129, F131 to F135) are on
+  https://claude.ai/artifact/4LAPH3eKfWSBt81QnPRdAn (collection `reviews`, one document per template id). F100 to F106 are on https://claude.ai/artifact/X3puhYhyddNqW68nRD6CHi
   (ArtifactData `list`, collection `reviews`, doc id = feature id: `verdict` pass/fix, `note`). Record each pass as
   `reviewed: true`; list each fix for him and ask before reworking. No alert arrives for answers.
 - **Questions:** is the Japanese print with poem text (Portfolio, `paper-bamboo.jpg`) OK? Are hands OK in photos (Corner,

@@ -1,0 +1,547 @@
+{
+  "path": "/templates/counsel",
+  "title": "Counsel template",
+  "description": "Counsel: Clear and ruled, for small law, accounting and advisory practices: a headline beside a sheet of fixed fees, services and hours in ruled tables, the people, what happens at a first meeting, five guides and an enquiry form. Hanken Grotesk over Newsreader with mono figures.",
+  "puck": {
+    "root": {
+      "props": {}
+    },
+    "content": [
+      {
+        "type": "Section",
+        "props": {
+          "id": "t-counsel-section-8",
+          "background": "background",
+          "paddingY": "lg",
+          "height": "auto",
+          "valign": "center",
+          "imageSrc": "",
+          "tint": "medium",
+          "content": [
+            {
+              "type": "Heading",
+              "props": {
+                "id": "t-counsel-heading-3",
+                "text": "Counsel",
+                "level": "h1",
+                "align": "left",
+                "size": "display",
+                "eyebrow": "Law, accounting and advice"
+              }
+            },
+            {
+              "type": "Text",
+              "props": {
+                "id": "t-counsel-text-4",
+                "text": {
+                  "rich": 1,
+                  "blocks": [
+                    {
+                      "type": "p",
+                      "children": [
+                        {
+                          "text": "Clear and ruled, for small law, accounting and advisory practices: a headline beside a sheet of fixed fees, services and hours in ruled tables, the people, what happens at a first meeting, five guides and an enquiry form. Hanken Grotesk over Newsreader with mono figures."
+                        }
+                      ]
+                    }
+                  ]
+                },
+                "align": "left",
+                "tone": "default"
+              }
+            },
+            {
+              "type": "Heading",
+              "props": {
+                "id": "t-counsel-heading-5",
+                "text": "Free",
+                "level": "h2",
+                "align": "left",
+                "size": "normal",
+                "eyebrow": "Price",
+                "hideOn": [
+                  "desktop",
+                  "tablet"
+                ]
+              }
+            },
+            {
+              "type": "Button",
+              "props": {
+                "id": "t-counsel-button-6",
+                "label": "How to open it",
+                "href": "/help#questions",
+                "variant": "secondary",
+                "align": "left",
+                "hideOn": [
+                  "desktop",
+                  "tablet"
+                ]
+              }
+            },
+            {
+              "type": "Button",
+              "props": {
+                "id": "t-counsel-button-7",
+                "label": "Try the live demo",
+                "href": "/demos/counsel/",
+                "variant": "secondary",
+                "align": "left",
+                "icon": "external-link",
+                "iconAt": "after",
+                "hideOn": [
+                  "desktop",
+                  "tablet"
+                ]
+              }
+            }
+          ]
+        }
+      },
+      {
+        "type": "Section",
+        "props": {
+          "id": "t-counsel-section-23",
+          "background": "background",
+          "paddingY": "sm",
+          "height": "auto",
+          "valign": "center",
+          "imageSrc": "",
+          "tint": "medium",
+          "content": [
+            {
+              "type": "Columns",
+              "props": {
+                "id": "t-counsel-columns-22",
+                "count": "2",
+                "gap": "xl",
+                "column1": [
+                  {
+                    "type": "Image",
+                    "props": {
+                      "id": "t-counsel-image-9",
+                      "src": "/media/counsel-home-desktop.jpg",
+                      "alt": "The Counsel template's Home page on a computer screen",
+                      "caption": "Home page"
+                    }
+                  },
+                  {
+                    "type": "Spacer",
+                    "props": {
+                      "id": "t-counsel-spacer-10",
+                      "size": "sm"
+                    }
+                  },
+                  {
+                    "type": "Image",
+                    "props": {
+                      "id": "t-counsel-image-11",
+                      "src": "/media/counsel-fees-desktop.jpg",
+                      "alt": "The Counsel template's Fees page on a computer screen",
+                      "caption": "Fees page"
+                    }
+                  },
+                  {
+                    "type": "Spacer",
+                    "props": {
+                      "id": "t-counsel-spacer-12",
+                      "size": "sm"
+                    }
+                  },
+                  {
+                    "type": "Image",
+                    "props": {
+                      "id": "t-counsel-image-13",
+                      "src": "/media/counsel-contact-desktop.jpg",
+                      "alt": "The Counsel template's Contact page on a computer screen",
+                      "caption": "Contact page"
+                    }
+                  }
+                ],
+                "column2": [
+                  {
+                    "type": "Heading",
+                    "props": {
+                      "id": "t-counsel-heading-14",
+                      "text": "Free",
+                      "level": "h2",
+                      "align": "left",
+                      "size": "normal",
+                      "eyebrow": "Price"
+                    }
+                  },
+                  {
+                    "type": "Text",
+                    "props": {
+                      "id": "t-counsel-text-1",
+                      "text": {
+                        "rich": 1,
+                        "blocks": [
+                          {
+                            "type": "p",
+                            "children": [
+                              {
+                                "text": "It's already in the app: open Crust and choose Pages → Start from a template."
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      "align": "left",
+                      "tone": "muted"
+                    }
+                  },
+                  {
+                    "type": "Button",
+                    "props": {
+                      "id": "t-counsel-button-2",
+                      "label": "How to open it",
+                      "href": "/help#questions",
+                      "variant": "secondary",
+                      "align": "left"
+                    }
+                  },
+                  {
+                    "type": "Button",
+                    "props": {
+                      "id": "t-counsel-button-15",
+                      "label": "Try the live demo",
+                      "href": "/demos/counsel/",
+                      "variant": "secondary",
+                      "align": "left",
+                      "icon": "external-link",
+                      "iconAt": "after"
+                    }
+                  },
+                  {
+                    "type": "Divider",
+                    "props": {
+                      "id": "t-counsel-divider-16",
+                      "kind": "line",
+                      "label": "",
+                      "width": "full",
+                      "space": "sm",
+                      "align": "left"
+                    }
+                  },
+                  {
+                    "type": "Heading",
+                    "props": {
+                      "id": "t-counsel-heading-17",
+                      "text": "What's included",
+                      "level": "h3",
+                      "align": "left",
+                      "size": "normal",
+                      "eyebrow": ""
+                    }
+                  },
+                  {
+                    "type": "IconList",
+                    "props": {
+                      "id": "t-counsel-iconlist-18",
+                      "icon": "check",
+                      "iconColor": "primary",
+                      "items": [
+                        {
+                          "text": "6 pages: Home, Services, Fees, People, First meeting and Contact"
+                        },
+                        {
+                          "text": "A blog with 5 finished posts"
+                        },
+                        {
+                          "text": "Designs for the post page, blog page and “Page not found”"
+                        },
+                        {
+                          "text": "Fonts: Hanken Grotesk and Newsreader, included with Crust"
+                        },
+                        {
+                          "text": "11 photos to swap for your own"
+                        },
+                        {
+                          "text": "1 shared section, edited once for every page"
+                        },
+                        {
+                          "text": "Header, footer and colours set up in Site settings"
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "type": "Heading",
+                    "props": {
+                      "id": "t-counsel-heading-19",
+                      "text": "Licence",
+                      "level": "h3",
+                      "align": "left",
+                      "size": "normal",
+                      "eyebrow": ""
+                    }
+                  },
+                  {
+                    "type": "Text",
+                    "props": {
+                      "id": "t-counsel-text-20",
+                      "text": {
+                        "rich": 1,
+                        "blocks": [
+                          {
+                            "type": "p",
+                            "children": [
+                              {
+                                "text": "Free with Crust. Use it for as many sites as you like."
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      "align": "left",
+                      "tone": "muted"
+                    }
+                  },
+                  {
+                    "type": "Text",
+                    "props": {
+                      "id": "t-counsel-text-21",
+                      "text": {
+                        "rich": 1,
+                        "blocks": [
+                          {
+                            "type": "p",
+                            "children": [
+                              {
+                                "text": "Read the full licence",
+                                "href": "/licence"
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      "align": "left",
+                      "tone": "default"
+                    }
+                  }
+                ],
+                "column3": [],
+                "column4": [],
+                "widths": {
+                  "desktop": "two-one",
+                  "tablet": "two-one",
+                  "phone": "stack"
+                },
+                "box": {
+                  "style": "none",
+                  "padding": "md",
+                  "rounded": true
+                },
+                "highlight": {
+                  "column": 2,
+                  "style": "surface"
+                },
+                "sticky": 2
+              }
+            }
+          ]
+        }
+      },
+      {
+        "type": "Section",
+        "props": {
+          "id": "t-counsel-section-26",
+          "background": "surface",
+          "paddingY": "xl",
+          "height": "auto",
+          "valign": "center",
+          "imageSrc": "",
+          "tint": "medium",
+          "content": [
+            {
+              "type": "Heading",
+              "props": {
+                "id": "t-counsel-heading-24",
+                "text": "On a phone",
+                "level": "h2",
+                "align": "left",
+                "size": "normal",
+                "eyebrow": ""
+              }
+            },
+            {
+              "type": "Gallery",
+              "props": {
+                "id": "t-counsel-gallery-25",
+                "columns": "3",
+                "shape": "original",
+                "lightbox": "yes",
+                "images": [
+                  {
+                    "src": "/media/counsel-home-phone.jpg",
+                    "alt": "The Counsel template's Home page on a phone",
+                    "caption": "Home page"
+                  },
+                  {
+                    "src": "/media/counsel-fees-phone.jpg",
+                    "alt": "The Counsel template's Fees page on a phone",
+                    "caption": "Fees page"
+                  },
+                  {
+                    "src": "/media/counsel-contact-phone.jpg",
+                    "alt": "The Counsel template's Contact page on a phone",
+                    "caption": "Contact page"
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      },
+      {
+        "type": "Section",
+        "props": {
+          "id": "t-counsel-section-29",
+          "background": "background",
+          "paddingY": "xl",
+          "height": "auto",
+          "valign": "center",
+          "imageSrc": "",
+          "tint": "medium",
+          "content": [
+            {
+              "type": "Heading",
+              "props": {
+                "id": "t-counsel-heading-27",
+                "text": "Other templates",
+                "level": "h2",
+                "align": "left",
+                "size": "normal",
+                "eyebrow": ""
+              }
+            },
+            {
+              "type": "Grid",
+              "props": {
+                "id": "t-counsel-grid-28",
+                "columns": "2",
+                "titleLevel": "h3",
+                "background": "background",
+                "items": [
+                  {
+                    "title": "Harbour",
+                    "text": "Architects, interiors and studios. Free with Crust.",
+                    "imageSrc": "/media/harbour-home-desktop.jpg",
+                    "imageAlt": "The Harbour template's Home page on a computer screen",
+                    "linkLabel": "See Harbour",
+                    "linkHref": "/templates/harbour"
+                  },
+                  {
+                    "title": "Signal",
+                    "text": "Agencies, product studios and events. Free with Crust.",
+                    "imageSrc": "/media/signal-home-desktop.jpg",
+                    "imageAlt": "The Signal template's Home page on a computer screen",
+                    "linkLabel": "See Signal",
+                    "linkHref": "/templates/signal"
+                  },
+                  {
+                    "title": "Corner",
+                    "text": "Bakeries, cafés, shops and makers. Free with Crust.",
+                    "imageSrc": "/media/corner-home-desktop.jpg",
+                    "imageAlt": "The Corner template's Home page on a computer screen",
+                    "linkLabel": "See Corner",
+                    "linkHref": "/templates/corner"
+                  },
+                  {
+                    "title": "Showcase",
+                    "text": "Photographers, studios and portfolios. Free with Crust.",
+                    "imageSrc": "/media/showcase-home-desktop.jpg",
+                    "imageAlt": "The Showcase template's Home page on a computer screen",
+                    "linkLabel": "See Showcase",
+                    "linkHref": "/templates/showcase"
+                  },
+                  {
+                    "title": "Portfolio",
+                    "text": "Freelance designers, developers and writers. Free with Crust.",
+                    "imageSrc": "/media/portfolio-home-desktop.jpg",
+                    "imageAlt": "The Portfolio template's Home page on a computer screen",
+                    "linkLabel": "See Portfolio",
+                    "linkHref": "/templates/portfolio"
+                  },
+                  {
+                    "title": "Clinic",
+                    "text": "Physios, dentists, therapists and yoga studios. Free with Crust.",
+                    "imageSrc": "/media/clinic-home-desktop.jpg",
+                    "imageAlt": "The Clinic template's Home page on a computer screen",
+                    "linkLabel": "See Clinic",
+                    "linkHref": "/templates/clinic"
+                  },
+                  {
+                    "title": "Launch",
+                    "text": "Apps, software and side projects. Free with Crust.",
+                    "imageSrc": "/media/launch-home-desktop.jpg",
+                    "imageAlt": "The Launch template's Home page on a computer screen",
+                    "linkLabel": "See Launch",
+                    "linkHref": "/templates/launch"
+                  },
+                  {
+                    "title": "Local trades",
+                    "text": "Plumbers, electricians, cleaners and gardeners. Free with Crust.",
+                    "imageSrc": "/media/trades-home-desktop.jpg",
+                    "imageAlt": "The Local trades template's Home page on a computer screen",
+                    "linkLabel": "See Local trades",
+                    "linkHref": "/templates/trades"
+                  },
+                  {
+                    "title": "Community",
+                    "text": "Charities, clubs, schools and places of worship. Free with Crust.",
+                    "imageSrc": "/media/community-home-desktop.jpg",
+                    "imageAlt": "The Community template's Home page on a computer screen",
+                    "linkLabel": "See Community",
+                    "linkHref": "/templates/community"
+                  },
+                  {
+                    "title": "Writer",
+                    "text": "Writers, journalists and newsletters. Free with Crust.",
+                    "imageSrc": "/media/writer-home-desktop.jpg",
+                    "imageAlt": "The Writer template's Home page on a computer screen",
+                    "linkLabel": "See Writer",
+                    "linkHref": "/templates/writer"
+                  },
+                  {
+                    "title": "Stay",
+                    "text": "Guesthouses, B&Bs and holiday lets. Free with Crust.",
+                    "imageSrc": "/media/stay-home-desktop.jpg",
+                    "imageAlt": "The Stay template's Home page on a computer screen",
+                    "linkLabel": "See Stay",
+                    "linkHref": "/templates/stay"
+                  },
+                  {
+                    "title": "Gather",
+                    "text": "Fairs, festivals and one-off events. Free with Crust.",
+                    "imageSrc": "/media/gather-home-desktop.jpg",
+                    "imageAlt": "The Gather template's Home page on a computer screen",
+                    "linkLabel": "See Gather",
+                    "linkHref": "/templates/gather"
+                  },
+                  {
+                    "title": "Academy",
+                    "text": "Schools, courses and workshops. Free with Crust.",
+                    "imageSrc": "/media/academy-home-desktop.jpg",
+                    "imageAlt": "The Academy template's Home page on a computer screen",
+                    "linkLabel": "See Academy",
+                    "linkHref": "/templates/academy"
+                  },
+                  {
+                    "title": "Bistro",
+                    "text": "Restaurants, wine bars and suppers. Free with Crust.",
+                    "imageSrc": "/media/bistro-home-desktop.jpg",
+                    "imageAlt": "The Bistro template's Home page on a computer screen",
+                    "linkLabel": "See Bistro",
+                    "linkHref": "/templates/bistro"
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      }
+    ]
+  }
+}

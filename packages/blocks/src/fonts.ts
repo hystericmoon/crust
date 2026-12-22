@@ -199,6 +199,8 @@ export interface FontPair {
   name: string;
   heading: string;
   body: string;
+  /** F135: a bundled font for table figures, prices and Figures numbers (Almanac). Derived from the pair, never stored. */
+  figures?: string;
 }
 
 export const fontPairs: FontPair[] = [
@@ -226,6 +228,8 @@ export const fontPairs: FontPair[] = [
   { id: "werkstatt", name: "Werkstatt", heading: "jost", body: "karla" },
   // F134: the Spore look (Bistro template): Young Serif over Instrument Sans.
   { id: "spore", name: "Spore", heading: "young-serif", body: "instrument-sans" },
+  // F135: the Almanac look (Counsel template): Hanken Grotesk over Newsreader, figures in IBM Plex Mono.
+  { id: "almanac", name: "Almanac", heading: "hanken-grotesk", body: "newsreader", figures: "ibm-plex-mono" },
 ];
 
 /** A pair's font lists, ready for tokens.fonts. */

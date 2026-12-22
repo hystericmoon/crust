@@ -24,12 +24,14 @@ import { harbourParts } from "./harbour";
 import type { StarterParts } from "./parts";
 import { launchParts } from "./launch";
 import { portfolioParts } from "./portfolio";
-import { clinicPhotos, communityPhotos, cornerPhotos, harbourPhotos, launchPhotos, portfolioPhotos, showcasePhotos, signalFramedPhotos, signalLogos, tradesPhotos, writerPhotos, stayPhotos, gatherPhotos, academyPhotos, bistroPhotos, type Photo } from "./photo-sets";
+import { clinicPhotos, communityPhotos, cornerPhotos, harbourPhotos, launchPhotos, portfolioPhotos, showcasePhotos, signalFramedPhotos, signalLogos, tradesPhotos, writerPhotos, stayPhotos, gatherPhotos, academyPhotos, bistroPhotos, counselPhotos, type Photo } from "./photo-sets";
 import { showcaseParts } from "./showcase";
 import { stayParts } from "./stay";
 import { gatherParts } from "./gather";
 import { academyParts } from "./academy";
 import { bistroParts } from "./bistro";
+import { counselParts } from "./counsel";
+import { counselColour } from "./counsel-colour";
 import { tradesParts } from "./trades";
 import { signalParts } from "./signal";
 import { toBase64 } from "./standins";
@@ -224,7 +226,7 @@ export const academy: StarterSpec = {
 export const bistro: StarterSpec = {
   id: "bistro",
   name: "Bistro",
-  description: "Warm and dark, for neighbourhood restaurants: a wide painting with the headline and booking button under it, tonight's menu as rows with prices, menus with allergens written out, drinks, the kitchen, a private room and a booking form. Young Serif on near-black with ochre.",
+  description: "Warm and dark, for neighbourhood restaurants: a wide painting with the headline and booking button under it, this week's menu as rows with prices, menus with allergens written out, drinks, the kitchen, a private room and a booking form. Young Serif on near-black with ochre.",
   siteName: "Lamp Street",
   language: "en-GB",
   look: { id: "spore", variation: "lamp" },
@@ -235,7 +237,20 @@ export const bistro: StarterSpec = {
   parts: bistroParts,
 };
 
-export const starters: StarterSpec[] = [harbour, signal, corner, showcase, portfolio, clinic, launch, trades, community, writer, stay, gather, academy, bistro];
+/** F135: for small law and advisory practices: Almanac look, facts first (the fixed fees beside the headline). */
+export const counsel: StarterSpec = {
+  id: "counsel",
+  name: "Counsel",
+  description: "Clear and ruled, for small law, accounting and advisory practices: a headline beside a sheet of fixed fees, services and hours in ruled tables, the people, what happens at a first meeting, five guides and an enquiry form. Hanken Grotesk over Newsreader with mono figures.",
+  siteName: "Tidewell Law",
+  language: "en-GB",
+  look: { id: "almanac", variation: counselColour },
+  motion: "off",
+  photos: counselPhotos,
+  parts: counselParts,
+};
+
+export const starters: StarterSpec[] = [harbour, signal, corner, showcase, portfolio, clinic, launch, trades, community, writer, stay, gather, academy, bistro, counsel];
 
 const photoDir = join(dirname(fileURLToPath(import.meta.url)), "photos");
 

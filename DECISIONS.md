@@ -12,6 +12,7 @@ Features Claude suggests, still open. They are not work until the owner adds the
 
 - **Blocks for guesthouses and other booking sites (F131, 2026-12-18).** Live availability with a deposit link, a rate-table
   block that reads prices from one place, a how-to-find-us block. Details in "F131 Stay template".
+- **Optional message in the contact form (F130, 2026-12-22).** The form block always requires its message, so a booking form has to say "or write none".
 - **Event blocks (F132, 2026-12-18).** Ticket payment, tabs that hold blocks, a schedule block, an uppercase heading option.
   Details in "F132 Gather template".
 - **Course and school gaps (F133, 2026-12-22).** A brand colour per card or section (one per workshop), a term or schedule
@@ -863,3 +864,35 @@ The owner chose Direction B on 2026-12-10 (https://claude.ai/artifact/1mqe4gU1zj
   and `sizes` leaves out the 1rem page margins on phones. Opening photo 176 KB to 66 KB, score 97 to 99. Loading the first photo
   first stays: with real throttling it shows at about 3.4 s, against 3.9 s without. Academy's `bench-tall.jpg` is cropped to its
   4:5 frame. No content-format change; cached copies are made again once.
+
+
+## F130, Bistro and Counsel (2026-12-22)
+
+- One Sonnet helper audited both, read-only, at four widths. Thirteen findings (BC-01 to BC-13 in `docs/audit/templates-2026-12.json`), eleven
+  fixed: allergens on the lamb and in the set supper, Counsel's order of quote and meeting, what a lease review covers, link names, spacing.
+- Kept: "or write none" on Bistro's booking form, because the form block always requires its message; an optional message is a Proposal.
+- Not covered by the audit: the forms' keyboard use and errors (not connected in a preview), screen readers, real devices.
+- `scripts/store/pictures.ts` takes template names, so a change to one template retakes only its pictures.
+- F130's review page: `design/review-2026-12-22.html`, built by `design/review-2026-12-22/build.py`; answers are in its `reviews` collection.
+
+## F135 Counsel template (2026-12-22)
+
+- New template `templates/counsel.crust` ("Tidewell Law", four solicitors in the invented harbour town of Marram Quay;
+  every name, price and picture marked to replace): Home, Services, Fees, People, First meeting, Contact, a "Guides" list
+  with five guides, and the linked section `book-strip`. Existing blocks only; no content-format change. Free in the
+  store, with its page and pictures.
+- **Colour (owner, 2026-12-22): "D and E is dope".** Both are kept: Sky (D) is the template's default, Midnight (E) the look's second
+  variation, one click away in the Style settings. The pictures are toned blue and suit both. Lilac and Butter were dropped.
+  Every pair is at least 4.5:1 (lowest: Sky link on page, 4.68:1); axe passes in both. Almanac is the only look with two variations.
+- **Mono figures.** The look's font pair carries `figures: "ibm-plex-mono"`, so table figures, prices and Figures numbers
+  are set in IBM Plex Mono. It is read from the two fonts already stored (Hanken Grotesk over Newsreader), so no new field.
+  A site that had picked exactly those two fonts by hand would also get mono figures. Reversible.
+- Facts first (D-01), kept apart from Trades and Gather: two thirds and one third, top aligned, the fees on a ruled
+  sheet; on tablets the two columns are equal, because a third cut the fees off. Then a wide picture and ruled lists, no
+  card rows. No "Contact" menu link: the header button goes there.
+- The template's site language is `en-GB`, so guide dates read "24 November 2026" (a starter may now set `language`).
+- The guides say how to prepare and what to ask, state no legal rules, and end by saying they are general information.
+  Pictures are old photographs, paintings and one drawing from the Art Institute of Chicago (public domain), cropped and
+  toned; grey masters are in `photos/counsel/grey/`. No portraits, no map.
+- Hallmark (theme Almanac, job "hire"): sloplint on Home leaves the reference tables' word count, the fold and section
+  spacing (Crust's spacing) and, at 320px, the wrapped site name and a wrap inside the closed phone menu. Waived.

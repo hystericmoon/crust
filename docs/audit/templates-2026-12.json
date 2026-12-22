@@ -1,5 +1,5 @@
 {
- "audit": "F130, first pass: the 13 finished templates (2026-12-22). Bistro and Counsel follow.",
+ "audit": "F130: the 13 finished templates, then Bistro and Counsel (2026-12-22).",
  "findings": [
   {
    "id": "A-01",
@@ -1503,6 +1503,279 @@
    ],
    "recommended": 0,
    "status": "fixed"
+  },
+  {
+   "id": "BC-01",
+   "template": [
+    "counsel"
+   ],
+   "scope": "template",
+   "page": "home, first-meeting",
+   "size": "both",
+   "title": "The written quote comes before the first meeting on Home, but the meeting page promises a date for it",
+   "severity": "S2",
+   "effort": "S",
+   "principle": "Consistency and standards",
+   "evidence": "Read-only audit of the rendered pages at 1440, 768, 390 and 320 px, checked against the template source.",
+   "confidence": "judged",
+   "why": "A reader meets it on the published page.",
+   "options": [
+    "Leave with a date for the first draft or our advice"
+   ],
+   "recommended": 0,
+   "status": "fixed"
+  },
+  {
+   "id": "BC-02",
+   "template": [
+    "counsel"
+   ],
+   "scope": "template",
+   "page": "fees",
+   "size": "both",
+   "title": "Lease review leaves out the first meeting that every matter has",
+   "severity": "S2",
+   "effort": "S",
+   "principle": "Consistency and standards",
+   "evidence": "Read-only audit of the rendered pages at 1440, 768, 390 and 320 px, checked against the template source.",
+   "confidence": "judged",
+   "why": "A reader meets it on the published page.",
+   "options": [
+    "Lease review now covers one meeting, the lease and a note"
+   ],
+   "recommended": 0,
+   "status": "fixed"
+  },
+  {
+   "id": "BC-03",
+   "template": [
+    "bistro"
+   ],
+   "scope": "template",
+   "page": "menu",
+   "size": "both",
+   "title": "Salsa verde lists no fish or mustard",
+   "severity": "S1",
+   "effort": "S",
+   "principle": "Consistency and standards",
+   "evidence": "Read-only audit of the rendered pages at 1440, 768, 390 and 320 px, checked against the template source.",
+   "confidence": "judged",
+   "why": "A reader meets it on the published page.",
+   "options": [
+    "Fish and mustard added"
+   ],
+   "recommended": 0,
+   "status": "fixed"
+  },
+  {
+   "id": "BC-04",
+   "template": [
+    "bistro"
+   ],
+   "scope": "template",
+   "page": "private-dining",
+   "size": "both",
+   "title": "The set supper hides anchovy and lamb fat from guests who choose the celeriac",
+   "severity": "S1",
+   "effort": "S",
+   "principle": "Consistency and standards",
+   "evidence": "Read-only audit of the rendered pages at 1440, 768, 390 and 320 px, checked against the template source.",
+   "confidence": "judged",
+   "why": "A reader meets it on the published page.",
+   "options": [
+    "Said beside the menu, with an offer to cook separately"
+   ],
+   "recommended": 0,
+   "status": "fixed"
+  },
+  {
+   "id": "BC-05",
+   "template": [
+    "bistro"
+   ],
+   "scope": "template",
+   "page": "private-dining",
+   "size": "both",
+   "title": "The set lunch costs more than the same dishes on the menu",
+   "severity": "S3",
+   "effort": "S",
+   "principle": "Consistency and standards",
+   "evidence": "Read-only audit of the rendered pages at 1440, 768, 390 and 320 px, checked against the template source.",
+   "confidence": "judged",
+   "why": "A reader meets it on the published page.",
+   "options": [
+    "Olives added to the first course"
+   ],
+   "recommended": 0,
+   "status": "fixed"
+  },
+  {
+   "id": "BC-06",
+   "template": [
+    "bistro"
+   ],
+   "scope": "template",
+   "page": "home",
+   "size": "both",
+   "title": "The allergy answer names four allergens; the menu lists more",
+   "severity": "S2",
+   "effort": "S",
+   "principle": "Consistency and standards",
+   "evidence": "Read-only audit of the rendered pages at 1440, 768, 390 and 320 px, checked against the template source.",
+   "confidence": "judged",
+   "why": "A reader meets it on the published page.",
+   "options": [
+    "It now says every allergen named on the menu"
+   ],
+   "recommended": 0,
+   "status": "fixed"
+  },
+  {
+   "id": "BC-07",
+   "template": [
+    "counsel"
+   ],
+   "scope": "template",
+   "page": "contact",
+   "size": "both",
+   "title": "The note touches the form button on phones",
+   "severity": "S3",
+   "effort": "S",
+   "principle": "Consistency and standards",
+   "evidence": "Read-only audit of the rendered pages at 1440, 768, 390 and 320 px, checked against the template source.",
+   "confidence": "judged",
+   "why": "A reader meets it on the published page.",
+   "options": [
+    "Space added"
+   ],
+   "recommended": 0,
+   "status": "fixed"
+  },
+  {
+   "id": "BC-08",
+   "template": [
+    "counsel"
+   ],
+   "scope": "template",
+   "page": "home",
+   "size": "both",
+   "title": "Four links all read \"Read the guide\"",
+   "severity": "S3",
+   "effort": "S",
+   "principle": "Consistency and standards",
+   "evidence": "Read-only audit of the rendered pages at 1440, 768, 390 and 320 px, checked against the template source.",
+   "confidence": "judged",
+   "why": "A reader meets it on the published page.",
+   "options": [
+    "Each link names its guide"
+   ],
+   "recommended": 0,
+   "status": "fixed"
+  },
+  {
+   "id": "BC-09",
+   "template": [
+    "bistro"
+   ],
+   "scope": "template",
+   "page": "home",
+   "size": "both",
+   "title": "\"Tonight\" is wrong on the two closed days",
+   "severity": "S4",
+   "effort": "S",
+   "principle": "Consistency and standards",
+   "evidence": "Read-only audit of the rendered pages at 1440, 768, 390 and 320 px, checked against the template source.",
+   "confidence": "judged",
+   "why": "A reader meets it on the published page.",
+   "options": [
+    "This week"
+   ],
+   "recommended": 0,
+   "status": "fixed"
+  },
+  {
+   "id": "BC-10",
+   "template": [
+    "bistro"
+   ],
+   "scope": "template",
+   "page": "home, kitchen",
+   "size": "both",
+   "title": "The picture description says ginger",
+   "severity": "S4",
+   "effort": "S",
+   "principle": "Consistency and standards",
+   "evidence": "Read-only audit of the rendered pages at 1440, 768, 390 and 320 px, checked against the template source.",
+   "confidence": "judged",
+   "why": "A reader meets it on the published page.",
+   "options": [
+    "A few small root vegetables"
+   ],
+   "recommended": 0,
+   "status": "fixed"
+  },
+  {
+   "id": "BC-11",
+   "template": [
+    "counsel"
+   ],
+   "scope": "template",
+   "page": "people",
+   "size": "both",
+   "title": "The family solicitor is out on the only late evening",
+   "severity": "S4",
+   "effort": "S",
+   "principle": "Consistency and standards",
+   "evidence": "Read-only audit of the rendered pages at 1440, 768, 390 and 320 px, checked against the template source.",
+   "confidence": "judged",
+   "why": "A reader meets it on the published page.",
+   "options": [
+    "Works Tuesdays now"
+   ],
+   "recommended": 0,
+   "status": "fixed"
+  },
+  {
+   "id": "BC-12",
+   "template": [
+    "bistro"
+   ],
+   "scope": "template",
+   "page": "book",
+   "size": "both",
+   "title": "The form asks people to write \"none\"",
+   "severity": "S4",
+   "effort": "S",
+   "principle": "Consistency and standards",
+   "evidence": "Read-only audit of the rendered pages at 1440, 768, 390 and 320 px, checked against the template source.",
+   "confidence": "judged",
+   "why": "A reader meets it on the published page.",
+   "options": [
+    "Kept: the form block always requires its message"
+   ],
+   "recommended": 0,
+   "status": "open"
+  },
+  {
+   "id": "BC-13",
+   "template": [
+    "bistro"
+   ],
+   "scope": "template",
+   "page": "all",
+   "size": "both",
+   "title": "The site name takes two lines at 320 px",
+   "severity": "S4",
+   "effort": "S",
+   "principle": "Consistency and standards",
+   "evidence": "Read-only audit of the rendered pages at 1440, 768, 390 and 320 px, checked against the template source.",
+   "confidence": "judged",
+   "why": "A reader meets it on the published page.",
+   "options": [
+    "Kept: readable, nothing is cut off"
+   ],
+   "recommended": 0,
+   "status": "open"
   }
  ],
  "strengths": [
