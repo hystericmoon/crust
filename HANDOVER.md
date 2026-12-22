@@ -23,7 +23,7 @@ Themes and plan: DECISIONS "Five Hallmark templates". All five are done: F131 St
 **Next: ask him before publishing the store**, then his reviews (below). Every feature in `features.json` is built unless
 `npm run next` says otherwise.
 - **The live store** (published 2026-12-22 04:48) has none of the audit work, Bistro or Counsel yet.
-- **F130 audit:** DECISIONS "F130 second pass" and "F130, Bistro and Counsel". Open from the first audit: A-02, D-16.
+- **F130 audit:** DECISIONS "F130 second pass" and "F130, Bistro and Counsel". Open: A-02, D-16, BC-12, BC-13.
 
 - **How each is made:** Opus plans and reviews, Sonnet helpers build. One PR each. 6 to 8 pages, 4 to 6
   posts, one Hallmark theme mapped to a Style library look, sloplint on the rendered pages (engine-CSS findings are waived,
@@ -34,7 +34,7 @@ Themes and plan: DECISIONS "Five Hallmark templates". All five are done: F131 St
   "Dark" and "Primary" sections their own colours). Set a time limit on the photo search: it took over an hour for F133.
 - **Photos:** Wikimedia Commons with `source.py` (standard 1920px thumbnail; other widths get 429). No Unsplash-origin files,
   faces, logos or readable text.
-- **Notes for F130:** left-aligned Figures in the "boxes" look lose left padding in the first column on phones
+- **Small shared-style notes, not fixed:** left-aligned Figures in the "boxes" look lose left padding in the first column on phones
   (`blocks-v3-css.ts`; Academy centres them); the Latest posts "All posts" link has no colour rule (`.cr-latest-all a`; templates avoid it with an
   empty label); that block sits inset from the page edge (Writer's and Gather's Home); Writer's main button has no fill.
 
