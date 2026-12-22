@@ -46,7 +46,7 @@ export function usePanelMode(): PanelMode {
 
 // --- Next steps ---
 
-export type StepId = "words" | "page" | "phone" | "publish";
+export type StepId = "headline" | "photos" | "details" | "page" | "phone" | "publish";
 
 export interface NextStepsState {
   show: boolean;
@@ -57,6 +57,10 @@ const NEW_KEY = "crust:next-steps:new";
 const keyFor = (site: string) => `crust:next-steps:${site}`;
 const NONE: NextStepsState = { show: false, done: [] };
 
+/** F136: "words" was one step in lists made before; it is now three. */
+const stepsDone = (done: unknown[]) =>
+  [...new Set(done.flatMap((d) => (d === "words" ? ["headline", "photos", "details"] : typeof d === "string" ? [d] : [])))] as StepId[];
+
 let cache: { site: string; state: NextStepsState } | null = null;
 
 function read(site: string): NextStepsState {
@@ -66,7 +70,7 @@ function read(site: string): NextStepsState {
     const raw = localStorage.getItem(keyFor(site));
     if (raw) {
       const v = JSON.parse(raw) as Partial<NextStepsState>;
-      state = { show: v.show === true, done: Array.isArray(v.done) ? (v.done.filter((d) => typeof d === "string") as StepId[]) : [] };
+      state = { show: v.show === true, done: Array.isArray(v.done) ? stepsDone(v.done) : [] };
     }
   } catch {
     // No storage: no list.
@@ -94,6 +98,14 @@ export function markNewSite() {
   }
 }
 
+/** F136: the list has just opened on a new site; true once, so focus goes to it and it is announced. */
+let arriving = false;
+export function takeArrival(): boolean {
+  const was = arriving;
+  arriving = false;
+  return was;
+}
+
 /** On opening the builder: a just-made site gets its list. Returns the site's state. */
 export function startNextSteps(site: string): NextStepsState {
   let isNew = false;
@@ -103,7 +115,10 @@ export function startNextSteps(site: string): NextStepsState {
   } catch {
     // No storage.
   }
-  if (isNew) write(site, { show: true, done: [] });
+  if (isNew) {
+    arriving = true;
+    write(site, { show: true, done: [] });
+  }
   return read(site);
 }
 
@@ -138,5 +153,6 @@ export function showNextSteps(site: string) {
 export function resetPageFirst() {
   mode = null;
   cache = null;
+  arriving = false;
   emit();
 }

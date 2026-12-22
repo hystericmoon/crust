@@ -68,8 +68,16 @@ const screens = [
   ["app FTP dialog, plain FTP warning", "/#/", null, null, ['button:has-text("Your own web host")', 'label:has-text("FTP (not encrypted)")', "dialog[open]"], { app: "none", wait: ".hp-host" }],
   ["app Publish card, plain FTP", "/#/", null, null, [], { app: "ftp-plain", wait: ".hp-plain" }],
   ["app change or disconnect, SFTP", "/#/", null, null, ['button:has-text("Change or disconnect")', "dialog[open]"], { app: "ftp", wait: ".hp-where" }],
-  // F060: a brand new Crust opens on the welcome screen.
-  ["app welcome screen (first run)", "/", null, null, [], { app: "none", firstRun: true, wait: ".fr-card iframe" }],
+  // F136: a brand new Crust opens on the guided start; one entry per question.
+  ...[
+    ["1, what it is for", []],
+    ["2, a template", [".fr-go"]],
+    ["2, all templates", [".fr-go", ".fr-all"]],
+    ["3, name and phone", [".fr-go", ".fr-go"]],
+    ["4, colours and pages", [".fr-go", ".fr-go", ".fr-go"]],
+    ["blank", ['button:has-text("Start blank")']],
+  ].map(([name, clicks]) => [`app guided start: ${name}`, "/", null, null, clicks, { app: "none", firstRun: true, wait: ".sx-view iframe" }]),
+  ["app guided start on a phone-sized window", "/", null, null, [".fr-go", ".fr-go", ".fr-go"], { app: "none", firstRun: true, wait: ".sx-view iframe", phone: true }],
   // F062: premium templates (the example catalogue): the gallery's groups and a premium preview.
   ["template gallery with premium", "/#/templates?examples", null, null, [], { wait: ".tp-premium img" }],
   ["premium template preview", "/#/templates?examples", null, null, [".tp-premium .tp-card"], { wait: ".tp-premium img" }],
@@ -138,7 +146,6 @@ const screens = [
   ["posts screen with designs", "/#/posts", null, null, [], { wait: ".dz-status" }],
   // F081: the media library's photo details with the focal point picker.
   ["media library, focal point", "/#/edit?path=/", null, '[data-puck-component^="Card"]', [], { media: true, then: ['button:has-text("Choose photo"):visible', '.mp-photo[data-file="stage.jpg"]'] }],
-  ["app welcome screen, Blank picked", "/", null, null, ['label:has-text("Blank")'], { app: "none", firstRun: true, wait: ".fr-card iframe" }],
   // F113: the all-sites Templates list in the split, a second template on show.
   ["app Templates, split", "/#/sites?view=templates", null, null, [".as-templates li:nth-child(2) .sx-pick"], { app: "none", wait: ".sx-view iframe" }],
 ];

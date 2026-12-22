@@ -1,8 +1,7 @@
 /**
- * F060: the first time the app opens (design snapshot
- * design/f060-first-run-v1.html, direction A). There's no site yet: the
- * person picks a starter template or a blank page, names the site, and
- * lands in the builder with the "To replace" list open. Shown once: as soon
+ * F060, F136: the first time the app opens. There's no site yet: the
+ * guided start (FirstRun.tsx) asks four short questions, or starts blank,
+ * and lands in the builder with the checklist open. Shown once: as soon
  * as the first site has its settings, the app opens straight into it.
  */
 import { markNewSite } from "../page-first/store";
@@ -14,9 +13,6 @@ import type { Invoke } from "../desktop/tauri-folder";
 import { siteNameProblem, tidyName, type DeletedSite, type SiteSummary } from "../sites/sites";
 import { applyOnGitHub, type ApplyStep } from "../templates/start";
 import type { Template } from "../templates/sources";
-import { setOpenToReplace } from "./arrival";
-
-export { setOpenToReplace, takeOpenToReplace, wantsOpenToReplace } from "./arrival";
 
 /** What the welcome screen needs from the app. */
 export interface FirstRunContext {
@@ -59,7 +55,6 @@ export async function checkFirstRun(store: LocalStore, invoke: Invoke, id: strin
   }
 }
 
-export const BLANK = "blank";
 export const BLANK_NAME = "My site";
 
 /** The order starters appear in; any others follow alphabetically. */
@@ -82,6 +77,23 @@ export function stepText(step: MakeStep): string {
 }
 
 const message = (e: unknown) => (e instanceof Error ? e.message : String(e));
+
+/** F136: the Home page's headline is always something to replace, so the checklist can point at it. */
+export function markHeadline(t: Template): Template {
+  let found = false;
+  const visit = (v: unknown): unknown => {
+    if (Array.isArray(v)) return v.map(visit);
+    const b = v as { type?: unknown; props?: Record<string, unknown> } | null;
+    if (found || !b || typeof b !== "object" || !b.props) return v;
+    if (b.type === "Heading" && b.props.level === "h1") {
+      found = true;
+      const marks = Array.isArray(b.props.placeholder) ? (b.props.placeholder as string[]) : [];
+      return marks.includes("text") ? b : { ...b, props: { ...b.props, placeholder: ["text", ...marks] } };
+    }
+    return { ...b, props: Object.fromEntries(Object.entries(b.props).map(([k, x]) => [k, Array.isArray(x) ? visit(x) : x])) };
+  };
+  return { ...t, pages: t.pages.map((p) => (p.path === "/" ? { ...p, puck: { ...p.puck, content: visit(p.puck.content) as typeof p.puck.content } } : p)) };
+}
 
 /**
  * Makes the first site: its settings and Home page under the chosen name
@@ -106,7 +118,7 @@ export async function makeFirstSite(
     return `Your site wasn't made: ${message(e)}`;
   }
   if (!template) return null;
-  const failed = await applyOnGitHub(template, (step: ApplyStep, done = 0, total = 0) => {
+  const failed = await applyOnGitHub(markHeadline(template), (step: ApplyStep, done = 0, total = 0) => {
     if (step === "photos") onStep({ kind: "photos", done, total });
     else if (step === "pages") onStep({ kind: "pages" });
   });
@@ -135,8 +147,7 @@ export async function makeFirstSite(
 }
 
 /** Into the builder on the Home page; the app starts again with the new site. */
-export function landInBuilder(withTemplate: boolean) {
-  if (withTemplate) setOpenToReplace();
+export function landInBuilder() {
   // F087: a new site opens with its Next steps.
   markNewSite();
   window.location.hash = "#/edit?path=%2F";

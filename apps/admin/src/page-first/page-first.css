@@ -12,6 +12,8 @@
 .pf-step + .pf-step { border-top: 1px solid var(--app-line); }
 .pf-step input { width: 18px; height: 18px; margin: 2px 0 0; accent-color: var(--app-acc); }
 .pf-step label { font-size: 14px; font-weight: 500; cursor: pointer; }
-.pf-step[data-done] label { color: var(--app-mute); text-decoration: line-through; text-decoration-color: var(--app-line-strong); }
+.pf-step[data-done] label, .pf-step-made { color: var(--app-mute); text-decoration: line-through; text-decoration-color: var(--app-line-strong); }
+.pf-step-made { font-size: 14px; font-weight: 500; }
+.pf-made { color: var(--app-acc); font-weight: 700; text-align: center; width: 18px; }
 .pf-step-hint { margin: 2px 0 0; font-size: 12.5px; line-height: 1.45; color: var(--app-mute); }
 .pf-step-action { margin-top: 4px; }

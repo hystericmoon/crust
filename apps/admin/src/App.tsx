@@ -724,7 +724,7 @@ function Builder({ path, githubOn, onSaved, pages }: { path: string; githubOn: b
     <SeoSiteProvider value={{ baseUrl: loadSavedAddress(site.baseUrl), siteName: site.name, path }}>
       <LinkedSectionsProvider githubOn={githubOn}>
       <MyLayoutsProvider githubOn={githubOn}>
-        <PageFirstContext.Provider value={{ site: site.name, settingsLabel: "Page settings" }}>
+        <PageFirstContext.Provider value={{ site: site.name, settingsLabel: "Page settings", home: path === "/" }}>
         <EditorFrameContext.Provider
           value={{ where: (
             <>
@@ -838,7 +838,7 @@ function PostBuilder({ slug, githubOn, onSaved }: { slug: string; githubOn: bool
     <BlogContext.Provider value={{ blog, language: site.language }}>
       <LinkedSectionsProvider githubOn={githubOn}>
       <MyLayoutsProvider githubOn={githubOn}>
-        <PageFirstContext.Provider value={{ site: site.name, settingsLabel: "Post settings" }}>
+        <PageFirstContext.Provider value={{ site: site.name, settingsLabel: "Post settings", home: false }}>
         <EditorFrameContext.Provider
           value={{
             where: (

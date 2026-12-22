@@ -1457,7 +1457,7 @@
       "description": "A new site starts with four short questions with a live preview: what it is for, a template that fits, name and phone (put on every page), colours and pages. 'Start blank' and Skip stay possible. Then the builder keeps a checklist open: headline, photos, details, publish. Replaces F060's single welcome screen. Owner chose C on https://claude.ai/artifact/EpGJdb8GfmuEU3kLu2rcL1 and approved adding it on 2026-12-22. Keyboard, focus and screen reader announcements per WCAG 2.2 AA.",
       "depends_on": ["F135"],
       "done_check": "npm test -- first-run && npm run typecheck && npm run check:builder",
-      "passes": false,
+      "passes": true,
       "needs_review": true
     },
     {

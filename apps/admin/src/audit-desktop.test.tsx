@@ -4,7 +4,6 @@ import { describe, expect, it } from "vitest";
 import { oneLine } from "./first-run/FirstRun";
 
 const pages = readFileSync("apps/admin/src/pages/pages.css", "utf8");
-const first = readFileSync("apps/admin/src/first-run/first-run.css", "utf8");
 const host = readFileSync("apps/admin/src/publish/HostPublish.tsx", "utf8");
 const sites = readFileSync("apps/admin/src/sites/SitesScreen.tsx", "utf8");
 
@@ -30,9 +29,8 @@ describe("audit-desktop: small polish (F056-F060)", () => {
     expect(sites).toContain("data-site-action={`open:${site.id}`}");
     expect(sites).toContain('Open site<span className="pg-sr">: {site.name}</span>');
   });
-  it("F060: descriptions shrink to one short line; the grid is 2 columns at 800px", () => {
+  it("F060: descriptions shrink to one short line", () => {
     expect(oneLine("Calm and editorial. Geist with mono labels, long text.")).toBe("Calm and editorial.");
     expect(oneLine("x".repeat(40) + " " + "y".repeat(80)).length).toBeLessThanOrEqual(80);
-    expect(first).toMatch(/max-width: 1000px\) \{ \.fr-grid \{ grid-template-columns: repeat\(2/);
   });
 });

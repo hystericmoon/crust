@@ -4,6 +4,7 @@ User-visible changes, newest first, in plain language.
 
 ## Unreleased
 
+- **A guided start for new sites (2026-12-22, F136, desktop app).** Four short questions instead of one long welcome screen: what the website is for, a template that fits, its name and phone, then colours and pages. The preview shows your own name, phone, colours and menu as you answer, on every page. Back, Skip and "Start blank" are always there. The editor then opens with a checklist: headline, photos, details, search description, phone view, publish. Each step can show you the next thing to change, and the list stays open while you work.
 - **Nothing you write gets lost (2026-12-22).** Undoing a change now stays undone: before, a section you deleted and brought back could be gone after a reload. If a save fails, or a post has no title yet, your text is still there next time, with "Save them now". Publishing tells you which pages have changes that aren't saved. If the same page is open in two tabs, the second one updates itself, or asks which version to keep. Leaving a page design or shared section with unsaved changes warns you first.
 - **Each site on your computer keeps to itself (2026-12-22, desktop app).** With several sites, one site's name, colours or unsaved text no longer shows up in another.
 - **The menu follows your pages (2026-12-22).** Change a page's address and its menu link follows, also inside a dropdown. Delete a page and its link leaves the menu; anything under it moves up. A new site's name goes into its header, also after picking a template.

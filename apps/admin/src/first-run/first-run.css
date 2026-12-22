@@ -1,36 +1,53 @@
-/* F060: the welcome screen. Builds on the .st admin variables (settings.css),
-   .pg (pages.css) and the template thumbnails (templates.css). */
-.fr-main { max-width: 1040px; padding-block: 48px 64px; }
-.fr-title { font-size: 2rem; }
+/* F136: the guided start. Builds on the .st admin variables (settings.css),
+   the split (sites/split.css) and the template thumbnails (templates.css). */
+.fr-main { display: grid; padding: 24px 16px 0; background: var(--app-panel); }
+.fr-form { display: flex; flex-direction: column; gap: 16px; min-width: 0; }
+.fr-brand { margin: 0; color: var(--st-muted); font-size: 0.9375rem; font-weight: 600; }
+.fr-dots { display: flex; gap: 4px; }
+.fr-dots i { flex: 1; height: 6px; border-radius: 3px; background: var(--app-line); }
+.fr-dots .fr-dot-on { background: var(--app-sun-line); }
+.fr-title { margin: 0; font-size: 1.75rem; }
 .fr-title:focus { outline: none; }
-.fr-lede { max-width: 60ch; font-size: 1.0625rem; }
-.fr-form { display: grid; gap: 28px; }
-.fr-starts { border: 0; margin: 0; padding: 0; min-width: 0; }
-.fr-legend { display: block; padding: 0; margin: 0 0 12px; font-weight: 600; font-size: 1.0625rem; }
-.fr-grid { list-style: none; margin: 0; padding: 0; display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
-@media (min-width: 480px) and (max-width: 1000px) { .fr-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-.fr-grid > li { display: grid; }
-.fr-card {
-  display: grid; align-content: start; overflow: hidden; cursor: pointer;
-  border: 1px solid var(--st-border); border-radius: 12px; background: var(--st-panel); color: var(--st-text);
+.fr-lede { margin: 6px 0 0; color: var(--st-muted); font-size: 1rem; }
+.fr-body { display: grid; gap: 24px; align-content: start; flex: 1; }
+.fr-set { display: grid; gap: 8px; border: 0; margin: 0; padding: 0; min-width: 0; }
+.fr-legend { display: block; padding: 0; margin: 0 0 8px; font-weight: 600; font-size: 1.0625rem; }
+
+/* A choice: a tint, an edge and a bar when picked, and the filled dot or tick: never colour alone. */
+.fr-choice {
+  display: grid; grid-template-columns: 20px minmax(0, 1fr); gap: 12px; align-items: center; min-height: 48px; box-sizing: border-box; padding: 8px 12px;
+  border: 1px solid var(--st-border); border-radius: 10px; background: var(--st-panel); color: var(--st-text); cursor: pointer;
 }
-.fr-card:hover { border-color: var(--st-text); }
-/* Selected: a thicker border and the filled radio dot, never colour alone. */
-.fr-card.fr-on { border-color: var(--st-action); box-shadow: 0 0 0 2px var(--st-action); }
-.fr-card:has(input:focus-visible) { outline: 3px solid var(--st-focus); outline-offset: 3px; }
-.fr-card:has(input:disabled) { cursor: progress; }
-.fr-meta { display: grid; gap: 4px; padding: 12px 16px 16px; }
-.fr-pick { display: flex; align-items: center; gap: 10px; min-height: 24px; font-size: 1.0625rem; }
-.fr-pick input { width: 20px; height: 20px; margin: 0; accent-color: var(--st-action); flex: none; }
-.fr-pick input:focus-visible { outline: none; }
-.fr-desc { color: var(--st-muted); font-size: 0.9375rem; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
-.fr-facts { color: var(--st-muted); font-size: 0.875rem; }
-.fr-blank { background: repeating-linear-gradient(45deg, transparent 0 10px, var(--st-divider) 10px 11px), var(--st-bg); }
-.fr-thumb-wait { background: var(--st-bg); }
-.fr-name { display: grid; max-width: 640px; }
-.fr-row { display: flex; flex-wrap: wrap; gap: 12px; }
-.fr-input { flex: 1 1 260px; min-height: 48px; font-size: 1.0625rem; }
-.fr-make { min-height: 48px; padding-inline: 24px; font-size: 1.0625rem; }
+.fr-choice-pic { grid-template-columns: 20px 96px minmax(0, 1fr); }
+.fr-choice:hover { border-color: var(--st-text); }
+.fr-choice.fr-on { background: var(--app-sun-soft); border-color: var(--app-sun-line); box-shadow: inset 4px 0 0 var(--app-sun-line); }
+.fr-choice:has(input:focus-visible) { outline: 3px solid var(--st-focus); outline-offset: 2px; }
+.fr-choice:has(input:disabled) { cursor: progress; }
+.fr-choice input { width: 20px; height: 20px; margin: 0; accent-color: var(--st-action); }
+.fr-choice input:focus-visible { outline: none; }
+.fr-choice .tp-thumb { width: 96px; border: 1px solid var(--app-line); border-radius: 6px; }
+.fr-meta { display: grid; gap: 2px; min-width: 0; overflow-wrap: anywhere; }
+.fr-desc, .fr-facts { color: var(--st-muted); font-size: 0.9375rem; }
+.fr-facts { font-size: 0.875rem; }
+.fr-colour { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.fr-swatches { display: flex; flex: none; border: 1px solid var(--app-line-strong); border-radius: 6px; overflow: hidden; }
+.fr-swatches i { width: 24px; height: 28px; }
+.fr-pages { display: grid; gap: 8px; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); }
+.fr-all { justify-self: start; min-height: 44px; }
+
+.fr-field { display: grid; }
+.fr-input { min-height: 48px; width: 100%; box-sizing: border-box; font-size: 1.0625rem; }
 .fr-hint { margin: 8px 0 0; color: var(--st-muted); font-size: 0.875rem; overflow-wrap: anywhere; }
-.fr-status { margin: 0; min-height: 1.5em; font-weight: 500; }
-.fr-error { font-size: 1rem; }
+.fr-status { margin: 0; font-weight: 500; }
+.fr-status:empty { display: none; }
+.fr-error { font-size: 1rem; margin: 0; }
+
+/* The way on stays in sight however long the list is. */
+.fr-nav { position: sticky; bottom: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 12px 0 16px; background: var(--app-panel); border-top: 1px solid var(--app-line); }
+.fr-nav .st-button { min-height: 48px; padding-inline: 18px; }
+.fr-quiet { border-color: transparent; background: none; box-shadow: none; text-decoration: underline; text-underline-offset: 3px; }
+.fr-go { margin-left: auto; font-size: 1.0625rem; }
+/* A focused choice scrolls clear of the bar (WCAG 2.4.11). */
+.fr-choice, .fr-choice input, .fr-input, .fr-all { scroll-margin-block: 24px 96px; }
+.fr-blank-view { display: grid; place-items: center; min-height: 60vh; border: 2px dashed var(--app-line-strong); border-radius: 12px; background: var(--app-panel); color: var(--app-mute); text-align: center; padding: 24px; }
+.fr-blank-view p { margin: 0; max-width: 32ch; }

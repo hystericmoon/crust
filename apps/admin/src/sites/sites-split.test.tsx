@@ -214,20 +214,16 @@ describe("F113: Templates in the split", () => {
 });
 
 describe("F113: the welcome screen", () => {
-  it("shows three numbered steps beside the template list, and the chosen start full size", async () => {
+  it("asks one question beside the template it leads to, full size (F136)", async () => {
     const launched = await launchDesktop(fakeApp().invoke);
     if (!("firstRun" in launched)) throw new Error("expected the welcome screen");
     render(<FirstRun context={launched.firstRun} sources={sources()} onDone={vi.fn()} />);
     await flush();
     await flush();
-    expect(screen.getByRole("group", { name: "1. Start from" })).toBeTruthy();
-    expect(screen.getByLabelText("2. Your site’s name")).toBeTruthy();
-    expect(screen.getByRole("heading", { level: 2, name: "3. Start editing" })).toBeTruthy();
-    expect(screen.getByRole("region", { name: "Harbour" }).querySelector("iframe")!.getAttribute("title")).toBe("Harbour: Home page, desktop width");
-    fireEvent.click(screen.getByRole("radio", { name: /Signal/ }));
-    expect(screen.getByRole("region", { name: "Signal" })).toBe(view());
-    fireEvent.click(screen.getByRole("radio", { name: /Blank/ }));
-    expect(within(screen.getByRole("region", { name: "Blank" })).getByText(/An empty page/)).toBeTruthy();
+    expect(screen.getByRole("group", { name: "What is your website for?" })).toBeTruthy();
+    expect(screen.getByRole("region", { name: "Preview" }).querySelector("iframe")!.getAttribute("title")).toBe("Harbour: Home page, desktop width");
+    fireEvent.click(screen.getByRole("button", { name: "Start blank" }));
+    expect(within(screen.getByRole("region", { name: "Preview" })).getByText(/An empty page/)).toBeTruthy();
     expect(screen.getByRole("button", { name: "Make my site" })).toBeTruthy();
   });
 });
