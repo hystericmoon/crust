@@ -98,7 +98,7 @@ export const Stats: ComponentConfig<StatsProps> = {
     ];
     // One list item per figure: the figure and its words are read together ("300+ projects finished").
     return (
-      <ul className={classes.join(" ")} role="list" style={vars({ "--cr-stats-count": String(Math.max(1, list.length)) })}>
+      <ul className={classes.join(" ")} role="list" style={vars({ "--cr-stats-count": String(Math.max(1, list.length)), "--cr-stats-chars": String(Math.min(10, Math.max(1, ...list.map((s) => String(s.value).trim().length)))) })}>
         {list.map((it, i) => (
           <li key={i} className="cr-stat">
             <span className="cr-stat-value">{it.value}</span>

@@ -61,6 +61,7 @@ function home(): Page {
       content: [
         ...k.photoHero({
           photo: PH.hero,
+          phonePhoto: "congress-bowls.jpg",
           eyebrow: "Architectural photography \u00b7 London",
           title: "Buildings photographed in the light they were drawn for",
           line: "Two photographers and a producer, shooting for the architects who design houses, libraries and public rooms.",

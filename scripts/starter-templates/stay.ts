@@ -36,6 +36,7 @@ function home(): Page {
       content: [
         ...k.photoHero({
           photo: "hill-track-wide.jpg",
+          phonePhoto: "hill-track.jpg",
           title: "Four quiet rooms in the hills.",
           line: "A small stone guesthouse above Thornley, with breakfast at one long table from 8:00.",
           button: ["Ask about a date", "/book"],

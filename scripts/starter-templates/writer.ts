@@ -246,7 +246,6 @@ function chrome(): SiteChrome {
       menu: [
         { label: "Posts", href: "/blog" },
         { label: "About", href: "/about" },
-        { label: "Subscribe", href: "/subscribe" },
       ],
       cta: { label: "Subscribe", href: "/subscribe" },
       sticky: true,

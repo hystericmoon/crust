@@ -450,7 +450,7 @@ function about(): Page {
               k.h1("A fair run by volunteers", { mark: false }),
               k.text("Folio Fair began in 2016 with 24 tables in a pub.", { tone: "default" }),
             ],
-            [k.image("stapler-black.jpg", "", "wide")],
+            [k.image("press-tall.jpg", "", "wide")],
           ], { widths: "equal", valign: "middle", gap: "xl" }),
         ], { paddingY: "xl" }),
         k.section("surface", [
@@ -591,7 +591,6 @@ function chrome(): SiteChrome {
       menu: [
         { label: "Programme", href: "/programme" },
         { label: "Makers", href: "/makers" },
-        { label: "Tickets", href: "/tickets" },
         { label: "Travel", href: "/travel" },
         { label: "Exhibit", href: "/exhibit" },
         { label: "About", href: "/about" },

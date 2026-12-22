@@ -18,14 +18,17 @@ export const BLOCKS_V3_CSS = `/* --- F078: Stats, Video, Table, Pricing, numbere
 @media (min-width: 768px) { .cr-stats { grid-template-columns: repeat(min(var(--cr-stats-count), 4), minmax(0, 1fr)); } }
 @media (min-width: 1024px) { .cr-stats { grid-template-columns: repeat(var(--cr-stats-count), minmax(0, 1fr)); } }
 .cr-stat { display: flex; flex-direction: column; gap: 0.25rem; padding-inline: var(--cr-space-sm); min-width: 0; }
+/* F130: a figure shrinks to its own column instead of breaking ("6 week / s"). */
+.cr-stat { container-type: inline-size; }
+.cr-stats .cr-stat-value { font-size: min(var(--cr-stat-size), max(1.25rem, calc(100cqi / (var(--cr-stats-chars, 1) * 0.62)))); }
 .cr-stats.cr-align-center .cr-stat { align-items: center; text-align: center; }
 .cr-stats.cr-align-right .cr-stat { align-items: flex-end; text-align: right; }
 .cr-stat-value {
   font-family: var(--cr-font-heading); font-weight: var(--cr-display-weight, var(--cr-heading-weight, 700));
-  letter-spacing: var(--cr-display-track, -0.02em); line-height: 1; font-size: clamp(2.25rem, 5vw, 3rem);
+  letter-spacing: var(--cr-display-track, -0.02em); line-height: 1; --cr-stat-size: clamp(2.25rem, 5vw, 3rem); font-size: var(--cr-stat-size);
   font-variant-numeric: lining-nums; overflow-wrap: anywhere;
 }
-.cr-stats-lg .cr-stat-value { font-size: clamp(2.75rem, 7vw, 4.25rem); }
+.cr-stats-lg .cr-stat-value { --cr-stat-size: clamp(2.75rem, 7vw, 4.25rem); }
 .cr-stats-colour-primary .cr-stat-value { color: var(--cr-sec-accent, var(--cr-color-primary)); }
 .cr-bg-primary .cr-stats-colour-primary .cr-stat-value { color: inherit; }
 .cr-stat-label { font-weight: 500; }
@@ -47,7 +50,7 @@ export const BLOCKS_V3_CSS = `/* --- F078: Stats, Video, Table, Pricing, numbere
 @media (min-width: 360px) and (max-width: 639.98px) {
   .cr-stats-short { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .cr-stats-short .cr-stat { padding-inline: 0.5rem; overflow-wrap: break-word; }
-  .cr-stats-short .cr-stat-value { font-size: clamp(1.5rem, 7vw, 2.25rem); overflow-wrap: normal; }
+  .cr-stats-short .cr-stat-value { --cr-stat-size: clamp(1.5rem, 7vw, 2.25rem); overflow-wrap: normal; }
   .cr-stats-short .cr-stat-label, .cr-stats-short .cr-stat-detail { font-size: 0.875rem; line-height: 1.4; }
   .cr-stats-short.cr-stats-boxes { gap: var(--cr-space-xs); }
   .cr-stats-short.cr-stats-lines .cr-stat:nth-child(3) { border-left: 1px solid color-mix(in srgb, currentColor 25%, transparent); }
@@ -112,6 +115,7 @@ export const BLOCKS_V3_CSS = `/* --- F078: Stats, Video, Table, Pricing, numbere
   .cr-table-stack tbody tr { display: block; padding-block: var(--cr-space-xs); border-top: 1px solid color-mix(in srgb, currentColor 35%, transparent); }
   .cr-table.cr-table-stack tbody tr > * { display: block; min-width: 0; padding: 0.2rem 0; border: 0; text-align: left; white-space: normal; overflow-wrap: break-word; }
   .cr-table.cr-table-stack tbody td[data-label] { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: var(--cr-space-sm); }
+  .cr-table.cr-table-stack tbody td[data-label]:empty { display: none; }
   .cr-table-stack td[data-label]::before { content: attr(data-label); content: attr(data-label) / ""; color: var(--cr-sec-muted, var(--cr-color-muted)); font-size: 0.9375rem; }
   .cr-table.cr-table-stack tbody th { position: static; background: none; font-size: 1.125rem; }
   /* The first cell names the block; figures line up with the other values. */

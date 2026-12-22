@@ -105,6 +105,11 @@
   .cr-columns-2:not(.cr-dividers, :has(> .cr-column > :not(.cr-button-row))):has(.cr-button-row.cr-align-center) { justify-content: center; }
   .cr-columns-2:not(.cr-dividers, :has(> .cr-column > :not(.cr-button-row))):has(.cr-button-row.cr-align-right) { justify-content: flex-end; }
 }
+/* F130: buttons in columns that fit their content move to a new line whole; their words never break. */
+@media (min-width: 640px) {
+  .cr-columns-2:is(.cr-t-fit, .cr-d-fit):not(.cr-dividers, :has(> .cr-column > :not(.cr-button-row))) { display: flex; flex-wrap: wrap; }
+  .cr-columns-2:is(.cr-t-fit, .cr-d-fit):not(.cr-dividers, :has(> .cr-column > :not(.cr-button-row))) > .cr-column { flex: 0 0 auto; max-width: 100%; }
+}
 .cr-bg-background { background: var(--cr-color-background); color: var(--cr-color-text); }
 .cr-bg-surface { background: var(--cr-color-surface); color: var(--cr-color-text); }
 .cr-bg-primary { background: var(--cr-color-primary); color: var(--cr-color-onPrimary); }
@@ -466,18 +471,20 @@ body:has(:is(main, .cr-site-footer) :focus-visible:not(input, textarea, select))
 }
 /* The same for the phone header's button, which the open menu panel would otherwise cover. */
 .cr-header-inner:has(> .cr-header-cta:focus-visible) .cr-nav-phone[open] > .cr-nav,
-.cr-header-inner:has(> .cr-header-cta:focus-visible) .cr-nav-phone[open] > summary::before { display: none; }
+.cr-header-inner:has(> .cr-header-cta:focus-visible) .cr-nav-phone[open] > summary::before,
+.cr-header-inner:has(> .cr-header-cta:focus-visible) .cr-nav-panel[open] > summary > .cr-menu-close { display: none; }
+.cr-header-inner:has(> .cr-header-cta:focus-visible) .cr-nav-panel[open] > summary > .cr-menu-open { display: inline; }
 @media (max-width: 767.98px) {
   .cr-nav-wide { display: none; }
   /* F130: name, button and Menu on one row; a long name or label wraps, nothing runs off the screen. */
   .cr-header-cta-phone { display: inline-flex; }
   /* The name takes what the button and Menu leave, wrapping between words. A very long word moves Menu to a
      second row rather than overlapping anything. */
-  .cr-header-inner { flex-wrap: wrap; justify-content: flex-end; gap: 4px var(--cr-space-xs); padding-block: 4px; }
+  .cr-header-inner { flex-wrap: wrap; justify-content: flex-end; gap: 4px max(8px, var(--cr-space-xs)); padding-block: 4px; }
   .cr-header-inner > .cr-logo { flex: 1 1 0; max-width: 100%; font-size: 1.125rem; line-height: 1.2; overflow-wrap: break-word; }
   .cr-logo-image { max-width: 100%; object-fit: contain; }
   .cr-header-inner > .cr-header-cta {
-    margin-left: 0; flex: 0 1 auto; min-width: min-content; max-width: min(10rem, 38vw); padding: 4px 12px;
+    margin-left: 0; flex: 0 1 auto; min-width: 0; max-width: min(10rem, 38vw); overflow-wrap: anywhere; padding: 4px 12px;
     font-size: 0.9375rem; line-height: 1.2; text-align: center; text-wrap: balance;
   }
   .cr-nav-phone { flex: none; }
@@ -609,19 +616,19 @@ body:has(:is(main, .cr-site-footer) :focus-visible:not(input, textarea, select))
 .cr-post-cover { display: block; width: 100%; height: auto; border-radius: var(--cr-radius); }
 .cr-post-list { list-style: none; margin: var(--cr-space-md) 0 0; padding: 0; display: grid; gap: var(--cr-space-md); grid-template-columns: repeat(auto-fill, minmax(min(100%, 18rem), 1fr)); }
 .cr-post-item article { display: flex; flex-direction: column; gap: var(--cr-space-xs); }
-.cr-post-item :is(h2, h3) { margin: 0; }
-.cr-post-item :is(h2, h3) a { color: inherit; }
+.cr-post-item :is(h2, h3, h4) { margin: 0; }
+.cr-post-item :is(h2, h3, h4) a { color: inherit; }
 .cr-post-item p { margin: 0; }
 .cr-post-thumb { order: -1; display: block; width: 100%; aspect-ratio: 16 / 10; height: auto; object-fit: cover; border-radius: var(--cr-radius); }
 .cr-post-date { order: 0; font-size: 0.875rem; color: var(--cr-sec-muted, var(--cr-color-muted)); }
 /* F069: post titles in the list and search results follow the site's link style (F028). */
-.cr-post-item :is(h2, h3) a, .cr-search-results a {
+.cr-post-item :is(h2, h3, h4) a, .cr-search-results a {
   text-decoration: underline; text-underline-offset: 0.2em;
   text-decoration-thickness: var(--cr-link-thickness, auto);
   background: var(--cr-link-bg, none); border-radius: 2px;
 }
 .cr-search-results a { color: var(--cr-sec-accent, var(--cr-color-primary)); }
-.cr-post-item :is(h2, h3) a:focus-visible, .cr-search-results a:focus-visible { outline: 3px solid currentColor; outline-offset: 2px; }
+.cr-post-item :is(h2, h3, h4) a:focus-visible, .cr-search-results a:focus-visible { outline: 3px solid currentColor; outline-offset: 2px; }
 
 /* F082: post, blog and "Page not found" designs. */
 .cr-post-text { display: flex; flex-direction: column; gap: var(--cr-space-xs); }
