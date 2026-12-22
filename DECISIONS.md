@@ -12,9 +12,8 @@ Features Claude suggests, still open. They are not work until the owner adds the
 
 - **Blocks for guesthouses and other booking sites (F131, 2026-12-18).** Live availability with a deposit link, a rate-table
   block that reads prices from one place, a how-to-find-us block. Details in "F131 Stay template".
-- **Google login and ten ideas (2026-12-22, he asked).** Drawn on https://claude.ai/artifact/ANAvt2ADVfaW6eJRuogAc1, source
-  `design/ideas-2026-12-22/`. Login: A Google in Cloudflare Access (recommended), B clients too, C visitors. First three ideas:
-  version history, facts typed once, client mode. Waiting for his picks.
+- **Eight ideas he has not picked (2026-12-22).** Facts typed once, one search, site health, draft comments, a calendar, visitor
+  numbers in words, a second language, a writing helper. Drawn on https://claude.ai/artifact/ANAvt2ADVfaW6eJRuogAc1, source `design/ideas-2026-12-22/`.
 - **Optional message in the contact form (F130, 2026-12-22).** The form block always requires its message, so a booking form has to say "or write none".
 - **Event blocks (F132, 2026-12-18).** Ticket payment, tabs that hold blocks, a schedule block, an uppercase heading option.
   Details in "F132 Gather template".
@@ -959,3 +958,9 @@ part of SI-7. Tests: `apps/admin/src/audit-2026-12.test.tsx`, plus one each in `
 - **Checklist, not the "To replace" panel, on arrival:** both opened at once and the panel covered the checklist. "To replace" now starts closed with its count showing; focus goes to "Next steps".
 - **The checklist stays while something is picked:** its settings are in the left panel already, so the right one showed them twice and hid the list.
 - **Old ticks:** a finished "words" step counts as headline, photos and details.
+
+## Owner's picks: Google sign-in, version history, client mode (2026-12-22)
+
+- He wrote: "add Google sign-in for me, version history and client mode". Added as F139 (login option A), F140 (idea 1) and
+  F141 (idea 3) from https://claude.ai/artifact/ANAvt2ADVfaW6eJRuogAc1. Built in that order after F137 and F138.
+- Client mode needs clients to sign in, so F141 includes inviting people and roles (login option B). Visitor login (C) is not included.

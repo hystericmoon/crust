@@ -15,14 +15,17 @@ branch <branch> and continue".
 
 Last updated: 2026-12-22 (F136 guided start built; app 0.1.3 on its way); branch `ccr-d50f7e80-weuq18`.
 
-## Now: F137, then F138 (owner, 2026-12-22)
+## Now: F137, F138, then F139 to F141 (owner, 2026-12-22)
 
 He passed Gather and said yes to all (DECISIONS "Owner's answers: publish, release, three features").
 
-1. **Desktop app 0.1.3:** once its version PR is on `main`, run Actions -> Desktop installers (`platforms: all`, `downloads: true`)
-   and check https://crust-downloads.pages.dev shows 0.1.3. He approved this release; a later one needs a new yes.
+1. **Desktop app 0.1.3:** releasing now, run 51171582886 (Desktop installers). Windows and Linux are built; the Mac job kept being
+   dropped because GitHub had no free Mac machine. Re-run the failed jobs, or build on an Intel Mac runner (the build is universal).
+   Done when https://crust-downloads.pages.dev shows 0.1.3. He approved this release; a later one needs a new yes.
 2. **F136 Guided start** is built, waiting for his review (DECISIONS "F136 guided start"; `apps/admin/src/first-run/`, `page-first/`). It ships with the app version after 0.1.3: ask him before releasing.
 3. **F137** sample words (1A) and **F138** one Undo (2A): https://claude.ai/artifact/XbbzAiXRsqKyso1Ef8cfYE.
+4. **F139** Google sign-in (waits for his setup, BLOCKED.md), **F140** version history, **F141** client mode: https://claude.ai/artifact/ANAvt2ADVfaW6eJRuogAc1.
+   F140 and F141 need a design snapshot first. If F139 is still blocked, build F140.
 - **The live store:** ask him before publishing again.
 - **F130 audit, still open:** A-02, D-16, BC-12, BC-13 (DECISIONS "F130 second pass" and "F130, Bistro and Counsel").
 
@@ -82,7 +85,7 @@ The main session's model per feature. Helpers always run on Sonnet 5.6 (CLAUDE.m
 
 | Feature | Model |
 |---|---|
-| F136 to F138 | opus (the session's model when he approved them, 2026-12-22) |
+| F136 to F141 | opus (the session's model when he approved them, 2026-12-22) |
 | F130 | opus plans and reviews, up to three helpers audit (owner, 2026-12-22) |
 | F134 to F135 | opus plans and reviews, two Sonnet helpers build side by side (owner, 2026-12-22) |
 
