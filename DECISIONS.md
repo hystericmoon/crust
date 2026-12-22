@@ -816,3 +816,28 @@ The owner chose Direction B on 2026-12-10 (https://claude.ai/artifact/1mqe4gU1zj
   first (Community, Signal, Writer), facts first (Trades, Gather, Counsel), framed (Clinic, Harbour, Academy, Portfolio, Launch);
   (2) drawn pictures for Launch and Portfolio; (3) phones: photo on the first screen, header button beside Menu; (4) plain facts
   instead of made-up ratings and results. "Bistro: C" (black with ochre). "Counsel: find more attractive color".
+
+## F135 Counsel template (2026-12-22)
+
+- New template `templates/counsel.crust` ("Tidewell Law", four solicitors in the invented harbour town of Marram Quay;
+  every name, price and picture marked to replace): Home, Services, Fees, People, First meeting, Contact, a "Guides" list
+  with five guides, and the linked section `book-strip`. Existing blocks only; no content-format change. Not yet in the
+  store (entry, pages and pictures to be added when the store is rebuilt).
+- **Colour is open.** `sky` is only the working colour. The four directions of
+  `design/counsel-colour-2-2026-12-22.html` are the four variations of the new "Almanac" look: Sky, Midnight, Lilac,
+  Butter. To switch: set `counselColour` in `scripts/starter-templates/counsel-colour.ts`, run
+  `python3 -I scripts/starter-templates/tone-counsel.py DARK MID LIGHT` with that colour's three values from the same
+  file, then `npm run build:starters`. In each, text, muted text, links and button labels are at least 4.5:1 on both the
+  page and the sheet (lowest: Sky link on page, 4.68:1); axe passes in all four.
+- **Mono figures.** The look's font pair carries `figures: "ibm-plex-mono"`, so table figures, prices and Figures numbers
+  are set in IBM Plex Mono. It is read from the two fonts already stored (Hanken Grotesk over Newsreader), so no new field.
+  A site that had picked exactly those two fonts by hand would also get mono figures. Reversible.
+- Facts first (D-01), kept apart from Trades and Gather: two thirds and one third, top aligned, the fees on a ruled
+  sheet; on tablets the two columns are equal, because a third cut the fees off. Then a wide picture and ruled lists, no
+  card rows. No "Contact" menu link: the header button goes there.
+- The template's site language is `en-GB`, so guide dates read "24 November 2026" (a starter may now set `language`).
+- The guides say how to prepare and what to ask, state no legal rules, and end by saying they are general information.
+  Pictures are old photographs, paintings and one drawing from the Art Institute of Chicago (public domain), cropped and
+  toned; grey masters are in `photos/counsel/grey/`. No portraits, no map.
+- Hallmark (theme Almanac, job "hire"): sloplint on Home leaves the reference tables' word count, the fold and section
+  spacing (Crust's spacing) and, at 320px, the wrapped site name and a wrap inside the closed phone menu. Waived.
