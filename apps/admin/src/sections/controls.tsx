@@ -75,7 +75,8 @@ export function RadioGroup<V extends string>({
           // With nothing chosen yet, the first option takes the Tab stop so the group stays reachable.
           tabIndex={o.value === value || (i === 0 && !options.some((x) => x.value === value)) ? 0 : -1}
           className={optionClass}
-          onClick={() => onChange(o.value)}
+          // Picking what is already picked changes nothing, so it must not add an undo step (or clear Redo).
+          onClick={() => o.value !== value && onChange(o.value)}
         >
           {o.content ?? o.label}
         </button>

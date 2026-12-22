@@ -1,0 +1,351 @@
+{
+ "actions": [
+  {
+   "id": "a1",
+   "screen": "S18",
+   "action": "New page (blank)",
+   "works": "yes",
+   "undo": "n/a",
+   "reload": "yes",
+   "published": "not checked",
+   "keyboard": "not checked",
+   "note": ""
+  },
+  {
+   "id": "a2",
+   "screen": "S21",
+   "action": "Add section from gallery",
+   "works": "yes",
+   "undo": "yes",
+   "reload": "yes",
+   "published": "not checked",
+   "keyboard": "not checked",
+   "note": ""
+  },
+  {
+   "id": "a3",
+   "screen": "S14",
+   "action": "Add each of 32 blocks via Add an element (keyboard)",
+   "works": "yes",
+   "undo": "not checked",
+   "reload": "yes",
+   "published": "not checked",
+   "keyboard": "yes",
+   "note": ""
+  },
+  {
+   "id": "a4",
+   "screen": "S14",
+   "action": "Drag element from list to canvas",
+   "works": "yes",
+   "undo": "yes",
+   "reload": "not checked",
+   "published": "not checked",
+   "keyboard": "yes",
+   "note": "ED-4"
+  },
+  {
+   "id": "a5",
+   "screen": "S14",
+   "action": "Drag block on canvas",
+   "works": "yes",
+   "undo": "not checked",
+   "reload": "not checked",
+   "published": "not checked",
+   "keyboard": "yes",
+   "note": ""
+  },
+  {
+   "id": "a6",
+   "screen": "S14",
+   "action": "Duplicate / Delete (toolbar)",
+   "works": "yes",
+   "undo": "yes",
+   "reload": "yes",
+   "published": "not checked",
+   "keyboard": "yes",
+   "note": "Undo within 3 s of a save: ED-1"
+  },
+  {
+   "id": "a7",
+   "screen": "S20",
+   "action": "Move up/down/out/into/column (toolbar and Alt+arrows)",
+   "works": "yes",
+   "undo": "yes",
+   "reload": "yes",
+   "published": "not checked",
+   "keyboard": "yes",
+   "note": ""
+  },
+  {
+   "id": "a8",
+   "screen": "S14",
+   "action": "Outline Alt+Down",
+   "works": "yes",
+   "undo": "not checked",
+   "reload": "yes",
+   "published": "not checked",
+   "keyboard": "yes",
+   "note": ""
+  },
+  {
+   "id": "a9",
+   "screen": "S33",
+   "action": "Type heading on canvas",
+   "works": "yes",
+   "undo": "yes",
+   "reload": "yes",
+   "published": "not checked",
+   "keyboard": "yes",
+   "note": ""
+  },
+  {
+   "id": "a10",
+   "screen": "S33",
+   "action": "Click Text block and type",
+   "works": "no",
+   "undo": "yes",
+   "reload": "yes",
+   "published": "not checked",
+   "keyboard": "yes",
+   "note": "ED-3; second click works"
+  },
+  {
+   "id": "a11",
+   "screen": "S33",
+   "action": "Bold, link, bulleted and numbered list",
+   "works": "yes",
+   "undo": "yes",
+   "reload": "yes",
+   "published": "not checked",
+   "keyboard": "yes",
+   "note": ""
+  },
+  {
+   "id": "a12",
+   "screen": "S25",
+   "action": "Section style, width, height, gradient, show on phone, anchor",
+   "works": "yes",
+   "undo": "yes",
+   "reload": "yes",
+   "published": "not checked",
+   "keyboard": "not checked",
+   "note": "ED-1, ED-2"
+  },
+  {
+   "id": "a13",
+   "screen": "S16",
+   "action": "Desktop/Tablet/Phone widths; hidden-on-phone shown faded",
+   "works": "yes",
+   "undo": "n/a",
+   "reload": "n/a",
+   "published": "not checked",
+   "keyboard": "not checked",
+   "note": ""
+  },
+  {
+   "id": "a14",
+   "screen": "S79",
+   "action": "Save as layout, insert from Mine",
+   "works": "yes",
+   "undo": "not checked",
+   "reload": "yes",
+   "published": "not checked",
+   "keyboard": "not checked",
+   "note": ""
+  },
+  {
+   "id": "a15",
+   "screen": "S19",
+   "action": "Make linked",
+   "works": "yes",
+   "undo": "yes",
+   "reload": "yes",
+   "published": "not checked",
+   "keyboard": "not checked",
+   "note": "ED-1 applies to undo within 3 s"
+  },
+  {
+   "id": "a16",
+   "screen": "S14",
+   "action": "Preview button (canvas becomes interactive)",
+   "works": "yes",
+   "undo": "n/a",
+   "reload": "n/a",
+   "published": "not checked",
+   "keyboard": "not checked",
+   "note": "No separate built preview found"
+  },
+  {
+   "id": "a17",
+   "screen": "S19",
+   "action": "Section toolbar reachable by Tab",
+   "works": "yes",
+   "undo": "n/a",
+   "reload": "n/a",
+   "published": "n/a",
+   "keyboard": "yes",
+   "note": ""
+  },
+  {
+   "id": "a18",
+   "screen": "S71",
+   "action": "Quick edit: change words, Save, reload, leave unsaved",
+   "works": "yes",
+   "undo": "n/a",
+   "reload": "yes",
+   "published": "not checked",
+   "keyboard": "not checked",
+   "note": ""
+  },
+  {
+   "id": "a19",
+   "screen": "S14",
+   "action": "Phone: full builder, This page, Add section gallery opens",
+   "works": "yes",
+   "undo": "not checked",
+   "reload": "not checked",
+   "published": "not checked",
+   "keyboard": "n/a",
+   "note": "ED-5"
+  }
+ ],
+ "findings": [
+  {
+   "id": "ED-1",
+   "title": "A change taken back within 3 s is saved anyway: delete + Ctrl+Z loses the block on reload",
+   "severity": "S1 lost work or blocked",
+   "steps": [
+    "Wait until the page is saved",
+    "Delete a section",
+    "Ctrl+Z within 3 s",
+    "Wait 4 s, reload"
+   ],
+   "expected": "Section is there",
+   "actual": "Canvas shows it, stored page does not; gone after reload. Same with Show on Phone off/on/off, and undo+redo of style or anchor",
+   "screenshot": "ED-1-delete-undo-reload.png",
+   "cause": "Frozen dist: apps/admin/src/app-frame/autosave.ts useAutosave schedule() returned early when value equals last save and left the older waiting value to be saved",
+   "fix": "saver.cancel() in that early return. NOTE: the working tree already has uncommitted changes to autosave.ts doing exactly this; not re-tested"
+  },
+  {
+   "id": "ED-2",
+   "title": "Clicking the already-picked option in section settings adds an empty undo step and wipes Redo",
+   "severity": "S3 small",
+   "steps": [
+    "Section > Style: pick Muted, Undo",
+    "Reselect section, click Page (already picked)"
+   ],
+   "expected": "Nothing changes",
+   "actual": "Undo gets a do-nothing step, Redo is disabled",
+   "screenshot": "ED-2.png",
+   "cause": "apps/admin/src/sections/controls.tsx:78 calls onChange even when the value is the same",
+   "fix": "Skip onChange when o.value === value"
+  },
+  {
+   "id": "ED-3",
+   "title": "First click on a Text block with nothing selected does not let you type",
+   "severity": "S2 wrong",
+   "steps": [
+    "Nothing selected",
+    "Click a Text block",
+    "Type"
+   ],
+   "expected": "Letters go into the text (as with Heading)",
+   "actual": "Typing frame and Done show, but focus is on the panel heading 'Text settings' and letters are ignored until a second click",
+   "screenshot": "p-text-firstclick.png",
+   "cause": "apps/admin/src/app-frame/rail.tsx:255 SectionSettings focuses its heading on mount, stealing focus from the inline editor",
+   "fix": "Skip that focus while inline editing is active (isInlineEditing())"
+  },
+  {
+   "id": "ED-4",
+   "title": "Dragging an element from the list throws errors and loses the spoken drag status",
+   "severity": "S3 small",
+   "steps": [
+    "Open Add an element",
+    "Drag Divider or Text onto the canvas"
+   ],
+   "expected": "No errors",
+   "actual": "Page errors: Cannot read properties of undefined (reading 'data') from getItemById; block is still added",
+   "screenshot": "e9-after.png",
+   "cause": "apps/admin/src/keyboard/KeyboardEditing.tsx:108 dragName calls puck.getItemById with the new drag id; Puck throws for unknown ids",
+   "fix": "Guard with puck.getSelectorForId(id) or try/catch"
+  },
+  {
+   "id": "ED-5",
+   "title": "On a phone, the canvas add-section buttons show a clipped '+A'",
+   "severity": "S3 small",
+   "steps": [
+    "390 px, Quick edit > full builder"
+   ],
+   "expected": "A plus, or the full words",
+   "actual": "Round 32 px button with the first letter of the hidden words spilling in",
+   "screenshot": "p4-thispage.png",
+   "cause": "apps/admin/src/layouts/layouts.css:120-125 fixes width:32px while :141-144 (hover: none) expands .lg-insert-words",
+   "fix": "Remove the duplicate .lg-insert rule, or hide the words on touch"
+  },
+  {
+   "id": "ED-6",
+   "title": "Quick edit on a phone shows no preview for a page with a shared section",
+   "severity": "S2 wrong",
+   "steps": [
+    "390 px",
+    "Open a page that has a shared section (Home of the live demo site)"
+   ],
+   "expected": "The page above the sheet",
+   "actual": "An empty grey area",
+   "cause": "phone-sheet/PagePreview.tsx never passed the shared sections, so the renderer threw and the error was swallowed",
+   "fix": "Pass them; a missing one draws as nothing"
+  },
+  {
+   "id": "ED-7",
+   "title": "The see-through header covers the first line of the hero on the builder canvas",
+   "severity": "S3 small",
+   "steps": [
+    "Header on the first section, with a top bar"
+   ],
+   "expected": "Room under the header, as published",
+   "actual": "Header and text overlap",
+   "cause": "The room rule targets #content, which the canvas doesn't have",
+   "fix": "chrome-canvas.css has the same rule for the canvas; headerRoom() shared with the renderer"
+  },
+  {
+   "id": "ED-8",
+   "title": "Same overlap on the published page when the opening photo has no resized versions",
+   "severity": "S2 wrong",
+   "steps": [
+    "Header on a first section whose photo isn't in media.json",
+    "Short screen"
+   ],
+   "expected": "Room under the header",
+   "actual": "Overlap",
+   "cause": "React puts an image preload tag before the first section, so it is not :first-child",
+   "fix": "render.tsx toHtml() drops those tags"
+  }
+ ],
+ "notChecked": [
+  {
+   "what": "Published output / built preview",
+   "why": "No built preview in the offline editor; Preview only makes the canvas interactive"
+  },
+  {
+   "what": "ED-1 in post editor, design editor, desktop/GitHub saving",
+   "why": "Same hook by reading; not run"
+  },
+  {
+   "what": "Copy/paste",
+   "why": "No copy/paste feature found; n/a"
+  },
+  {
+   "what": "Every block's side-panel fields, photo picking, focal point, Columns style tab, linked section editor, replace-whole-page layout, Save this page as layout",
+   "why": "Time"
+  },
+  {
+   "what": "Keyboard-only for gallery, linked, saved layouts, section settings",
+   "why": "Time"
+  },
+  {
+   "what": "Phone quick-edit sheet photo editing",
+   "why": "Page had no photo"
+  }
+ ]
+}

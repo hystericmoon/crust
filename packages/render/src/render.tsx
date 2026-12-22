@@ -1,4 +1,4 @@
-import { assertGradientsRead, config, HEADER_V2_CSS, needsHeaderV2Css, ICONS_CSS, needsIconCss, BLOCKS_V3_CSS, needsBlocksV3Css, SHOWPIECES_CSS, needsShowpiecesCss, hasVideoEmbed, VIDEO_EMBED_SCRIPT, INTERACTIVE_CSS, needsInteractiveCss, hasMapEmbed, interactiveTags, motionCss, heroStyle, hasDropdowns, DROPDOWN_SCRIPT, layoutOf, CONTACT_FORM_SCRIPT, hasBackgroundVideo, headerOverStyle, onlyFirstHeaderOver, VIDEO_SCRIPT, type SectionStyleId, fontPreloads, FormsContext, MissingLinkedSection, resolveLinkedSections, type LinkedSectionFile, hasContactForm, MediaContext, mediaFileOf, migrateChrome, variantFile, PageDesignContext, sortPosts, NOT_FOUND_TITLE, type PageDesignData, type PageDesigns, type FormsSetup, SiteFooterView, SiteHeaderView, tokensToCss, type MediaItem, type Page, type Post, type Site } from "@crust/blocks";
+import { assertGradientsRead, config, HEADER_V2_CSS, needsHeaderV2Css, ICONS_CSS, needsIconCss, BLOCKS_V3_CSS, needsBlocksV3Css, SHOWPIECES_CSS, needsShowpiecesCss, hasVideoEmbed, VIDEO_EMBED_SCRIPT, INTERACTIVE_CSS, needsInteractiveCss, hasMapEmbed, interactiveTags, motionCss, heroStyle, hasDropdowns, DROPDOWN_SCRIPT, headerRoom, CONTACT_FORM_SCRIPT, hasBackgroundVideo, headerOverStyle, onlyFirstHeaderOver, VIDEO_SCRIPT, type SectionStyleId, fontPreloads, FormsContext, MissingLinkedSection, resolveLinkedSections, type LinkedSectionFile, hasContactForm, MediaContext, mediaFileOf, migrateChrome, variantFile, PageDesignContext, sortPosts, NOT_FOUND_TITLE, type PageDesignData, type PageDesigns, type FormsSetup, SiteFooterView, SiteHeaderView, tokensToCss, type MediaItem, type Page, type Post, type Site } from "@crust/blocks";
 import type { ComponentData, Data } from "@puckeditor/core";
 import type { ReactNode } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
@@ -39,6 +39,12 @@ export const withMedia = (node: ReactNode, media: MediaItem[] | undefined) =>
 const FULL_WIDTH = new Set(["Section", "LinkedSection", "PostHero", "PostContent"]);
 
 /**
+ * Static HTML without the image preload tags React puts in front of it: they'd sit before the page's first section,
+ * which then isn't ":first-child" any more and loses its room under the header. The pictures follow at once anyway.
+ */
+export const toHtml = (node: ReactNode): string => renderToStaticMarkup(node).replace(/^(?:<link rel="preload" as="image"[^>]*>)+/, "");
+
+/**
  * F069: page-level blocks outside a Section (a post's body text, a block
  * dropped between sections) go inside the page column, so their text
  * doesn't touch the screen edge. Next to each other, they share one column.
@@ -71,7 +77,7 @@ export function renderBody(data: Data, media?: MediaItem[], forms?: FormsSetup, 
   // F119: "Latest posts" reads the newest posts from the design context.
   const blocks = latest ? <PageDesignContext.Provider value={latest}>{inner}</PageDesignContext.Provider> : inner;
   // F037: contact forms post to the Worker and come back to this page.
-  return renderToStaticMarkup(forms ? <FormsContext.Provider value={forms}>{blocks}</FormsContext.Provider> : blocks);
+  return toHtml(forms ? <FormsContext.Provider value={forms}>{blocks}</FormsContext.Provider> : blocks);
 }
 
 /**
@@ -81,7 +87,7 @@ export function renderBody(data: Data, media?: MediaItem[], forms?: FormsSetup, 
 export function renderDesignBody(design: Data, data: Omit<PageDesignData, "body">, inner: Data | null, media?: MediaItem[], forms?: FormsSetup): string {
   const value: PageDesignData = inner ? { ...data, body: <>{pageLevel(inner.content)}</> } : data;
   const blocks = withMedia(<PageDesignContext.Provider value={value}>{pageLevel(onlyFirstHeaderOver(design.content))}</PageDesignContext.Provider>, media);
-  return renderToStaticMarkup(forms ? <FormsContext.Provider value={forms}>{blocks}</FormsContext.Provider> : blocks);
+  return toHtml(forms ? <FormsContext.Provider value={forms}>{blocks}</FormsContext.Provider> : blocks);
 }
 
 /** F082: blocks drawn as in the builder, as React (the post editor draws the post design around the post). */
@@ -105,7 +111,7 @@ export function openingImageFirst(body: string): string {
  * gallery's cards (F041): photos without an address show as placeholders
  * instead of being left out. Never used for publishing.
  */
-export const renderPreview = (data: Data): string => renderToStaticMarkup(<>{pageLevel(data.content, true)}</>);
+export const renderPreview = (data: Data): string => toHtml(<>{pageLevel(data.content, true)}</>);
 
 /** The contact form setup for one page, when the publish step has one (F037). */
 export const formsFor = (options: RenderOptions, path: string): FormsSetup | undefined =>
@@ -303,7 +309,7 @@ function footerHtml(site: Site, footer: ReturnType<typeof migrateChrome>["footer
     const end = copyright ? `<div class="cr-footer-end cr-style-${footer.style}"><div class="cr-container"><p class="cr-footer-copy">${escapeHtml(copyright)}</p></div></div>` : "";
     return `<footer class="cr-site-footer cr-footer-blocks">${body}${end}</footer>`;
   }
-  return renderToStaticMarkup(<SiteFooterView footer={footer} siteName={site.name} path={path} year={year} />);
+  return toHtml(<SiteFooterView footer={footer} siteName={site.name} path={path} year={year} />);
 }
 
 /** The page shell around any content: head, header, main, footer. */
@@ -311,12 +317,12 @@ export function renderDocument(site: Site, doc: DocumentParts, baseCss: string, 
   const { header, footer } = migrateChrome(site, options.pages ?? [{ path: doc.path, title: doc.title }]);
   const year = options.year ?? new Date().getFullYear();
   const over = header.show ? (doc.headerOver ?? (header.overHero ? doc.hero : undefined)) : undefined;
-  const top = renderToStaticMarkup(withMedia(<SiteHeaderView header={header} path={doc.path} over={over} />, options.media));
+  const top = toHtml(withMedia(<SiteHeaderView header={header} path={doc.path} over={over} />, options.media));
   const bottom = footerHtml(site, footer, doc.path, year, options);
   // A sticky header would cover whatever is scrolled or tabbed to; the page keeps room for it (WCAG 2.4.11).
   const htmlClass = header.show && header.sticky && !over ? ' class="cr-has-sticky"' : "";
   // F076: a taller header (logo on top, top bar) needs more room above a section it sits on, and below a sticky one.
-  const room = header.show ? (layoutOf(header) === "stacked" ? 112 : 64) + (header.topBar?.show ? 36 : 0) : 64;
+  const room = headerRoom(header);
   const htmlStyle = room !== 64 ? ` style="--cr-header-room: ${room}px"` : "";
   const dropdowns = hasDropdowns(header) ? `<script type="module">${DROPDOWN_SCRIPT}</script>\n` : "";
   // F075: motion CSS only when the site turns motion on (the builder canvas never gets it).

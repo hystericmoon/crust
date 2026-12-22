@@ -923,3 +923,20 @@ The owner chose Direction B on 2026-12-10 (https://claude.ai/artifact/1mqe4gU1zj
   inverse button (`sectionStyles`), used for every page's opening and Home's travel section; "Primary" is the teal #0B5C55. Header white.
   Sites already on Kraft or Sugar paper keep their colours (a site stores the colours, not the name); the Style panel shows them as custom.
   Photos stay black and white. Store pictures retaken. Not on the live store until he says publish.
+
+## Builder audit from a blank site (2026-12-22)
+
+Three areas, 22 findings in `docs/audit/builder-2026-12/` (CO-1 to 5, SI-1 to 9, ED-1 to 8; ED-1 is CO-1). All fixed except the sample-text
+part of SI-7. Tests: `apps/admin/src/audit-2026-12.test.tsx`, plus one each in `page-first`, `media-api` and `sections-v2-render`. Choices made alone (reversible):
+
+- **A deleted page leaves the menu**, and links under it move up one level. A dead menu link on every page is worse than a missing one, and
+  "Recently deleted" still brings the page back (not its menu link).
+- **The site's saved version beats this browser's older saved copy.** Only unsaved changes in this browser win over it.
+- **Two tabs:** a tab with nothing unsaved takes over the other's version; otherwise saving pauses and it asks. Two *devices* at once still
+  have no check: the last save wins.
+- **Desktop app: browser storage is kept per site** and swapped when a site opens. On the first start after this update, copies that are
+  already saved in the site folder are dropped; unsaved ones stay with the site that opens first.
+- **A shared section that is missing draws as nothing in quick edit's preview.** Publishing still stops on it, with its message.
+- **Not checked:** the real desktop app, real saving to GitHub, live hosting, a screen reader, tablet width, most block side-panel fields,
+  photo picking and focal point. Each results file lists its own `notChecked`.
+- Seen, not built (scope is the owner's): no way to crop a photo, or to replace one everywhere it is used.

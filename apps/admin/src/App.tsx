@@ -502,7 +502,7 @@ function AppScreens() {
             githubOn={githubOn}
             pages={pageOptions}
             siteDescription={savedDetails.seo.description ?? ""}
-            preview={{ site: { name: site.name, baseUrl: addressDraft, language: savedDetails.language, header: chromeDraft.header, footer: chromeDraft.footer }, tokens: draft }}
+            preview={{ site: { name: site.name, baseUrl: addressDraft, language: savedDetails.language, header: shownChrome.header, footer: shownChrome.footer }, tokens: draft }}
           />
           <MediaPicker />
         </>
@@ -738,7 +738,7 @@ function Builder({ path, githubOn, onSaved, pages }: { path: string; githubOn: b
             config={pageEditorConfig}
             data={toPuckData(page)}
             viewports={viewports}
-            ui={{ rightSideBarVisible: false, plugin: { current: placeFromHash(location.hash) ? "your-site" : "this-page" }, mobilePanelExpanded: placeFromHash(location.hash) !== null, previewMode: new URLSearchParams(location.hash.split("?")[1] ?? "").get("view") === "1" ? "interactive" : "edit" }}
+            ui={{ rightSideBarVisible: false, plugin: { current: placeFromHash(location.hash) ? "your-site" : "this-page" }, previewMode: new URLSearchParams(location.hash.split("?")[1] ?? "").get("view") === "1" ? "interactive" : "edit" }}
             headerTitle={page.title || path}
             plugins={plugins}
             overrides={{
@@ -906,5 +906,9 @@ function QuickEditScreen({ path, githubOn, pages, preview, siteDescription }: { 
       </div>
     );
   }
-  return <QuickEdit page={page} githubOn={githubOn} saveMessage={saveMessage} pages={pages} preview={preview} siteDescription={siteDescription} />;
+  return (
+    <LinkedSectionsProvider githubOn={githubOn}>
+      <QuickEdit page={page} githubOn={githubOn} saveMessage={saveMessage} pages={pages} preview={preview} siteDescription={siteDescription} />
+    </LinkedSectionsProvider>
+  );
 }

@@ -6,6 +6,7 @@ entry to docs/archive/progress-history.md.
 
 ## Current
 
+- **2026-12-22, builder audit from a blank site:** 22 findings, all fixed except one design choice. **To try:** delete a section, Undo, reload: it stays. On a phone, open Styles.
 - **2026-12-22, template reviews:** fourteen of fifteen passed. Gather is recoloured in Mint and teal. **To try:** the builder's Templates, "Gather". Guided start: option C chosen.
 - **2026-12-22, F130: template audit finished.** All fifteen audited; 77 findings, 73 fixed (open: A-02, D-16, BC-12, BC-13). His review page for
   all fifteen: https://claude.ai/artifact/4LAPH3eKfWSBt81QnPRdAn. Every feature in `features.json` is now built.
@@ -18,9 +19,7 @@ Reviews, questions and expiring tokens: HANDOVER.md "Waiting on the owner". Acco
 
 ## Known gaps
 
-- A header menu or footer you've edited isn't updated when a page is
-  renamed or deleted (the redirect still takes visitors there; a deleted
-  page's link shows "Page not found"). Untouched menus follow the pages.
+- Two devices editing the same page at once: the last save wins, with no warning (two tabs in one browser are handled).
 - Saving only works from crust-admin.pages.dev; preview links sign in
   but can't save (different Access app). Intended.
 

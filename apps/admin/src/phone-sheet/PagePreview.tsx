@@ -3,10 +3,11 @@
  * shows at once. A frame with no scripts (links and buttons inside it are inert); it keeps its scroll place while the
  * words change under it. Where the site's details aren't known (a test) there is no preview, only the sheet.
  */
-import type { Page, Site, SiteTokens } from "@crust/blocks";
+import { linkedSectionIds, type LinkedSectionFile, type Page, type Site, type SiteTokens } from "@crust/blocks";
 import baseCss from "@crust/blocks/styles.css?raw";
 import { renderPage } from "@crust/render";
 import { useDeferredValue, useEffect, useMemo, useRef } from "react";
+import { useLinkedSections } from "../linked/store";
 
 export interface PreviewSite {
   site: Omit<Site, "tokens">;
@@ -16,9 +17,20 @@ export interface PreviewSite {
 /** Links and buttons in the drawing do nothing; touching them only scrolls. */
 const INERT = "<style>a,button,summary,input,textarea,select{pointer-events:none!important}html{scroll-behavior:auto!important}</style>";
 
-export function previewHtml({ site, tokens }: PreviewSite, page: Page): string {
+/**
+ * The shared sections the page and the footer use. One that is still loading, or is gone, draws as nothing:
+ * publishing stops on it, but a preview must not go blank over it.
+ */
+function sectionsFor({ site }: PreviewSite, page: Page, sections: LinkedSectionFile[]): Map<string, LinkedSectionFile> {
+  const footer = (site.footer as { section?: string } | undefined)?.section;
+  const used = [...linkedSectionIds(page.puck), ...(footer ? [footer] : [])];
+  return new Map([...used.map((id): [string, LinkedSectionFile] => [id, { id, name: id, savedAt: "", content: [] }]), ...sections.map((s): [string, LinkedSectionFile] => [s.id, s])]);
+}
+
+export function previewHtml(preview: PreviewSite, page: Page, sections: LinkedSectionFile[] = []): string {
+  const { site, tokens } = preview;
   try {
-    return renderPage({ ...site, tokens } as Site, page, baseCss).replace("</head>", `${INERT}</head>`);
+    return renderPage({ ...site, tokens } as Site, page, baseCss, { linkedSections: sectionsFor(preview, page, sections) }).replace("</head>", `${INERT}</head>`);
   } catch {
     return "";
   }
@@ -26,11 +38,12 @@ export function previewHtml({ site, tokens }: PreviewSite, page: Page): string {
 
 export function PagePreview({ preview, page }: { preview: PreviewSite; page: Page }) {
   const deferred = useDeferredValue(page);
+  const { sections } = useLinkedSections();
   // The site details arrive as a new object every render; compare them by value.
   const siteKey = JSON.stringify(preview.site);
   const html = useMemo(
-    () => previewHtml({ site: JSON.parse(siteKey) as PreviewSite["site"], tokens: preview.tokens }, deferred),
-    [siteKey, preview.tokens, deferred],
+    () => previewHtml({ site: JSON.parse(siteKey) as PreviewSite["site"], tokens: preview.tokens }, deferred, sections ?? []),
+    [siteKey, preview.tokens, deferred, sections],
   );
   const frame = useRef<HTMLIFrameElement>(null);
   const place = useRef(0);

@@ -116,16 +116,6 @@ body:hover .lg-insert { opacity: 0.85; }
 .lg-insert:hover, .lg-insert:focus-visible { opacity: 1; background: var(--app-pri-hover); }
 .lg-insert:hover .lg-insert-words, .lg-insert:focus-visible .lg-insert-words { max-width: 180px; padding-right: 12px; }
 .lg-insert:focus-visible { outline: 3px solid var(--app-acc); outline-offset: 2px; opacity: 1; }
-.lg-insert-empty { position: absolute; transform-origin: center; cursor: pointer; font-family: var(--app-font); }
-.lg-insert {
-  width: 32px; height: 32px; padding: 0; border: 2px solid var(--app-panel); border-radius: 50%;
-  background: var(--app-pri); color: var(--app-pri-fg); font-size: 20px; font-weight: 700; line-height: 1;
-  box-shadow: 0 2px 8px var(--app-shadow);
-  opacity: 0; transition: opacity 150ms;
-}
-/* Shown while the pointer is over the page; each one is fully opaque under the pointer. */
-body:hover .lg-insert { opacity: 0.85; }
-.lg-insert:hover { opacity: 1; background: var(--app-pri-hover); }
 .lg-insert-empty {
   display: inline-flex; align-items: center; gap: 8px; min-height: 48px; padding: 0 20px;
   border: 2px dashed var(--app-line-strong); border-radius: 12px; background: var(--app-panel); color: var(--app-ink);

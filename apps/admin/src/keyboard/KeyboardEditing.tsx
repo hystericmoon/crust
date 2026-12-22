@@ -105,11 +105,19 @@ const labelOf = (config: Config, item: ComponentData) => config.components[item.
 
 /** F093: what a drag id means in words: a block's name, "the page", or "inside Columns". */
 export function dragName(puck: PuckApi, id: string): string {
-  const item = puck.getItemById(id);
+  // Puck throws for an id that isn't on the page yet, like an element being dragged in from the list.
+  const find = (blockId: string) => {
+    try {
+      return puck.getItemById(blockId);
+    } catch {
+      return undefined;
+    }
+  };
+  const item = find(id);
   if (item) return labelOf(puck.config, item);
   const [owner] = id.split(":");
   if (!owner || owner === "root") return "the page";
-  const parent = puck.getItemById(owner);
+  const parent = find(owner);
   return parent ? `inside ${labelOf(puck.config, parent)}` : id.replace(/-[\w-]{6,}$/, "");
 }
 

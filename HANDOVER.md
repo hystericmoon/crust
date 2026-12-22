@@ -13,7 +13,7 @@ message the owner asked for every time). Content JSON: `crust-content-format`.
 The message after every `/clear` stays the same: "Read HANDOVER.md on
 branch <branch> and continue".
 
-Last updated: 2026-12-22 (template reviews recorded, guided start C chosen, Gather recoloured in Mint); branch `ccr-d50f7e80-weuq18`.
+Last updated: 2026-12-22 (builder audit done and fixed; Gather recoloured in Mint; guided start C chosen); branch `ccr-d50f7e80-weuq18`.
 
 ## Now: five Hallmark templates (owner, 2026-12-17), then the audit
 
@@ -25,13 +25,8 @@ Themes and plan: DECISIONS "Five Hallmark templates". All five are done: F131 St
    Pass on F132, then F130 (the audit) can close. The live store still shows the brown one: publishing needs his yes.
 2. **New desktop app release (needs his yes; asked 2026-12-22, not answered).** The download is still 0.1.2 from 2026-11-11 with three
    templates, but the store says all fifteen are "already in the app". Workflow: `desktop-release.yml`. Gather's new colours are in.
-3. **Checkpoint: full builder audit from a blank site, running since 2026-12-22 15:27.** He said "run autonomously ... until you cannot do
-   anything on your own", so no need to ask. Three Sonnet helpers, one area each, same rules (`docs/audit/builder-2026-12/brief.md`):
-   - editor (ids ED-): blocks, moving, undo, rich text, phone width; site (SI-): pages, menu, styles, settings, templates, designs;
-     content (CO-): posts, media, forms, publish panel, and the published site as a visitor.
-   - Results are saved to `docs/audit/builder-2026-12/<area>.json` as each helper ends. **An area with no file there was not finished: run
-     that helper again** (their working files are lost with the session).
-   - Then: confirm each finding, fix what is plainly broken with a test each, draw design choices for him, retest, one PR.
+3. **Builder audit from a blank site: done** (2026-12-22, DECISIONS "Builder audit from a blank site"). 22 findings, all fixed except the
+   sample-text part of SI-7. Two design choices wait for him: sample words in the header and footer, and what Undo covers.
 4. **Guided start: he chose C** (2026-12-22, https://claude.ai/artifact/EpGJdb8GfmuEU3kLu2rcL1). Ask him to confirm adding it to
    `features.json`, then build it after the audit.
 - **The live store** was published 2026-12-22 14:18 with everything up to PR #172. Ask him before publishing again.

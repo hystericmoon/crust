@@ -99,6 +99,7 @@ export {
   headerLayoutNames,
   headerLayouts,
   layoutOf,
+  headerRoom,
 } from "./chrome";
 export type { MenuLink, SiteHeader, SiteFooter, FooterColumn, SiteChrome, ChromeProblem, HeaderLayout, TopBar } from "./chrome";
 export type { Site, Page, Redirect, SavedLayout } from "./content";

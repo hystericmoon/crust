@@ -2,18 +2,23 @@
 /** Builder audit 2026-12: one test (or more) per confirmed finding, by its id in docs/audit/builder-2026-12. */
 import { act, cleanup, fireEvent, render, renderHook, screen } from "@testing-library/react";
 import { relinkChrome, withoutPage } from "@crust/blocks/links";
-import type { Page, Post } from "@crust/blocks";
+import { headerRoom, type Page, type Post } from "@crust/blocks";
+import { readFileSync } from "node:fs";
 import { useRef } from "react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { useAutosave, type SavePhase } from "./app-frame/autosave";
 import { useOtherTab } from "./app-frame/other-tab";
 import { isStarterDescription, newSiteFiles } from "./desktop/desktop";
 import { forgetSiteStorage, openSiteStorage, renameSiteStorage } from "./desktop/site-storage";
+import { dragName } from "./keyboard/KeyboardEditing";
 import { useLeaveGuard } from "./leave-guard";
 import { getLocalDraft, loadPage, saveLocalDraft } from "./pages/store";
 import { getLocalPost, loadPost, saveLocalPost } from "./posts/store";
+import { previewHtml } from "./phone-sheet/PagePreview";
 import { DesktopPublishPanel } from "./publish/DesktopPublishPanel";
+import { RichTextEditor } from "./rich-text/RichTextEditor";
 import { SaveStatus, useSaveStatus } from "./save-status";
+import { RadioGroup } from "./sections/controls";
 
 const page = (title: string, path = "/about"): Page => ({ path, title, description: "", puck: { root: { props: {} }, content: [] } }) as Page;
 const post = (title: string, description = ""): Post => ({ slug: "news", title, description, date: "2026-12-01", cover: "", coverAlt: "", puck: { root: { props: {} }, content: [] } }) as unknown as Post;
@@ -239,4 +244,53 @@ it("SI-8: a blank site's own words count as sample words", () => {
   expect(JSON.stringify(home.puck)).toContain(`"placeholder":["text"]`);
   expect(isStarterDescription(home.description!)).toBe(true);
   expect(isStarterDescription("A cafe by the harbour.")).toBe(false);
+});
+
+it("ED-2: picking the option that is already picked changes nothing", () => {
+  const onChange = vi.fn();
+  render(<RadioGroup label="Style" className="" optionClass="" value="page" onChange={onChange} options={[{ value: "page", label: "Page" }, { value: "muted", label: "Muted" }]} />);
+  fireEvent.click(screen.getByRole("radio", { name: "Page" }));
+  expect(onChange).not.toHaveBeenCalled();
+  fireEvent.click(screen.getByRole("radio", { name: "Muted" }));
+  expect(onChange).toHaveBeenCalledWith("muted");
+});
+
+it("ED-3: a text box opened on the page takes the focus, wherever it was", () => {
+  render(<h2 tabIndex={-1}>Text settings</h2>);
+  screen.getByText("Text settings").focus();
+  render(<RichTextEditor floating autoFocus label="Text" value="Hello" onChange={() => {}} />);
+  expect(document.activeElement).toBe(screen.getByRole("textbox", { name: "Text" }));
+});
+
+it("ED-4: names an element that isn't on the page yet instead of throwing", () => {
+  const puck = {
+    config: { components: {} },
+    getItemById: () => {
+      throw new TypeError("Cannot read properties of undefined (reading 'data')");
+    },
+  };
+  expect(dragName(puck as unknown as Parameters<typeof dragName>[0], "Divider-0a1b2c3d")).toBe("Divider");
+});
+
+it("ED-5: the add-section button has one shape, so its words fit on touch screens", () => {
+  const css = readFileSync("apps/admin/src/layouts/layouts.css", "utf8");
+  expect(css.match(/^\.lg-insert \{/gm)).toHaveLength(1);
+  expect(css.match(/^\.lg-insert \{[^}]*\}/m)![0]).toContain("min-width: 32px");
+});
+
+it("ED-6: quick edit's preview shows a page with a shared section, and isn't blank when the section is missing", () => {
+  const site = JSON.parse(readFileSync("content/site.json", "utf8"));
+  const home = JSON.parse(readFileSync("content/pages/index.json", "utf8")) as Page;
+  const strip = JSON.parse(readFileSync("content/sections/contact-strip.json", "utf8"));
+  strip.content = [{ type: "Heading", props: { id: "h", text: "Shared words", level: "h2", align: "left" } }];
+  const preview = { site, tokens: site.tokens };
+  expect(previewHtml(preview, home, [strip])).toContain("Shared words");
+  const without = previewHtml(preview, home);
+  expect(without).toContain("<h1");
+  expect(without).not.toContain("Shared words");
+});
+
+it("ED-7: the canvas keeps the published page's room under a header that sits on the first section", () => {
+  expect(headerRoom({ show: true, layout: "classic", topBar: { show: true } } as Parameters<typeof headerRoom>[0])).toBe(100);
+  expect(readFileSync("apps/admin/src/chrome-canvas.css", "utf8")).toMatch(/cr-page-header-over \[data-puck-dropzone[^{]*\{\s*padding-top:[^;]*--cr-header-room/);
 });

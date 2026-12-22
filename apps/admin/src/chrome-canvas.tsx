@@ -3,9 +3,9 @@
  * designed in context. They're edited in Site settings, so here they're a
  * picture: inert (no focus, no clicks) with a link to where they're edited.
  */
-import { headerOverStyle, heroStyle, SiteFooterView, SiteHeaderView, type Components, type SectionStyleId, type SiteChrome } from "@crust/blocks";
+import { headerOverStyle, headerRoom, heroStyle, SiteFooterView, SiteHeaderView, type Components, type SectionStyleId, type SiteChrome } from "@crust/blocks";
 import { createUsePuck, type Config, type Data } from "@puckeditor/core";
-import { createContext, useContext, type ReactNode } from "react";
+import { createContext, useContext, type CSSProperties, type ReactNode } from "react";
 import { sectionHtml, useLinkedSections } from "./linked/store";
 
 const usePuckSelector = createUsePuck();
@@ -44,7 +44,11 @@ function CanvasPage({ children }: { children: ReactNode }) {
   const style = headerOverStyle(content) ?? (ctx?.chrome.header.overHero ? heroStyle(content) : null);
   const over = style && ctx?.chrome.header.show ? style : undefined;
   return (
-    <div className={over ? "cr-page cc-page cr-page-header-over" : "cr-page cc-page"}>
+    <div
+      className={over ? "cr-page cc-page cr-page-header-over" : "cr-page cc-page"}
+      // The room the published page keeps for a taller header, so a top bar doesn't cover the first section here.
+      style={over && ctx ? ({ "--cr-header-room": `${headerRoom(ctx.chrome.header)}px` } as CSSProperties) : undefined}
+    >
       <Chrome part="header" over={over} />
       {children}
       <Chrome part="footer" />

@@ -203,3 +203,16 @@ describe("page first: blocks live in the Add panel", () => {
     expect(src).toMatch(/withSettingsLabel\(withPostEditing\(editorConfig\), "Post settings"\)/);
   });
 });
+
+describe("SI-6 (audit 2026-12): Styles on a phone", () => {
+  it.each([["&place=look", true], ["", false]])("the panel is open with %j: %s", async (place, open) => {
+    vi.stubGlobal("matchMedia", () => ({ matches: false, addEventListener() {}, removeEventListener() {}, addListener() {}, removeListener() {} }));
+    location.hash = `#/edit?path=%2F&mode=full${place}`;
+    render(<App />);
+    await waitFor(() => expect(document.querySelector("[class*=PuckLayout]")).toBeTruthy(), { timeout: 5000 });
+    await act(() => new Promise((r) => setTimeout(r, 100)));
+    expect(!!document.querySelector("[class*=leftSideBarVisible]")).toBe(open);
+    vi.unstubAllGlobals();
+    vi.stubGlobal("fetch", async () => new Response("{}", { status: 404 }));
+  });
+});

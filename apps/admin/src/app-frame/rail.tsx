@@ -18,6 +18,7 @@ import { desktopContent } from "../desktop/content";
 import { SIGN_OUT_URL } from "../sign-out";
 import { FrameIcon, type FrameIconName } from "./icons";
 import { placeFromHash } from "./SiteNav";
+import { isInlineEditing } from "../inline-text/store";
 import { NextStepsLink } from "../page-first/PageFirst";
 import { PageDrawing } from "../page-drawing/PageDrawing";
 import { SettingsPath } from "../page-drawing/SettingsPath";
@@ -252,7 +253,10 @@ export function railPlugins({ pages, hrefFor, quickEdit, pagesPanel, stylesPanel
     const heading = useRef<HTMLHeadingElement>(null);
     // Opening the settings puts the focus on their name, so the change is heard. Later picks on the canvas keep the
     // focus there (the canvas's own keys keep working); a step in the path refocuses this heading itself.
-    useEffect(() => heading.current?.focus(), []);
+    // Clicking words on the page starts typing in them: the focus belongs there, or the letters go nowhere.
+    useEffect(() => {
+      if (!isInlineEditing()) heading.current?.focus();
+    }, []);
     return (
       <div className="af-place af-section-settings">
         <SettingsPath />
