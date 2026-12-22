@@ -751,7 +751,8 @@ The owner chose Direction B on 2026-12-10 (https://claude.ai/artifact/1mqe4gU1zj
   - Cellar (the theme's oyster pink) and Cream (terracotta, direction B) are the other colourways.
   - The "Dark" section style is a raised warm band, #1D1611. Contrast is checked by the look tests and check:template.
 - The home page does not use `framedHero`: a full-width painting (Claesz, cropped to 2.2:1), headline "Supper by the
-  oven" and "Book a table" beneath it, then tonight's menu as ruled rows.
+  oven" and "Book a table" beneath it, then tonight's menu as ruled rows. Phones get a 3:2 crop of the same painting.
+- Site language `en-GB`, so dates read "15 December 2026" (a starter may set `language`).
 - Pictures: eight public-domain works from the Art Institute of Chicago (`source.py get aic`), in ASSET_LICENSES.md, each
   credited by painter and year on the page or at the end of the post; described as paintings (the Bonvin as a drawing),
   never as the restaurant. 131407 and 84709 skipped, as agreed. The Moillon only downloaded at 843x607, so it is used
@@ -763,8 +764,7 @@ The owner chose Direction B on 2026-12-10 (https://claude.ai/artifact/1mqe4gU1zj
 - Waived, as for Academy: the CSS stamp and tokens; engine-CSS sloplint findings; words-per-screen on the menu, table and
   form pages; short inner pages and narrow reading sections; "Book a table" wrapping in the closed phone menu at 320px.
 - Gaps found (Proposals): 1. A menu block (dish, description, dietary words, price). 2. A real booking picker (party, date,
-  time) and date fields in the form. 3. Captions or credits on post covers. 4. A site language choice in templates, so
-  dates read "15 December 2026".
+  time) and date fields in the form. 3. Captions or credits on post covers.
 - After the F130 merge: Bistro is in the photo-first group of openings; the private-dining prices sit across the full width
   (in a column, "£30" broke in two at tablet width).
 - Reversible: remove `bistro.ts`, `photos/bistro/`, its ASSET_LICENSES.md rows, the store entry and
@@ -849,3 +849,15 @@ The owner chose Direction B on 2026-12-10 (https://claude.ai/artifact/1mqe4gU1zj
   first (Community, Signal, Writer), facts first (Trades, Gather, Counsel), framed (Clinic, Harbour, Academy, Portfolio, Launch);
   (2) drawn pictures for Launch and Portfolio; (3) phones: photo on the first screen, header button beside Menu; (4) plain facts
   instead of made-up ratings and results. "Bistro: C" (black with ochre). "Counsel: find more attractive color".
+- **F130 second pass, 2026-12-22 (Claude):** the four choices are built. Openings: `photoHero`, `wordsHero`, `factsHero` and `framedHero` in
+  `kit.ts`; photo-first pages show a 3:2 photo on phones and the wide crop on larger screens. Packaging (Portfolio) and app screens (Launch) are
+  original drawings, sources in `scripts/starter-templates/drawn/`. For every Crust site: header button beside Menu on phones, tables of three or
+  more columns become one block per row on phones, a figure in Stats shrinks to its column instead of breaking, the first section's photo loads
+  first, latest posts take the colours of the section around them. Three fresh checks followed (design, facts, shared code and accessibility: axe,
+  146 pages at two widths, no violations before the last fixes). Left open: A-02 (Esc closes the phone menu only where a script exists) and
+  D-16 (Gather's photos are quiet objects, no crowd: needs other photos). Community's Donate button stays on a page that explains how to give.
+- **A 720 px photo copy, and accurate widths on phones, 2026-12-22 (Claude).** CI scored Academy's home 91 for speed (needs 95). The
+  test phone shows the opening photo 665 px wide but had to take the 960 copy. `VARIANT_WIDTHS` now has 720 (`media.rs`, `media.ts`),
+  and `sizes` leaves out the 1rem page margins on phones. Opening photo 176 KB to 66 KB, score 97 to 99. Loading the first photo
+  first stays: with real throttling it shows at about 3.4 s, against 3.9 s without. Academy's `bench-tall.jpg` is cropped to its
+  4:5 frame. No content-format change; cached copies are made again once.

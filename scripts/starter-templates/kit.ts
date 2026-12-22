@@ -77,6 +77,9 @@ export function linked(before: string, label: string, href: string, after = ""):
   return { rich: 1, blocks: [{ type: "p", children: [...(before ? [{ text: before }] : []), { text: label, href }, ...(after ? [{ text: after }] : [])] }] } as RichText;
 }
 
+/** F130: hides a block on the named screen sizes. */
+export const only = (b: Block, hideOn: ("phone" | "tablet" | "desktop")[]): Block => ({ ...b, props: { ...b.props, hideOn } }) as Block;
+
 export function kit(prefix: string) {
   let n = 0;
   const id = (kind: string) => `${prefix}-${kind}-${++n}`;
@@ -291,12 +294,13 @@ export function kit(prefix: string) {
    * `split` puts the line and button beside the headline, `centred` stacks and
    * centres all three, `stacked` keeps them in a narrow column.
    */
-  const photoHero = (o: { photo: string; title: string; line: string; button: [string, string]; eyebrow?: string; layout: "split" | "centred" | "stacked"; display?: boolean; widths?: "two-one" | "equal" }): Block[] => {
+  const photoHero = (o: { photo: string; phonePhoto: string; title: string; line: string; button: [string, string]; eyebrow?: string; layout: "split" | "centred" | "stacked"; display?: boolean; widths?: "two-one" | "equal" }): Block[] => {
     const align: Align = o.layout === "centred" ? "center" : "left";
     const title = h1(o.title, { align, ...(o.eyebrow ? { eyebrow: o.eyebrow } : {}), display: o.display ?? true });
     const rest = [text(o.line, { align, tone: "default" }), button(o.button[0], o.button[1], "primary", { align })];
     return [
-      section("background", [image(o.photo)], { width: "full", paddingY: "xs" }),
+      // A wide crop is only a strip on a phone, so phones get the photo at 3:2 and larger screens the wide one.
+      section("background", [only(image(o.phonePhoto, "", "wide"), ["tablet", "desktop"]), only(image(o.photo), ["phone"])], { width: "full", paddingY: "xs" }),
       section(
         "background",
         o.layout === "split" ? [columns([[title], rest], { widths: o.widths ?? "two-one", valign: "top", gap: "md" })] : [title, ...rest],
@@ -318,7 +322,7 @@ export function kit(prefix: string) {
     return section(
       "background",
       o.layout === "split" ? [title, divider("line", { space: "md" }), columns([[line], [main]], { widths: "two-one", valign: "middle", gap: "xl" })] : [title, spacer("xs"), line, main],
-      { paddingY: "xl", height: o.layout === "left" ? "large" : "full", valign: o.layout === "left" ? "bottom" : "center", entrance: "rise" },
+      { paddingY: "xl", height: "medium", valign: o.layout === "left" ? "bottom" : "center", entrance: "rise" },
     );
   };
 

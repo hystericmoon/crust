@@ -255,7 +255,7 @@
                           "text": "Fonts: Plus Jakarta Sans and DM Sans, included with Crust"
                         },
                         {
-                          "text": "4 photos to swap for your own"
+                          "text": "3 photos to swap for your own"
                         },
                         {
                           "text": "1 shared section, edited once for every page"
@@ -420,7 +420,7 @@
               "type": "Grid",
               "props": {
                 "id": "t-clinic-grid-28",
-                "columns": "2",
+                "columns": "3",
                 "titleLevel": "h3",
                 "background": "background",
                 "items": [
@@ -519,6 +519,14 @@
                     "imageAlt": "The Academy template's Home page on a computer screen",
                     "linkLabel": "See Academy",
                     "linkHref": "/templates/academy"
+                  },
+                  {
+                    "title": "Bistro",
+                    "text": "Restaurants, wine bars and suppers. Free with Crust.",
+                    "imageSrc": "/media/bistro-home-desktop.jpg",
+                    "imageAlt": "The Bistro template's Home page on a computer screen",
+                    "linkLabel": "See Bistro",
+                    "linkHref": "/templates/bistro"
                   }
                 ]
               }

@@ -40,12 +40,12 @@ function home(): Page {
       content: [
         ...k.photoHero({
           photo: "bread-display-wide.jpg",
+          phonePhoto: "bread-display.jpg",
           eyebrow: "Bakery \u00b7 coffee \u00b7 workshop",
           title: "Bakery, coffee and Saturday workshops on Mill Lane",
           line: "Sourdough out of the oven before seven, coffee roasted three streets away.",
           button: ["See today's menu", "/menu"],
           layout: "split",
-          widths: "equal",
           display: false,
         }),
         k.section("background", [
@@ -211,7 +211,7 @@ function about(): Page {
               k.h1("A bakery, a coffee bar and a back room full of tools", { eyebrow: "Our story" }),
               k.text("Corner is eleven people, one old oven and a long table where strangers end up sharing a pot of coffee."),
             ],
-            [k.image("poppies-vase.jpg", "", "tall")],
+            [k.image("espresso-top.jpg", "", "portrait")],
           ], { widths: "two-one", valign: "middle", gap: "xl" }),
         ], { paddingY: "xl" }),
         k.section("background", [

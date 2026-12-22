@@ -42,7 +42,7 @@ describe("AVIF and WebP copies (F081)", () => {
     expect(webp).toBeGreaterThan(avif);
     expect(img).toBeGreaterThan(webp);
     expect(html).toContain(
-      'srcSet="/media/harbour-480w.jpg.avif 480w, /media/harbour-960w.jpg.avif 960w, /media/harbour-1440w.jpg.avif 1440w, /media/harbour.jpg.avif 2400w" sizes="(min-width: 48rem) 50vw, 100vw"',
+      'srcSet="/media/harbour-480w.jpg.avif 480w, /media/harbour-720w.jpg.avif 720w, /media/harbour-960w.jpg.avif 960w, /media/harbour-1440w.jpg.avif 1440w, /media/harbour.jpg.avif 2400w" sizes="(min-width: 48rem) 50vw, calc(100vw - 2rem)"',
     );
     expect(html).toContain('/media/harbour-480w.jpg.webp 480w');
     // The <img> stays the fallback with the original's srcset, size and alt.
@@ -52,7 +52,7 @@ describe("AVIF and WebP copies (F081)", () => {
 
   it("a WebP photo is offered only as AVIF", () => {
     const html = published(<Img src="/media/sea.webp" alt="Sea" />);
-    expect(html).toContain('<source type="image/avif" srcSet="/media/sea-480w.webp.avif 480w, /media/sea-960w.webp.avif 960w, /media/sea.webp.avif 1000w"');
+    expect(html).toContain('<source type="image/avif" srcSet="/media/sea-480w.webp.avif 480w, /media/sea-720w.webp.avif 720w, /media/sea-960w.webp.avif 960w, /media/sea.webp.avif 1000w"');
     expect(html).not.toContain("image/webp");
   });
 

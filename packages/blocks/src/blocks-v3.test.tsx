@@ -42,7 +42,7 @@ describe("F078 blocks-v3: registered", () => {
 describe("F078 blocks-v3: Stats", () => {
   it("renders one list item per figure, figure and words read together", () => {
     const out = html("Stats", { items: [{ value: "1,200+", label: "sites published", detail: "since 2024" }, { value: "", label: "skipped", detail: "" }] });
-    expect(out).toContain('<ul class="cr-stats cr-stats-lines cr-stats-md cr-stats-colour-text cr-align-left" role="list" style="--cr-stats-count:1">');
+    expect(out).toContain('<ul class="cr-stats cr-stats-lines cr-stats-md cr-stats-colour-text cr-align-left" role="list" style="--cr-stats-count:1;--cr-stats-chars:6">');
     expect(out).toContain('<li class="cr-stat"><span class="cr-stat-value">1,200+</span><span class="cr-stat-label"> sites published</span><span class="cr-stat-detail"> since 2024</span></li>');
     expect(out).not.toContain("skipped");
   });

@@ -241,8 +241,8 @@ function posts(): Post[] {
       title: "What happens at a first physio visit",
       description: "Forty-five minutes, no jargon. What we ask, what we test and what you take home.",
       date: "2026-10-20",
-      cover: img("window-plant.jpg"),
-      coverAlt: altOf("window-plant.jpg"),
+      cover: img("reception.jpg"),
+      coverAlt: altOf("reception.jpg"),
       puck: {
         root: { props: {} },
         content: [
@@ -288,7 +288,6 @@ function chrome(): SiteChrome {
       menu: [
         { label: "Treatments", href: "/treatments" },
         { label: "Team", href: "/team" },
-        { label: "Book", href: "/book" },
       ],
       cta: { label: "Book a visit", href: "/book" },
       sticky: true,

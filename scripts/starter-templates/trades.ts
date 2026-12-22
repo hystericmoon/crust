@@ -137,7 +137,7 @@ function services(): Page {
             { name: "Landlord care", price: "£19", period: "per month", description: "Yearly checks and priority call-outs.", features: ["Gas and electrical checks", "Priority booking", "One call-out included"], button: ["Ask about care", "/quote"] },
           ], { highlight: "2", badge: "Four hours", planStyle: "background" }),
         ], { paddingY: "xl" }),
-        k.section("surface", [k.image("ladder-wall.jpg", "Ladders, dust sheets and a van full of parts: we arrive ready.")], { width: "narrow", paddingY: "md" }),
+        k.section("surface", [k.image("ladder-wall.jpg", "We bring our own ladders, tools and parts.")], { width: "narrow", paddingY: "md" }),
         k.linkedSection("quote-strip"),
       ],
     },
@@ -310,7 +310,6 @@ function chrome(): SiteChrome {
       menu: [
         { label: "Services", href: "/services" },
         { label: "Areas", href: "/areas" },
-        { label: "Get a quote", href: "/quote" },
       ],
       cta: { label: "Get a quote", href: "/quote" },
       sticky: true,

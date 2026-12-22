@@ -41,6 +41,8 @@ export interface StarterSpec {
   name: string;
   description: string;
   siteName: string;
+  /** F134, F135: the site language (dates follow it); "en" when not set. */
+  language?: string;
   /** The Style library look (F072) and colour variation the template uses. */
   look: { id: string; variation: string };
   motion: "off" | "subtle" | "lively";
@@ -224,6 +226,7 @@ export const bistro: StarterSpec = {
   name: "Bistro",
   description: "Warm and dark, for neighbourhood restaurants: a wide painting with the headline and booking button under it, tonight's menu as rows with prices, menus with allergens written out, drinks, the kitchen, a private room and a booking form. Young Serif on near-black with ochre.",
   siteName: "Lamp Street",
+  language: "en-GB",
   look: { id: "spore", variation: "lamp" },
   motion: "subtle",
   // One raised warm band for "Dark" sections; "Primary" stays the ochre.
@@ -239,7 +242,7 @@ const photoDir = join(dirname(fileURLToPath(import.meta.url)), "photos");
 /** The template's source, as the builder would collect it from a site. */
 export function starterSource(s: StarterSpec): TemplateSource {
   return {
-    site: { name: s.siteName, language: "en" },
+    site: { name: s.siteName, language: s.language ?? "en" },
     tokens: lookTokens(s),
     chrome: s.parts.chrome(),
     pages: s.parts.pages(),

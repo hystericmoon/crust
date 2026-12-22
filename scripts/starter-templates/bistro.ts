@@ -13,7 +13,7 @@
  * marked "to replace".
  */
 import { richParagraphs, type Page, type Post, type SiteChrome, type TemplateDesign } from "@crust/blocks";
-import { img, altOf, kit, type Block, type Kit } from "./kit";
+import { img, altOf, kit, only, type Block, type Kit } from "./kit";
 import type { StarterParts } from "./parts";
 
 const NAME = "Lamp Street";
@@ -102,7 +102,7 @@ function home(): Page {
     puck: {
       root: { props: {} },
       content: [
-        k.section("background", [painting(k, "laid-table.jpg")], { width: "full", paddingY: "xs" }),
+        k.section("background", [only(k.image("laid-table-phone.jpg", CREDIT["laid-table.jpg"]!, "wide"), ["tablet", "desktop"]), only(painting(k, "laid-table.jpg"), ["phone"])], { width: "full", paddingY: "xs" }),
         k.section("background", [
           k.columns([
             [k.h1("Supper by the oven", { mark: true, display: false })],
