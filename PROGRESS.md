@@ -6,9 +6,8 @@ entry to docs/archive/progress-history.md.
 
 ## Current
 
-- **2026-12-22, F134: new Bistro template.** The fourth Hallmark template: "Lamp Street", a made-up restaurant with a wood oven. Seven pages (Home, Menu with allergens, Drinks, The kitchen, Private dining, Visit, Book) and Notes with five posts. New look Spore (Lamp: black with ochre, the owner's choice C; variations Cellar and Cream), Young Serif over Instrument Sans. Old still-life paintings from the Art Institute of Chicago, each credited; phones get their own crop of the opening painting. **To try:** the builder's Templates, "Bistro"; it reaches the public store at the next store publish (ask first).
-- **2026-12-22, F130 audit, second pass** (PR #170): four kinds of opening, drawn pictures, better phone pages, a 720 px photo size.
-- Next: F135 Counsel (built: Sky, with Midnight as the second colour), then finish the F130 audit on these two.
+- **2026-12-22, F135: new Counsel template.** The fifth and last Hallmark template: "Tidewell Law", four made-up solicitors in a harbour town. Six pages (Home, Services, Fees, People, First meeting, Contact) and Guides with five articles. It opens on its fixed fees. New look Almanac in two colours, both the owner's choice: Sky (light blue with red, the default) and Midnight (deep blue with apricot). Hanken Grotesk over Newsreader, prices in a mono font. Old harbour photographs from the Art Institute of Chicago, toned blue to suit both. **To try:** the builder's Templates, "Counsel", then Style settings, Almanac, Midnight.
+- Next: publish the store when the owner says yes.
 
 ## Waiting on the owner
 

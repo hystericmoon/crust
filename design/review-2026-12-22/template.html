@@ -1,0 +1,66 @@
+<title>Fifteen templates review</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="claude:search" content="A review page for fifteen website templates. Each shows its home page on a computer and a phone, with one line on what is new, Pass and Needs fixing buttons and a note field. Answers are saved as they are made.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;600&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#111);--ink:light-dark(#141414,#f2f2f2);--mute:light-dark(#595959,#b0b0b0);--line:light-dark(#d4d4d4,#3a3a3a);--ok:light-dark(#17663d,#7fdca6);--okbg:light-dark(#e2f3e9,#143324);--fix:light-dark(#7d4e00,#f5cb6c);--fixbg:light-dark(#fff0cc,#392c0d)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}
+main,.bar{padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+main>*{max-width:1180px;margin-inline:auto}
+h1{font-size:clamp(32px,4.5vw,48px);line-height:1.05;letter-spacing:-.025em;margin:40px auto 12px;font-weight:600}
+h2{font-size:26px;line-height:1.15;letter-spacing:-.015em;margin:0;font-weight:600}
+p{margin:0 0 10px;max-width:65ch}main>p{max-width:1180px}.mute{color:var(--mute)}a{color:inherit}
+.bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:2;background:var(--bg);border-bottom:1px solid var(--line);padding-block:10px}
+.bar div{max-width:1180px;margin:auto;display:flex;gap:6px 18px;flex-wrap:wrap;font-variant-numeric:tabular-nums}
+article{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:32px;padding-block:40px;border-bottom:1px solid var(--line);scroll-margin-top:60px}
+.shots{display:grid;grid-template-columns:minmax(0,3.3fr) minmax(0,1fr);gap:14px;align-items:start}
+.shots img{display:block;width:100%;height:auto;border:1px solid var(--line)}
+.acts{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0 12px}
+button{font-family:inherit;font-size:16px;font-weight:600;line-height:1.2;min-height:44px;padding:8px 16px;border:1px solid var(--mute);border-radius:4px;background:none;color:inherit;cursor:pointer}
+button[aria-pressed=true]{border-width:2px}button.pass[aria-pressed=true]{background:var(--okbg);color:var(--ok)}button.fix[aria-pressed=true]{background:var(--fixbg);color:var(--fix)}
+:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+label{display:block;font-size:14px;margin-bottom:4px}textarea{width:100%;min-height:72px;font-family:inherit;font-size:16px;line-height:1.4;padding:8px;border:1px solid var(--mute);border-radius:4px;background:none;color:inherit;resize:vertical}
+.saved{font-size:14px;min-height:22px;color:var(--mute)}
+@media(max-width:860px){article{grid-template-columns:minmax(0,1fr);gap:18px}.shots{order:-1}}
+</style>
+<div class="bar"><div><b id="count" aria-live="polite">0 of 15 checked</b><span class="mute" id="status">Connecting</span></div></div>
+<main>
+<h1>Fifteen templates, ready for your eyes</h1>
+<p>Each one shows its home page on a computer and a phone, after the audit. Press Pass or Needs fixing. Your answers save as you go, and I read them from here.</p>
+<p class="mute">To click through a template, open the <a href="https://ccr-d50f7e80-weuq18.crust-admin.pages.dev">preview builder</a>, then Templates. Nothing you do there reaches a real site.</p>
+<div id="list"></div>
+</main>
+<script>
+{
+const SHOTS=/*SHOTS*/{};
+const ITEMS=[
+["counsel","Counsel","F135","New. Law and advice. Opens on its fixed fees. Sky is the default; Midnight is one click away in the Style settings."],
+["bistro","Bistro","F134","New. Restaurants. Black with ochre and old still-life paintings. The menu lists allergens for each dish."],
+["academy","Academy","F133","Schools and courses. The facts now sit in a row under the words and photo. Its home page loads faster on phones."],
+["gather","Gather","F132","Fairs and festivals. Opens on dates and prices. Still open: its photos show objects, not people at a fair."],
+["stay","Stay","F131","Guesthouses. Opens on one wide photo, with a taller crop for phones."],
+["portfolio","Portfolio","F124","Freelance designers. New drawn packaging work in place of stock photos."],
+["clinic","Clinic","F125","Physios and dentists. Photo in a frame, facts below. Invented ratings are gone."],
+["trades","Local trades","F126","Plumbers and electricians. Opens on prices and the areas covered."],
+["community","Community","F127","Charities and clubs. Opens on a large statement."],
+["launch","Launch","F128","Apps and software. Shows its own app screens, drawn for this template."],
+["writer","Writer","F129","Writers and newsletters. Opens on words; the posts follow."],
+["harbour","Harbour","F123","Architects and studios. Photo in a frame, facts in a row."],
+["signal","Signal","F123","Agencies and events. Opens on a large statement."],
+["corner","Corner","F123","Bakeries and shops. Opens on one wide photo; the order button sits beside Menu on phones."],
+["showcase","Showcase","F105, F123","Photographers. Opens on one wide photograph."]
+];
+const $=id=>document.getElementById(id),state={};let col=null;const timers={};
+$("list").innerHTML=ITEMS.map(([id,n,f,t])=>`<article id="i-${id}"><div><h2>${n}</h2><p class="mute">${f}</p><p>${t}</p><div class="acts" role="group" aria-label="${n}"><button class="pass" data-id="${id}" data-v="pass" aria-pressed="false">Pass</button><button class="fix" data-id="${id}" data-v="fix" aria-pressed="false">Needs fixing</button></div><label for="n-${id}">What would you change in ${n}?</label><textarea id="n-${id}" data-id="${id}"></textarea><div class="saved" id="s-${id}" role="status"></div></div><div class="shots"><img src="${SHOTS[id][0]}" alt="${n} home page on a computer" loading="lazy" width="1000" height="1250"><img src="${SHOTS[id][1]}" alt="${n} home page on a phone" loading="lazy" width="390" height="1170"></div></article>`).join("");
+const paint=()=>{let n=0;for(const [id] of ITEMS){const r=state[id]||{};if(r.verdict)n++;$("i-"+id).querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.v===r.verdict)));const ta=$("n-"+id);if(document.activeElement!==ta&&!timers[id])ta.value=r.note||""}$("count").textContent=`${n} of ${ITEMS.length} checked`};
+const save=async(id,patch)=>{if(!col){$("s-"+id).textContent="Not saved yet: still connecting. Try again in a moment.";return}
+state[id]={...(state[id]||{}),...patch,updatedAt:new Date().toISOString()};paint();try{await col.doc(id).set(state[id]);$("s-"+id).textContent="Saved"}catch(e){$("s-"+id).textContent="Not saved. Check your connection and try again."}};
+document.addEventListener("click",e=>{const b=e.target.closest("button[data-v]");if(b)save(b.dataset.id,{verdict:(state[b.dataset.id]||{}).verdict===b.dataset.v?null:b.dataset.v})});
+document.addEventListener("input",e=>{const t=e.target,id=t.dataset.id;if(!id)return;clearTimeout(timers[id]);timers[id]=setTimeout(()=>{delete timers[id];save(id,{note:t.value.slice(0,2000)})},700)});
+(async()=>{const st=$("status"),off="Can't reach saved answers. Reload, or tell me in chat.";const timer=setTimeout(()=>{st.textContent=off},10000);
+const db=window.claude?await window.claude.use("db"):null;if(!db){clearTimeout(timer);st.textContent="Open this page on claude.ai, signed in, to save answers.";return}
+const c=db.collection("reviews");c.onSnapshot(s=>{clearTimeout(timer);col=c;for(const d of s.docs)if($("i-"+d.id))state[d.id]={...d.data()};paint();st.textContent="Answers save as you go"},()=>{clearTimeout(timer);st.textContent=off})})();
+}
+</script>
