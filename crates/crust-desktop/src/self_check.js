@@ -12,19 +12,27 @@
     // The builder appears (it waits for the site folder first).
     const start = Date.now();
     while (!document.querySelector("#root > *") && Date.now() - start < 30000) await new Promise((r) => setTimeout(r, 200));
-    // F060: a fresh site folder (as in CI) opens on the welcome screen. Start
+    // F136: a fresh site folder (as in CI) opens on the guided start. Start
     // blank under a new name; the window reloads into the builder and this
     // check runs again from the top.
     if (document.querySelector(".fr")) {
-      const blank = document.querySelector('input[type="radio"][value="blank"]');
-      const starters = document.querySelectorAll('.fr input[type="radio"]').length;
-      if (!blank || starters < 4) throw new Error(`The welcome screen has ${starters} starts, expected the three starters and Blank.`);
-      blank.click();
-      const name = document.querySelector(".fr-input");
+      const until = async (find, what) => {
+        const from = Date.now();
+        while (Date.now() - from < 10000) {
+          const found = find();
+          if (found) return found;
+          await new Promise((r) => setTimeout(r, 100));
+        }
+        throw new Error(`The guided start has no ${what}: ${document.body.innerText.slice(0, 200)}`);
+      };
+      const kinds = document.querySelectorAll('.fr input[type="radio"]').length;
+      if (kinds < 5) throw new Error(`The guided start shows ${kinds} kinds of website, expected at least five.`);
+      (await until(() => [...document.querySelectorAll(".fr button")].find((b) => b.textContent.trim() === "Start blank"), "Start blank button")).click();
+      const name = await until(() => document.querySelector('.fr input[id$="-name"]'), "name field");
       Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, "value").set.call(name, "Self check site");
       name.dispatchEvent(new Event("input", { bubbles: true }));
       sessionStorage.setItem("crust:self-check-first-run", "1");
-      document.querySelector(".fr-make").click();
+      (await until(() => document.querySelector(".fr-go:not([disabled])"), "button to make the site")).click();
       return;
     }
     check("first run made the site", sessionStorage.getItem("crust:self-check-first-run") === "1" && (await invoke("site_info")).id === "Self check site", (await invoke("site_info")).id);
@@ -108,7 +116,8 @@
     const found = await invoke("update_check");
     check("updates answer", typeof updateStatus.current === "string" && updateStatus.current.length > 0 && updateStatus.enabled === false && found.state === "off", JSON.stringify({ updateStatus, found }));
   } catch (e) {
-    report.errors.push(String(e && e.stack ? e.stack : e));
+    // WebKit's stack leaves the message out.
+    report.errors.push(e && e.stack ? `${e}\n${e.stack}` : String(e));
   }
   await invoke("self_check_report", { report: JSON.stringify(report) });
 })();
