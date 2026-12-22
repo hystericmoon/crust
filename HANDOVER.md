@@ -26,7 +26,9 @@ Themes and plan: DECISIONS "Five Hallmark templates". All five are done: F131 St
 2. **New desktop app release (needs his yes; asked 2026-12-22, not answered).** The download is still 0.1.2 from 2026-11-11 with three
    templates, but the store says all fifteen are "already in the app". Workflow: `desktop-release.yml`. Gather's new colours are in.
 3. **Builder audit from a blank site: done** (2026-12-22, DECISIONS "Builder audit from a blank site"). 22 findings, all fixed except the
-   sample-text part of SI-7. Two design choices wait for him: sample words in the header and footer, and what Undo covers.
+   sample-text part of SI-7. Two design choices wait for him, drawn on
+   https://claude.ai/artifact/XbbzAiXRsqKyso1Ef8cfYE (he replies with letters; recommended 1A, 2A): sample words in the header and
+   footer, and what Undo covers. Neither is in `features.json`: ask him to confirm adding them.
 4. **Guided start: he chose C** (2026-12-22, https://claude.ai/artifact/EpGJdb8GfmuEU3kLu2rcL1). Ask him to confirm adding it to
    `features.json`, then build it after the audit.
 - **The live store** was published 2026-12-22 14:18 with everything up to PR #172. Ask him before publishing again.
