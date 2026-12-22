@@ -11,10 +11,17 @@ const D={
  pink:{bg:'#FFFFFF',sf:'#EEF0FA',ink:'#1B2468',mu:'#444C86',pr:'#2A37A0',on:'#FFFFFF',band:'#FF9DBB',bandInk:'#1B2468',duo:['#1B2468','#FFFFFF'],seq:['dark','background','surface','background','dark','background','background','background','primary']},
  yellow:{bg:'#FFFFFF',sf:'#F3F3F1',ink:'#141414',mu:'#4A4A4A',pr:'#141414',on:'#FFFFFF',band:'#FFDD1F',bandInk:'#141414',duo:null,seq:['dark','background','surface','background','dark','background','background','background','primary']},
  tomato:{bg:'#FFFFFF',sf:'#FCE6DF',ink:'#2A0F0B',mu:'#66423B',pr:'#C42F14',on:'#FFFFFF',band:'#C42F14',bandInk:'#FFFFFF',duo:null,seq:['primary','background','surface','background','surface','background','background','background','primary']},
+ green:{bg:'#FFFFFF',sf:'#FDEEF1',ink:'#0E2B1D',mu:'#41584B',pr:'#0B6B3A',on:'#FFFFFF',band:'#F7B9C6',bandInk:'#0E2B1D',duo:['#0E2B1D','#FFFFFF'],seq:['dark','background','surface','background','dark','background','background','background','primary']},
+ orange:{bg:'#FFFFFF',sf:'#FFF0E4',ink:'#3A1030',mu:'#6B4560',pr:'#7A1F5C',on:'#FFFFFF',band:'#FF9147',bandInk:'#3A1030',duo:null,seq:['dark','background','surface','background','dark','background','background','background','primary']},
+ lilac:{bg:'#FFFFFF',sf:'#F3EFFF',ink:'#24123F',mu:'#5A4B73',pr:'#BF2418',on:'#FFFFFF',band:'#C9B6FF',bandInk:'#24123F',duo:null,seq:['dark','background','surface','background','dark','background','background','background','primary']},
+ mint:{bg:'#FFFFFF',sf:'#EAF7F1',ink:'#0F2A2E',mu:'#40595C',pr:'#0B5C55',on:'#FFFFFF',band:'#9BE3C4',bandInk:'#0F2A2E',duo:null,seq:['dark','background','surface','background','dark','background','background','background','primary']},
+ night:{bg:'#15131C',sf:'#211E2B',ink:'#F5F1FA',mu:'#BDB6C9',pr:'#FF9DBB',on:'#15131C',band:'#FF9DBB',bandInk:'#15131C',duo:['#15131C','#FF9DBB'],seq:['dark','background','surface','background','dark','background','background','background','primary']},
+ butter:{bg:'#FFF3B8',sf:'#FFFBE6',ink:'#14235F',mu:'#3F4A7A',pr:'#1D3FC4',on:'#FFFFFF',band:'#1D3FC4',bandInk:'#FFFFFF',duo:['#14235F','#FFF3B8'],seq:['dark','background','surface','background','dark','background','background','background','primary']},
 };
 (async()=>{const b=await chromium.launch();
-for(const [k,d] of Object.entries(D)){
- if(d)console.log(k,'text',cr(d.ink,d.bg),'muted/bg',cr(d.mu,d.bg),'muted/surface',cr(d.mu,d.sf),'link',cr(d.pr,d.bg),'button',cr(d.on,d.pr),'band',cr(d.bandInk,d.band));
+const only=process.argv.slice(2);
+await Promise.all(Object.entries(D).filter(([k])=>!only.length||only.includes(k)).map(async([k,d])=>{
+ if(d)console.log(k,'text',cr(d.ink,d.bg),'muted/bg',cr(d.mu,d.bg),'muted/surface',cr(d.mu,d.sf),'link',cr(d.pr,d.bg),'link/surface',cr(d.pr,d.sf),'button',cr(d.on,d.pr),'band',cr(d.bandInk,d.band));
  for(const [pg,u] of [['home','/'],['tickets','/tickets/']]) for(const [w,h,n] of [[1280,800,'d'],[390,844,'m']]){
   if(pg=='tickets'&&n=='m')continue;
   const p=await b.newPage({viewport:{width:w,height:h},reducedMotion:'reduce'});
@@ -41,5 +48,5 @@ for(const [k,d] of Object.entries(D)){
   await p.setViewportSize({width:w,height:h});
   await p.screenshot({path:`${k}-${pg}-${n}.jpg`,type:'jpeg',quality:78,fullPage:true,clip:{x:0,y:0,width:w,height:Math.min(H,n=='d'?(pg=='home'?5200:2200):1700)}});
   await p.close();
- }}
+ }}));
  await b.close();srv.close()})();

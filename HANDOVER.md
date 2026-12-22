@@ -21,7 +21,7 @@ Last updated: 2026-12-22 (template reviews recorded, guided start C chosen, Gath
 Themes and plan: DECISIONS "Five Hallmark templates". All five are done: F131 Stay, F132 Gather, F133 Academy, F134 Bistro, F135 Counsel.
 
 **Next: his answers.** Every feature in `features.json` is built; no work is half done.
-1. **Gather's new colours: A, B or C?** He marked Gather Fix ("colors are awful"); the other fourteen templates passed. Options page
+1. **Gather's new colours: one of A to I?** He marked Gather Fix ("colors are awful"); the other fourteen templates passed. Options page
    https://claude.ai/artifact/FCzeLKZJFCR535P1QvEJS3 (A, Riso pink and blue, recommended). Values and build steps: DECISIONS "Template reviews, and new
    colours for Gather". Build it as soon as he picks.
 2. **New desktop app release (needs his yes; asked 2026-12-22, not answered).** The download is still 0.1.2 from 2026-11-11 with three

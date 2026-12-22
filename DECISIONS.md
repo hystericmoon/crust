@@ -907,14 +907,17 @@ The owner chose Direction B on 2026-12-10 (https://claude.ai/artifact/1mqe4gU1zj
 
 - The owner reviewed all fifteen templates on the review page: fourteen Pass with no notes, recorded as `reviewed: true` on F105, F123 to
   F129, F131, F133, F134 and F135. Gather (F132): Fix, "colors are awful". F130 stays open until Gather is settled.
-- Cause: every section is on "Background" (kraft #C4A179) and the photos are black and white. Three directions on the real pages, waiting
-  for his choice: https://claude.ai/artifact/FCzeLKZJFCR535P1QvEJS3. Pictures made by `design/gather-recolour/shot.js` (run it from a scratch
+- Cause: every section is on "Background" (kraft #C4A179) and the photos are black and white. Nine directions on the real pages (A to C, then D to I when he asked for "more color options"), waiting
+  for his choice: https://claude.ai/artifact/FCzeLKZJFCR535P1QvEJS3. Pictures made by `design/gather-recolour/shot.cjs` (run it from a scratch
   folder: it writes there, and needs `dist/store-demos/gather/site`). Its `D` table holds every colour and the style of each home section.
   Colours below: background, surface, text, muted, primary, on primary; then the "Dark" band and its text.
   - A Riso pink and blue (recommended): #FFFFFF #EEF0FA #1B2468 #444C86 #2A37A0 #FFFFFF; band #FF9DBB, #1B2468. Photos re-exported from
     #1B2468 to white.
   - B Poster yellow: #FFFFFF #F3F3F1 #141414 #4A4A4A #141414 #FFFFFF; band #FFDD1F, #141414.
   - C Tomato: #FFFFFF #FCE6DF #2A0F0B #66423B #C42F14 #FFFFFF; band is the primary, #C42F14 with white.
+  - D Green and blush, E Orange and plum, F Lilac and red, G Mint and teal, H Night print, I Butter and cobalt (second choice): values are in
+    `shot.cjs`, keys `green`, `orange`, `lilac`, `mint`, `night`, `butter`. D, H and I also need re-exported photos (`duo`). Text, link
+    and button contrast is 4.5:1 or more in all nine.
 - To build it: new variations on the `pasteup` look (`packages/blocks/src/style-library.ts`) replacing Kraft and Sugar paper, `sectionStyles.dark`
   on the `gather` starter, section styles in `scripts/starter-templates/gather.ts` (inner pages too), the words "on kraft paper" in its
   description, then store pictures and demo. Check that sites already using Kraft keep their colours.
