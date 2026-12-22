@@ -211,7 +211,7 @@ export const bistroPhotos: Photo[] = inDir("bistro", [
   { file: "white-tablecloth.jpg", alt: "A painting of a small round table with a white cloth, a loaf of bread, a glass of red wine and a plate, a wooden bucket beside it", width: 1600, height: 1237 },
   { file: "oysters-pewter.jpg", alt: "A painting of opened oysters, pewter jugs, a tall glass and a green wine glass on a rumpled white cloth", width: 1600, height: 1030 },
   { file: "table-corner.jpg", alt: "A painting of the corner of a white-clothed table with a glass carafe, a glass of red wine, a silver pot, lemons in a bowl and pink rhododendrons", width: 1600, height: 1224 },
-  { file: "copper-pot.jpg", alt: "A chalk drawing of a lidded copper cooking pot with a ladle and a cloth, a root of ginger lying in front", width: 1400, height: 1030 },
+  { file: "copper-pot.jpg", alt: "A chalk drawing of a lidded copper cooking pot with a ladle and a cloth, a few small root vegetables lying in front", width: 1400, height: 1030 },
 ]);
 
 /** Counsel's pictures (F135): public domain from the Art Institute of Chicago, listed in ASSET_LICENSES.md; toned to one colour by tone-counsel.py from the grey masters in photos/counsel/grey/. */

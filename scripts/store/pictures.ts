@@ -4,7 +4,7 @@
  * exactly as a buyer would first publish them (marks off). Writes
  * store/content/media/<id>-<page>-<width>.jpg and store/content/media.json.
  * Run it after a template changes (needs Chromium and cargo), then
- * npm run build:store.
+ * npm run build:store. `npm run store:pictures` takes them all; `tsx scripts/store/pictures.ts bistro counsel` only those.
  */
 import { spawnSync } from "node:child_process";
 import { createRequire } from "node:module";
@@ -25,6 +25,8 @@ const run = (cmd: string, args: string[]) => {
 
 const { templates } = loadStore();
 const needed = picturesNeeded(templates);
+const only = process.argv.slice(2);
+for (const id of only) if (!templates.some((t) => t.item.id === id)) throw new Error(`No template called "${id}" in store/list.json`);
 const work = join(ROOT, "dist/store-pictures");
 const mediaDir = join(ROOT, "store/content/media");
 await rm(work, { recursive: true, force: true });
@@ -33,7 +35,7 @@ for (const old of await readdir(mediaDir)) if (!needed.some((p) => p.file === ol
 
 const browser = await chromium.launch({ executablePath: process.env.CHROME_PATH || "/opt/pw-browsers/chromium" });
 try {
-  for (const { item, template } of templates) {
+  for (const { item, template } of templates.filter((t) => !only.length || only.includes(t.item.id))) {
     console.log(`${template.name}: publishing…`);
     const content = join(work, item.id, "content");
     const site = join(work, item.id, "site");

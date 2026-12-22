@@ -1,7 +1,7 @@
 {
   "path": "/templates/bistro",
   "title": "Bistro template",
-  "description": "Bistro: Warm and dark, for neighbourhood restaurants: a wide painting with the headline and booking button under it, tonight's menu as rows with prices, menus with allergens written out, drinks, the kitchen, a private room and a booking form. Young Serif on near-black with ochre.",
+  "description": "Bistro: Warm and dark, for neighbourhood restaurants: a wide painting with the headline and booking button under it, this week's menu as rows with prices, menus with allergens written out, drinks, the kitchen, a private room and a booking form. Young Serif on near-black with ochre.",
   "puck": {
     "root": {
       "props": {}
@@ -40,7 +40,7 @@
                       "type": "p",
                       "children": [
                         {
-                          "text": "Warm and dark, for neighbourhood restaurants: a wide painting with the headline and booking button under it, tonight's menu as rows with prices, menus with allergens written out, drinks, the kitchen, a private room and a booking form. Young Serif on near-black with ochre."
+                          "text": "Warm and dark, for neighbourhood restaurants: a wide painting with the headline and booking button under it, this week's menu as rows with prices, menus with allergens written out, drinks, the kitchen, a private room and a booking form. Young Serif on near-black with ochre."
                         }
                       ]
                     }

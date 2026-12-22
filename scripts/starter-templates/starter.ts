@@ -226,7 +226,7 @@ export const academy: StarterSpec = {
 export const bistro: StarterSpec = {
   id: "bistro",
   name: "Bistro",
-  description: "Warm and dark, for neighbourhood restaurants: a wide painting with the headline and booking button under it, tonight's menu as rows with prices, menus with allergens written out, drinks, the kitchen, a private room and a booking form. Young Serif on near-black with ochre.",
+  description: "Warm and dark, for neighbourhood restaurants: a wide painting with the headline and booking button under it, this week's menu as rows with prices, menus with allergens written out, drinks, the kitchen, a private room and a booking form. Young Serif on near-black with ochre.",
   siteName: "Lamp Street",
   language: "en-GB",
   look: { id: "spore", variation: "lamp" },

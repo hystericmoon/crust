@@ -40,7 +40,8 @@ Themes and plan: DECISIONS "Five Hallmark templates". All five are done: F131 St
 
 ## Waiting on the owner
 
-- **Reviews:** `npm run next` lists what waits. F100 to F106 are on https://claude.ai/artifact/X3puhYhyddNqW68nRD6CHi
+- **Reviews:** `npm run next` lists what waits. The fifteen templates (F105, F123 to F129, F131 to F135) are on
+  https://claude.ai/artifact/4LAPH3eKfWSBt81QnPRdAn (collection `reviews`, one document per template id). F100 to F106 are on https://claude.ai/artifact/X3puhYhyddNqW68nRD6CHi
   (ArtifactData `list`, collection `reviews`, doc id = feature id: `verdict` pass/fix, `note`). Record each pass as
   `reviewed: true`; list each fix for him and ask before reworking. No alert arrives for answers.
 - **Questions:** is the Japanese print with poem text (Portfolio, `paper-bamboo.jpg`) OK? Are hands OK in photos (Corner,

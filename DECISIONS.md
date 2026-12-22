@@ -12,6 +12,7 @@ Features Claude suggests, still open. They are not work until the owner adds the
 
 - **Blocks for guesthouses and other booking sites (F131, 2026-12-18).** Live availability with a deposit link, a rate-table
   block that reads prices from one place, a how-to-find-us block. Details in "F131 Stay template".
+- **Optional message in the contact form (F130, 2026-12-22).** The form block always requires its message, so a booking form has to say "or write none".
 - **Event blocks (F132, 2026-12-18).** Ticket payment, tabs that hold blocks, a schedule block, an uppercase heading option.
   Details in "F132 Gather template".
 - **Course and school gaps (F133, 2026-12-22).** A brand colour per card or section (one per workshop), a term or schedule
@@ -864,6 +865,15 @@ The owner chose Direction B on 2026-12-10 (https://claude.ai/artifact/1mqe4gU1zj
   first stays: with real throttling it shows at about 3.4 s, against 3.9 s without. Academy's `bench-tall.jpg` is cropped to its
   4:5 frame. No content-format change; cached copies are made again once.
 
+
+## F130, Bistro and Counsel (2026-12-22)
+
+- One Sonnet helper audited both, read-only, at four widths. Thirteen findings (BC-01 to BC-13 in `docs/audit/templates-2026-12.json`), eleven
+  fixed: allergens on the lamb and in the set supper, Counsel's order of quote and meeting, what a lease review covers, link names, spacing.
+- Kept: "or write none" on Bistro's booking form, because the form block always requires its message; an optional message is a Proposal.
+- Not covered by the audit: the forms' keyboard use and errors (not connected in a preview), screen readers, real devices.
+- `scripts/store/pictures.ts` takes template names, so a change to one template retakes only its pictures.
+- F130's review page: `design/review-2026-12-22.html`, built by `design/review-2026-12-22/build.py`; answers are in its `reviews` collection.
 
 ## F135 Counsel template (2026-12-22)
 

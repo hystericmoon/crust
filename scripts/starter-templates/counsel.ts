@@ -81,11 +81,11 @@ const opening = (k: Kit, o: { title: string; line: string; button?: readonly [st
   ], { paddingY: "lg" });
 
 const guideList = [
-  { slug: "before-you-make-a-will", title: "What to gather before you make a will", line: "The people, the property and the papers to have in front of you." },
-  { slug: "questions-before-you-sign-a-lease", title: "Questions to ask before you sign a lease", line: "For a shop, a unit or an office: what to find out first." },
-  { slug: "decisions-before-you-set-up-a-company", title: "Decisions to make before you set up a company", line: "Names, owners, shares and who can sign." },
-  { slug: "sorting-papers-after-a-death", title: "Sorting papers after a death: a first list", line: "Where to look, what to keep together and who to tell." },
-  { slug: "buying-a-home-with-someone", title: "Buying a home with someone: what to talk about", line: "Money in, money out and what happens if plans change." },
+  { slug: "before-you-make-a-will", title: "What to gather before you make a will", line: "The people, the property and the papers to have in front of you.", link: "Read about making a will" },
+  { slug: "questions-before-you-sign-a-lease", title: "Questions to ask before you sign a lease", line: "For a shop, a unit or an office: what to find out first.", link: "Read about signing a lease" },
+  { slug: "decisions-before-you-set-up-a-company", title: "Decisions to make before you set up a company", line: "Names, owners, shares and who can sign.", link: "Read about setting up a company" },
+  { slug: "sorting-papers-after-a-death", title: "Sorting papers after a death: a first list", line: "Where to look, what to keep together and who to tell.", link: "Read the list for after a death" },
+  { slug: "buying-a-home-with-someone", title: "Buying a home with someone: what to talk about", line: "Money in, money out and what happens if plans change.", link: "Read about buying together" },
 ];
 
 function home(): Page {
@@ -149,7 +149,7 @@ function home(): Page {
           ...(i ? [k.divider("line", { space: "xs" })] : []),
           k.heading(g.title, { level: "h3", mark: false }),
           k.text(g.line, { tone: "default" }),
-          k.link("Read the guide", `/blog/${g.slug}`),
+          k.link(g.link, `/blog/${g.slug}`),
         ])),
         ledger(k, "Where and when", [k.text([ADDRESS, `Phone ${PHONE}`], { tone: "default" }), k.link(EMAIL, `mailto:${EMAIL}`)], [
           k.table("Office hours", hours, { look: "lines" }),
@@ -234,7 +234,7 @@ function feesPage(): Page {
             ["Work", "What is covered", "Fee"],
             ["Simple will", "One meeting, a draft, one round of changes and signing at the office", WILL],
             ["Pair of wills", "Two wills that fit together, one meeting for both, one round of changes", PAIR],
-            ["Lease review", "One lease of up to 30 pages, a written note and a 30 minute call", LEASE],
+            ["Lease review", "One meeting, one lease of up to 30 pages and a written note", LEASE],
             ["Company set-up", "One meeting, the company papers drafted and sent off for you", COMPANY],
           ], { look: "lines" }),
         ], { paddingY: "lg" }),
@@ -293,7 +293,7 @@ function people(): Page {
           ...person("Miriam Okafor", "Wills and estates", "Writes and updates wills, and helps families work through a relative's papers. Happy to take it slowly, over more than one visit.", "Monday, Tuesday and Thursday."),
           ...person("Daniel Reece", "Property and leases", "Handles home purchases and sales, boundary questions and leases for the shops and units around the quay.", "Monday to Friday."),
           ...person("Asha Raman", "Small business", "Helps new and growing businesses with companies, agreements between owners and the terms they trade on.", "Tuesday, Wednesday and Friday."),
-          ...person("Rhiannon Pugh", "Family arrangements", "Puts shared homes, money and plans in writing, and is there when arrangements need to change.", "Wednesday, Thursday and Friday."),
+          ...person("Rhiannon Pugh", "Family arrangements", "Puts shared homes, money and plans in writing, and is there when arrangements need to change.", "Tuesday, Thursday and Friday."),
         ], { paddingY: "lg" }),
         ledger(k, "The office", [], [
           k.text("The front desk opens your file, books meetings and takes your messages. Ring during office hours and a person will answer or call you back the same day.", { tone: "default" }),
@@ -342,7 +342,7 @@ function firstMeeting(): Page {
           ], { look: "lines" }),
         ], { style: "surface" }),
         ledger(k, "What you leave with", [], [
-          k.iconList(["A note of what you told us, to check", "The next step, and who takes it", "A date for the written quote, if one is needed"], "check"),
+          k.iconList(["A note of what you told us, to check", "The next step, and who takes it", "A date for the first draft or our advice"], "check"),
           k.text("You do not have to decide anything on the day.", { tone: "default" }),
         ]),
         ledger(k, "Making it easier", [], [
@@ -383,6 +383,7 @@ function contact(): Page {
                 submitLabel: "Ask for a call",
                 successMessage: "Thank you. We will ring you within one working day.",
               }),
+              k.spacer("xs"),
               k.text("Please do not send documents or private details here. We will tell you how to share them safely."),
             ],
             [
