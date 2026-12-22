@@ -797,3 +797,6 @@ The owner chose Direction B on 2026-12-10 (https://claude.ai/artifact/1mqe4gU1zj
   and each template still needs its own PR and his colour choice.
 - Same day, owner: "Set the new helpers to Sonnet 5.6. Put this inside the global rule." In CLAUDE.md "Helper agents"; it also
   replaces Haiku for the helpers in the `crust-audit` skill.
+- Same day, owner: "Can you do things parallelly? use as much as how many helpers Sonnet 5.6 you needed." Replaces the limits of two
+  and three helpers. The audit of the 13 finished templates (F130) starts now; Bistro and Counsel are audited when built.
+- Same day, owner: "yes, publish the store now." Store publish started by hand (run 50973996363), real payments off.

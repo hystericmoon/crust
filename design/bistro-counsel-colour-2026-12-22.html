@@ -1,0 +1,82 @@
+<title>Bistro and Counsel colours</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="claude:search" content="Colour directions for two website templates, a neighbourhood restaurant and a small law practice. Three small mock home pages for each, with the recommended one marked and measured contrast under every option. A person compares them and picks one per template.">
+<link href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Instrument+Sans:wght@400;500;600&family=Hanken+Grotesk:wght@500;600&family=Newsreader:opsz,wght@6..72,400;6..72,500&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#141416);--ink:light-dark(#161616,#eee);--mute:light-dark(#555,#b4b4b8);--line:light-dark(#ccc,#444)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 "Instrument Sans",system-ui,sans-serif;margin:0;overflow-x:clip}
+.band{padding-block:clamp(24px,3.5vw,48px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px));max-width:1400px;margin:auto}
+h1{font:600 clamp(32px,4.4vw,48px)/1.05 "Hanken Grotesk",sans-serif;letter-spacing:-.02em;margin:0 0 12px}
+h2{font:600 clamp(25px,3vw,34px)/1.1 "Hanken Grotesk",sans-serif;letter-spacing:-.02em;margin:0 0 8px}
+p{margin:0 0 8px;max-width:68ch}.mute{color:var(--mute)}
+.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:28px 24px;margin-top:24px}
+figure{margin:0}
+.tag{display:inline-block;font-weight:600;font-size:15px;line-height:1;padding:8px 12px;margin-bottom:10px;border:1px solid var(--line);border-radius:4px}
+.rec{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+figcaption h3{font:600 20px/1.25 "Hanken Grotesk",sans-serif;margin:14px 0 4px}figcaption p{font-size:15px}
+.m{background:var(--p);color:var(--i);border:1px solid var(--line);font-size:13px;line-height:1.45;overflow:hidden}
+.nav{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:12px 16px}
+.nav b{font:var(--w) 17px/1 var(--d)}
+.btn{display:inline-block;padding:9px 13px;font-weight:600;line-height:1.1;border-radius:var(--r);background:var(--a);color:var(--t);border:1px solid var(--a);white-space:nowrap}
+.o{background:none;color:var(--i);border-color:var(--i)}
+.m svg{display:block;width:100%;height:auto}
+.body{padding:16px}.body h4{font:var(--w) 29px/1.04 var(--d);letter-spacing:-.015em;margin:0 0 8px}
+.acts{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+.lk{color:var(--a);text-decoration:underline;text-underline-offset:3px;font-weight:500}
+.tab{background:var(--s);margin:0 16px 16px;padding:12px 14px;border-radius:var(--c);border-top:var(--bar)}
+.tab strong{font:var(--w) 18px/1.2 var(--d);display:block;margin-bottom:4px}
+.tab div{display:flex;justify-content:space-between;gap:10px;padding:7px 0;border-top:1px solid var(--l)}
+.tab b{font:var(--fw) 15px/1.3 var(--f);color:var(--fc)}
+.cou{font-family:Newsreader,Georgia,serif;font-size:14.5px}.cou .btn{font-family:"Hanken Grotesk",sans-serif;font-size:13px}
+.end{border-top:1px solid var(--line)}
+</style>
+
+<div class="band">
+<h1>Bistro and Counsel: pick one colour each</h1>
+<p>Reply with two letters, for example “A and A”. The mock pages show the button, link, photo and table colours; the drawings stand in for real photographs. Names and prices are samples.</p>
+</div>
+<section class="band end"><h2>Bistro, a neighbourhood restaurant</h2>
+<p class="mute">Theme: Spore, “a cellar at night”. Young Serif headings, soft round buttons, photographs lit by lamps and candles.</p><div class="row" id="b"></div></section>
+<section class="band end"><h2>Counsel, a small law practice</h2>
+<p class="mute">Theme: Almanac, a reference book. Hanken Grotesk headings, Newsreader text, figures lined up in tables, square corners.</p><div class="row" id="c"></div></section>
+<section class="band end"><h2>What stays the same</h2>
+<p>In Crust the brand colour fills the buttons and also colours the links, so each choice sets both. Every combination shown meets WCAG 2.2 AA (4.5:1 for text). The options you don’t pick can still be used for the template’s contrast bands, and a site owner can change colours later in Style.</p></section>
+
+<script>
+{
+const rest=(p,s,a)=>`<svg viewBox="0 0 360 190" role="img" aria-label="Drawing of a candlelit table with a bottle and two glasses">
+<defs><radialGradient id="g${a.slice(1)}" cx=".5" cy=".5"><stop stop-color="#E9A65A" stop-opacity=".75"/><stop offset="1" stop-color="#5A2E17" stop-opacity="0"/></radialGradient></defs>
+<rect width="360" height="190" fill="#22130C"/><path d="M0 0h360v96H0z" fill="#2E1A10"/>
+<g fill="#1A0E08"><path d="M18 18h84v66H18zM258 18h84v66h-84z"/></g><g fill="#5B3420"><circle cx="34" cy="34" r="8"/><circle cx="60" cy="34" r="8"/><circle cx="86" cy="34" r="8"/><circle cx="34" cy="64" r="8"/><circle cx="60" cy="64" r="8"/><circle cx="86" cy="64" r="8"/><circle cx="274" cy="34" r="8"/><circle cx="300" cy="34" r="8"/><circle cx="326" cy="34" r="8"/><circle cx="274" cy="64" r="8"/><circle cx="300" cy="64" r="8"/><circle cx="326" cy="64" r="8"/></g>
+<ellipse cx="180" cy="100" rx="170" ry="98" fill="url(#g${a.slice(1)})"/>
+<path d="M0 142Q180 122 360 142V190H0z" fill="#6E3F22"/><path d="M0 154Q180 134 360 154V190H0z" fill="#50290F"/>
+<path d="M174 100h12v40h-12z" fill="#F3E3C4"/><path d="M181 100h5v40h-5z" fill="#CDA878"/><path d="M180 76q10 14 0 23q-10-9 0-23z" fill="#FFD98A"/><ellipse cx="180" cy="141" rx="18" ry="4" fill="#2B160A"/>
+<path d="M104 62h10v24q9 5 9 16v42H95v-42q0-11 9-16z" fill="#1C2A1E"/><path d="M114 86q9 5 9 16v42h-6v-42z" fill="#5E6B3E"/><path d="M96 112h26v20H96z" fill="#D9C7A2"/>
+<g fill="none" stroke="#E8C79A" stroke-width="2"><path d="M232 92q-3 28 14 28t14-28zM246 120v24M236 145h20M276 96q-3 26 13 26t13-26zM289 122v24M279 147h20"/></g><path d="M233 104q1 15 13 15t13-15zM277 107q1 14 12 14t12-14z" fill="#7C1E22"/></svg>`;
+const law=()=>`<svg viewBox="0 0 360 190" role="img" aria-label="Drawing of a terrace of houses under a grey sky"><rect width="360" height="190" fill="#B9C2C9"/><path d="M0 40q60-22 130-8t130-10 100 6V0H0z" fill="#A9B4BC"/><path d="M0 112l70-26 70 18 90-30 130 34v82H0z" fill="#98A5AE"/>
+${[0,72,144,216,288].map((x,i)=>{const w=['#6F7C86','#87909A','#5E6B76','#7C8790','#69767F'][i];return`<path d="M${x} 78l36-26 36 26v84H${x}z" fill="${w}"/><path d="M${x} 78l36-26 36 26h-72z" fill="#3A4650"/><path d="M${x+54} 78h18v84H${x+54}z" fill="#000" opacity=".1"/><path d="M${x+50} 46h10v22h-10z" fill="#4A5660"/><path d="M${x+12} 88h14v20H${x+12}zM${x+44} 88h14v20H${x+44}zM${x+12} 122h14v22H${x+12}z" fill="#DDE4E9"/><path d="M${x+44} 122h14v40H${x+44}z" fill="${['#26323C','#4F2540','#26323C','#33463F','#26323C'][i]}"/>`}).join('')}
+<path d="M0 160h360v30H0z" fill="#56626C"/><path d="M0 160h360v6H0z" fill="#8C98A1"/></svg>`;
+const B=[
+{l:'A',rec:1,n:'Cellar: black with oyster pink',p:'#0F0A06',i:'#EFE7D8',a:'#E89F92',t:'#0F0A06',s:'#19120E',ln:'#3A312B',w:'The theme as written, and the closest to a room after dark. Food and candlelight stand out because the page is darker than the photos. Academy is dark too, but the pink, round buttons and candlelit photos keep the two apart.',k:'Contrast: text 16.0:1, links and buttons 9.2:1.'},
+{l:'B',n:'Cream with deep terracotta',p:'#F1EADC',i:'#140E09',a:'#933428',t:'#F8F5EE',s:'#E6DDCD',ln:'#CBBFAA',w:'Easier for reading a long menu in daylight, and friendlier for lunch. But cream, serif and terracotta is a very common restaurant look. The theme’s own pink is too pale for links here (3.2:1), so I deepened it.',k:'Contrast: text 16.1:1, links 6.4:1, buttons 7.0:1.'},
+{l:'C',n:'Lamp: black with ochre',p:'#080504',i:'#F1E7D2',a:'#D5A13C',t:'#080504',s:'#130E0A',ln:'#38302A',w:'Warmer and more formal, closer to a steakhouse or whisky bar. But yellow on black is already Academy’s look, and gold on black says “expensive” more than “neighbourhood”.',k:'Contrast: text 16.5:1, links and buttons 8.7:1.'}];
+const C=[
+{l:'A',rec:1,n:'Slate with magenta',p:'#C4CBD2',i:'#060E15',a:'#970D63',t:'#F2F6F9',s:'#E5EAEF',ln:'#AAB2B9',w:'The theme as written. Cool slate looks serious without the usual law-firm navy and gold, and the fee tables sit on it like printed sheets. Magenta is kept small, so it always means “act here”.',k:'Contrast: text 11.9:1, links 5.1:1, buttons 7.6:1.'},
+{l:'B',n:'Pale sheet with magenta',p:'#E5EAEF',i:'#060E15',a:'#970D63',t:'#F2F6F9',s:'#C4CBD2',ln:'#A5AEB6',w:'The same colours swapped: pale page, slate tables. The strongest contrast for long guides, but closer to an ordinary light website.',k:'Contrast: text 16.0:1, links 6.8:1, buttons 7.6:1.'},
+{l:'C',n:'Slate with ink buttons',p:'#C4CBD2',i:'#060E15',a:'#0A2036',t:'#F2F6F9',s:'#E5EAEF',ln:'#AAB2B9',w:'The most conservative. Buttons and links are nearly the text colour, so links depend on their underline and the main action is easier to miss.',k:'Contrast: text 11.9:1, links 10.1:1, buttons 15.1:1.'}];
+const f=(x,law_)=>`<figure><span class="tag${x.rec?' rec':''}">${x.l}${x.rec?', recommended':''}</span>
+<div class="m${law_?' cou':''}" style="--p:${x.p};--i:${x.i};--a:${x.a};--t:${x.t};--s:${x.s};--l:${x.ln};${law_?`--d:'Hanken Grotesk',sans-serif;--w:600;--r:2px;--c:0;--bar:2px solid ${x.i};--f:'IBM Plex Mono',monospace;--fw:500;--fc:${x.i}`:`--d:'Young Serif',Georgia,serif;--w:400;--r:99px;--c:14px;--bar:0;--f:'Young Serif',serif;--fw:400;--fc:${x.a}`}">
+<div class="nav"><b>${law_?'Tidewell Law':'Lamp Street'}</b><span class="btn">${law_?'Book a call':'Book a table'}</span></div>
+${law_?law():rest(x.p,x.s,x.a)}
+<div class="body"><h4>${law_?'Plain advice, with the fee agreed first':'Supper by the oven, Tuesday to Saturday'}</h4>
+<div>${law_?'Wills, property and small business law from four solicitors.':'Small plates, bread from the hearth and wine by the glass.'}</div>
+<div class="acts"><span class="btn">${law_?'Book a first call':'Book a table'}</span><span class="btn o">${law_?'See the fees':'See the menu'}</span></div>
+<span class="lk">${law_?'Read: what happens at a first meeting':'Private dining for up to 18'}</span></div>
+<div class="tab"><strong>${law_?'Fixed fees':'Tonight'}</strong>${(law_?[['Simple will','£320'],['Lease review','£540'],['Company set-up','£275']]:[['Oyster mushrooms on toast','£9'],['Lamb shoulder, white beans','£21'],['Burnt honey tart','£8']]).map(r=>`<div><span>${r[0]}</span><b>${r[1]}</b></div>`).join('')}</div></div>
+<figcaption><h3>${x.n}</h3><p>${x.w}</p><p class="mute">${x.k}</p></figcaption></figure>`;
+document.getElementById('b').innerHTML=B.map(x=>f(x,0)).join('');
+document.getElementById('c').innerHTML=C.map(x=>f(x,1)).join('');
+}
+</script>

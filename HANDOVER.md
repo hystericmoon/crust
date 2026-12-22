@@ -21,6 +21,11 @@ Last updated: 2026-12-22 (F133 Academy merged, PR #168; documents tidied; next F
 Themes and plan: DECISIONS "Five Hallmark templates". F131 Stay, F132 Gather and F133 Academy are done.
 
 **Next: F134 Bistro and F135 Counsel side by side, two helpers (owner, 2026-12-22, replaces "one helper at a time").**
+0. **In progress (2026-12-22):** owner asked for as many Sonnet helpers in parallel as needed. Colour page made
+   (https://claude.ai/artifact/Nczktb1MyT86YT1kExkmWi, source `design/bistro-counsel-colour-2026-12-22.html`), **waiting for his two letters**.
+   Five helpers started: audit of the 13 finished templates (accessibility, design, copy) and photo shortlists for Bistro
+   and Counsel. Their results are in the session scratchpad only (`audit15/`, `photos-bistro/`, `photos-counsel/`); if those
+   folders are gone, run them again.
 1. Show him the colour directions for both on one page and let him choose both in one sitting.
 2. One Sonnet helper per template, each in its own worktree, writing only its own files (`<name>.ts`, `photos/<name>/`, look
    and font entries). Shared steps are Opus's, one at a time: registering, `build:starters`, `store:pictures`, full checks.
