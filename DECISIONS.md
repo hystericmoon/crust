@@ -788,3 +788,10 @@ The owner chose Direction B on 2026-12-10 (https://claude.ai/artifact/1mqe4gU1zj
 
 - Each is 6 to 8 pages and 4 to 6 posts, one PR each, one Sonnet helper at
   a time; Opus plans and reviews.
+
+## Two helpers for F134 and F135, up to three for F130 (owner, 2026-12-22)
+
+- He asked how many helpers would finish the project faster. Claude recommended two for the last two templates and up to
+  three for the audit; owner: "yes, use two helpers, then three for the audit". Replaces "one helper at a time" (2026-12-11).
+- Why not more: the templates share the starter list, fonts and store pages, store pictures and full checks run one at a time,
+  and each template still needs its own PR and his colour choice.

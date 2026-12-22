@@ -18,11 +18,17 @@ Last updated: 2026-12-22 (F133 Academy finished, third of the five Hallmark temp
 ## Now: five Hallmark templates (owner, 2026-12-17), then the audit
 
 "Create another 5 templates. A full multi-page template, but create it with Hallmark. I want a really complex template."
-Themes and plan: DECISIONS "Five Hallmark templates". F131 Stay, F132 Gather and F133 Academy are done. **Next: F134
-Bistro** (colour directions first), F135 Counsel, then **F130, the audit of all fifteen** (Design plugin skills accessibility-review, design-critique,
-ux-copy; also `crust-audit`).
+Themes and plan: DECISIONS "Five Hallmark templates". F131 Stay, F132 Gather and F133 Academy are done.
 
-- **How each is made:** Opus plans and reviews, one Sonnet helper at a time builds (owner). One PR each. 6 to 8 pages, 4 to 6
+**Next: F134 Bistro and F135 Counsel side by side, two helpers (owner, 2026-12-22, replaces "one helper at a time").**
+1. Show him the colour directions for both on one page and let him choose both in one sitting.
+2. One Sonnet helper per template, each in its own worktree, writing only its own files (`<name>.ts`, `photos/<name>/`, look
+   and font entries). Shared steps are Opus's, one at a time: registering, `build:starters`, `store:pictures`, full checks.
+3. Still one PR each: Bistro first, then Counsel on top of the merged main.
+4. Then **F130, the audit of all fifteen**, with up to three helpers (Design plugin skills accessibility-review,
+   design-critique, ux-copy; also `crust-audit`). Watch the weekly usage limit (hit once on 2026-12-10).
+
+- **How each is made:** Opus plans and reviews, Sonnet helpers build. One PR each. 6 to 8 pages, 4 to 6
   posts, one Hallmark theme mapped to a Style library look, sloplint on the rendered pages (engine-CSS findings are waived,
   DECISIONS "F131"). Project rules win: CC0 or public-domain photos, WCAG 2.2 AA, existing sections only, gaps go to Proposals.
   `git show --stat 2fff656` (F132) lists every file a new template touches.
@@ -76,8 +82,8 @@ Default since 2026-11-10: Sonnet and Haiku only, except where he allows Opus, as
 
 | Feature | Model |
 |---|---|
-| F122 to F130 | opus plans and reviews, one Sonnet helper at a time builds (owner, 2026-12-11) |
-| F131 to F135 | opus plans and reviews, one Sonnet helper at a time builds (owner, 2026-12-11; templates asked for 2026-12-17) |
+| F130 | opus plans and reviews, up to three helpers audit (owner, 2026-12-22) |
+| F134 to F135 | opus plans and reviews, two Sonnet helpers build side by side (owner, 2026-12-22) |
 
 ## Where things stand
 
