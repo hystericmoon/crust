@@ -111,9 +111,11 @@ jobs:
       - name: Photo copies from the last publish
         uses: actions/cache@v4
         with:
-          path: .crust-cache/photos
-          key: store-photos-v1-${{ hashFiles('store/content/media/**') }}
-          restore-keys: store-photos-v1-
+          path: |
+            .crust-cache/photos
+            .crust-cache/demos
+          key: store-photos-v2-${{ hashFiles('store/content/media/**', 'templates/*.crust') }}
+          restore-keys: store-photos-v2-
 
       - name: Check and finish the store (crust-publish)
         run: cargo run -q -p crust-publish -- dist/store --base-url "$STORE_URL" --media store/content/media --photo-cache .crust-cache/photos --fonts packages/blocks/fonts

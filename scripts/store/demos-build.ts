@@ -33,7 +33,8 @@ for (const { item, template } of loadStore().templates) {
   const env = { ...process.env, BASE_URL: CHECK_BASE_URL, CONTACT_FORM_URL: "", TURNSTILE_SITE_KEY: "" };
   const render = spawnSync(join(ROOT, "node_modules/.bin/tsx"), ["packages/render/src/cli.ts", content, site], { cwd: ROOT, encoding: "utf8", env });
   if (render.status !== 0) throw new Error(`${template.name} didn't render:\n${render.stdout}${render.stderr}`);
-  run("cargo", ["run", "-q", "-p", "crust-publish", "--", site, "--base-url", CHECK_BASE_URL, "--media", join(content, "media"), "--photo-cache", join(ROOT, ".crust-cache/photos"), "--fonts", join(ROOT, "packages/blocks/fonts")]);
+  // Each demo keeps its own photo copies: crust-publish clears a cache of every photo that isn't in the site it publishes.
+  run("cargo", ["run", "-q", "-p", "crust-publish", "--", site, "--base-url", CHECK_BASE_URL, "--media", join(content, "media"), "--photo-cache", join(ROOT, ".crust-cache/demos", item.id), "--fonts", join(ROOT, "packages/blocks/fonts")]);
   run(join(ROOT, "node_modules/.bin/pagefind"), ["--site", site, "--silent"]);
   const files = new Map<string, string | Uint8Array>();
   for (const path of await walk(site)) {

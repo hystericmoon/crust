@@ -77,6 +77,9 @@ export function linked(before: string, label: string, href: string, after = ""):
   return { rich: 1, blocks: [{ type: "p", children: [...(before ? [{ text: before }] : []), { text: label, href }, ...(after ? [{ text: after }] : [])] }] } as RichText;
 }
 
+/** F130: hides a block on the named screen sizes. */
+export const only = (b: Block, hideOn: ("phone" | "tablet" | "desktop")[]): Block => ({ ...b, props: { ...b.props, hideOn } }) as Block;
+
 export function kit(prefix: string) {
   let n = 0;
   const id = (kind: string) => `${prefix}-${kind}-${++n}`;
@@ -291,7 +294,6 @@ export function kit(prefix: string) {
    * `split` puts the line and button beside the headline, `centred` stacks and
    * centres all three, `stacked` keeps them in a narrow column.
    */
-  const only = (b: Block, hideOn: ("phone" | "tablet" | "desktop")[]): Block => ({ ...b, props: { ...b.props, hideOn } }) as Block;
   const photoHero = (o: { photo: string; phonePhoto: string; title: string; line: string; button: [string, string]; eyebrow?: string; layout: "split" | "centred" | "stacked"; display?: boolean; widths?: "two-one" | "equal" }): Block[] => {
     const align: Align = o.layout === "centred" ? "center" : "left";
     const title = h1(o.title, { align, ...(o.eyebrow ? { eyebrow: o.eyebrow } : {}), display: o.display ?? true });

@@ -6,9 +6,9 @@ entry to docs/archive/progress-history.md.
 
 ## Current
 
-- **2026-12-22, F133: new Academy template.** The third Hallmark template: "Kiln Lane School of Making", a made-up school for woodwork, letterpress and ceramics. Seven pages (Home, Courses, Tutors, Dates, Fees and funding, Apply, Visit) and a News list with five posts. New look Werkstatt (Blackboard with yellow, the owner's choice C; variations Putty and Blue field), fonts Jost and Karla. Eight CC0 or public-domain photos, black and white. Fees are paid by invoice; there is no online payment. Waits for the owner's review: open the store, pick Academy, look at Home, Courses and Dates on phone and desktop, and check the blue open-evening band and the putty Apply band.
-- **2026-12-22, documents tidied (owner asked).** Handover and progress shortened, decisions before December archived word for word, 87 old progress screenshots removed (still in git history).
-- Next: F134 Bistro, then F135 Counsel, then the F130 audit of all fifteen templates.
+- **2026-12-22, F134: new Bistro template.** The fourth Hallmark template: "Lamp Street", a made-up restaurant with a wood oven. Seven pages (Home, Menu with allergens, Drinks, The kitchen, Private dining, Visit, Book) and Notes with five posts. New look Spore (Lamp: black with ochre, the owner's choice C; variations Cellar and Cream), Young Serif over Instrument Sans. Old still-life paintings from the Art Institute of Chicago, each credited; phones get their own crop of the opening painting. **To try:** the builder's Templates, "Bistro"; it reaches the public store at the next store publish (ask first).
+- **2026-12-22, F130 audit, second pass** (PR #170): four kinds of opening, drawn pictures, better phone pages, a 720 px photo size.
+- Next: F135 Counsel (built: Sky, with Midnight as the second colour), then finish the F130 audit on these two.
 
 ## Waiting on the owner
 

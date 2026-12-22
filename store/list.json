@@ -93,6 +93,13 @@
       "kind": "Schools, courses and workshops",
       "price": "Free",
       "show": ["/", "/courses", "/apply"]
+    },
+    {
+      "id": "bistro",
+      "file": "templates/bistro.crust",
+      "kind": "Restaurants, wine bars and suppers",
+      "price": "Free",
+      "show": ["/", "/menu", "/book"]
     }
   ]
 }
