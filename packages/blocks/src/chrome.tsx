@@ -160,6 +160,13 @@ export function SiteHeaderView({
       {header.cta.label}
     </a>
   ) : null;
+  // F130: on phones the button sits beside Menu, not inside it. The wide menu is hidden there, so
+  // only one of the two copies is ever shown (or read out, or reachable by Tab).
+  const phoneCta = cta ? (
+    <a className="cr-button cr-button-primary cr-header-cta cr-header-cta-phone" href={safeUrl(header.cta.href)}>
+      {header.cta.label}
+    </a>
+  ) : null;
   // F039: a Search link after the menu, before the button.
   const search = header.search ? (
     <a
@@ -227,6 +234,8 @@ export function SiteHeaderView({
                 {cta}
               </nav>
             )}
+            {layout === "button" ? null : phoneCta}
+            {header.menu.length || search ? (
             <details
               className={panel ? "cr-nav-phone cr-nav-panel" : "cr-nav-phone"}
             >
@@ -243,9 +252,9 @@ export function SiteHeaderView({
               <nav className="cr-nav" aria-label="Main">
                 <MenuList menu={header.menu} path={path} />
                 {search}
-                {layout === "button" ? null : cta}
               </nav>
             </details>
+            ) : null}
           </>
         ) : null}
       </div>
