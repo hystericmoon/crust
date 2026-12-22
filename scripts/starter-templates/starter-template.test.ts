@@ -303,7 +303,7 @@ describe.each(starters)("starter template $name (F049–F053, rebuilt in F084)",
   it("opens the way its business needs: photo, words, facts or a frame (F130, D-01)", () => {
     const home = template.pages[0]!.puck.content as Block[];
     const types = (i: number) => allBlocks([home[i]!]).map((b) => b.type);
-    if (["showcase", "stay", "corner"].includes(spec.id)) {
+    if (["showcase", "stay", "corner", "bistro"].includes(spec.id)) {
       expect(types(0)).toEqual(["Section", "Image"]);
       expect(home[0]!.props.width).toBe("full");
       expect(types(1)).toContain("Heading");

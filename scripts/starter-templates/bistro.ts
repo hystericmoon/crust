@@ -139,7 +139,7 @@ function home(): Page {
           k.columns([
             [k.heading("A back room for up to 18", { mark: false }), k.text("One long table and one set menu from the oven.", { tone: "default" }), k.stats([["£42", "a head at supper"], ["£30", "a head at lunch"]], { look: "lines", size: "md" }), k.button("See private dining", "/private-dining", "secondary")],
             [painting(k, "white-tablecloth.jpg")],
-          ], { widths: "one-two", gap: "xl", valign: "middle", phoneOrder: "reverse" }),
+          ], { widths: "equal", gap: "xl", valign: "middle", phoneOrder: "reverse" }),
         ], { paddingY: "xl" }),
         k.section("surface", [
           k.columns([
@@ -305,10 +305,9 @@ function privateDining(): Page {
       content: [
         k.section("background", [
           k.h1("The back room", { mark: false }),
-          k.columns([
-            [k.text("One long table behind the dining room, for 9 to 18 people, with its own door. Tuesday to Saturday for supper, Friday and Saturday for lunch.", { tone: "default" }), k.button("Ask about the back room", "/book")],
-            [k.stats([["18", "most guests"], ["£42", "a head, supper"], ["£30", "a head, lunch"]], { look: "lines", size: "md" })],
-          ], { widths: "equal", gap: "xl" }),
+          k.text("One long table behind the dining room, for 9 to 18 people, with its own door. Tuesday to Saturday for supper, Friday and Saturday for lunch.", { tone: "default" }),
+          k.stats([["18", "most guests"], ["£42", "a head, supper"], ["£30", "a head, lunch"]], { look: "lines", size: "md" }),
+          k.button("Ask about the back room", "/book"),
         ], { paddingY: "lg" }),
         k.section("background", [painting(k, "table-corner.jpg")], { width: "narrow", paddingY: "sm" }),
         k.section("surface", [
