@@ -13,29 +13,20 @@ message the owner asked for every time). Content JSON: `crust-content-format`.
 The message after every `/clear` stays the same: "Read HANDOVER.md on
 branch <branch> and continue".
 
-Last updated: 2026-12-22 (F133 Academy merged, PR #168; documents tidied; next F134 Bistro and F135 Counsel side by side); branch `ccr-d50f7e80-weuq18`.
+Last updated: 2026-12-22 (F134 Bistro finished; F135 Counsel built, follows in its own PR); branch `ccr-d50f7e80-weuq18`.
 
 ## Now: five Hallmark templates (owner, 2026-12-17), then the audit
 
 "Create another 5 templates. A full multi-page template, but create it with Hallmark. I want a really complex template."
-Themes and plan: DECISIONS "Five Hallmark templates". F131 Stay, F132 Gather and F133 Academy are done.
+Themes and plan: DECISIONS "Five Hallmark templates". F131 Stay, F132 Gather, F133 Academy and F134 Bistro are done.
 
-**Next: F134 Bistro and F135 Counsel side by side, two helpers (owner, 2026-12-22, replaces "one helper at a time").**
-0. **In progress (2026-12-22):** as many Sonnet helpers in parallel as needed (owner), each in its own worktree.
-   - **Bistro:** he chose **C, black with ochre**. A helper is finishing it (still-life paintings, wide painting opening).
-   - **Counsel:** he asked for a more attractive colour. Four new directions made, `design/counsel-colour-2-2026-12-22.html`;
-     **waiting for his letter**; a helper is building it with D as a working colour that is easy to switch. Opens on its fee table.
-   - **Audit (F130): both passes built** on this branch: openings, drawn pictures, phone and form fixes, facts. 62 of 64 findings
-     fixed; open: A-02, D-16 (DECISIONS "F130 second pass"). After Bistro and Counsel are built, audit those two to finish F130.
-   - Pictures: `docs/bistro-counsel-pictures.md`; never run two photo searches at once.
-   - Helpers hit the 5-hour usage limit once (07:20 UTC); their worktrees keep the work, continue them with SendMessage.
-   - The live store (published 2026-12-22 04:48) has none of this yet; ask him before publishing again.
-1. Show him the colour directions for both on one page and let him choose both in one sitting.
-2. One Sonnet helper per template, each in its own worktree, writing only its own files (`<name>.ts`, `photos/<name>/`, look
-   and font entries). Shared steps are Opus's, one at a time: registering, `build:starters`, `store:pictures`, full checks.
-3. Still one PR each: Bistro first, then Counsel on top of the merged main.
-4. Then **F130, the audit of all fifteen**, with up to three helpers (Design plugin skills accessibility-review,
-   design-critique, ux-copy; also `crust-audit`). Watch the weekly usage limit (hit once on 2026-12-10).
+**Next: F135 Counsel, then finish F130.**
+1. **Counsel is built** in the worktree `.claude/worktrees/agent-a6fb197bcf30e7ccc` (branch `worktree-agent-a6fb197bcf30e7ccc`):
+   Sky by default, Midnight as the second colour (owner: "D and E is dope"). Still to do: store pictures, checks, its own PR.
+2. **F130:** both passes are done for the thirteen older templates (62 of 64 findings fixed; open: A-02, D-16, DECISIONS "F130
+   second pass"). Left: audit Bistro and Counsel, then mark it done.
+3. **The live store** (published 2026-12-22 04:48) has none of this yet; ask him before publishing again.
+4. Helpers hit the 5-hour usage limit once; their worktrees keep the work, continue them with SendMessage. Watch the weekly limit.
 
 - **How each is made:** Opus plans and reviews, Sonnet helpers build. One PR each. 6 to 8 pages, 4 to 6
   posts, one Hallmark theme mapped to a Style library look, sloplint on the rendered pages (engine-CSS findings are waived,

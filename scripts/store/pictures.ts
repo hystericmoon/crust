@@ -42,7 +42,7 @@ try {
       await writeFile(join(content, path), body);
     }
     run(join(ROOT, "node_modules/.bin/tsx"), ["packages/render/src/cli.ts", content, site]);
-    run("cargo", ["run", "-q", "-p", "crust-publish", "--", site, "--base-url", CHECK_BASE_URL, "--media", join(content, "media"), "--fonts", join(ROOT, "packages/blocks/fonts")]);
+    run("cargo", ["run", "-q", "-p", "crust-publish", "--", site, "--base-url", CHECK_BASE_URL, "--media", join(content, "media"), "--photo-cache", join(ROOT, ".crust-cache/demos", item.id), "--fonts", join(ROOT, "packages/blocks/fonts")]);
     const server = await serve(site);
     try {
       for (const pic of needed.filter((p) => p.id === item.id)) {
