@@ -12,6 +12,11 @@ Features Claude suggests, still open. They are not work until the owner adds the
 
 - **Blocks for guesthouses and other booking sites (F131, 2026-12-18).** Live availability with a deposit link, a rate-table
   block that reads prices from one place, a how-to-find-us block. Details in "F131 Stay template".
+- **Full builder audit from a blank site (owner asked "is it possible?", 2026-12-22).** Build a whole site by hand in a real browser, check every
+  action: works, undo, reload, published result. Then the guided start below, then the same audit again. Waiting for his yes.
+- **Guided start (owner's idea, 2026-12-22).** A wizard after install. Options page https://claude.ai/artifact/EpGJdb8GfmuEU3kLu2rcL1
+  (`design/guided-start-2026-12-22.html`). Recommended C: what for, template, name, colours and pages, then a checklist in the builder.
+  Replaces F060's single screen, which now lists 16 choices with the name field below them. Waiting for his choice.
 - **Optional message in the contact form (F130, 2026-12-22).** The form block always requires its message, so a booking form has to say "or write none".
 - **Event blocks (F132, 2026-12-18).** Ticket payment, tabs that hold blocks, a schedule block, an uppercase heading option.
   Details in "F132 Gather template".
