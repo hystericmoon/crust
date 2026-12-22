@@ -19,8 +19,10 @@ import {
   type MediaItem,
 } from "@crust/blocks/media";
 import { designFile, designKinds, designNames, parseDesign } from "@crust/blocks/page-designs";
-import { fail, gate, githubFailure, repoFor, json, readPages, type Env } from "./api";
-import { commitFiles, readFile, readRaw, type Repo } from "./github";
+import { POSTS_FOLDER, parsePost, postPath, slugForFile } from "@crust/blocks/posts";
+import { fail, gate, githubFailure, repoFor, json, readLayouts, readPages, type Env } from "./api";
+import { commitFiles, listFolder, readFile, readRaw, type Repo } from "./github";
+import { readSections } from "./sections";
 
 /** Base64 grows a file by a third; leave room for the rest of the request. */
 const MAX_UPLOAD_REQUEST = Math.ceil((mediaLimits.uploadBytes * 4) / 3) + 64 * 1024;
@@ -33,7 +35,7 @@ export interface MediaUse {
   title: string;
 }
 
-/** Where each photo is used: pages and the site header. */
+/** Where each photo is used: pages, posts, linked sections, saved layouts, designs, and the site's header, footer and settings. */
 async function usage(cfg: Repo, fetchFn: typeof fetch): Promise<Record<string, MediaUse[]>> {
   const [pages, siteText] = await Promise.all([readPages(cfg, fetchFn), readFile(cfg, "content/site.json", fetchFn)]);
   const out: Record<string, MediaUse[]> = {};
@@ -41,8 +43,13 @@ async function usage(cfg: Repo, fetchFn: typeof fetch): Promise<Record<string, M
     for (const f of files) (out[f] ??= []).push(use);
   };
   for (const { page } of [...pages].sort((a, b) => a.page.path.localeCompare(b.page.path))) {
-    add(mediaUsedIn(page.puck), { path: page.path, title: page.title });
+    add(mediaUsedIn(page), { path: page.path, title: page.title });
   }
+  const postFiles = (await listFolder(cfg, POSTS_FOLDER, fetchFn)).filter((f) => slugForFile(f.path));
+  const posts = await Promise.all(postFiles.map(async (f) => parsePost(await readFile(cfg, f.path, fetchFn))));
+  for (const post of posts) if (post) add(mediaUsedIn(post), { path: postPath(post.slug), title: post.title });
+  for (const s of await readSections(cfg, fetchFn)) add(mediaUsedIn(s.content), { path: `section:${s.id}`, title: `${s.name} (linked section)` });
+  for (const l of await readLayouts(cfg, fetchFn)) add(mediaUsedIn(l), { path: `layout:${l.id}`, title: `${l.name} (saved layout)` });
   // F082: a photo in a post, blog or "Page not found" design is in use too.
   for (const kind of designKinds) {
     const design = parseDesign(await readFile(cfg, designFile(kind), fetchFn), kind);
@@ -50,7 +57,10 @@ async function usage(cfg: Repo, fetchFn: typeof fetch): Promise<Record<string, M
   }
   if (siteText) {
     try {
-      add(mediaUsedIn((JSON.parse(siteText) as { header?: unknown }).header), { path: "site", title: "Site header" });
+      const { header, footer, ...rest } = JSON.parse(siteText) as Record<string, unknown>;
+      add(mediaUsedIn(header), { path: "site", title: "Site header" });
+      add(mediaUsedIn(footer), { path: "site", title: "Site footer" });
+      add(mediaUsedIn(rest), { path: "site", title: "Site settings" });
     } catch {
       // A damaged site.json uses no photos.
     }

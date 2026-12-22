@@ -10,6 +10,7 @@ import { useEffect, useState } from "react";
 import { deletePage, getChanges, getDeleted, getLinks, getPage, listPages, renamePage, restorePage, saveContent, type DeletedPage, type PendingChanges } from "../api-client";
 import type { LinkingPage } from "../pages/PageActions";
 import { bundledPages, getLocalDraft, localDrafts, mergePageRows, moveLocalDraft, removeLocalDraft, saveLocalDraft, type PageRow } from "../pages/store";
+import { pagesChanged } from "../pages/pages-event";
 import { markUnpublished } from "../publish/changes";
 
 /** F120: what happened to the old addresses of a restored page, in plain words ("" when there were none). */
@@ -69,12 +70,14 @@ export function usePagesData(githubOn: boolean | null) {
       if (count) saveLocalDraft({ ...draft.page, puck }, draft.savedToGitHub);
     }
     reload();
+    pagesChanged({ kind: "moved", from: row.path, to });
     return { relinked };
   };
   const restore = async (page: DeletedPage): Promise<string | null | { redirectNote: string }> => {
     const res = await restorePage(page);
     if (!res.ok) return `Not restored: ${res.error}`;
     reload();
+    pagesChanged({ kind: "restored" });
     return { redirectNote: restoreRedirectNote(res.redirects ?? [], res.skipped ?? []) };
   };
   // F020: the browser draft goes to GitHub as it is, like "Save draft" in the builder.
@@ -108,6 +111,7 @@ export function usePagesData(githubOn: boolean | null) {
     }
     removeLocalDraft(row.path);
     reload();
+    pagesChanged({ kind: "deleted", path: row.path });
     return null;
   };
 

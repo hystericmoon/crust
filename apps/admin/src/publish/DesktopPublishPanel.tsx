@@ -8,6 +8,7 @@ import type { BuildReport, LocalPublisher } from "../desktop/local-publish";
 import { Dialog, focusAfterDialog } from "../pages/PageActions";
 import { HostPublish } from "./HostPublish";
 import type { HostsApi } from "./hosts";
+import { useUnsavedDrafts, type UnsavedDraft } from "./unsaved";
 
 export interface DesktopPublishPanelProps {
   /** F112: the heading, when the panel sits under another one (Publish in the builder's sidebar). */
@@ -57,6 +58,7 @@ export function DesktopPublishPanel({ publisher, siteUrl, hosts, title = "Publis
   const [hostBusy, setHostBusy] = useState(false);
   const [hostUrl, setHostUrl] = useState<string | null>(null);
   const busy = state.kind === "busy" || hostBusy;
+  const unsaved = useUnsavedDrafts();
 
   const fail = (e: unknown) => setState({ kind: "failed", ...splitProblems(e instanceof Error ? e.message : String(e)) });
 
@@ -107,6 +109,7 @@ export function DesktopPublishPanel({ publisher, siteUrl, hosts, title = "Publis
       <H id="publish-h" tabIndex={-1}>
         {title}
       </H>
+      <UnsavedWarning drafts={unsaved} />
       {hosts ? (
         <>
           <p className="st-lede">Crust turns your saved pages into a finished website on your computer, then puts it online.</p>
@@ -210,6 +213,45 @@ export function DesktopPublishPanel({ publisher, siteUrl, hosts, title = "Publis
         </Dialog>
       ) : null}
     </section>
+  );
+}
+
+/** The site is built from what's saved, so say what would be left out before it's exported or published. */
+function UnsavedWarning({ drafts }: { drafts: UnsavedDraft[] }) {
+  const [saving, setSaving] = useState(false);
+  const [failed, setFailed] = useState<string | null>(null);
+  if (!drafts.length) return null;
+  const saveAll = async () => {
+    if (saving) return;
+    setSaving(true);
+    setFailed(null);
+    for (const d of drafts) {
+      const why = await d.save();
+      if (why) {
+        setFailed(`“${d.title}” wasn't saved: ${why}`);
+        break;
+      }
+    }
+    setSaving(false);
+  };
+  return (
+    <div className="dp-box dp-warn">
+      <p>
+        <strong>{drafts.length === 1 ? "1 page or post has changes that aren't saved." : `${drafts.length} pages or posts have changes that aren't saved.`}</strong>{" "}
+        They would be left out of your site:
+      </p>
+      <ul>
+        {drafts.map((d, i) => (
+          <li key={i}>{d.title}</li>
+        ))}
+      </ul>
+      <div className="pg-form-actions">
+        <button type="button" className="st-button" onClick={saveAll} aria-disabled={saving || undefined}>
+          {saving ? "Saving…" : "Save them now"}
+        </button>
+      </div>
+      {failed ? <p role="alert">{failed}</p> : null}
+    </div>
   );
 }
 

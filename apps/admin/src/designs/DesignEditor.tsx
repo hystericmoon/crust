@@ -10,6 +10,7 @@ import { renderPreview } from "@crust/render";
 import { Puck, useGetPuck, type Config, type Data, type Overrides } from "@puckeditor/core";
 import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { installBrokenPictureGuard } from "./broken-pictures";
+import { useLeaveGuard } from "../leave-guard";
 import { saveFailed, saveMessage } from "../save-messages";
 import { LayoutsButton } from "../layouts/LayoutGallery";
 import { MyLayoutsProvider } from "../layouts/mine";
@@ -74,7 +75,7 @@ function usePreviewData(githubOn: boolean): PageDesignData | null {
     void (async () => {
       const { rows, blog } = await loadPostRows(githubOn);
       const posts = sortPosts(rows.map(summaryOf));
-      const newest = posts[0] ? await loadPost(posts[0].slug, githubOn) : null;
+      const newest = posts[0] ? ((await loadPost(posts[0].slug, githubOn))?.value ?? null) : null;
       if (!live) return;
       // Without posts the blocks show their samples.
       if (!posts.length) return setData(null);
@@ -143,6 +144,7 @@ export function DesignEditor({ kind, githubOn, config, overrides, language }: Pr
   const preview = usePreviewData(githubOn);
   const dirty = useRef(false);
   const [confirmReset, setConfirmReset] = useState(false);
+  const warnAgain = useLeaveGuard(dirty, status.show);
   useEffect(() => {
     void loadDesigns();
   }, []);
@@ -171,6 +173,7 @@ export function DesignEditor({ kind, githubOn, config, overrides, language }: Pr
       return;
     }
     dirty.current = false;
+    warnAgain();
     status.show(saveMessage(res.result, res.local, `The ${name.toLowerCase()} design`), saveFailed(res.result), () => void save(next));
   };
 

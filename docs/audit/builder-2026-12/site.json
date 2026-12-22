@@ -1,0 +1,439 @@
+{
+ "actions": [
+  {
+   "id": "a1",
+   "screen": "First run",
+   "action": "Start blank, name the site",
+   "works": "yes",
+   "undo": "n/a",
+   "reload": "yes",
+   "published": "not checked",
+   "keyboard": "yes",
+   "note": "Next steps already 2/4 (SI-8)"
+  },
+  {
+   "id": "a2",
+   "screen": "First run",
+   "action": "Empty name refused",
+   "works": "yes",
+   "undo": "n/a",
+   "reload": "n/a",
+   "published": "not checked",
+   "keyboard": "yes",
+   "note": ""
+  },
+  {
+   "id": "a3",
+   "screen": "First run",
+   "action": "Start from Corner, name it",
+   "works": "yes",
+   "undo": "n/a",
+   "reload": "yes",
+   "published": "not checked",
+   "keyboard": "yes",
+   "note": "header keeps template name (SI-7)"
+  },
+  {
+   "id": "a4",
+   "screen": "Pages",
+   "action": "New page (bad and taken addresses refused)",
+   "works": "yes",
+   "undo": "n/a",
+   "reload": "yes",
+   "published": "not checked",
+   "keyboard": "not checked",
+   "note": "menu state wrong until reload (SI-4)"
+  },
+  {
+   "id": "a5",
+   "screen": "Pages",
+   "action": "Change address (redirect file written)",
+   "works": "no",
+   "undo": "n/a",
+   "reload": "no",
+   "published": "not checked",
+   "keyboard": "not checked",
+   "note": "SI-3; redirect itself written"
+  },
+  {
+   "id": "a6",
+   "screen": "Pages",
+   "action": "Duplicate page",
+   "works": "yes",
+   "undo": "n/a",
+   "reload": "not checked",
+   "published": "not checked",
+   "keyboard": "not checked",
+   "note": ""
+  },
+  {
+   "id": "a7",
+   "screen": "Pages",
+   "action": "Delete page / Recently deleted / Restore",
+   "works": "yes",
+   "undo": "n/a",
+   "reload": "yes",
+   "published": "not checked",
+   "keyboard": "not checked",
+   "note": "menu keeps link (SI-9)"
+  },
+  {
+   "id": "a8",
+   "screen": "Pages",
+   "action": "Reorder in menu with arrow keys",
+   "works": "yes",
+   "undo": "no",
+   "reload": "yes",
+   "published": "not checked",
+   "keyboard": "yes",
+   "note": ""
+  },
+  {
+   "id": "a9",
+   "screen": "Pages",
+   "action": "Row menu closes on Escape, focus returns",
+   "works": "yes",
+   "undo": "n/a",
+   "reload": "n/a",
+   "published": "not checked",
+   "keyboard": "yes",
+   "note": ""
+  },
+  {
+   "id": "a10",
+   "screen": "Page settings",
+   "action": "Change title",
+   "works": "yes",
+   "undo": "yes",
+   "reload": "yes",
+   "published": "not checked",
+   "keyboard": "not checked",
+   "note": ""
+  },
+  {
+   "id": "a11",
+   "screen": "Header",
+   "action": "Add, move, remove, nest link; button; bad URL refused",
+   "works": "yes",
+   "undo": "no",
+   "reload": "yes",
+   "published": "not checked",
+   "keyboard": "yes",
+   "note": "Discard works"
+  },
+  {
+   "id": "a12",
+   "screen": "Header",
+   "action": "Rebuild menu from pages",
+   "works": "yes",
+   "undo": "no",
+   "reload": "n/a",
+   "published": "not checked",
+   "keyboard": "not checked",
+   "note": "Discard restores saved menu"
+  },
+  {
+   "id": "a13",
+   "screen": "Footer",
+   "action": "Text, link column, save, hide",
+   "works": "yes",
+   "undo": "no",
+   "reload": "yes",
+   "published": "not checked",
+   "keyboard": "not checked",
+   "note": ""
+  },
+  {
+   "id": "a14",
+   "screen": "Styles",
+   "action": "Pick look, Undo style, Discard (confirm)",
+   "works": "yes",
+   "undo": "no",
+   "reload": "yes",
+   "published": "not checked",
+   "keyboard": "not checked",
+   "note": "top-bar Undo/Ctrl+Z do nothing for style edits; Undo style/Reset/Discard exist"
+  },
+  {
+   "id": "a15",
+   "screen": "Styles",
+   "action": "Colour, contrast warning, bad hex, group reset",
+   "works": "yes",
+   "undo": "no",
+   "reload": "yes",
+   "published": "not checked",
+   "keyboard": "not checked",
+   "note": ""
+  },
+  {
+   "id": "a16",
+   "screen": "Styles",
+   "action": "Width, radius, motion with validation",
+   "works": "yes",
+   "undo": "no",
+   "reload": "yes",
+   "published": "not checked",
+   "keyboard": "not checked",
+   "note": ""
+  },
+  {
+   "id": "a17",
+   "screen": "Styles",
+   "action": "Unsaved warning on reload; kept across screens",
+   "works": "yes",
+   "undo": "n/a",
+   "reload": "n/a",
+   "published": "not checked",
+   "keyboard": "not checked",
+   "note": ""
+  },
+  {
+   "id": "a18",
+   "screen": "Site settings",
+   "action": "Address validation, name, language, Escape",
+   "works": "yes",
+   "undo": "n/a",
+   "reload": "yes",
+   "published": "not checked",
+   "keyboard": "yes",
+   "note": "header logo keeps old name (SI-5)"
+  },
+  {
+   "id": "a19",
+   "screen": "Templates",
+   "action": "Apply Corner with replace dialog",
+   "works": "yes",
+   "undo": "n/a",
+   "reload": "yes",
+   "published": "not checked",
+   "keyboard": "not checked",
+   "note": ""
+  },
+  {
+   "id": "a20",
+   "screen": "Templates",
+   "action": "Bring back my previous site",
+   "works": "yes",
+   "undo": "n/a",
+   "reload": "yes",
+   "published": "not checked",
+   "keyboard": "not checked",
+   "note": ""
+  },
+  {
+   "id": "a21",
+   "screen": "Designs",
+   "action": "Edit Page not found, Save design, reload",
+   "works": "yes",
+   "undo": "not checked",
+   "reload": "yes",
+   "published": "not checked",
+   "keyboard": "not checked",
+   "note": ""
+  },
+  {
+   "id": "a22",
+   "screen": "Designs",
+   "action": "Leave or reload with unsaved design edit",
+   "works": "no",
+   "undo": "n/a",
+   "reload": "no",
+   "published": "not checked",
+   "keyboard": "n/a",
+   "note": "SI-2"
+  },
+  {
+   "id": "a23",
+   "screen": "Sites",
+   "action": "New site",
+   "works": "no",
+   "undo": "n/a",
+   "reload": "no",
+   "published": "not checked",
+   "keyboard": "yes",
+   "note": "SI-1"
+  },
+  {
+   "id": "a24",
+   "screen": "Phone 390",
+   "action": "Styles / Layout / Settings from bottom menu",
+   "works": "no",
+   "undo": "n/a",
+   "reload": "n/a",
+   "published": "not checked",
+   "keyboard": "n/a",
+   "note": "SI-6"
+  },
+  {
+   "id": "a25",
+   "screen": "Phone 390",
+   "action": "First run, Pages, Templates, Sites layout (no sideways scroll)",
+   "works": "yes",
+   "undo": "n/a",
+   "reload": "n/a",
+   "published": "not checked",
+   "keyboard": "not checked",
+   "note": ""
+  }
+ ],
+ "findings": [
+  {
+   "id": "SI-1",
+   "title": "A second site shows, and saves, the first site's pages, words, name, address and colours (desktop)",
+   "severity": "S1 lost work or blocked",
+   "steps": [
+    "Make site A blank; edit Home heading; add a page; set address and description; save a colour",
+    "All sites > New site B",
+    "Open B Home, Pages, Site settings; change the description, Save"
+   ],
+   "expected": "B is independent",
+   "actual": "B's editor shows A's Home words and pages; B's settings show A's name/address; after Save, B's content/site.json holds A's name, baseUrl and primary colour",
+   "screenshot": "/tmp/claude-0/s/257096097802/scratchpad/audit/site/s7-third-home.png",
+   "cause": "apps/admin/src/pages/store.ts:36, tokens-store.ts:4, chrome-store.ts:4,32,55 (also posts/store.ts:12, designs/store.ts:12, linked/store.tsx:26, layouts/mine.tsx:13, templates/local-site.ts:11-12): localStorage keys are not per site and all desktop sites share one webview storage. Reproduced with a stand-in desktop host; real app not run.",
+   "fix": "Prefix the desktop keys with the site folder id (move them on rename)."
+  },
+  {
+   "id": "SI-2",
+   "title": "Design editor drops unsaved changes without warning",
+   "severity": "S1 lost work or blocked",
+   "steps": [
+    "Open the Post page design",
+    "Delete a block (or edit Page not found heading)",
+    "Click Styles or Back, or reload, without Save design"
+   ],
+   "expected": "Kept, or a warning",
+   "actual": "Change is gone; no prompt",
+   "screenshot": "/tmp/claude-0/s/257096097802/scratchpad/audit/site/s34-changed.png",
+   "cause": "apps/admin/src/designs/DesignEditor.tsx:144 and onChange: dirty ref is set but never read; no beforeunload or route guard",
+   "fix": "Warn on leave/reload when dirty, or keep a browser draft on change."
+  },
+  {
+   "id": "SI-3",
+   "title": "Changing a page's address leaves the old one in a hand-arranged menu",
+   "severity": "S2 wrong",
+   "steps": [
+    "Reorder the menu once",
+    "Pages > About > Change address",
+    "Look at Pages and header; reload; change anything in Header and Save"
+   ],
+   "expected": "Menu follows the new address",
+   "actual": "Page listed Not in the menu; header links the old address; Save writes the old address back into site.json",
+   "screenshot": "/tmp/claude-0/s/257096097802/scratchpad/audit/site/s18-header.png",
+   "cause": "apps/admin/src/pages-panel/usePagesData.ts:57-72 relinks page drafts but not the saved chrome (crust:draft:chrome / App savedChrome)",
+   "fix": "Relink the menu, footer and button in chrome state and storage on rename."
+  },
+  {
+   "id": "SI-4",
+   "title": "A new page says \"Not in the menu\" and is missing from the header until reload",
+   "severity": "S2 wrong",
+   "steps": [
+    "New site",
+    "Pages > New page > Create and open",
+    "Go back to Pages; then reload"
+   ],
+   "expected": "Same before and after reload",
+   "actual": "Before reload: not in menu, header only Home. After reload: in menu",
+   "screenshot": "/tmp/claude-0/s/257096097802/scratchpad/audit/site/s15-list.png",
+   "cause": "apps/admin/src/App.tsx:204-211 usePageOptions re-reads only when githubOn/route-group changes",
+   "fix": "Refresh the page list when a page is created, renamed or deleted."
+  },
+  {
+   "id": "SI-5",
+   "title": "Renaming the site leaves the old name in the header",
+   "severity": "S2 wrong",
+   "steps": [
+    "Site settings > Search defaults > change name > Save; reload",
+    "Change a colour and Save"
+   ],
+   "expected": "Header shows new name",
+   "actual": "Editor header keeps old name (footer new); next save writes header.logo.text with the old name to site.json",
+   "screenshot": "/tmp/claude-0/s/257096097802/scratchpad/audit/site/s31.png",
+   "cause": "apps/admin/src/chrome-store.ts:6-18 (App.tsx:232): the whole default header, logo text included, is kept in the browser after any save and overrides the new default",
+   "fix": "Keep the browser copy only when the header differs from the default, or update logo text that equals the old name."
+  },
+  {
+   "id": "SI-6",
+   "title": "On a phone, Styles, Layout and Settings open no panel",
+   "severity": "S2 wrong",
+   "steps": [
+    "Web admin at 390 px",
+    "Tap Styles (or Layout, or More > Settings)"
+   ],
+   "expected": "The chosen panel is visible",
+   "actual": "Only the page canvas; panel appears after also tapping \"Your site\" in the second bar",
+   "screenshot": "/tmp/claude-0/s/257096097802/scratchpad/audit/site/p2-grid.png",
+   "cause": "apps/admin/src/app-frame/rail.tsx:292-294 sets the place but never opens Puck's phone panel (likely; not proven)",
+   "fix": "Open the panel when the address has place=."
+  },
+  {
+   "id": "SI-7",
+   "title": "Template's sample name and email in header/top bar are not in To replace",
+   "severity": "S2 wrong",
+   "steps": [
+    "First run > Corner > name it Bun House"
+   ],
+   "expected": "Header shows the site name or is flagged",
+   "actual": "Header says Corner Workshop, top bar hello@corner.example; neither is in the 30-item list",
+   "screenshot": "/tmp/claude-0/s/257096097802/scratchpad/audit/site/s36.png",
+   "cause": "apps/admin/src/placeholders/Checklist.tsx:41 and page-first/PageFirst.tsx:189 check page content only",
+   "fix": "Use the chosen name as logo text and add header/footer sample text to the list."
+  },
+  {
+   "id": "SI-8",
+   "title": "Blank site: two Next steps already ticked, and builder instructions count as real text",
+   "severity": "S3 small",
+   "steps": [
+    "First run > Blank"
+   ],
+   "expected": "0 of 4; sample line flagged",
+   "actual": "2 of 4 done; \"Your new site. Add blocks from the left...\" would be published",
+   "screenshot": "/tmp/claude-0/s/257096097802/scratchpad/audit/site/s1-builder.png",
+   "cause": "apps/admin/src/desktop/desktop.ts:28,42: description auto-filled and starter Text not marked as a placeholder",
+   "fix": "Mark starter text as placeholder; do not tick on the auto description."
+  },
+  {
+   "id": "SI-9",
+   "title": "A deleted page stays in a hand-arranged header menu",
+   "severity": "S3 small",
+   "steps": [
+    "Reorder menu",
+    "Delete a page in the menu"
+   ],
+   "expected": "Menu item removed, or said so",
+   "actual": "site.json header.menu still links it (dialog only says links will stop working)",
+   "screenshot": "/tmp/claude-0/s/257096097802/scratchpad/audit/site/s19.png",
+   "cause": "apps/admin/src/pages-panel/usePagesData.ts:104-112 does not touch the menu",
+   "fix": "Remove the menu item on delete."
+  }
+ ],
+ "notChecked": [
+  {
+   "what": "Real desktop app",
+   "why": "Used a stand-in host (fake.js) with multi-site added by me"
+  },
+  {
+   "what": "Published/exported output, redirects live",
+   "why": "Stand-in has no build"
+  },
+  {
+   "what": "Web admin saving to GitHub",
+   "why": "Offline"
+  },
+  {
+   "what": "Sites rename/duplicate/delete/restore",
+   "why": "Buttons seen only"
+  },
+  {
+   "what": "Theme pack, Save as template, template file, sharing picture, photos",
+   "why": "Need file pickers or other helper"
+  },
+  {
+   "what": "Keyboard for most pointer actions",
+   "why": "Only those marked yes"
+  },
+  {
+   "what": "Tablet width, dark mode",
+   "why": "Time"
+  }
+ ]
+}

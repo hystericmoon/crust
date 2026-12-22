@@ -27,8 +27,8 @@ const fakeFetch: typeof fetch = async (input, init) => {
   const contents = url.pathname.match(/^\/repos\/hystericmoon\/crust\/contents\/(.+)$/);
   if (contents) {
     const path = decodeURIComponent(contents[1]!);
-    if (path === "content/pages") {
-      const list = [...files.keys()].filter((p) => p.startsWith("content/pages/"));
+    if (["content/pages", "content/posts", "content/sections", "content/layouts"].includes(path)) {
+      const list = [...files.keys()].filter((p) => p.startsWith(`${path}/`));
       return respond(200, list.map((p) => ({ type: "file", name: p.split("/").pop(), path: p, sha: "s" })));
     }
     const stored = files.get(path);
@@ -150,6 +150,17 @@ describe("media library API (F034)", () => {
     expect(body.items.map((i: { file: string }) => i.file)).toEqual(["new.jpg", "old.jpg"]);
     expect(body.usage["old.jpg"]).toEqual([{ path: "/", title: "Home" }, { path: "/about", title: "About" }]);
     expect(body.usage["new.jpg"]).toEqual([{ path: "site", title: "Site header" }]);
+  });
+
+  it("CO-4: posts, linked sections, saved layouts and the footer count as uses, so their photos can't be deleted", async () => {
+    await post({ action: "upload", name: "a.png", data: b64(png(10, 10)), alt: "A" });
+    files.set("content/posts/news.json", JSON.stringify({ slug: "news", title: "News", description: "", date: "2026-12-01", cover: "/media/a.png", coverAlt: "A", puck: { root: { props: {} }, content: [] } }));
+    files.set("content/site.json", JSON.stringify({ footer: { note: "/media/a.png" }, seo: { image: "/media/a.png" } }));
+    const body = await (await list()).json();
+    expect(body.usage["a.png"].map((u: { title: string }) => u.title)).toEqual(["News", "Site footer", "Site settings"]);
+    const res = await post({ action: "delete", file: "a.png" });
+    expect(res.status).toBe(409);
+    expect((await res.json()).error).toContain("News");
   });
 
   it("saves a photo's alt text", async () => {

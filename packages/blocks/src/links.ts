@@ -87,15 +87,19 @@ export function relinkPage(puck: Data, from: string, to: string): { puck: Data; 
 /** How many links in a page point at `path`. */
 export const countLinks = (puck: Data, path: string) => relinkPage(puck, path, path).count;
 
-type Link = { label?: unknown; href?: unknown };
+type Link = { label?: unknown; href?: unknown; children?: unknown };
 const relinkList = (list: unknown, from: string, to: string, counter: { n: number }): unknown =>
   Array.isArray(list)
     ? list.map((link: Link) => {
-        if (typeof link?.href !== "string") return link;
-        const next = relinkHref(link.href, from, to);
-        if (next === null) return link;
+        if (!link || typeof link !== "object") return link;
+        // F076: a menu link's dropdown.
+        const before = counter.n;
+        const children = relinkList(link.children, from, to, counter);
+        const kept = counter.n === before ? link : { ...link, children };
+        const next = typeof link.href === "string" ? relinkHref(link.href, from, to) : null;
+        if (next === null) return kept;
         counter.n++;
-        return { ...link, href: next };
+        return { ...kept, href: next };
       })
     : list;
 
@@ -122,6 +126,17 @@ export function relinkChrome<S extends { header?: unknown; footer?: unknown }>(s
   }
   if (counter.n === 0) return { site, count: 0 };
   return { site: { ...site, ...(nextHeader ? { header: nextHeader } : {}), ...(nextFooter ? { footer: nextFooter } : {}) }, count: counter.n };
+}
+
+/** A menu without its links to `path`; what was in the dropdown under such a link moves up into its place. */
+export function withoutPage<L extends { href: string; children?: L[] }>(menu: L[], path: string): L[] {
+  return menu.flatMap((link): L[] => {
+    const children = link.children && withoutPage(link.children, path);
+    if (relinkHref(link.href, path, path) !== null) return children ?? [];
+    if (!children || children.length === link.children!.length) return [link];
+    const { children: _old, ...rest } = link;
+    return [(children.length ? { ...rest, children } : rest) as L];
+  });
 }
 
 /** How many header and footer links point at `path`. */

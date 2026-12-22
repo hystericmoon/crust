@@ -129,7 +129,7 @@ export function PostList({ siteName, githubOn, language }: { siteName: string; g
                 <li key={row.slug} className="po-row">
                   <div className="po-main">
                     <a className="po-title" href={postEditHref(row.slug)}>
-                      {row.title}
+                      {row.title || "Untitled post"}
                     </a>
                     <span className="po-meta">
                       <time dateTime={row.date}>{formatPostDate(row.date, language)}</time> · {postPath(row.slug)}/

@@ -4,6 +4,7 @@
  * pick. With nothing picked there's no panel, unless you asked for the
  * page's settings or a new site's "Next steps" list is open.
  */
+import { isStarterDescription } from "../desktop/desktop";
 import { findPlaceholders } from "@crust/blocks";
 import { createUsePuck, useGetPuck, type Config } from "@puckeditor/core";
 import { createContext, useContext, useEffect, useId, useRef, type ReactNode } from "react";
@@ -192,7 +193,7 @@ function NextSteps() {
     if (leftToReplace === 0) setStepDone(site, "words", true);
   }, [leftToReplace, site]);
   useEffect(() => {
-    if (description?.trim()) setStepDone(site, "page", true);
+    if (description?.trim() && !isStarterDescription(description)) setStepDone(site, "page", true);
   }, [description, site]);
   useEffect(() => {
     if (width === 375) setStepDone(site, "phone", true);

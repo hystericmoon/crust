@@ -6,7 +6,7 @@ import type { BlogSettings, DesignKind, LinkedSectionFile, MediaItem, Page, Page
 
 export type ApiResult<T = Record<string, never>> =
   | ({ ok: true } & T)
-  | { ok: false; error: string; notConfigured?: boolean };
+  | { ok: false; error: string; notConfigured?: boolean; /** The thing asked for doesn't exist (404). */ missing?: boolean };
 
 const NOT_AVAILABLE = "Saving isn't available here yet.";
 
@@ -22,7 +22,8 @@ async function call<T>(path: string, init?: RequestInit): Promise<ApiResult<T>> 
     return { ok: false, error: NOT_AVAILABLE, notConfigured: true };
   }
   try {
-    return (await res.json()) as ApiResult<T>;
+    const body = (await res.json()) as ApiResult<T>;
+    return !body.ok && res.status === 404 ? { ...body, missing: true } : body;
   } catch {
     return { ok: false, error: NOT_AVAILABLE, notConfigured: true };
   }

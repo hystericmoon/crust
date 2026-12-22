@@ -12,6 +12,9 @@ export interface SaveNote {
   failed?: boolean;
   /** Saves the same content again. */
   retry?: () => void;
+  retryLabel?: string;
+  /** A second choice; the message then can't be dismissed without choosing. */
+  other?: { label: string; run: () => void };
 }
 
 const SAVING = "Saving…";
@@ -24,7 +27,7 @@ export function useSaveStatus() {
     const t = setTimeout(() => setNote(null), 10_000);
     return () => clearTimeout(t);
   }, [note]);
-  const show = useCallback((text: string, failed = false, retry?: () => void) => setNote({ text, failed, retry }), []);
+  const show = useCallback((text: string, failed = false, retry?: () => void, more: Pick<SaveNote, "retryLabel" | "other"> = {}) => setNote({ text, failed, retry, ...more }), []);
   const saving = useCallback(() => setNote({ text: SAVING }), []);
   const clear = useCallback(() => setNote(null), []);
   return { note, show, saving, clear };
@@ -42,12 +45,18 @@ export function SaveStatus({ note, onDismiss }: { note: SaveNote | null; onDismi
           <div className="crust-status-actions">
             {note.retry ? (
               <button type="button" className="crust-status-retry" onClick={note.retry}>
-                Try again
+                {note.retryLabel ?? "Try again"}
               </button>
             ) : null}
-            <button type="button" className="crust-status-dismiss" onClick={onDismiss}>
-              Dismiss
-            </button>
+            {note.other ? (
+              <button type="button" className="crust-status-dismiss" onClick={note.other.run}>
+                {note.other.label}
+              </button>
+            ) : (
+              <button type="button" className="crust-status-dismiss" onClick={onDismiss}>
+                Dismiss
+              </button>
+            )}
           </div>
         </div>
       ) : null}
