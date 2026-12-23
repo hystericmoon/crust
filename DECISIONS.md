@@ -1030,3 +1030,8 @@ Owner chose 2A (https://claude.ai/artifact/XbbzAiXRsqKyso1Ef8cfYE). Code: `apps/
 - Google and the email code are set up in Cloudflare Access; Crust's own code doesn't know which one was used, so saving, publishing and signing out take the same path.
 - **Expired sign-in found on the way:** Access redirected the save to its own page, the browser blocked that, and Crust said "check your connection". Every request now sends `X-Requested-With: XMLHttpRequest`, for which Access answers 401 (checked on the live address), and any 401 reads "Your sign-in has run out" with what to do.
 - The message sends people to a new tab instead of reloading, so an unsaved change stays on screen.
+
+## 2026-12-24 Admin redesign: direction A
+
+- **He chose "clear rooms"** over "straight onto your site" (B) and "Write or Design" (C). Why, the order and the rules: `docs/admin-redesign.md`.
+- **Order of the steps:** the menu first (his first complaint). Settings and Design get their own pages before the editor's "Your site" tab goes, so nothing is ever without a home.

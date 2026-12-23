@@ -1,0 +1,26 @@
+# Admin redesign: "Clear rooms"
+
+The owner chose direction A on 2026-12-24. Drawings: https://claude.ai/artifact/QacXLBECMEUHf8jd9hA33e (the plan is the top row).
+**Status: the eight steps wait for his approval. Nothing is in `features.json` yet; add them only when he says so.**
+
+The idea: one menu with five places (Pages, Posts, Photos, Design, Settings), each thing in one of them. The editor is for one page
+only. Publish is always at the top right.
+
+One PR per step, in this order. Every step goes live by itself, so the admin has to work and make sense after each one.
+
+1. **The menu stays put.** Same shape on every screen, the editor included; a collapse and expand button, remembered per browser. Collapsed icons
+   show their name on hover and on keyboard focus. Media is renamed Photos. Help and Sign out at the foot. Layout and Styles stay until step 3.
+2. **Settings gets its own page** (`#/settings`): name, description, language, Google preview, web address, people, previous site.
+   It leaves the editor's "Your site" list.
+3. **Design, part one** (`#/design-site` or similar; `#/design?` is taken): colours, fonts, buttons and shapes, header, menu and footer,
+   with a live preview. Layout and Styles leave the menu, which now has five items; the phone bar shows all five, without More.
+   The 15 groups in `settings/SiteSettings.tsx` all need a home here.
+4. **Design, part two:** post, blog and "Page not found" designs, shared sections, templates.
+5. **The editor is for one page.** The site menu gives way to "Back" to where you came from; the "Your site" tab goes. Every place in it must
+   have moved by then (steps 2 to 4; Pages, Blog, Photos and Help are in the menu).
+6. **Publish in one place:** top right on every screen, opens the list of changes. Replaces the panel on Pages and the editor's Publish tab.
+7. **Pages and Posts lists:** thumbnails, "In your site's menu" with move up and down, labels only for exceptions.
+8. **Photos:** details beside the grid, missing descriptions pointed out, where a photo is used, a confirmation or Undo for Delete.
+
+Rules for all steps: old addresses keep working (`placeHref`, `legacySettingsHash`); the content JSON does not change; check the desktop app's
+all-sites menu, client mode and quick edit on a phone each time; WCAG 2.2 AA.

@@ -24,9 +24,8 @@ Last updated: 2026-12-23 (F139: Google works, waiting for a save and publish che
    - Open: his Google address differs from his Claude account's address. Ask whether he added it to the Crust admin policy or it was there
      already; every address he signs in with has to be in `OWNER_EMAIL` (item 2). Never write his addresses in this public repository.
    - After F139: guide him one step at a time through docs/setup-client-mode.md (item 2), waiting for his "ok" after each.
-   - **Admin redesign (he asked, 2026-12-23):** three directions are drawn on https://claude.ai/artifact/QacXLBECMEUHf8jd9hA33e.
-     Recommended: A, "clear rooms" (Pages, Posts, Photos, Design, Settings; one menu he can collapse; the editor is for one page only;
-     Publish always top right). **Build nothing until he picks.** Then he decides which items go into `features.json`.
+   - **Admin redesign:** he chose A, "clear rooms" (2026-12-24). The eight steps are in `docs/admin-redesign.md` and drawn on
+     https://claude.ai/artifact/QacXLBECMEUHf8jd9hA33e. **They wait for his approval**: then add them to `features.json` and start with step 1.
 2. **F141 client mode** is built (DECISIONS "F141"). It switches on with two settings only he can make (docs/setup-client-mode.md). When he
    says "done": the editor has to be deployed once more (any merge to main does it), then check that he still gets the builder and that
    People shows him as owner. Code: `apps/admin/src/client/`, `server/people.ts`, `server/client.ts`.
