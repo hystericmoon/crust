@@ -35,6 +35,8 @@ import {
   saveLocalDraft,
   toPuckData,
 } from "./pages/store";
+import { loadPeople, usePeople } from "./client/people-store";
+import { SentToYou } from "./client/SentToYou";
 import { PublishPanel } from "./publish/PublishPanel";
 import { DesktopPublishPanel } from "./publish/DesktopPublishPanel";
 import { desktopHosts } from "./publish/hosts";
@@ -76,7 +78,7 @@ import { SitesScreen } from "./sites/SitesScreen";
 import { AppSettings, TemplatesBrowse } from "./sites/AllSitesViews";
 import { withMediaFields } from "./media/fields";
 import { MediaPicker } from "./media/MediaPicker";
-import { setAppFrame } from "./app-frame/AppTopBar";
+import { setAppFrame, useAppFrame } from "./app-frame/AppTopBar";
 import { EditorBar, EditorFrameContext, PageSwitcher } from "./app-frame/EditorBar";
 import { railPlugins } from "./app-frame/rail";
 import { StylesPanelContext } from "./styles-panel/context";
@@ -450,6 +452,10 @@ function AppScreens() {
   // F086: and after each save, so the top bar's "3 changes not live" keeps up.
   const [saves, setSaves] = useState(0);
   const onSaved = useCallback(() => setSaves((n) => n + 1), []);
+  // F141: what clients sent shows as a count on Publish, on every screen.
+  useEffect(() => {
+    if (githubOn && !desktopContent()) void loadPeople();
+  }, [githubOn]);
   const pendingCount = usePendingCount(githubOn, `${route.name}:${saves}`);
   useEffect(() => setAppFrame({ siteName: site.name, desktop: desktopContent() !== null, pending: pendingCount }), [pendingCount]);
 
@@ -623,6 +629,8 @@ function Pages({ githubOn, focusPublish = false, menu, onMenuChange }: { githubO
         // F056: in the desktop app the site is built on the computer.
         <DesktopPublishPanel publisher={desktopPublisher()!} siteUrl={loadSavedAddress(site.baseUrl)} hosts={desktopHosts()} />
       ) : (
+      <>
+      {githubOn ? <SentToYou onAdded={reload} /> : null}
       <PublishPanel
         githubOn={githubOn === true}
         siteUrl={loadSavedAddress(site.baseUrl)}
@@ -634,6 +642,7 @@ function Pages({ githubOn, focusPublish = false, menu, onMenuChange }: { githubO
         onSaveDrafts={saveAllDrafts}
         onFinished={reload}
       />
+      </>
       )}
     </PageList>
   );
@@ -648,6 +657,15 @@ function samplesOnEveryPage() {
 /** F112: Publish in the builder's sidebar: the pages screen's own panel (where it goes, what changed, the button). */
 function BuilderPublish({ githubOn }: { githubOn: boolean }) {
   const { plainRows: rows, changes, drafts, saveAllDrafts, reload } = usePagesData(githubOn);
+  // F141: adding or sending back what a client sent changes what is waiting.
+  const sent = usePeople().requests.length;
+  const { pending } = useAppFrame();
+  const waiting = `${sent} ${pending}`;
+  const counted = useRef(waiting);
+  useEffect(() => {
+    if (counted.current !== waiting) reload();
+    counted.current = waiting;
+  }, [waiting, reload]);
   if (desktopPublisher()) return <DesktopPublishPanel publisher={desktopPublisher()!} siteUrl={loadSavedAddress(site.baseUrl)} hosts={desktopHosts()} title="Where it goes" level={3} />;
   return (
     <PublishPanel
@@ -759,8 +777,8 @@ function Builder({ path, githubOn, onSaved, pages, preview }: { preview: Preview
   const pagesNow = useRef(pages);
   pagesNow.current = pages;
   const plugins = useMemo(
-    () => railPlugins({ pages: () => pagesNow.current, hrefFor: editHref, quickEdit: `#/edit?path=${encodeURIComponent(path)}&mode=quick`, pagesPanel: () => <PagesRail />, stylesPanel: () => <StylesPanel />, chromePanel: (part) => <ChromePanel part={part} />, siteSettings: () => <SiteSettingsButton className="st-button af-panel-link" />, publish: { panel: () => <BuilderPublish githubOn={githubOn} />, siteDescription: loadSavedDetails(detailsOf(site)).seo.description ?? "" } }),
-    [path, githubOn],
+    () => railPlugins({ pages: () => pagesNow.current, hrefFor: editHref, quickEdit: `#/edit?path=${encodeURIComponent(path)}&mode=quick`, pagesPanel: () => <PagesRail />, stylesPanel: () => <StylesPanel />, chromePanel: (part) => <ChromePanel part={part} />, siteSettings: () => <SiteSettingsButton className="st-button af-panel-link" />, publish: { panel: () => <BuilderPublish githubOn={githubOn} />, siteDescription: loadSavedDetails(detailsOf(site)).seo.description ?? "", path, onAdded: onSaved } }),
+    [path, githubOn, onSaved],
   );
 
   if (page === undefined) return <Loading />;

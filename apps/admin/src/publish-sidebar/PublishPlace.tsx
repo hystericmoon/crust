@@ -10,10 +10,14 @@
 import { blockName, findPlaceholders } from "@crust/blocks";
 import { createUsePuck, useGetPuck } from "@puckeditor/core";
 import { useLayoutEffect, useMemo, useRef, type ReactNode } from "react";
+import { applyEdits } from "../client/edits";
+import { SentToYou } from "../client/SentToYou";
 import { FrameIcon } from "../app-frame/icons";
 import { focusWhenDrawn, visible } from "../app-frame/open-place";
 import { setStudioFull } from "../app-frame/studio";
 import { announce, select } from "../keyboard/KeyboardEditing";
+import { fromPuckData, toPuckData } from "../pages/store";
+import { timeline } from "../undo/timeline";
 import { setPanelMode } from "../page-first/store";
 import { useEveryPage } from "../placeholders/every-page";
 import { pageChecks, plural, type Check } from "./checks";
@@ -89,9 +93,13 @@ export interface PublishPlaceProps {
   panel: () => ReactNode;
   /** The site's default summary for search (F094), which fills in for a page with none. */
   siteDescription?: string;
+  /** F141: the page being edited, so what a client sent goes on it here too; not given for posts. */
+  path?: string;
+  /** F141: a client's changes were added: the count of changes waiting is out of date. */
+  onAdded?: () => void;
 }
 
-export function PublishPlace({ panel, siteDescription = "" }: PublishPlaceProps) {
+export function PublishPlace({ panel, siteDescription = "", path, onAdded }: PublishPlaceProps) {
   const getPuck = useGetPuck();
   const content = usePuck((s) => s.appState.data.content);
   const description = usePuck((s) => {
@@ -127,6 +135,23 @@ export function PublishPlace({ panel, siteDescription = "" }: PublishPlaceProps)
       <h2 className="af-panel-title" tabIndex={-1}>
         Publish
       </h2>
+      <SentToYou
+        level={3}
+        onAdded={onAdded}
+        open={
+          path === undefined
+            ? undefined
+            : {
+                path,
+                // On top of the page as it is here, so changes you're in the middle of stay. One Undo step.
+                apply: (edits) => {
+                  const next = toPuckData(applyEdits(fromPuckData(path, getPuck().appState.data), edits));
+                  timeline.namePage("changes a client sent", "Added what a client sent");
+                  getPuck().dispatch({ type: "setData", data: { ...next, zones: next.zones ?? {} }, recordHistory: true });
+                },
+              }
+        }
+      />
       <section className="pb-checks" aria-labelledby="pb-checks-h">
         <h3 id="pb-checks-h" className="pb-sub">
           Checks on this page

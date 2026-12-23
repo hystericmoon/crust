@@ -26,7 +26,7 @@ interface Item {
 }
 
 /** F117: the places of the editor's "Your site" list that Layout, Styles and Settings open (one list, everywhere). */
-export const SITE_PLACES = ["pages", "blog", "media", "header", "footer", "shared", "designs", "look", "settings", "help"] as const;
+export const SITE_PLACES = ["pages", "blog", "media", "header", "footer", "shared", "designs", "look", "people", "settings", "help"] as const;
 export type SitePlaceId = (typeof SITE_PLACES)[number];
 
 /** The editor with "Your site" open on a place. `mode=full` keeps phones in the editor (they get quick edit otherwise). */
@@ -70,7 +70,7 @@ export function navCurrent(hash: string): NavId | null {
     return kind === "notFound" ? "pages" : "posts";
   }
   const place = placeFromHash(h);
-  if (place) return place === "header" || place === "footer" ? "layout" : place === "look" ? "styles" : place === "settings" ? "settings" : "pages";
+  if (place) return place === "header" || place === "footer" ? "layout" : place === "look" ? "styles" : place === "settings" || place === "people" ? "settings" : "pages";
   if (h.startsWith("#/settings")) {
     const group = new URLSearchParams(h.split("?")[1] ?? "").get("group") ?? "presets";
     if (group === "header" || group === "footer") return "layout";

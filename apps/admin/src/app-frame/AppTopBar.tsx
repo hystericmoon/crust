@@ -7,6 +7,7 @@
 import { useSyncExternalStore, type ReactNode } from "react";
 import { PUBLISH_HREF } from "../publish/shortcut";
 import { ThemeToggle } from "../app-theme/ThemeToggle";
+import { sentWords, usePeople } from "../client/people-store";
 import { statusText, statusTone } from "./status";
 import type { SavePhase } from "./autosave";
 
@@ -54,6 +55,8 @@ export function FrameStatus({ phase, pending }: { phase: SavePhase | null; pendi
 /** Publish: the one primary button, with the number of changes waiting. */
 export function PublishButton({ onClick }: { onClick?: () => void }) {
   const { pending } = useAppFrame();
+  // F141: what clients sent has its own words, so it isn't mistaken for a change that only needs publishing.
+  const sent = usePeople().requests.length;
   const label = (
     <>
       Publish
@@ -63,6 +66,14 @@ export function PublishButton({ onClick }: { onClick?: () => void }) {
             {pending}
           </span>
           <span className="pg-sr">, {pending === 1 ? "1 change" : `${pending} changes`} waiting</span>
+        </>
+      ) : null}
+      {sent ? (
+        <>
+          <span className="af-count" aria-hidden="true">
+            {sent} sent
+          </span>
+          <span className="pg-sr">, {sentWords(sent)}</span>
         </>
       ) : null}
     </>
