@@ -127,7 +127,7 @@ export function UndoRedoButtons() {
 /** "Undid: Primary colour", with the way back beside it. The words are in a live region; the buttons are not. */
 export function UndoMessage() {
   const { note } = useTimeline();
-  const text = note ? `${note.direction === "undo" ? "Undid" : "Redid"}: ${note.label}` : "";
+  const text = note ? (note.direction === "did" ? note.label : `${note.direction === "undo" ? "Undid" : "Redid"}: ${note.label}`) : "";
   const other = note?.direction === "undo" ? "redo" : "undo";
   return (
     <div className="un-note" data-open={note ? "" : undefined}>

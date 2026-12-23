@@ -27,10 +27,10 @@ function sectionsFor({ site }: PreviewSite, page: Page, sections: LinkedSectionF
   return new Map([...used.map((id): [string, LinkedSectionFile] => [id, { id, name: id, savedAt: "", content: [] }]), ...sections.map((s): [string, LinkedSectionFile] => [s.id, s])]);
 }
 
-export function previewHtml(preview: PreviewSite, page: Page, sections: LinkedSectionFile[] = []): string {
+export function previewHtml(preview: PreviewSite, page: Page, sections: LinkedSectionFile[] = [], mark?: ReadonlySet<string>): string {
   const { site, tokens } = preview;
   try {
-    return renderPage({ ...site, tokens } as Site, page, baseCss, { linkedSections: sectionsFor(preview, page, sections) }).replace("</head>", `${INERT}</head>`);
+    return renderPage({ ...site, tokens } as Site, page, baseCss, { linkedSections: sectionsFor(preview, page, sections), mark }).replace("</head>", `${INERT}</head>`);
   } catch {
     return "";
   }

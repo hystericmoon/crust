@@ -85,6 +85,7 @@ import { SpecimenOverlay } from "./styles-panel/Specimen";
 import { SiteSettingsButton } from "./styles-panel/SiteSettingsSheet";
 import "./page-first/page-first.css";
 import { PageFirstContext, PageFirstWatcher, SettingsButton, SettingsPanel, withSettingsLabel } from "./page-first/PageFirst";
+import { HistoryContext } from "./history/HistoryPlace";
 import { useAutosave, type SavePhase } from "./app-frame/autosave";
 import { useOtherTab } from "./app-frame/other-tab";
 import { relinkChrome, withoutPage } from "@crust/blocks/links";
@@ -532,6 +533,7 @@ function AppScreens() {
 
   if (route.name === "edit") {
     if (githubOn === null) return <Loading />;
+    const preview: PreviewSite = { site: { name: site.name, baseUrl: addressDraft, language: savedDetails.language, header: shownChrome.header, footer: shownChrome.footer }, tokens: draft };
     // F038: on a phone, pages open in quick edit (words and photos only).
     if (prefersQuickEdit(window.innerWidth, location.hash)) {
       return (
@@ -542,7 +544,7 @@ function AppScreens() {
             githubOn={githubOn}
             pages={pageOptions}
             siteDescription={savedDetails.seo.description ?? ""}
-            preview={{ site: { name: site.name, baseUrl: addressDraft, language: savedDetails.language, header: shownChrome.header, footer: shownChrome.footer }, tokens: draft }}
+            preview={preview}
           />
           <MediaPicker />
         </>
@@ -553,7 +555,7 @@ function AppScreens() {
         <SiteChromeContext.Provider value={{ chrome: shownChrome, siteName: site.name, path: route.path }}>
           <PagesMenuContext.Provider value={{ menu: panelMenu, onMenuChange: saveMenu, githubOn, currentPath: route.path }}>
             <StylesPanelContext.Provider value={stylesPanelState(githubOn)}>
-              <Builder key={`${route.path}|${route.place ?? ""}`} path={route.path} githubOn={githubOn} onSaved={onSaved} pages={pageOptions} />
+              <Builder key={`${route.path}|${route.place ?? ""}`} path={route.path} githubOn={githubOn} onSaved={onSaved} pages={pageOptions} preview={preview} />
             </StylesPanelContext.Provider>
           </PagesMenuContext.Provider>
           <MediaPicker />
@@ -707,12 +709,13 @@ function useUnsavedFromLastTime<T>(opened: Opened<T> | null | undefined, noun: "
   }, [opened]);
 }
 
-function Builder({ path, githubOn, onSaved, pages }: { path: string; githubOn: boolean; onSaved: () => void; pages: { path: string; title: string }[] }) {
+function Builder({ path, githubOn, onSaved, pages, preview }: { preview: PreviewSite; path: string; githubOn: boolean; onSaved: () => void; pages: { path: string; title: string }[] }) {
   const [opened, setOpened] = useState<Opened<Page> | null | undefined>(undefined);
   const page = opened && opened.value;
   // Goes up when the page is replaced by the version from another tab.
   const [version, setVersion] = useState(0);
   const status = useSaveStatus();
+  const pageHistory = useMemo(() => ({ path, preview }), [path, preview]);
 
   useEffect(() => {
     void loadPage(path, githubOn).then(setOpened);
@@ -752,9 +755,12 @@ function Builder({ path, githubOn, onSaved, pages }: { path: string; githubOn: b
     },
     noun: "page",
   });
+  // Not rebuilt when the pages' names change (F140): that would close whatever is open in the sidebar, such as History.
+  const pagesNow = useRef(pages);
+  pagesNow.current = pages;
   const plugins = useMemo(
-    () => railPlugins({ pages: () => pages, hrefFor: editHref, quickEdit: `#/edit?path=${encodeURIComponent(path)}&mode=quick`, pagesPanel: () => <PagesRail />, stylesPanel: () => <StylesPanel />, chromePanel: (part) => <ChromePanel part={part} />, siteSettings: () => <SiteSettingsButton className="st-button af-panel-link" />, publish: { panel: () => <BuilderPublish githubOn={githubOn} />, siteDescription: loadSavedDetails(detailsOf(site)).seo.description ?? "" } }),
-    [pages, path, githubOn],
+    () => railPlugins({ pages: () => pagesNow.current, hrefFor: editHref, quickEdit: `#/edit?path=${encodeURIComponent(path)}&mode=quick`, pagesPanel: () => <PagesRail />, stylesPanel: () => <StylesPanel />, chromePanel: (part) => <ChromePanel part={part} />, siteSettings: () => <SiteSettingsButton className="st-button af-panel-link" />, publish: { panel: () => <BuilderPublish githubOn={githubOn} />, siteDescription: loadSavedDetails(detailsOf(site)).seo.description ?? "" } }),
+    [path, githubOn],
   );
 
   if (page === undefined) return <Loading />;
@@ -776,6 +782,7 @@ function Builder({ path, githubOn, onSaved, pages }: { path: string; githubOn: b
       <LinkedSectionsProvider githubOn={githubOn}>
       <MyLayoutsProvider githubOn={githubOn}>
         <PageFirstContext.Provider value={{ site: site.name, settingsLabel: "Page settings", home: path === "/" }}>
+        <HistoryContext.Provider value={pageHistory}>
         <EditorFrameContext.Provider
           value={{ where: (
             <>
@@ -810,6 +817,7 @@ function Builder({ path, githubOn, onSaved, pages }: { path: string; githubOn: b
             }}
           />
         </EditorFrameContext.Provider>
+        </HistoryContext.Provider>
         </PageFirstContext.Provider>
         <SaveStatus note={status.note} onDismiss={status.clear} />
       </MyLayoutsProvider>

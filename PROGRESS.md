@@ -6,7 +6,7 @@ entry to docs/archive/progress-history.md.
 
 ## Current
 
-- **2026-12-23, F138: one Undo for everything.** Undo, Redo and Ctrl/Cmd+Z cover the page, header, footer, menu and styles in one order, with a message that offers Redo. **To try:** delete a card, pick another style, then press Undo twice: the style comes back first, then the card. **Next:** F139 Google sign-in (waits for your setup), otherwise F140 version history, starting with drawn options.
+- **2026-12-23, F140: version history.** This page has a History button: earlier versions, one per sitting, then and now side by side, and "Bring this version back". **To try:** open Home in the editor, This page, History, pick an older entry, press a difference, bring it back, then Undo. Also in Quick edit on the phone. **Next:** F139 Google sign-in (waits for your setup), otherwise F141 client mode, starting with drawn options.
 - **2026-12-22, his answers:** Gather passed, the store is published, app 0.1.3 is out.
 - **2026-12-22, builder audit from a blank site:** 22 findings, all fixed except one design choice. **To try:** delete a section, Undo, reload: it stays. On a phone, open Styles.
 - **2026-12-22, template reviews:** fourteen of fifteen passed. Gather is recoloured in Mint and teal. **To try:** the builder's Templates, "Gather". Guided start: option C chosen.

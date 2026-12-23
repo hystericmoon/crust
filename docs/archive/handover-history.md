@@ -5,6 +5,15 @@ Notes moved out of HANDOVER.md on 2026-11-03 so a new session reads less
 Nothing here is needed to start a feature; look things up when a feature
 touches an older area ("How it fits" notes per feature, newest first).
 
+## Archived 2026-12-23 (F138 finished)
+
+### Now: F140 (or F139 if unblocked), then F141 (owner, 2026-12-22)
+
+1. **F139** Google sign-in waits for his setup (BLOCKED.md). If still blocked, build **F140** version history, then **F141** client mode:
+   https://claude.ai/artifact/ANAvt2ADVfaW6eJRuogAc1. F140's options are drawn and wait for his pick: https://claude.ai/artifact/8hUyLB34cTLuxz9z8fT6Un
+   (`design/f140-version-history-2026-12-23.html`; recommended "A1": list with then and now side by side, one entry per sitting). F141 needs its own snapshot first.
+2. **Waiting for his review:** F136 guided start, F137 sample words, F138 one Undo (DECISIONS by id; code in `apps/admin/src/first-run/`, `page-first/`, `undo/`).
+
 ## Archived 2026-12-23 (F137 finished, app 0.1.3 out)
 
 ### Now: F138, then F139 to F141 (owner, 2026-12-22)

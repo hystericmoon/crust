@@ -58,8 +58,8 @@ export interface ContentStore {
   commitFiles(changes: FileChange[], message: string): Promise<CommitResult>;
   /** When a file last changed, as an ISO date. */
   lastCommitDate(path: string): Promise<string | null>;
-  /** Recent commits that touched a folder, newest first. */
-  recentCommits(path: string, perPage?: number): Promise<CommitSummary[]>;
+  /** Recent commits that touched a file or folder, newest first; `from` starts at an earlier commit (F140). */
+  recentCommits(path: string, perPage?: number, from?: string): Promise<CommitSummary[]>;
   /** The files one commit changed, and its parent. */
   commitChanges(sha: string): Promise<{ parent: string | null; files: { path: string; status: string }[] }>;
   /** Every file under `folder` at a commit: path → blob sha. */

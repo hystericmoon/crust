@@ -6,18 +6,20 @@
  */
 import { blockName, findPlaceholders, type Page, type RichText, type SiteChrome } from "@crust/blocks";
 import type { Data } from "@puckeditor/core";
-import { useEffect, useId, useMemo, useState } from "react";
+import { useEffect, useId, useMemo, useRef, useState } from "react";
 import { saveContent, startPublish, type ApiResult } from "../api-client";
 import { ImageField } from "../media/ImageField";
 import { fromPuckData, saveLocalDraft, toPuckData } from "../pages/store";
 import { RichTextEditor } from "../rich-text/RichTextEditor";
 import { applyQuickEdit, quickGroups, type QuickField } from "./quick";
+import { FrameIcon } from "../app-frame/icons";
 import { ThemeToggle } from "../app-theme/ThemeToggle";
 import { PagePreview, type PreviewSite } from "../phone-sheet/PagePreview";
 import { PhoneSheet } from "../phone-sheet/PhoneSheet";
 import { sizeForTab, type SheetSize, type SheetTab } from "../phone-sheet/sheet";
 import { PagesTab, PublishTab } from "../phone-sheet/Tabs";
 import { placeHref } from "../app-frame/SiteNav";
+import { PhoneHistory } from "../history/PhoneHistory";
 import { useLinkedSections } from "../linked/store";
 import { everyPageItems } from "../placeholders/every-page";
 import { sectionEditorHref } from "../linked/fields";
@@ -66,6 +68,11 @@ export function QuickEdit({ page: initial, githubOn, saveMessage, pages, preview
   const [status, setStatus] = useState("");
   const [tab, setTab] = useState<SheetTab>("edit");
   const [size, setSize] = useState<SheetSize>("half");
+  // F140: the words before a version was brought back, for its Undo; gone with the next change.
+  const [before, setBefore] = useState<{ data: Data; dirty: boolean; saved: boolean } | null>(null);
+  const [historyOpen, setHistoryOpen] = useState(false);
+  const [historyHost, setHistoryHost] = useState<HTMLElement | null>(null);
+  const historyButton = useRef<HTMLButtonElement>(null);
   const groups = useMemo(() => quickGroups(data), [data]);
   const page = fromPuckData(initial.path, data);
   const root = (data.root.props ?? {}) as { title?: string; description?: string };
@@ -77,13 +84,41 @@ export function QuickEdit({ page: initial, githubOn, saveMessage, pages, preview
 
   const change = (field: QuickField, value: string | RichText, extra?: Record<string, string>) => {
     setData((d) => applyQuickEdit(d, field, value, extra));
+    setBefore(null);
     setDirty(true);
     setSaved(false);
   };
   const setRoot = (key: "title" | "description", value: string) => {
     setData((d) => ({ ...d, root: { ...d.root, props: { ...(d.root.props ?? {}), [key]: value } } }));
+    setBefore(null);
     setDirty(true);
     setSaved(false);
+  };
+
+  const closeHistory = () => {
+    setHistoryOpen(false);
+    requestAnimationFrame(() => historyButton.current?.focus());
+  };
+  const bringBack = (version: Page, time: string) => {
+    setBefore({ data, dirty, saved });
+    setData(toPuckData(version));
+    setDirty(true);
+    setSaved(false);
+    setStatus("");
+    closeHistory();
+    // Said once Edit is back on screen, so a screen reader hears it.
+    setTimeout(() => setStatus(`Brought back: ${time}. Save to keep it.`), 100);
+  };
+  const undoBringBack = () => {
+    if (!before) return;
+    setData(before.data);
+    // Kept in this browser as it was, too: the version had already taken its place there.
+    saveLocalDraft(fromPuckData(initial.path, before.data), !before.dirty);
+    setDirty(before.dirty);
+    setSaved(before.saved);
+    setBefore(null);
+    setStatus("Undone. The page is as it was.");
+    historyButton.current?.focus();
   };
 
   const save = async (): Promise<boolean> => {
@@ -93,6 +128,7 @@ export function QuickEdit({ page: initial, githubOn, saveMessage, pages, preview
       return false;
     }
     setBusy(true);
+    setBefore(null);
     setStatus("Saving…");
     const local = saveLocalDraft(page, false);
     const result = await saveContent({ kind: "page", page });
@@ -133,6 +169,7 @@ export function QuickEdit({ page: initial, githubOn, saveMessage, pages, preview
   const fix = (check: Check) => {
     const to = check.fix;
     if (!to) return;
+    setHistoryOpen(false);
     if (to.kind === "everyPage") {
       // The header and footer are edited in the full builder. Changes here are already kept in this browser.
       location.hash = to.item.section ? sectionEditorHref(to.item.section) : placeHref(to.item.words!.part, initial.path);
@@ -163,6 +200,7 @@ export function QuickEdit({ page: initial, githubOn, saveMessage, pages, preview
     requestAnimationFrame(go);
   };
 
+  const showHistory = historyOpen && tab === "edit" && !!preview;
   const statusText = status || (dirty ? "Changes are kept in this browser. Save to keep them for good." : "");
   const editPanel = (
     <div className="ps-tab-body qe-main">
@@ -170,6 +208,11 @@ export function QuickEdit({ page: initial, githubOn, saveMessage, pages, preview
         Change the words and photos on <strong>{page.title || initial.path}</strong> ({initial.path}). To move, add or remove blocks, use the{" "}
         <a href={fullBuilderHref(initial.path)}>full builder</a>, best on a computer.
       </p>
+      {preview ? (
+        <button type="button" ref={historyButton} className="qe-button hi-phone-open" disabled={busy} onClick={() => setHistoryOpen(true)}>
+          <FrameIcon name="history" size={16} /> History
+        </button>
+      ) : null}
       <section className="qe-group" aria-labelledby="qe-page-h">
         <h2 id="qe-page-h" className="qe-group-title">
           Page
@@ -221,6 +264,11 @@ export function QuickEdit({ page: initial, githubOn, saveMessage, pages, preview
           {statusText}
         </p>
         <div className="qe-actions">
+          {before ? (
+            <button type="button" className="qe-button" onClick={undoBringBack}>
+              Undo
+            </button>
+          ) : null}
           {saved ? (
             <a className="qe-button" href={viewPageHref(initial.path)}>
               View this page
@@ -269,10 +317,12 @@ export function QuickEdit({ page: initial, githubOn, saveMessage, pages, preview
       </header>
 
       <main className="qe-body">
-        {preview ? <PagePreview preview={preview} page={page} /> : <div className="ps-preview" />}
+        {showHistory ? <div className="ps-preview" ref={setHistoryHost} /> : preview ? <PagePreview preview={preview} page={page} /> : <div className="ps-preview" />}
 
         <PhoneSheet tab={tab} onTab={setTab} size={size} onSize={setSize} todo={{ publish: todo }}>
-          {tab === "edit" ? (
+          {showHistory ? (
+            <PhoneHistory page={page} preview={preview} host={historyHost} onClose={closeHistory} onBringBack={bringBack} />
+          ) : tab === "edit" ? (
             editPanel
           ) : tab === "pages" ? (
             <PagesTab pages={pages && pages.length ? pages : [{ path: initial.path, title: page.title }]} current={initial.path} fullBuilder={fullBuilderHref(initial.path)} />

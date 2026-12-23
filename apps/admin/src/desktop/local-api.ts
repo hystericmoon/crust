@@ -21,6 +21,7 @@ import {
   type Env,
 } from "../../server/api";
 import { handleDesigns } from "../../server/designs";
+import { handleHistory } from "../../server/history";
 import { handleMedia, handleMediaFile } from "../../server/media";
 import { handlePosts } from "../../server/posts";
 import { handleSections } from "../../server/sections";
@@ -35,6 +36,7 @@ export const routes: Record<string, Partial<Record<Method, Handler>>> = {
   "/api/delete": { POST: handleDelete },
   "/api/deleted": { GET: handleDeleted },
   "/api/designs": { GET: handleDesigns, POST: handleDesigns },
+  "/api/history": { GET: handleHistory },
   "/api/layouts": { GET: handleLayouts, POST: handleLayouts },
   "/api/links": { GET: handleLinks },
   "/api/media": { GET: handleMedia, POST: handleMedia },

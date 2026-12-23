@@ -104,6 +104,11 @@ const screens = [
   ["Styles panel, Colours open", "/#/edit?path=/", null, null, ['[class*="NavItem-link"]:has-text("Your site")', '.af-place-link:has(strong:text-is("Styles"))', '.sp-row-h button:has-text("Colours")']],
   // F138: a style picked and taken back: the message with Redo, over the canvas.
   ["Undo message", "/#/edit?path=/", null, null, ['[class*="NavItem-link"]:has-text("Your site")', '.af-place-link:has(strong:text-is("Styles"))', '.st-look[aria-pressed="false"]', "#af-undo", ".un-text:has-text('Undid')"]],
+  // F140: History: then and now over the canvas, a sitting opened to its saves, one page on show, the first save (nothing before it), and the phone.
+  ["History", "/#/edit?path=/", null, null, ['[class*="NavItem-link"]:has-text("This page")', "#hi-open-history", ".hi-line"], { history: 3 }],
+  ["History, saves opened", "/#/edit?path=/", null, null, ['[class*="NavItem-link"]:has-text("This page")', "#hi-open-history", ".hi-open", ".hi-saves .hi-version", '.hi-seg button:has-text("Then")'], { history: 3 }],
+  ["History, nothing yet", "/#/edit?path=/", null, null, ['[class*="NavItem-link"]:has-text("This page")', "#hi-open-history"], { history: 1 }],
+  ["phone History", "/#/edit?path=/", null, null, [".hi-phone-open", ".hi-line"], { phone: true, wait: ".ps", history: 3 }],
   // F111: "Show every element": the specimen covers the canvas.
   // F114: the phone's bottom sheet: Edit (half), Publish, Pages, folded to Peek, and Full.
   ["phone sheet, Edit", "/#/edit?path=/", null, null, [], { phone: true, wait: ".ps" }],
@@ -159,6 +164,19 @@ const BARS = ".it-bar, .rt-floating .rt-toolbar, .rt-floating .rt-link, [class*=
 // The page builder screens open the Home page. They use a frozen copy of the demo Home (as a browser draft), so
 // changing the real site in content/ never breaks this check.
 const demoHome = JSON.parse(await readFile(new URL("../packages/render/src/fixtures/sample-content/pages/index.json", import.meta.url), "utf8"));
+/** F140: the demo Home's saves, newest first: now, one a little before it, and one from an earlier day with other words. */
+const historyOf = (count) => {
+  const older = structuredClone(demoHome);
+  older.title = "Welcome";
+  const words = JSON.stringify(older.puck.content).replace(/"text":"[^"]+","level":"h1"/, '"text":"An older welcome","level":"h1"');
+  older.puck.content = JSON.parse(words).slice(0, -1);
+  const ids = ["a", "b", "c"].map((c) => c.repeat(40));
+  const dates = ["2026-12-02T10:20:00Z", "2026-12-02T10:05:00Z", "2026-12-01T16:40:00Z"];
+  return {
+    list: { ok: true, live: ids[1], next: null, versions: ids.slice(0, count).map((id, i) => ({ id, at: "/", date: dates[i], parent: ids[i + 1] ?? null })) },
+    page: (id) => ({ ok: true, page: id === ids[2] ? older : demoHome }),
+  };
+};
 const fakeApp = await readFile(new URL("./fake-tauri.js", import.meta.url), "utf8");
 
 const server = await serve(distDir);
@@ -167,7 +185,7 @@ let failures = 0;
 try {
   // F085: every screen in the app's light look and in its dark look (the computer's setting, which the app follows).
   for (const scheme of ["light", "dark"])
-  for (const [name, hash, post, select, clicks = [], { app, wait, firstRun, update, media, then = [], phone, samples } = {}] of screens) {
+  for (const [name, hash, post, select, clicks = [], { app, wait, firstRun, update, media, then = [], phone, samples, history } = {}] of screens) {
     const label = `${name} (${scheme})`;
     if (process.env.CHECK_ONLY && !new RegExp(process.env.CHECK_ONLY).test(name)) continue;
     // F114: a phone entry is drawn at 390 × 844 (the page editor is the bottom-sheet quick edit there).
@@ -181,6 +199,13 @@ try {
       await page.route("**/media/*.jpg", async (r) =>
         r.fulfill({ contentType: "image/jpeg", body: await readFile(new URL(`./starter-templates/photos/${r.request().url().includes("stage") ? "signal/cinema-curtain" : "corner/tool-wall"}.jpg`, import.meta.url)) }),
       );
+    }
+    if (history) {
+      const saves = historyOf(history);
+      await page.route("**/api/history?*", (r) => {
+        const id = new URL(r.request().url()).searchParams.get("version");
+        return r.fulfill({ json: id ? saves.page(id) : saves.list });
+      });
     }
     if (app) await page.addInitScript(`window.__FAKE_TAURI__ = ${JSON.stringify({ host: app, firstRun, update })};\n${fakeApp}`);
     if (hash.startsWith("/#/edit?path=/") && !app) {

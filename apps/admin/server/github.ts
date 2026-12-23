@@ -299,11 +299,11 @@ export async function liveAddress(cfg: GitHubConfig, runId: number, fetchFn: typ
   return found;
 }
 
-/** Recent commits on the branch that touched a folder, newest first (F019). */
-export async function recentCommits(cfg: Repo, path: string, fetchFn: typeof fetch = fetch, perPage = 50): Promise<CommitSummary[]> {
-  if (isStore(cfg)) return cfg.recentCommits(path, perPage);
+/** Recent commits on the branch that touched a file or folder, newest first (F019); `from` starts at an earlier commit (F140). */
+export async function recentCommits(cfg: Repo, path: string, fetchFn: typeof fetch = fetch, perPage = 50, from?: string): Promise<CommitSummary[]> {
+  if (isStore(cfg)) return cfg.recentCommits(path, perPage, from);
   const res = await fetchFn(
-    `${api}/repos/${cfg.repo}/commits?path=${encodeURIComponent(path)}&sha=${encodeURIComponent(cfg.branch)}&per_page=${perPage}`,
+    `${api}/repos/${cfg.repo}/commits?path=${encodeURIComponent(path)}&sha=${encodeURIComponent(from ?? cfg.branch)}&per_page=${perPage}`,
     { headers: headers(cfg.token) },
   );
   if (!res.ok) throw new GitHubError(explain(res.status), res.status);

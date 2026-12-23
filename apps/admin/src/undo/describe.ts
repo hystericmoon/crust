@@ -14,9 +14,9 @@ export interface Change {
   label: string;
 }
 
-const same = (a: unknown, b: unknown) => JSON.stringify(a ?? null) === JSON.stringify(b ?? null);
+export const same = (a: unknown, b: unknown) => JSON.stringify(a ?? null) === JSON.stringify(b ?? null);
 type Loose = Record<string, unknown>;
-const changedKeys = (a: object | undefined, b: object | undefined) =>
+export const changedKeys = (a: object | undefined, b: object | undefined) =>
   [...new Set([...Object.keys(a ?? {}), ...Object.keys(b ?? {})])].filter((k) => !same((a as Loose | undefined)?.[k], (b as Loose | undefined)?.[k]));
 
 const styleLabels: Record<string, string> = {
@@ -124,7 +124,7 @@ export function patchChrome(chrome: SiteChrome, from: SiteChrome, to: SiteChrome
 
 // --- The page ---------------------------------------------------------------
 
-interface Placed {
+export interface Placed {
   item: ComponentData;
   /** The block it is in, or "" for the page itself. */
   parent: string;
@@ -134,7 +134,7 @@ interface Placed {
 const isBlocks = (v: unknown): v is ComponentData[] =>
   Array.isArray(v) && v.length > 0 && v.every((x) => x && typeof x === "object" && typeof (x as ComponentData).type === "string" && !!(x as ComponentData).props);
 
-function blocksOf(data: Data): Map<string, Placed> {
+export function blocksOf(data: Data): Map<string, Placed> {
   const found = new Map<string, Placed>();
   const walk = (items: ComponentData[], parent: string) => {
     for (const item of items) {
