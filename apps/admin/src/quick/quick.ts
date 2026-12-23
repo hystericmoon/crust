@@ -3,7 +3,7 @@
  * in reading order, without layout. Each entry knows where its value
  * lives in the block tree, so a change touches only that value.
  */
-import { richTextToPlain, type RichText } from "@crust/blocks";
+import { richTextToPlain, type RichText } from "@crust/blocks/rich-text";
 import type { ComponentData, Data } from "@puckeditor/core";
 
 /** "rich": a Text block's rich text (F042), edited with the same toolbar as the builder. */
