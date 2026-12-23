@@ -26,7 +26,7 @@ describe("F110 Your site", () => {
     site();
     const rows = screen.getAllByRole("button");
     expect(rows.map((b) => b.querySelector("strong")?.textContent)).toEqual([
-      "Pages", "Blog", "Photos", "Header and menu", "Footer", "Shared sections", "Page designs", "Styles", "Site settings", "Help",
+      "Pages", "Blog", "Photos", "Header and menu", "Footer", "Shared sections", "Page designs", "Styles", "People", "Site settings", "Help",
     ]);
     for (const row of rows) expect(row.querySelector("small")?.textContent?.length).toBeGreaterThan(5);
   });

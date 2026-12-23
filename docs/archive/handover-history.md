@@ -5,6 +5,19 @@ Notes moved out of HANDOVER.md on 2026-11-03 so a new session reads less
 Nothing here is needed to start a feature; look things up when a feature
 touches an older area ("How it fits" notes per feature, newest first).
 
+## Archived 2026-12-23 (F141 finished)
+
+### Now: F139 if unblocked, otherwise F141 (owner, 2026-12-22)
+
+1. **F139** Google sign-in waits for his setup (BLOCKED.md). If still blocked, go on with **F141** client mode
+   (https://claude.ai/artifact/ANAvt2ADVfaW6eJRuogAc1): options drawn 2026-12-23,
+   https://claude.ai/artifact/UQvNid8UwrD9uzxfKD66ZW (`design/f141-client-mode-2026-12-23.html`), recommended A1. **Wait for his pick.**
+2. **Waiting for his review:** F136 guided start, F137 sample words, F138 one Undo, F140 version history (DECISIONS by id; code in
+   `apps/admin/src/first-run/`, `page-first/`, `undo/`, `history/` and `server/history.ts`).
+3. **Desktop app:** 0.1.3 is out. F136, F137, F138 and F140 come with the next version: ask him before releasing it.
+- **The live store:** ask him before publishing again.
+- **F130 audit, still open:** A-02, D-16, BC-12, BC-13 (DECISIONS "F130 second pass" and "F130, Bistro and Counsel").
+
 ## Archived 2026-12-23 (F138 finished)
 
 ### Now: F140 (or F139 if unblocked), then F141 (owner, 2026-12-22)

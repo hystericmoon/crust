@@ -1005,3 +1005,22 @@ Owner chose 2A (https://claude.ai/artifact/XbbzAiXRsqKyso1Ef8cfYE). Code: `apps/
 - **A version with a block Crust no longer has** can be read but not brought back.
 - **Sidebar no longer rebuilt when a page's title changes:** it would have closed History (and lost the keyboard's place).
 - Built before F139, which it is listed after, because F139 waits for the owner's Google setup; neither needs the other.
+
+## 2026-12-23 F141 client mode (owner's pick)
+
+- **Owner chose A1** ("Go with your recommendation.") on https://claude.ai/artifact/UQvNid8UwrD9uzxfKD66ZW: the client types straight on their
+  page; the client sends, the owner sees then and now, and publishes or sends back with a note.
+- **A client never sends a page, only a list of edits** ("this part was X, now Y"). The browser and the server use one list of what may change
+  (`client/edits.ts`), so the screen and the lock can't drift apart. One bad edit refuses the whole list. All other endpoints are closed to clients.
+- **Buttons, links and a heading's small label stay the designer's.** A client can ask for them in the note.
+- **Names, addresses, notes and unsent words are sealed** (AES-GCM with `PEOPLE_KEY`) because the repository is public, and save messages name nobody.
+  The owner is named in the server's settings, not in a file, so no save can make a client the owner. If the settings go missing after people
+  were invited, everyone is refused rather than let in as owner. The page format did not change, so no migration.
+- **Photos a client uploads go into the library right away**, like the owner's; only their place on the page waits.
+- **Both changed the same part:** nothing is picked beforehand, so nobody's words are lost by habit. Parts only the client changed go on top of the
+  owner's page, also when it is open in the editor with unsaved work (one Undo step there).
+- **"Add and publish" says that the owner's own saved changes go live too**, because publishing covers the whole site. It presses the Publish panel's
+  own button, so sample words and unsaved pages are still caught.
+- **The count reads "1 sent"** next to the number of changes waiting: one number for two different things would mislead.
+- **People sits in Your site** and is left out of the desktop app, where nobody signs in. Crust sends no email; the owner passes the link on.
+- **Moving parts stand still** while a client works on the page (WCAG 2.2.2), and locked parts can be reached with Tab so the reason is heard.

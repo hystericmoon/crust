@@ -295,7 +295,7 @@ function SetUp({ missing }: { missing: string[] }) {
           </li>
         ) : null}
         <li>
-          Save, then open <strong>Deployments</strong>, and choose <strong>Retry deployment</strong> on the newest one. Reload this page after a minute or two.
+          Save, then tell Claude it’s done. The settings start working the next time the editor itself is updated, a few minutes later.
         </li>
       </ol>
     </>
