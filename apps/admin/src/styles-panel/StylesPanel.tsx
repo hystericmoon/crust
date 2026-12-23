@@ -4,7 +4,7 @@
  * then Header & footer. Every control is the one Site settings already had;
  * this only regroups them beside the page. Site details live in the sheet.
  */
-import { useId, useMemo, useState, type ReactNode } from "react";
+import { useEffect, useId, useMemo, useState, type ReactNode } from "react";
 import {
   applyLook,
   checkContrast,
@@ -17,7 +17,6 @@ import {
   spacingSteps,
   tokenLimits,
   type ColorRole,
-  type SiteTokens,
   type SpacingStep,
 } from "@crust/blocks";
 import { SectionStyleEditor, StyleSwatch } from "../sections/controls";
@@ -27,6 +26,7 @@ import { FooterOptions, HeaderOptions } from "../settings/ChromeGroups";
 import { ColorRow, ContrastPanel, FontField, FontPairs, NumberField, StyleLibrary, fontWeightNote } from "../settings/SiteSettings";
 import { SiteSettingsButton } from "./SiteSettingsSheet";
 import { SaveBar, useInvalid } from "./useStyleSave";
+import { useTimeline } from "../undo/timeline";
 import { useStylesPanel } from "./context";
 import { changedColours, groupChanged, resetColour, resetGroup, type StyleGroup } from "./changes";
 import { SpecimenSwitch } from "./Specimen";
@@ -115,7 +115,9 @@ export function StylesPanel() {
   const uid = useId();
   const [openId, setOpenId] = useState<string | null>(null);
   const [status, setStatus] = useState("");
-  const [beforePreset, setBeforePreset] = useState<{ tokens: SiteTokens; name: string } | null>(null);
+  // F138: after Undo or Redo, "applied" may no longer be true; the Undo message says what happened.
+  const undone = useTimeline().note?.count;
+  useEffect(() => { if (undone) setStatus(""); }, [undone]);
   const { invalid, setValidity } = useInvalid();
   const results = useMemo(() => checkContrast(draft.colors), [draft.colors]);
   const failing = results.filter((r) => !r.passes);
@@ -257,29 +259,13 @@ export function StylesPanel() {
       <p className="sp-status" role="status" aria-live="polite">{status}</p>
 
       <div className="st sp-body">
-        {beforePreset ? (
-          <button
-            type="button"
-            className="st-button st-undo"
-            onClick={() => {
-              const b = beforePreset.tokens;
-              onChange({ ...draft, colors: b.colors, fonts: b.fonts, style: b.style, sectionStyles: b.sectionStyles, radius: b.radius });
-              setStatus(`Undid ${beforePreset.name}. The look is back to what it was.`);
-              setBeforePreset(null);
-              setTimeout(() => (document.querySelector<HTMLElement>(".sp .st-look[aria-pressed='true']") ?? document.getElementById(`${uid}-styles-h`))?.focus(), 0);
-            }}
-          >
-            Undo style ({beforePreset.name})
-          </button>
-        ) : null}
         <StyleLibrary
           tokens={draft}
           onPick={(look, variation) => {
             const now = matchingLook(draft);
             if (now?.look.id === look.id && now.variation.id === variation.id) return;
-            setBeforePreset({ tokens: beforePreset?.tokens ?? draft, name: `${look.name} ${variation.name}` });
             onChange(applyLook(draft, look, variation));
-            setStatus(`${look.name}, ${variation.name} applied. Use "Undo style" to go back.`);
+            setStatus(`${look.name}, ${variation.name} applied. Undo brings back the look you had.`);
           }}
         />
 

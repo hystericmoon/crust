@@ -1,0 +1,30 @@
+/* F138: the message after Undo or Redo. It has no time limit, so it is small, sits over the canvas and can be dismissed. */
+.un-note { position: fixed; left: 50%; bottom: 24px; z-index: 999; transform: translateX(-50%); }
+.un-note[data-open] {
+  display: flex; align-items: center; gap: 4px; max-width: min(32rem, calc(100vw - 32px)); padding: 6px 6px 6px 16px;
+  border-radius: 10px; background: var(--app-pri); color: var(--app-pri-fg);
+  font: 15px/1.4 var(--app-font); box-shadow: 0 8px 24px var(--app-shadow);
+}
+.un-text { margin: 0; overflow-wrap: anywhere; }
+.un-button {
+  flex: none; min-width: 36px; min-height: 36px; padding: 0 12px; border: 0; border-radius: 6px;
+  background: transparent; color: inherit; font: inherit; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; cursor: pointer;
+}
+.un-close { padding: 0; font-size: 20px; line-height: 1; text-decoration: none; }
+.un-button:hover { background: color-mix(in srgb, currentColor 16%, transparent); }
+.un-button:focus-visible { outline: 3px solid currentColor; outline-offset: -3px; }
+@media (pointer: coarse), (max-width: 640px) {
+  .un-button { min-width: 44px; min-height: 44px; }
+}
+/* Beside the sidebar (F107: 72px of site menu and 380px of panel), centred over the site, so it never covers the Save or Undo buttons. */
+@media (min-width: 900px) {
+  .un-note { left: calc(50% + 226px); }
+  .un-note[data-open] { width: max-content; max-width: min(32rem, calc(100vw - 484px)); }
+}
+/* Above the bottom navigation of a small window (app-frame.css), which it would otherwise keep covered. */
+@media (max-width: 700px) {
+  .un-note { bottom: calc(76px + env(safe-area-inset-bottom, 0px)); }
+}
+/* A save message uses the same spot: this one moves above it. */
+body:has(.crust-status:not(.crust-status-error):not(:empty)) .un-note { bottom: 84px; }
+body:has(.crust-status-error) .un-note { bottom: auto; top: 72px; }

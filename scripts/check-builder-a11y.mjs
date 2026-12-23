@@ -102,6 +102,8 @@ const screens = [
   // F093: the Styles panel (a group opened) and the Site settings sheet, which the scan did not open before.
   ["Styles panel", "/#/edit?path=/", null, null, ['[class*="NavItem-link"]:has-text("Your site")', '.af-place-link:has(strong:text-is("Styles"))', ".sp-head"]],
   ["Styles panel, Colours open", "/#/edit?path=/", null, null, ['[class*="NavItem-link"]:has-text("Your site")', '.af-place-link:has(strong:text-is("Styles"))', '.sp-row-h button:has-text("Colours")']],
+  // F138: a style picked and taken back: the message with Redo, over the canvas.
+  ["Undo message", "/#/edit?path=/", null, null, ['[class*="NavItem-link"]:has-text("Your site")', '.af-place-link:has(strong:text-is("Styles"))', '.st-look[aria-pressed="false"]', "#af-undo", ".un-text:has-text('Undid')"]],
   // F111: "Show every element": the specimen covers the canvas.
   // F114: the phone's bottom sheet: Edit (half), Publish, Pages, folded to Peek, and Full.
   ["phone sheet, Edit", "/#/edit?path=/", null, null, [], { phone: true, wait: ".ps" }],
