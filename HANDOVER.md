@@ -18,7 +18,8 @@ Last updated: 2026-12-23 (F140 version history built); branch `ccr-d50f7e80-weuq
 ## Now: F139 if unblocked, otherwise F141 (owner, 2026-12-22)
 
 1. **F139** Google sign-in waits for his setup (BLOCKED.md). If still blocked, go on with **F141** client mode
-   (https://claude.ai/artifact/ANAvt2ADVfaW6eJRuogAc1): it needs its own design snapshot first, and he picks.
+   (https://claude.ai/artifact/ANAvt2ADVfaW6eJRuogAc1): options drawn 2026-12-23,
+   https://claude.ai/artifact/UQvNid8UwrD9uzxfKD66ZW (`design/f141-client-mode-2026-12-23.html`), recommended A1. **Wait for his pick.**
 2. **Waiting for his review:** F136 guided start, F137 sample words, F138 one Undo, F140 version history (DECISIONS by id; code in
    `apps/admin/src/first-run/`, `page-first/`, `undo/`, `history/` and `server/history.ts`).
 3. **Desktop app:** 0.1.3 is out. F136, F137, F138 and F140 come with the next version: ask him before releasing it.
