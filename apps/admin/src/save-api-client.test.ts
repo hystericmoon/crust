@@ -16,7 +16,7 @@ describe("save-api client", () => {
     const [url, init] = fetchMock.mock.calls[0] as unknown as [string, RequestInit];
     expect(url).toBe("/api/save");
     expect(init.method).toBe("POST");
-    expect(init.headers).toEqual({ "Content-Type": "application/json", "X-Crust": "1" });
+    expect(init.headers).toEqual({ "Content-Type": "application/json", "X-Crust": "1", "X-Requested-With": "XMLHttpRequest" });
   });
 
   it("treats a missing server (the app page comes back) as not switched on", async () => {
@@ -30,8 +30,8 @@ describe("save-api client", () => {
   });
 
   it("passes server errors through", async () => {
-    vi.stubGlobal("fetch", respond({ ok: false, error: "Not signed in through Cloudflare Access." }, "application/json; charset=utf-8", 401));
-    expect(await getStatus()).toEqual({ ok: false, error: "Not signed in through Cloudflare Access." });
+    vi.stubGlobal("fetch", respond({ ok: false, error: "GitHub didn't accept the token." }, "application/json; charset=utf-8", 502));
+    expect(await getStatus()).toEqual({ ok: false, error: "GitHub didn't accept the token." });
   });
 });
 
