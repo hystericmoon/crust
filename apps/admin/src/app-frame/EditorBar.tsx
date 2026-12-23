@@ -13,6 +13,7 @@ import { AppTopBar } from "./AppTopBar";
 import { FrameIcon, type FrameIconName } from "./icons";
 import { useStudioFull } from "./studio";
 import type { SavePhase } from "./autosave";
+import { UndoRedoButtons } from "../undo/OneUndo";
 import { openPublish } from "../publish-sidebar/PublishPlace";
 
 const usePuck = createUsePuck();
@@ -66,23 +67,6 @@ function DeviceToggle() {
         );
       })}
     </div>
-  );
-}
-
-function UndoRedo() {
-  const back = usePuck((s) => s.history.back);
-  const forward = usePuck((s) => s.history.forward);
-  const hasPast = usePuck((s) => s.history.hasPast);
-  const hasFuture = usePuck((s) => s.history.hasFuture);
-  return (
-    <>
-      <button type="button" className="af-icon-button" aria-label="Undo" title="Undo" disabled={!hasPast} onClick={() => back()}>
-        <FrameIcon name="undo" />
-      </button>
-      <button type="button" className="af-icon-button" aria-label="Redo" title="Redo" disabled={!hasFuture} onClick={() => forward()}>
-        <FrameIcon name="redo" />
-      </button>
-    </>
   );
 }
 
@@ -149,7 +133,7 @@ export function EditorBar() {
         <>
           <PlaceholderChecklist />
           <DeviceToggle />
-          <UndoRedo />
+          <UndoRedoButtons />
           <PanelToggle />
           <span className="af-divider" aria-hidden="true" />
           <SidebarToggle />

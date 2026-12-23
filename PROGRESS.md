@@ -6,8 +6,8 @@ entry to docs/archive/progress-history.md.
 
 ## Current
 
-- **2026-12-22, F137: sample words in the header and footer.** The "To replace" list has "On every page" and "On this page". **To try:** apply a template, open "To replace", press Change on the top bar email. **Next:** F138 one Undo, F139 Google sign-in, F140 version history, F141 client mode.
-- **2026-12-22, his answers:** Gather passed, the store is published, app 0.1.3 is being released.
+- **2026-12-23, F138: one Undo for everything.** Undo, Redo and Ctrl/Cmd+Z cover the page, header, footer, menu and styles in one order, with a message that offers Redo. **To try:** delete a card, pick another style, then press Undo twice: the style comes back first, then the card. **Next:** F139 Google sign-in (waits for your setup), otherwise F140 version history, starting with drawn options.
+- **2026-12-22, his answers:** Gather passed, the store is published, app 0.1.3 is out.
 - **2026-12-22, builder audit from a blank site:** 22 findings, all fixed except one design choice. **To try:** delete a section, Undo, reload: it stays. On a phone, open Styles.
 - **2026-12-22, template reviews:** fourteen of fifteen passed. Gather is recoloured in Mint and teal. **To try:** the builder's Templates, "Gather". Guided start: option C chosen.
 - **2026-12-22, F130: template audit finished.** All fifteen audited; 77 findings, 73 fixed (open: A-02, D-16, BC-12, BC-13). His review page for

@@ -11,6 +11,7 @@ import { SiteStyleContext, type SiteStyle } from "../sections/site-style";
 import { groups } from "../settings/SiteSettings";
 import { bundledLoader } from "../templates/collect";
 import { StylesPanelContext, type StylesPanelState } from "./context";
+import { timeline } from "../undo/timeline";
 import { SiteSettingsButton } from "./SiteSettingsSheet";
 import { StylesPanel } from "./StylesPanel";
 
@@ -94,12 +95,22 @@ describe("styles-panel: the panel", () => {
     expect(screen.getByText(/Shown at the bottom of every page/)).toBeTruthy();
   });
 
-  it("applies a style card and offers Undo", () => {
+  it("applies a style card and points to the one Undo (F138)", () => {
     const { s } = setup();
     const card = document.querySelectorAll<HTMLElement>(".st-look")[1]!;
     fireEvent.click(card);
     expect(s.setTokens).toHaveBeenCalledTimes(1);
-    expect(screen.getByRole("button", { name: /^Undo style/ })).toBeTruthy();
+    expect(screen.getByText(/applied\. Undo brings back the look you had\./)).toBeTruthy();
+    expect(screen.queryByRole("button", { name: /^Undo style/ })).toBeNull();
+    // Once undone, the panel no longer says the look is applied.
+    const letGo = timeline.onSite(() => {});
+    act(() => {
+      timeline.recordSite({ tokens: defaultTokens, chrome }, { tokens: { ...defaultTokens, colors: { ...defaultTokens.colors, primary: "#112233" } }, chrome });
+      timeline.undo();
+    });
+    expect(screen.queryByText(/brings back the look you had/)).toBeNull();
+    letGo();
+    timeline.clear();
   });
 
   it("saves and discards through the screen's own functions; Save is blocked on a bad field", async () => {

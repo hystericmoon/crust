@@ -5,6 +5,21 @@ Notes moved out of HANDOVER.md on 2026-11-03 so a new session reads less
 Nothing here is needed to start a feature; look things up when a feature
 touches an older area ("How it fits" notes per feature, newest first).
 
+## Archived 2026-12-23 (F137 finished, app 0.1.3 out)
+
+### Now: F138, then F139 to F141 (owner, 2026-12-22)
+
+He passed Gather and said yes to all (DECISIONS "Owner's answers: publish, release, three features").
+
+1. **Desktop app 0.1.3 (approved):** first look at https://crust-downloads.pages.dev. **If it shows 0.1.3, it is out:** tell him, and delete this item.
+   If not, run 51171582886 (5th try, a Mac was found at 23:29 UTC) failed: start "Desktop installers" from `main` with platforms `all`,
+   downloads `true`, commit = the full id of `229a638`. It now builds on an Intel Mac (not tried yet). That commit is what he approved;
+   `main` also holds F136 and F137, which he has not approved for release. A later version needs a new yes.
+2. **F136 Guided start** is built, waiting for his review (DECISIONS "F136 guided start"; `apps/admin/src/first-run/`, `page-first/`). It ships with the app version after 0.1.3: ask him before releasing.
+3. **F137** sample words (1A) is built, waiting for his review (DECISIONS "F137"). Next is **F138** one Undo (2A): https://claude.ai/artifact/XbbzAiXRsqKyso1Ef8cfYE.
+4. **F139** Google sign-in (waits for his setup, BLOCKED.md), **F140** version history, **F141** client mode: https://claude.ai/artifact/ANAvt2ADVfaW6eJRuogAc1.
+   F140 and F141 need a design snapshot first. If F139 is still blocked, build F140.
+
 ## Archived 2026-12-22 (F133 checkpoint, finished)
 
 ### Checkpoint: F133 Academy (2026-12-21, owner paused to clear)

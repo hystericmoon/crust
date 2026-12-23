@@ -1475,7 +1475,7 @@
       "description": "Undo, Redo and Ctrl/Cmd+Z cover the page, header, footer, menu and styles in one order. A message names what was undone, offers Redo, is announced without moving focus and does not time out. Owner chose 2A on https://claude.ai/artifact/XbbzAiXRsqKyso1Ef8cfYE and approved adding it on 2026-12-22.",
       "depends_on": ["F137"],
       "done_check": "npm test -- undo && npm run typecheck && npm run check:builder",
-      "passes": false,
+      "passes": true,
       "needs_review": true
     },
     {

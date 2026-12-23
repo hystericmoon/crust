@@ -93,6 +93,9 @@ import { DRAFTS_EVENT } from "./publish/drafts-event";
 import { MediaFocusProvider } from "./media/FocusPicker";
 import { DesignEditor } from "./designs/DesignEditor";
 import { BlogContext, withPostEditing } from "./posts/editing";
+import { PageUndoWatcher, UndoMessage, installUndoKeys } from "./undo/OneUndo";
+import { timeline } from "./undo/timeline";
+import { useSiteUndo } from "./undo/useSiteUndo";
 import { SeoSiteProvider, withSeoEditing } from "./seo/fields";
 import { PostList } from "./posts/PostList";
 import { QuickEdit } from "./quick/QuickEdit";
@@ -116,11 +119,13 @@ const viewports = [
   { width: 375, height: "auto" as const, label: "Mobile", icon: "Smartphone" as const },
 ];
 
+/** F138: numbers the token styles. Puck copies them to the canvas but skips any it has copied before, so styles put back by Undo or Discard never arrived. */
+let tokenStyles = 0;
 /** Puts the site's design tokens on the page so the canvas uses them. */
 function useTokenStyles(css: string) {
   useEffect(() => {
     const style = document.createElement("style");
-    style.dataset.crustTokens = "";
+    style.dataset.crustTokens = String(++tokenStyles);
     style.textContent = css;
     document.head.appendChild(style);
     return () => style.remove();
@@ -301,6 +306,11 @@ function AppScreens() {
     const address = addressDraft;
     const details = detailsDraft;
     const local = saveTokens(tokens) && saveChrome(chrome) && saveAddress(address) && saveDetails(details);
+    // F138: undoing an older header change must not bring the old name back.
+    if (renamed) {
+      const was = savedDetails.name;
+      timeline.mapChrome((c) => (c.header.logo.text === was ? { ...c, header: { ...c.header, logo: { ...c.header.logo, text: details.name } } } : c));
+    }
     if (local) {
       setChromeName(details.name);
       setChromeDraft(chrome);
@@ -332,7 +342,11 @@ function AppScreens() {
     [menuIsAutomatic, chromeDraft, savedChrome, panelMenu],
   );
   // Resolves to a message when the save to the site failed (the change itself is kept in this browser).
-  const saveMenu = (menu: MenuLink[]) => saveChromeChange((c) => ({ ...c, header: { ...c.header, menu } }), "The menu change");
+  const saveMenu = (menu: MenuLink[]) => {
+    const change = (c: SiteChrome) => ({ ...c, header: { ...c.header, menu } });
+    siteUndo.record({ chrome: change(chromeDraft) }, { savedNow: true });
+    return saveChromeChange(change, "The menu change");
+  };
   /** One change to the header or footer, saved on its own: other unsaved changes stay unsaved. */
   const saveChromeChange = async (change: (c: SiteChrome) => SiteChrome, what: string): Promise<string | null> => {
     const next = change(savedChrome);
@@ -343,9 +357,22 @@ function AppScreens() {
     const res = await saveContent({ kind: "site", site: siteToSave(site, saved, next, defaultChrome, savedAddress, savedDetails) });
     return githubOn && !res.ok ? `${what} wasn't saved to your site: ${res.error} It is kept in this browser.` : null;
   };
+  // F138: styles, header, footer and menu join the page's own edits in one Undo.
+  const siteUndo = useSiteUndo({
+    tokens: draft,
+    chrome: chromeDraft,
+    shownChrome,
+    setTokens: setDraft,
+    setChrome: setChromeDraft,
+    saveChrome: (change) => void saveChromeChange(change, "The undo or redo").then((problem) => problem && announce(problem)),
+  });
   // A hand-arranged menu follows its pages: a new address is taken over, a deleted page leaves it.
   const onPagesChange = useRef<(change: PagesChange) => void>(() => undefined);
   onPagesChange.current = (change) => {
+    // F138: so do the headers Undo keeps, or taking back a menu change would bring back a dead link.
+    timeline.mapChrome((c) =>
+      change.kind === "moved" ? relinkChrome(c, change.from, change.to).site : change.kind === "deleted" ? { ...c, header: { ...c.header, menu: withoutPage(c.header.menu, change.path) } } : c,
+    );
     if (menuIsAutomatic) return;
     if (change.kind === "moved") {
       const follow = (c: SiteChrome) => relinkChrome(c, change.from, change.to).site;
@@ -358,7 +385,8 @@ function AppScreens() {
       const without = (menu: MenuLink[]) => withoutPage(menu, change.path);
       const menu = without(savedChrome.header.menu);
       setChromeDraft((c) => ({ ...c, header: { ...c.header, menu: without(c.header.menu) } }));
-      if (JSON.stringify(menu) !== JSON.stringify(savedChrome.header.menu)) void saveMenu(menu);
+      // Not an Undo step: Undo doesn't bring the page back, so it must not bring its link back.
+      if (JSON.stringify(menu) !== JSON.stringify(savedChrome.header.menu)) void saveChromeChange((c) => ({ ...c, header: { ...c.header, menu: without(c.header.menu) } }), "The menu change");
     }
   };
   useEffect(() => {
@@ -373,9 +401,12 @@ function AppScreens() {
     onDetailsChange: setDetailsDraft,
     detailsDirty: !sameDetails(savedDetails, detailsDraft),
     chrome: shownChrome,
-    onChromeChange: setChromeDraft,
+    onChromeChange: siteUndo.setChrome,
     chromeDirty: !sameChrome(savedChrome, chromeDraft),
-    keepSampleWords: (words: ChromePlaceholder) => void saveChromeChange((c) => keepChromePlaceholder(c, words), "Keep as is").then((problem) => problem && announce(problem)),
+    keepSampleWords: (words: ChromePlaceholder) => {
+      siteUndo.record({ chrome: keepChromePlaceholder(chromeDraft, words) }, { savedNow: true });
+      void saveChromeChange((c) => keepChromePlaceholder(c, words), "Keep as is").then((problem) => problem && announce(problem));
+    },
     pages: pageOptions,
     address: addressDraft,
     onAddressChange: setAddressDraft,
@@ -384,6 +415,7 @@ function AppScreens() {
     githubOn,
     save: () => saveSiteTokens(draft),
     discard: () => {
+      siteUndo.record({ tokens: saved, chrome: savedChrome }, { label: "discarding your changes" });
       setDraft(saved);
       setChromeDraft(savedChrome);
       setAddressDraft(savedAddress);
@@ -394,10 +426,13 @@ function AppScreens() {
   const siteStyle: SiteStyle = {
     tokens: draft,
     saved,
-    setTokens: setDraft,
+    setTokens: siteUndo.setTokens,
     dirty: !sameTokens(saved, draft),
     save: () => saveSiteTokens(draft),
-    discard: () => setDraft(saved),
+    discard: () => {
+      siteUndo.record({ tokens: saved }, { label: "discarding your style changes" });
+      setDraft(saved);
+    },
   };
   // F110 review: the Styles, Header and Footer panels keep a draft until Save. Warn before the tab closes or reloads
   // with it unsaved, as the full Site settings screen does.
@@ -638,12 +673,15 @@ function BuilderRoot({ children }: { children: ReactNode }) {
       <PlaceholderWatcher />
       <LayoutPhotoWatcher />
       <PageFirstWatcher />
+      <PageUndoWatcher />
+      <UndoMessage />
     </KeyboardRoot>
   );
 }
 
 /** overrides.iframe: the canvas, with the "+" buttons between sections (F026). */
 function BuilderCanvas({ children, document }: { children: ReactNode; document?: Document }) {
+  useEffect(() => (document ? installUndoKeys(document) : undefined), [document]);
   return (
     <KeyboardCanvas document={document}>
       {children}

@@ -126,10 +126,10 @@ function SaveSiteStyle({ onMessage }: { onMessage: (m: string) => void }) {
         className="sx-button"
         onClick={() => {
           site.discard();
-          onMessage("Site style changes undone.");
+          onMessage("Site style changes discarded.");
         }}
       >
-        Undo
+        Discard
       </button>
     </div>
   );

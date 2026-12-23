@@ -978,3 +978,17 @@ Built as he chose (1A). Closes the rest of audit finding SI-7.
 - The guided start marks again after the answers, without the owner's own name and phone and without words the template's maker kept.
 - Fixed on the way: a header or footer saved in the browser took missing optional fields from the site's own, which would have brought kept words back (`chrome-store.ts`).
 - Left alone: sites already made from a template get no marks after the fact, because Crust can't tell their words from samples.
+
+## 2026-12-23 F138 one Undo for everything (Claude, reversible)
+
+Owner chose 2A (https://claude.ai/artifact/XbbzAiXRsqKyso1Ef8cfYE). Code: `apps/admin/src/undo/`.
+
+- **One order:** page steps (Puck's own history) and site steps (styles, header, footer, menu) sit in one list, up to 200. Changes to the same thing within a second are one step.
+- **"Undo style" is removed** from the Styles panel: two undo buttons with different reach is what 2A set out to fix. "Undo" on the save bar, which dropped every unsaved change, is now "Discard", and Discard is itself a step. It does not bring back the site's address, name or search details.
+- **Switching pages** keeps the site steps and drops the page's own, because the other page is closed.
+- **Deleting or renaming a page is not a step** (it has its own confirmation); menus kept in earlier steps follow it, so Undo never brings back a link to a page that is gone.
+- **Saved at once, undone at once:** a menu change from the Pages panel, or "Keep as is", is saved straight away, so its undo is too. A style undone after Save counts as unsaved again.
+- **Text boxes:** Ctrl/Cmd+Z while typing on the page, in a dialog or in a search box stays the browser's own.
+- **The open panel and selection do not jump** on Undo; the message says what changed (WCAG 4.1.3), without moving focus and without a time limit (2.2.1). It sits over the page, above the bottom navigation in a narrow window.
+- **Preview bug found on the way:** Puck skips a style sheet it has seen before, so returning to an earlier style left the preview unstyled. Each update now has its own number.
+- **Not covered:** the phone's quick edit and the old Site settings screen keep what they had.
