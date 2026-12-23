@@ -3,6 +3,8 @@
  * Publishing itself checks the same photos again (a photo without alt text stops it), so this says so first.
  */
 
+import type { EveryPageItem } from "../placeholders/every-page";
+
 /** Photo fields and the alt text field that goes with each (the same pairs as media/fields.ts). */
 const PHOTO_ALT: [photo: string, alt: string][] = [
   ["src", "alt"],
@@ -53,7 +55,7 @@ export function findMissingAlt(blocks: unknown): MissingAlt[] {
 }
 
 /** Where a Fix goes: a block's field (selected, its settings open) or the page's own settings. */
-export type CheckFix = { kind: "block"; id: string; field?: string; list?: { field: string; index: number } } | { kind: "page"; field: "description" };
+export type CheckFix = { kind: "block"; id: string; field?: string; list?: { field: string; index: number } } | { kind: "page"; field: "description" } | { kind: "everyPage"; item: EveryPageItem };
 
 /** One line in the checks: a problem with a way to it, or a pass. */
 export interface Check {
@@ -78,13 +80,15 @@ export interface CheckInput {
   nameOf: (type: string) => string;
   /** The page's things to replace (F046), from findPlaceholders. */
   placeholders: { id: string; type: string; preview: string; fields: unknown[] }[];
+  /** F137: and those in the header, top bar and footer. */
+  everyPage?: EveryPageItem[];
 }
 
 /**
  * The checks for this page, problems first in page order, then what passed. The same rules publishing applies
  * (crust-publish stops without a summary; every photo needs a description; sample content waits), said before.
  */
-export function pageChecks({ content, description, siteDescription = "", nameOf, placeholders }: CheckInput): Check[] {
+export function pageChecks({ content, description, siteDescription = "", nameOf, placeholders, everyPage = [] }: CheckInput): Check[] {
   const out: Check[] = [];
   const hasSummary = description.trim() !== "" || siteDescription.trim() !== "";
   out.push(
@@ -112,7 +116,16 @@ export function pageChecks({ content, description, siteDescription = "", nameOf,
       fixLabel: `Fix: photo description in ${where}`,
     });
   });
-  if (!placeholders.length) out.push({ key: "samples", ok: true, title: "Sample content", detail: "Nothing from the template is left." });
+  if (!placeholders.length && !everyPage.length) out.push({ key: "samples", ok: true, title: "Sample content", detail: "Nothing from the template is left." });
+  for (const item of everyPage)
+    out.push({
+      key: `sample:every:${item.key}`,
+      ok: false,
+      title: "Sample content on every page",
+      detail: `${item.text}. Publishing waits until it's replaced or kept.`,
+      fix: { kind: "everyPage", item },
+      fixLabel: `Fix: ${item.name}`,
+    });
   placeholders.forEach((p, i) => {
     const where = `${nameOf(p.type)}${p.preview ? ` ${p.preview}` : ""}`;
     out.push({

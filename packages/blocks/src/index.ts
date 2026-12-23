@@ -329,6 +329,14 @@ export {
   unmarkPlaceholder,
 } from "./placeholders";
 export type { MarkableField, Placeholder, PlaceholderKind } from "./placeholders";
+export {
+  chromePlaceholderLabel,
+  findChromePlaceholders,
+  keepChromePlaceholder,
+  markChromeSamples,
+  type ChromePart,
+  type ChromePlaceholder,
+} from "./chrome-placeholders";
 
 export { applyLook, findLook, lookFonts, lookHeadingFont, matchingLook, styleLooks } from "./style-library";
 export type { LookVariation, StyleLook } from "./style-library";

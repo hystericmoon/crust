@@ -123,14 +123,14 @@ pub fn validate_page(page: &str, html: &str) -> Vec<Issue> {
         )),
     }
 
-    // F046: template sample content still marked "replace me".
+    // F046, F137: template sample content still marked "replace me", in a block, the header or the footer.
+    // One tag can name several things (a header does), so the message doesn't count.
     let samples: Vec<&str> = tags.iter().filter(|t| !t.closing).filter_map(|t| t.attr("data-crust-placeholder")).collect();
     if !samples.is_empty() {
         let shown: Vec<String> = samples.iter().take(10).map(|s| s.trim().to_string()).collect();
         let more = samples.len().saturating_sub(shown.len());
-        let what = if samples.len() == 1 { "1 block still holds".to_string() } else { format!("{} blocks still hold", samples.len()) };
         messages.push(format!(
-            "{what} the template's sample content: {}{}. Replace it, or choose \"Keep as is\" in the builder's \"To replace\" list.",
+            "The template's sample content is still here: {}{}. Replace it, or choose \"Keep as is\" in the builder's \"To replace\" list.",
             shown.join("; "),
             if more > 0 { format!("; and {more} more") } else { String::new() }
         ));
@@ -377,17 +377,28 @@ mod tests {
         );
         let found = messages(&html);
         assert_eq!(found.len(), 1, "{found:?}");
-        assert!(found[0].starts_with("2 blocks still hold the template's sample content: Heading \u{201C}Your studio name\u{201D} (text); Image sample.jpg (photo)."), "{}", found[0]);
+        assert!(found[0].starts_with("The template's sample content is still here: Heading \u{201C}Your studio name\u{201D} (text); Image sample.jpg (photo)."), "{}", found[0]);
     }
 
     #[test]
-    fn validate_placeholders_counts_one_and_caps_the_list() {
+    fn validate_placeholders_names_one_and_caps_the_list() {
         let one = page("<title>t</title><meta name=\"description\" content=\"d\">", "<h1>Hi</h1><div data-crust-placeholder=\"Button (button text)\"></div>");
-        assert!(messages(&one)[0].starts_with("1 block still holds the template's sample content: Button (button text)."));
+        assert!(messages(&one)[0].starts_with("The template's sample content is still here: Button (button text). Replace it, or choose \"Keep as is\""));
         let many: String = (0..12).map(|i| format!("<div data-crust-placeholder=\"Text {i} (text)\"></div>")).collect();
         let html = page("<title>t</title><meta name=\"description\" content=\"d\">", &format!("<h1>Hi</h1>{many}"));
         let m = &messages(&html)[0];
-        assert!(m.starts_with("12 blocks") && m.contains("Text 9 (text); and 2 more.") && !m.contains("Text 10"), "{m}");
+        assert!(m.contains("Text 9 (text); and 2 more.") && !m.contains("Text 10"), "{m}");
+    }
+
+    #[test]
+    fn validate_flags_header_and_footer_placeholders() {
+        let html = format!(
+            "<!doctype html><html><head>{HEAD}</head><body><header data-crust-placeholder=\"Top bar message &#x201C;Open late&#x201D;; Header name &#x201C;Corner&#x201D;\"></header>\
+             <main><h1>Hi</h1></main><footer data-crust-placeholder=\"Footer text &#x201C;Since 1990&#x201D;\"></footer></body></html>"
+        );
+        let found = messages(&html);
+        assert_eq!(found.len(), 1, "{found:?}");
+        assert!(found[0].starts_with("The template's sample content is still here: Top bar message \u{201C}Open late\u{201D}; Header name \u{201C}Corner\u{201D}; Footer text \u{201C}Since 1990\u{201D}. Replace it,"), "{}", found[0]);
     }
 
     #[test]

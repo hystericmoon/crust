@@ -1,4 +1,4 @@
-import { checkDesign, config, countPlaceholders, findBundledFont, findFontPair, matchingLook, readTemplate, type Template } from "@crust/blocks";
+import { checkDesign, config, countPlaceholders, findBundledFont, findChromePlaceholders, findFontPair, matchingLook, readTemplate, type Template } from "@crust/blocks";
 import { readFile } from "node:fs/promises";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -137,6 +137,29 @@ describe.each(starters)("starter template $name (F049–F053, rebuilt in F084)",
     const words = JSON.stringify(template.pages);
     for (const old of ["One line on this service", "Project name, the client, the year", "A sentence a happy client said", "Replace me"]) expect(words).not.toContain(old);
     expect(countPlaceholders(template.pages[0]!.puck.content)).toBeGreaterThanOrEqual(8);
+  });
+
+  it("marks the made-up words in the header, top bar and footer to replace (F137)", () => {
+    const { header, footer } = template;
+    const listed = findChromePlaceholders({ header, footer }).map((p) => p.path);
+    const expected = ["header.logo.text"];
+    if (header.topBar?.show) expected.unshift("header.topBar.text", "header.topBar.contact");
+    if (footer.kind === "blocks") {
+      // A linked section's blocks carry their own marks (checked above).
+      expect(footer.placeholder).toBeUndefined();
+    } else {
+      expected.push("footer.text");
+      footer.columns.forEach((c, i) =>
+        c.links.forEach((l, j) => {
+          if (/^(mailto|tel):/.test(l.href)) expected.push(`footer.columns.${i}.links.${j}.label`);
+        }),
+      );
+    }
+    expect(listed).toEqual(expected);
+  });
+
+  it.runIf(spec === corner)("lists the top bar's message and email (F137)", () => {
+    expect(template.header.placeholder).toEqual([template.header.topBar!.text, "hello@corner.example", "Corner Workshop"]);
   });
 
   it("uses only icons Crust has, so no icon is left blank", () => {

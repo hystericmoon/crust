@@ -88,10 +88,10 @@ describe("placeholders: the To replace list", () => {
     expect(within(items[1]!).getByText("Title, Photo")).toBeTruthy();
   });
 
-  it("selects a block with Show", () => {
+  it("selects a block with Change", () => {
     render(<PlaceholderChecklist />);
     fireEvent.click(screen.getByRole("button", { name: "To replace 3" }));
-    fireEvent.click(screen.getByRole("button", { name: "Show Card “Service”" }));
+    fireEvent.click(screen.getByRole("button", { name: "Change Card “Service”" }));
     expect(dispatch).toHaveBeenCalledWith({ type: "setUi", ui: { itemSelector: { index: 0, zone: "s:content" } } });
   });
 

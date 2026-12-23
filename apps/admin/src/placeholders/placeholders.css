@@ -26,6 +26,7 @@
 }
 .ph-panel h2 { margin: 0 0 4px; font-size: 1rem; }
 .ph-panel h2:focus-visible, .ph-link:focus-visible { outline: 3px solid var(--app-acc); outline-offset: 2px; border-radius: 4px; }
+.ph-group h3 { margin: 12px 0 4px; font-size: 0.875rem; font-weight: 600; }
 .ph-help { margin: 0 0 8px; font-size: 0.875rem; color: var(--app-mute); }
 .ph-panel ul { margin: 0; padding: 0; list-style: none; }
 .ph-panel li { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 12px; padding: 8px 0; border-top: 1px solid var(--app-line); }
@@ -39,4 +40,8 @@
 .ph-label { padding: 0; margin-bottom: 6px; font-size: 0.875rem; font-weight: 600; color: var(--app-ink); }
 .ph-check { display: flex; align-items: center; gap: 8px; min-height: 32px; font-size: 0.875rem; }
 .ph-check input { width: 18px; height: 18px; margin: 0; }
-@media (max-width: 639.98px) { .ph-panel { top: auto; bottom: 16px; } }
+@media (max-width: 639.98px) {
+  .ph-panel { top: auto; bottom: 16px; }
+  /* Thumb-sized on a phone. */
+  .ph-link { min-height: 44px; }
+}

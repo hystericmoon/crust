@@ -1,5 +1,5 @@
-import { checkPost, config, defaultBlog, menuFromPages, migrateChrome, tokensToCss,
-  HEADER_V2_CSS, ICONS_CSS, BLOCKS_V3_CSS, INTERACTIVE_CSS, SHOWPIECES_CSS, designNames, isDesignKind, type DesignKind, type BlogSettings, type MenuLink, type Page, type Post, type Site, type SiteChrome, type SiteTokens } from "@crust/blocks";
+import { checkPost, config, defaultBlog, findChromePlaceholders, keepChromePlaceholder, menuFromPages, migrateChrome, tokensToCss,
+  HEADER_V2_CSS, ICONS_CSS, BLOCKS_V3_CSS, INTERACTIVE_CSS, SHOWPIECES_CSS, designNames, isDesignKind, type DesignKind, type BlogSettings, type ChromePlaceholder, type MenuLink, type Page, type Post, type Site, type SiteChrome, type SiteTokens } from "@crust/blocks";
 import { Puck, type Data } from "@puckeditor/core";
 import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import siteJson from "../../../content/site.json";
@@ -56,6 +56,8 @@ import "./interactive/interactive.css";
 import { withInteractiveFields } from "./interactive/fields";
 import { withResponsiveEditing } from "./responsive/fields";
 import { withPlaceholderEditing } from "./placeholders/fields";
+import { placeHref } from "./app-frame/SiteNav";
+import { announce } from "./keyboard/KeyboardEditing";
 import { PlaceholderChecklist, PlaceholderWatcher } from "./placeholders/Checklist";
 import { withSectionEditing } from "./sections/editing";
 import { withSettingsTabs } from "./tabs/tabs";
@@ -330,14 +332,16 @@ function AppScreens() {
     [menuIsAutomatic, chromeDraft, savedChrome, panelMenu],
   );
   // Resolves to a message when the save to the site failed (the change itself is kept in this browser).
-  const saveMenu = async (menu: MenuLink[]): Promise<string | null> => {
-    const next: SiteChrome = { ...savedChrome, header: { ...savedChrome.header, menu } };
+  const saveMenu = (menu: MenuLink[]) => saveChromeChange((c) => ({ ...c, header: { ...c.header, menu } }), "The menu change");
+  /** One change to the header or footer, saved on its own: other unsaved changes stay unsaved. */
+  const saveChromeChange = async (change: (c: SiteChrome) => SiteChrome, what: string): Promise<string | null> => {
+    const next = change(savedChrome);
     setSavedChrome(next);
-    setChromeDraft((c) => ({ ...c, header: { ...c.header, menu } }));
+    setChromeDraft(change);
     saveChrome(next);
     // Like the rest of Site settings: kept in this browser at once, then saved when that is on.
     const res = await saveContent({ kind: "site", site: siteToSave(site, saved, next, defaultChrome, savedAddress, savedDetails) });
-    return githubOn && !res.ok ? `The menu change wasn't saved to your site: ${res.error} It is kept in this browser.` : null;
+    return githubOn && !res.ok ? `${what} wasn't saved to your site: ${res.error} It is kept in this browser.` : null;
   };
   // A hand-arranged menu follows its pages: a new address is taken over, a deleted page leaves it.
   const onPagesChange = useRef<(change: PagesChange) => void>(() => undefined);
@@ -371,6 +375,7 @@ function AppScreens() {
     chrome: shownChrome,
     onChromeChange: setChromeDraft,
     chromeDirty: !sameChrome(savedChrome, chromeDraft),
+    keepSampleWords: (words: ChromePlaceholder) => void saveChromeChange((c) => keepChromePlaceholder(c, words), "Keep as is").then((problem) => problem && announce(problem)),
     pages: pageOptions,
     address: addressDraft,
     onAddressChange: setAddressDraft,
@@ -587,6 +592,7 @@ function Pages({ githubOn, focusPublish = false, menu, onMenuChange }: { githubO
         changes={changes}
         titles={new Map((rows ?? []).map((r) => [r.path, r.title]))}
         drafts={drafts.map((r) => ({ path: r.path, title: r.title }))}
+        everyPage={samplesOnEveryPage()}
         placeholders={(rows ?? []).filter((r) => r.placeholders).map((r) => ({ path: r.path, title: r.title, count: r.placeholders! }))}
         onSaveDrafts={saveAllDrafts}
         onFinished={reload}
@@ -594,6 +600,12 @@ function Pages({ githubOn, focusPublish = false, menu, onMenuChange }: { githubO
       )}
     </PageList>
   );
+}
+
+/** F137: a template's sample words left in the saved header and footer, for Publish. */
+function samplesOnEveryPage() {
+  const left = findChromePlaceholders(loadSavedChrome(migrateChrome(site, bundledPages())));
+  return left.length ? { href: placeHref(left[0]!.part), count: left.length } : undefined;
 }
 
 /** F112: Publish in the builder's sidebar: the pages screen's own panel (where it goes, what changed, the button). */
@@ -607,6 +619,7 @@ function BuilderPublish({ githubOn }: { githubOn: boolean }) {
       changes={changes}
       titles={new Map((rows ?? []).map((r) => [r.path, r.title]))}
       drafts={drafts.map((r) => ({ path: r.path, title: r.title }))}
+      everyPage={samplesOnEveryPage()}
       placeholders={(rows ?? []).filter((r) => r.placeholders).map((r) => ({ path: r.path, title: r.title, count: r.placeholders! }))}
       onSaveDrafts={saveAllDrafts}
       onFinished={reload}

@@ -3,13 +3,22 @@ import { checkSiteSeo, cleanSiteSeo, isValidSiteAddress, validateChrome, type Si
 /** Saved header and footer (F031), kept in this browser like the tokens until GitHub has them. */
 export const CHROME_KEY = "crust:draft:chrome";
 
+/**
+ * A saved part, with anything an older save didn't know yet taken from the site's own. What a save leaves out on purpose
+ * stays out: a footer without `kind` is a simple one, and sample words that were kept or replaced don't come back (F137).
+ */
+function filledIn<P extends object>(fallback: P, saved: P): P {
+  const { placeholder: _p, kind: _k, section: _s, ...own } = fallback as P & { placeholder?: unknown; kind?: unknown; section?: unknown };
+  return { ...own, ...saved } as P;
+}
+
 export function loadSavedChrome(fallback: SiteChrome): SiteChrome {
   try {
     const raw = localStorage.getItem(CHROME_KEY);
     if (raw) {
       const chrome = JSON.parse(raw) as SiteChrome;
       if (chrome.header && chrome.footer && validateChrome(chrome).length === 0) {
-        return { header: { ...fallback.header, ...chrome.header }, footer: { ...fallback.footer, ...chrome.footer } };
+        return { header: filledIn(fallback.header, chrome.header), footer: filledIn(fallback.footer, chrome.footer) };
       }
     }
   } catch {

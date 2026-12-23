@@ -87,3 +87,29 @@ describe("publish panel", () => {
     );
   });
 });
+
+describe("sample words in the header and footer (F137)", () => {
+  const noRuns = () => vi.stubGlobal("fetch", vi.fn(async () => new Response(JSON.stringify({ ok: true, runs: [] }), { headers: { "Content-Type": "application/json" } })));
+
+  it("holds publishing back and links to where they're edited", async () => {
+    noRuns();
+    render(<PublishPanel githubOn siteUrl="https://site.dev" everyPage={{ href: "#/edit?place=footer", count: 3 }} />);
+    await act(async () => {});
+    expect(screen.getByRole("link", { name: "Header and footer" }).getAttribute("href")).toBe("#/edit?place=footer");
+    expect(screen.getByRole("link", { name: "Header and footer" }).closest("li")!.textContent).toBe("Header and footer: 3 things to replace");
+    const button = screen.getByRole("button", { name: "Publish site" });
+    expect(button.getAttribute("aria-disabled")).toBe("true");
+    await act(async () => button.click());
+    expect(document.activeElement?.id).toBe("placeholders-h");
+  });
+
+  it("adds them to the total with the pages', and says nothing when none are left", async () => {
+    noRuns();
+    const { rerender } = render(<PublishPanel githubOn siteUrl="https://site.dev" placeholders={[{ path: "/", title: "Home", count: 2 }]} everyPage={{ href: "#/", count: 1 }} />);
+    await act(async () => {});
+    expect(document.getElementById("placeholders-h")!.textContent).toContain("3 things to replace");
+    rerender(<PublishPanel githubOn siteUrl="https://site.dev" everyPage={{ href: "#/", count: 0 }} />);
+    expect(document.getElementById("placeholders-h")).toBeNull();
+    expect(screen.getByRole("button", { name: "Publish site" }).getAttribute("aria-disabled")).toBeNull();
+  });
+});

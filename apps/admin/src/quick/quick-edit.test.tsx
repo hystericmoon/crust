@@ -1,5 +1,6 @@
 // @vitest-environment happy-dom
 import type { Page } from "@crust/blocks";
+import { defaultFooter, defaultHeader, defaultTokens, markChromeSamples } from "@crust/blocks";
 import type { Data } from "@puckeditor/core";
 import { act, cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
@@ -131,6 +132,15 @@ describe("Quick edit screen (F038)", () => {
     await act(async () => fireEvent.click(screen.getByRole("button", { name: "Save and publish" })));
     expect(api.startPublish).not.toHaveBeenCalled();
     expect(screen.getByRole("status").textContent).toContain("GitHub is down.");
+  });
+
+  it("F137: sample words in the header are in the checks, and Fix opens them in the full builder", () => {
+    const chrome = markChromeSamples({ header: defaultHeader("Corner", []), footer: defaultFooter });
+    render(<QuickEdit page={page} githubOn saveMessage={saveMessage} preview={{ site: { name: "Corner", baseUrl: "", ...chrome } as never, tokens: defaultTokens }} />);
+    fireEvent.click(screen.getByRole("tab", { name: /Publish/ }));
+    fireEvent.click(screen.getByRole("button", { name: "Fix: header name, Corner" }));
+    expect(location.hash).toBe("#/edit?path=%2F&mode=full&place=header");
+    location.hash = "";
   });
 
   it("needs a page title", async () => {

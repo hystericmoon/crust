@@ -97,7 +97,7 @@ describe("the preview (F048)", () => {
     expect(html).toContain(`src="data:image/png;base64,${pngBase64(1600, 900)}"`);
     expect(html).not.toContain('"/media/harbour.png"');
     expect(html).toContain("data-crust-placeholder");
-    expect(html).toContain("[data-crust-placeholder]{outline:2px dashed");
+    expect(html).toContain("[data-crust-placeholder]:not(.cr-site-header,.cr-site-footer){outline:2px dashed");
     expect(html).not.toMatch(/<script(?![^>]*application\/ld\+json)/);
   });
 

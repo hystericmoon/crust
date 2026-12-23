@@ -76,3 +76,23 @@ describe("published footer", () => {
     expect(html).not.toContain("cr-footer-copy");
   });
 });
+
+describe("sample words in the header and footer (F137)", () => {
+  const header = { logo: { text: "Corner", imageSrc: "", imageAlt: "" }, topBar: { show: true, text: 'The "Corner" & co', link: { label: "", href: "" }, contact: "", style: "dark" as const } };
+  const footer = { text: "Since 1990", columns: [], copyright: "" };
+
+  it("names what's left on each part, escaped, and changes nothing else", () => {
+    const plain = renderPage({ ...site, header, footer }, page("/"), "", { pages });
+    expect(plain).not.toContain("data-crust-placeholder");
+    const marked = renderPage({ ...site, header: { ...header, placeholder: ["Corner", 'The "Corner" & co'] }, footer: { ...footer, placeholder: ["Since 1990"] } }, page("/"), "", { pages });
+    expect(marked).toContain('data-crust-placeholder="Top bar message “The &quot;Corner&quot; &amp; co”; Header name “Corner”"');
+    expect(marked).toContain('data-crust-placeholder="Footer text “Since 1990”"');
+    expect(marked.match(/<(header|footer)[^>]* data-crust-placeholder=/g)).toHaveLength(2);
+    expect(marked.replace(/ data-crust-placeholder="[^"]*"/g, "")).toBe(plain);
+  });
+
+  it("leaves no attribute once the words are changed", () => {
+    const html = renderPage({ ...site, header: { ...header, placeholder: ["Old name"] }, footer: { ...footer, placeholder: ["Old text"] } }, page("/"), "", { pages });
+    expect(html).not.toContain("data-crust-placeholder");
+  });
+});

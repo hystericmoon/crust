@@ -1466,7 +1466,7 @@
       "description": "The 'To replace' list also finds a template's sample words in the header, top bar and footer, grouped as 'On every page' and 'On this page', each with Change that opens the right panel and moves focus to the field. Owner chose 1A on https://claude.ai/artifact/XbbzAiXRsqKyso1Ef8cfYE and approved adding it on 2026-12-22 (audit finding SI-7).",
       "depends_on": ["F136"],
       "done_check": "npm test -- placeholders && npm run typecheck && npm run check:builder",
-      "passes": false,
+      "passes": true,
       "needs_review": true
     },
     {

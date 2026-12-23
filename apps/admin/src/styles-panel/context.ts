@@ -1,6 +1,6 @@
 /** F092: what the Styles panel and the Site settings sheet need from the screen around the editor (colours and type come from SiteStyleContext). */
 import { createContext, useContext } from "react";
-import type { Site, SiteChrome } from "@crust/blocks";
+import type { ChromePlaceholder, Site, SiteChrome } from "@crust/blocks";
 import type { SiteDetails } from "../chrome-store";
 import type { PageOption } from "../settings/ChromeGroups";
 import type { TemplateLoader } from "../templates/collect";
@@ -14,6 +14,8 @@ export interface StylesPanelState {
   chrome: SiteChrome;
   onChromeChange: (chrome: SiteChrome) => void;
   chromeDirty: boolean;
+  /** F137: "Keep as is" for a template's sample words in the header or footer; saved at once, without the rest of the draft. */
+  keepSampleWords: (words: ChromePlaceholder) => void;
   pages: PageOption[];
   address: string;
   onAddressChange: (baseUrl: string) => void;

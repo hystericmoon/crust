@@ -59,6 +59,8 @@ export interface SiteHeader {
   /** Sit clear on every page whose first section has a photo or video background. */
   overHero?: boolean;
   topBar?: TopBar;
+  /** F137: a template's sample words still to replace (chrome-placeholders.ts). */
+  placeholder?: string[];
 }
 
 export interface FooterColumn {
@@ -77,6 +79,8 @@ export interface SiteFooter {
   /** F076: "blocks" shows a linked section (`section`, its id) instead of the columns. Missing = simple. */
   kind?: "simple" | "blocks";
   section?: string;
+  /** F137: as in the header. */
+  placeholder?: string[];
 }
 
 export interface SiteChrome {

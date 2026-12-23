@@ -1,0 +1,4 @@
+# Labels newer than the actionlint version CI uses (ci.yml, workflow-lint).
+self-hosted-runner:
+  labels:
+    - macos-26-intel # GitHub's own Intel Mac machine, used by desktop-release.yml

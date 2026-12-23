@@ -56,6 +56,9 @@ const screens = [
   ["page builder, Text block selected", "/#/edit?path=/", null, '[data-puck-component^="Text"]'],
   // F090: clicking a Heading opens it for typing on the page (a Text block does the same, covered above).
   ["page builder, Heading clicked (typing on the page)", "/#/edit?path=/", null, '[data-puck-component^="Heading"]', []],
+  // F137: a template just applied: the open "To replace" list, with the header's and footer's sample words, and one of their fields.
+  ["To replace list, every page and this page", "/#/edit?path=/", null, null, ["button:has(.ph-count)"], { samples: true }],
+  ["To replace, Change opens the header settings", "/#/edit?path=/", null, null, ["button:has(.ph-count)", "[data-ph-change]"], { samples: true }],
   ["post builder", "/#/post?slug=check-post", samplePost, null],
   ["template gallery", "/#/templates", null, null],
   ["template preview", "/#/templates", null, null, [".tp-card[id]"]],
@@ -162,7 +165,7 @@ let failures = 0;
 try {
   // F085: every screen in the app's light look and in its dark look (the computer's setting, which the app follows).
   for (const scheme of ["light", "dark"])
-  for (const [name, hash, post, select, clicks = [], { app, wait, firstRun, update, media, then = [], phone } = {}] of screens) {
+  for (const [name, hash, post, select, clicks = [], { app, wait, firstRun, update, media, then = [], phone, samples } = {}] of screens) {
     const label = `${name} (${scheme})`;
     if (process.env.CHECK_ONLY && !new RegExp(process.env.CHECK_ONLY).test(name)) continue;
     // F114: a phone entry is drawn at 390 × 844 (the page editor is the bottom-sheet quick edit there).
@@ -182,6 +185,13 @@ try {
       await page.addInitScript((home) => {
         localStorage.setItem("crust:page:/", JSON.stringify({ page: home, updatedAt: new Date().toISOString(), savedToGitHub: true }));
       }, demoHome);
+    }
+    if (samples) {
+      const t = JSON.parse(await readFile(new URL("../templates/corner.crust", import.meta.url), "utf8"));
+      await page.addInitScript(([chrome, home]) => {
+        localStorage.setItem("crust:draft:chrome", JSON.stringify(chrome));
+        localStorage.setItem("crust:page:/", JSON.stringify({ page: home, updatedAt: new Date().toISOString(), savedToGitHub: true }));
+      }, [{ header: t.header, footer: t.footer }, t.pages.find((p) => p.path === "/")]);
     }
     if (post) {
       await page.addInitScript((p) => {
