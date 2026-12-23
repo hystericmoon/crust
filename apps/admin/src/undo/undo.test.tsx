@@ -194,12 +194,13 @@ describe("undo: the keys", () => {
   });
 });
 
-describe("undo: in the builder", () => {
+// Each opens the whole editor, which takes over 5 seconds on a slow machine (as in page-drawing.test.tsx).
+describe("undo: in the builder", { timeout: 20_000 }, () => {
   const primary = () => document.getElementById("color-primary") as HTMLInputElement;
   const openStyles = async () => {
     location.hash = "#/edit?path=%2F&mode=full&place=look";
     render(<App />);
-    fireEvent.click(await screen.findByRole("button", { name: /^Colours/ }, { timeout: 5000 }));
+    fireEvent.click(await screen.findByRole("button", { name: /^Colours/ }, { timeout: 8000 }));
   };
 
   it("undoes a colour from the top bar, says so, keeps the focus, and Redo in the message brings it back", async () => {
