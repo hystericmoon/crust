@@ -13,14 +13,18 @@ message the owner asked for every time). Content JSON: `crust-content-format`.
 The message after every `/clear` stays the same: "Read HANDOVER.md on
 branch <branch> and continue".
 
-Last updated: 2026-12-23 (F141 client mode built); branch `ccr-d50f7e80-weuq18`.
+Last updated: 2026-12-23 (F139: he is at setup step 3); branch `ccr-d50f7e80-weuq18`.
 
 ## Now: F139, once his Google setup is done; nothing else is unbuilt
 
-1. **F139** Google sign-in waits for his setup (BLOCKED.md, docs/setup-google-login.md). He was walked through it on 2026-12-23 and may
-   be partway: ask which step he is at, and guide him one step at a time. When he says it is done, check saving, publishing, signing out
-   and the sign-in error messages. Until then: record his reviews, fix what he
-   names, and propose; new features are his to add.
+1. **F139** Google sign-in: **he is at step 3 of 4** (2026-12-23), guided one step at a time; wait for his "ok" after each.
+   - Done: step 1, team name `snowy-lake-e37d` (read from the editor's sign-in redirect). Step 2, he said "ok": Google project, consent screen,
+     test user and key exist. Nobody has checked them except him.
+   - Now: step 3, he got the full instructions but has not confirmed: add Google in Cloudflare (Client ID = App ID, secret), Test, and check that
+     Google and One-time PIN are both allowed for Crust admin. Repeat these from docs/setup-google-login.md. His Google tab holds the secret,
+     which may be shown only once: if it is closed, he adds a new secret under Clients, Crust admin. Never ask him to paste it.
+   - Then: step 4, a private window. When the button works, check saving, publishing, signing out and the sign-in error messages, and finish F139.
+   - After F139: guide him the same way through docs/setup-client-mode.md (item 2).
 2. **F141 client mode** is built (DECISIONS "F141"). It switches on with two settings only he can make (docs/setup-client-mode.md). When he
    says "done": the editor has to be deployed once more (any merge to main does it), then check that he still gets the builder and that
    People shows him as owner. Code: `apps/admin/src/client/`, `server/people.ts`, `server/client.ts`.
