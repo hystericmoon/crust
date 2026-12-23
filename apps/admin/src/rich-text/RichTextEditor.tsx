@@ -47,9 +47,11 @@ export interface RichTextEditorProps {
   floating?: boolean;
   /** F090: put the cursor in the text as soon as it appears. */
   autoFocus?: boolean;
+  /** F141: false leaves out adding and changing links (a client's links are the designer's). */
+  links?: boolean;
 }
 
-export function RichTextEditor({ label, labelSuffix, value, onChange, id, floating, autoFocus }: RichTextEditorProps) {
+export function RichTextEditor({ label, labelSuffix, value, onChange, id, floating, autoFocus, links = true }: RichTextEditorProps) {
   const own = useId();
   // Puck can draw a field twice (one copy hidden), so ids get our own suffix.
   const editorId = `${id ?? "rt"}-${own.replace(/[^a-zA-Z0-9_-]/g, "")}`;
@@ -75,13 +77,13 @@ export function RichTextEditor({ label, labelSuffix, value, onChange, id, floati
         {labelSuffix ? <span className="rt-sr">{labelSuffix}</span> : null}
       </span>
       <LexicalComposer initialConfig={initialConfig}>
-        <Field editorId={editorId} labelId={labelId} value={value} onChange={onChange} autoFocus={autoFocus} />
+        <Field editorId={editorId} labelId={labelId} value={value} onChange={onChange} autoFocus={autoFocus} links={links} />
       </LexicalComposer>
     </div>
   );
 }
 
-function Field({ editorId, labelId, value, onChange, autoFocus }: { editorId: string; labelId: string; value: unknown; onChange: (v: RichText) => void; autoFocus?: boolean }) {
+function Field({ editorId, labelId, value, onChange, autoFocus, links }: { editorId: string; labelId: string; value: unknown; onChange: (v: RichText) => void; autoFocus?: boolean; links: boolean }) {
   const [editor] = useLexicalComposerContext();
   useEffect(() => {
     if (!autoFocus) return;
@@ -101,7 +103,7 @@ function Field({ editorId, labelId, value, onChange, autoFocus }: { editorId: st
     const key = e.key.toLowerCase();
     if (key === "k" && !e.shiftKey) {
       e.preventDefault();
-      openLink();
+      if (links) openLink();
     } else if (e.shiftKey && (e.code === "Digit8" || key === "*")) {
       e.preventDefault();
       toggleList(editor, "ul");
@@ -112,7 +114,7 @@ function Field({ editorId, labelId, value, onChange, autoFocus }: { editorId: st
   };
   return (
     <div className="rt-field" onKeyDown={onKeyDown}>
-      <Toolbar editorId={editorId} onLink={openLink} linkOpen={linkOpen} />
+      <Toolbar editorId={editorId} onLink={links ? openLink : null} linkOpen={linkOpen} />
       <div className="rt-body">
       <RichTextPlugin
         contentEditable={
@@ -241,7 +243,7 @@ const icons: Record<string, ReactNode> = {
 const isMac = typeof navigator !== "undefined" && /Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent);
 const mod = isMac ? "⌘" : "Ctrl+";
 
-function Toolbar({ editorId, onLink, linkOpen }: { editorId: string; onLink: () => void; linkOpen: boolean }) {
+function Toolbar({ editorId, onLink, linkOpen }: { editorId: string; onLink: (() => void) | null; linkOpen: boolean }) {
   const [editor] = useLexicalComposerContext();
   const active = useActive(editor);
   const [focus, setFocus] = useState(0);
@@ -249,7 +251,7 @@ function Toolbar({ editorId, onLink, linkOpen }: { editorId: string; onLink: () 
   const buttons: { key: string; label: string; pressed: boolean; run: () => void }[] = [
     { key: "bold", label: `Bold (${mod}B)`, pressed: active.bold, run: () => editor.dispatchCommand(FORMAT_TEXT_COMMAND, "bold") },
     { key: "italic", label: `Italic (${mod}I)`, pressed: active.italic, run: () => editor.dispatchCommand(FORMAT_TEXT_COMMAND, "italic") },
-    { key: "link", label: `Link (${mod}K)`, pressed: active.link || linkOpen, run: onLink },
+    ...(onLink ? [{ key: "link", label: `Link (${mod}K)`, pressed: active.link || linkOpen, run: onLink }] : []),
     { key: "ul", label: `Bulleted list (${mod}${isMac ? "⇧" : "Shift+"}8)`, pressed: active.list === "ul", run: () => toggleList(editor, "ul") },
     { key: "ol", label: `Numbered list (${mod}${isMac ? "⇧" : "Shift+"}7)`, pressed: active.list === "ol", run: () => toggleList(editor, "ol") },
   ];

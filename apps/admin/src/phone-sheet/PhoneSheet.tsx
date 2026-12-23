@@ -17,9 +17,11 @@ export interface PhoneSheetProps {
   children: ReactNode;
   /** How many things a tab has to fix (Publish): shown as a dot with the number, and said as "Publish, 2 to fix". */
   todo?: Partial<Record<SheetTab, number>>;
+  /** F141: the client's sheet has its own tabs (Edit, Pages, Send). */
+  tabs?: typeof TABS;
 }
 
-export function PhoneSheet({ tab, onTab, size, onSize, children, todo = {} }: PhoneSheetProps) {
+export function PhoneSheet({ tab, onTab, size, onSize, children, todo = {}, tabs = TABS }: PhoneSheetProps) {
   const base = useId();
   const root = useRef<HTMLElement>(null);
 
@@ -30,11 +32,11 @@ export function PhoneSheet({ tab, onTab, size, onSize, children, todo = {} }: Ph
   }, []);
 
   const tabsKey = (e: KeyboardEvent<HTMLElement>) => {
-    const i = TABS.findIndex((t) => t.id === tab);
-    const next = e.key === "ArrowRight" ? i + 1 : e.key === "ArrowLeft" ? i - 1 : e.key === "Home" ? 0 : e.key === "End" ? TABS.length - 1 : null;
+    const i = tabs.findIndex((t) => t.id === tab);
+    const next = e.key === "ArrowRight" ? i + 1 : e.key === "ArrowLeft" ? i - 1 : e.key === "Home" ? 0 : e.key === "End" ? tabs.length - 1 : null;
     if (next === null) return;
     e.preventDefault();
-    const to = TABS[(next + TABS.length) % TABS.length]!;
+    const to = tabs[(next + tabs.length) % tabs.length]!;
     onTab(to.id);
     requestAnimationFrame(() => root.current?.querySelector<HTMLElement>(`#${CSS.escape(`${base}-${to.id}`)}`)?.focus());
   };
@@ -53,7 +55,7 @@ export function PhoneSheet({ tab, onTab, size, onSize, children, todo = {} }: Ph
         <span className="ps-grip" aria-hidden="true" />
         <div className="ps-row">
           <div role="tablist" aria-label="Page tools" className="ps-tabs" onKeyDown={tabsKey}>
-            {TABS.map((t) => (
+            {tabs.map((t) => (
               <button
                 key={t.id}
                 id={`${base}-${t.id}`}

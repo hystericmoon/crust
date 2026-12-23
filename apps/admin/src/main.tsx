@@ -1,4 +1,4 @@
-import { StrictMode } from "react";
+import { lazy, StrictMode, Suspense } from "react";
 import { createRoot } from "react-dom/client";
 // F085: without Puck's Inter download (the app uses the bundled Instrument Sans; the desktop app works offline).
 import "@puckeditor/core/no-external.css";
@@ -30,6 +30,7 @@ import "./app-theme/app-look.css";
 import { applyTheme, followSystemTheme, resolveTheme, storedTheme, systemTheme } from "./app-theme/theme";
 import { installAppFonts } from "./app-theme/fonts";
 import { installSpotlight } from "./app-theme/spotlight";
+import { Gate } from "./client/Gate";
 import { isDesktop, launchDesktop } from "./desktop/desktop";
 import type { FirstRunContext } from "./first-run/first-run";
 
@@ -38,6 +39,8 @@ applyTheme(resolveTheme(storedTheme(), systemTheme()));
 followSystemTheme();
 installAppFonts();
 installSpotlight();
+
+const App = lazy(() => import("./App").then((m) => ({ default: m.App })));
 
 const root = document.getElementById("root");
 if (!root) throw new Error("Missing #root element");
@@ -73,10 +76,14 @@ async function start(el: HTMLElement) {
     );
     return;
   }
-  const { App } = await import("./App");
+  // F141: a client who signs in gets their own page; the builder isn't even loaded for them.
   createRoot(el).render(
     <StrictMode>
-      <App />
+      <Gate>
+        <Suspense fallback={null}>
+          <App />
+        </Suspense>
+      </Gate>
     </StrictMode>,
   );
 }

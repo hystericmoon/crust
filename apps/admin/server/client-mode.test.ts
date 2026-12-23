@@ -1,5 +1,5 @@
 /** F141 client mode on the server: who gets in, what a client may save, and that nothing about them can be read in the files. */
-import { defaultTokens, richParagraphs, type Page } from "@crust/blocks";
+import { defaultTokens, richParagraphs, type Page, type RichText } from "@crust/blocks";
 import { beforeAll, beforeEach, describe, expect, it } from "vitest";
 import { clearAccessKeyCache } from "./access";
 import * as api from "./api";
@@ -223,7 +223,7 @@ describe("client mode: what a client may change", () => {
   });
 
   it("refuses the design, links and odd values, and keeps nothing of them", async () => {
-    const rich = (href: string) => ({ rich: 1, blocks: [{ type: "p", children: [{ text: "Look", href }] }] }) as const;
+    const rich = (href: string): RichText => ({ rich: 1, blocks: [{ type: "p", children: [{ text: "Look", href }] }] });
     const refused: [string, unknown][] = [
       ["level", [edit("h:level", "h1", "h2")]],
       ["button", [edit("b:label", "Order", "Buy")]],
