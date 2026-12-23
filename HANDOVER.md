@@ -17,7 +17,9 @@ Last updated: 2026-12-23 (F141 client mode built); branch `ccr-d50f7e80-weuq18`.
 
 ## Now: F139, once his Google setup is done; nothing else is unbuilt
 
-1. **F139** Google sign-in waits for his setup (BLOCKED.md, docs/setup-google-login.md). Until then: record his reviews, fix what he
+1. **F139** Google sign-in waits for his setup (BLOCKED.md, docs/setup-google-login.md). He was walked through it on 2026-12-23 and may
+   be partway: ask which step he is at, and guide him one step at a time. When he says it is done, check saving, publishing, signing out
+   and the sign-in error messages. Until then: record his reviews, fix what he
    names, and propose; new features are his to add.
 2. **F141 client mode** is built (DECISIONS "F141"). It switches on with two settings only he can make (docs/setup-client-mode.md). When he
    says "done": the editor has to be deployed once more (any merge to main does it), then check that he still gets the builder and that
