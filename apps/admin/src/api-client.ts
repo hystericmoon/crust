@@ -12,6 +12,8 @@ export type ApiResult<T = Record<string, never>> =
       notConfigured?: boolean;
       /** The thing asked for doesn't exist (404). */
       missing?: boolean;
+      /** F139: the sign-in ran out while Crust was open. */
+      signedOut?: boolean;
       /** F141: signed in, but not invited to this site. */
       notInvited?: boolean;
       /** F141: what was looked at isn't what is there now. */
@@ -21,14 +23,18 @@ export type ApiResult<T = Record<string, never>> =
     };
 
 const NOT_AVAILABLE = "Saving isn't available here yet.";
+const SIGNED_OUT = "Your sign-in has run out. Open Crust in a new tab and sign in, then come back here and try again.";
 
 export async function call<T>(path: string, init?: RequestInit): Promise<ApiResult<T>> {
   let res: Response;
   try {
-    res = await fetch(path, { credentials: "same-origin", ...init });
+    // F139: with this header Cloudflare Access answers 401 when the sign-in has run out. Without it, it redirects to its
+    // own sign-in page, which the browser blocks, and that looks like a lost connection.
+    res = await fetch(path, { credentials: "same-origin", ...init, headers: { ...(init?.headers as Record<string, string>), "X-Requested-With": "XMLHttpRequest" } });
   } catch {
     return { ok: false, error: "Couldn't reach the server. Check your connection and try again." };
   }
+  if (res.status === 401) return { ok: false, error: SIGNED_OUT, signedOut: true };
   // Without the server functions (local preview), the app's own page comes back instead of JSON.
   if (!res.headers.get("Content-Type")?.includes("application/json")) {
     return { ok: false, error: NOT_AVAILABLE, notConfigured: true };

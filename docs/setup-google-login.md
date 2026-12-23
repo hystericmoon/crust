@@ -26,7 +26,8 @@ For Crust it is `snowy-lake-e37d` (checked 2026-12-23).
 ## 3. Add it to Cloudflare
 
 1. Open **Zero Trust → Integrations → Identity providers → Add new identity provider → Google**.
-2. Paste the Client ID (called App ID there) and the Client secret. Save, then press **Test**.
+2. Paste the Client ID (some screens call it App ID) and the Client secret. If the browser filled the boxes with your
+   email and a saved password, empty them first. Leave PKCE off. Save, then press **Test**.
 3. Open **Access → Applications → Crust admin** and check that both Google and One-time PIN are allowed as login methods.
 
 ## 4. Check
@@ -41,6 +42,7 @@ allowed in the Crust admin policy; any other address is refused.
 | `redirect_uri_mismatch` | The redirect address in step 2.3 has a typo or an extra slash at the end |
 | "Access blocked" from Google | Your email isn't a test user yet (step 2.5) |
 | Cloudflare says you don't have access | You picked a Google account with a different email |
+| "Your sign-in has run out" in Crust | Open Crust in a new tab, sign in, go back and press Try again. Nothing is lost |
 | No Google button | Google isn't switched on for Crust admin (step 3.3) |
 
 **Clients:** while Google says "Testing", they would need to be test users too. They can use the email code instead.

@@ -1024,3 +1024,9 @@ Owner chose 2A (https://claude.ai/artifact/XbbzAiXRsqKyso1Ef8cfYE). Code: `apps/
 - **The count reads "1 sent"** next to the number of changes waiting: one number for two different things would mislead.
 - **People sits in Your site** and is left out of the desktop app, where nobody signs in. Crust sends no email; the owner passes the link on.
 - **Moving parts stand still** while a client works on the page (WCAG 2.2.2), and locked parts can be reached with Tab so the reason is heard.
+
+## 2026-12-23 F139 Google sign-in (Claude, reversible)
+
+- Google and the email code are set up in Cloudflare Access; Crust's own code doesn't know which one was used, so saving, publishing and signing out take the same path.
+- **Expired sign-in found on the way:** Access redirected the save to its own page, the browser blocked that, and Crust said "check your connection". Every request now sends `X-Requested-With: XMLHttpRequest`, for which Access answers 401 (checked on the live address), and any 401 reads "Your sign-in has run out" with what to do.
+- The message sends people to a new tab instead of reloading, so an unsaved change stays on screen.
