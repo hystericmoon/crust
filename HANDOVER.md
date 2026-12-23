@@ -64,7 +64,8 @@ a small Team bio edit, and Claude checks that the commit reached main and Vercel
 
 ## Working tips
 
-- Run `npm run build` before `npm run check:builder`: it tests the last built admin.
+- Run `npm run build` before `npm run check:builder`: it tests the last built admin. All screens take about 18 minutes; run
+  `CHECK_PART=1/3`, `2/3` and `3/3` side by side instead.
 - Screenshots: photos fade in on scroll, so use `reducedMotion: 'reduce'` or they come out blank.
 - `store:pictures` does not rebuild demos; to rebuild with new CSS: `npx tsx scripts/store/demos-build.ts <empty dir>`.
 - Bring the branch up to date with `git merge origin/main` (force-push is denied).

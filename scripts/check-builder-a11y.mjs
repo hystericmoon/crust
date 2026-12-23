@@ -214,12 +214,17 @@ const fakeApp = await readFile(new URL("./fake-tauri.js", import.meta.url), "utf
 const server = await serve(distDir);
 const browser = await chromium.launch({ executablePath: process.env.CHROME_PATH || undefined });
 let failures = 0;
+// CHECK_PART=1/3: every third screen, so the parts can run side by side (CHECK_ONLY picks screens by name).
+const [part, parts] = (process.env.CHECK_PART ?? "1/1").split("/").map(Number);
+if (!(part >= 1 && part <= parts)) throw new Error("CHECK_PART looks like 1/3.");
+let turn = 0;
 try {
   // F085: every screen in the app's light look and in its dark look (the computer's setting, which the app follows).
   for (const scheme of ["light", "dark"])
   for (const [name, hash, post, select, clicks = [], { app, wait, firstRun, update, media, then = [], phone, samples, history, people } = {}] of screens) {
     const label = `${name} (${scheme})`;
     if (process.env.CHECK_ONLY && !new RegExp(process.env.CHECK_ONLY).test(name)) continue;
+    if (turn++ % parts !== part - 1) continue;
     // F114: a phone entry is drawn at 390 × 844 (the page editor is the bottom-sheet quick edit there).
     const page = await browser.newPage({ viewport: phone ? { width: 390, height: 844 } : { width: 1440, height: 900 }, colorScheme: scheme, ...(phone ? { hasTouch: true, isMobile: true } : {}) });
     if (media) {
