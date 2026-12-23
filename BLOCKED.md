@@ -7,6 +7,7 @@ removes an item once it's done.
 | Since | Feature | What's needed from the owner |
 |---|---|---|
 | 2026-12-22 | F139 Google sign-in | Create the Google sign-in key and add it in Cloudflare: docs/setup-google-login.md. Everything else can go on without it. |
+| 2026-12-23 | F141 client mode | Two settings in Cloudflare before the first invitation, then one step per client: docs/setup-client-mode.md. The editor works as before without them. |
 
 ## Parked: free first (owner, 2026-11-11)
 

@@ -27,18 +27,20 @@ function sectionsFor({ site }: PreviewSite, page: Page, sections: LinkedSectionF
   return new Map([...used.map((id): [string, LinkedSectionFile] => [id, { id, name: id, savedAt: "", content: [] }]), ...sections.map((s): [string, LinkedSectionFile] => [s.id, s])]);
 }
 
-export function previewHtml(preview: PreviewSite, page: Page, sections: LinkedSectionFile[] = [], mark?: ReadonlySet<string>): string {
+export function previewHtml(preview: PreviewSite, page: Page, sections: LinkedSectionFile[] = [], mark?: ReadonlySet<string>, inert = true): string {
   const { site, tokens } = preview;
   try {
-    return renderPage({ ...site, tokens } as Site, page, baseCss, { linkedSections: sectionsFor(preview, page, sections), mark }).replace("</head>", `${INERT}</head>`);
+    return renderPage({ ...site, tokens } as Site, page, baseCss, { linkedSections: sectionsFor(preview, page, sections), mark }).replace("</head>", `${inert ? INERT : ""}</head>`);
   } catch {
     return "";
   }
 }
 
-export function PagePreview({ preview, page }: { preview: PreviewSite; page: Page }) {
+/** `sections`: the shared sections, where they are known already (F141, a client's page); otherwise the builder's own list. */
+export function PagePreview({ preview, page, sections: given }: { preview: PreviewSite; page: Page; sections?: LinkedSectionFile[] }) {
   const deferred = useDeferredValue(page);
-  const { sections } = useLinkedSections();
+  const { sections: listed } = useLinkedSections();
+  const sections = given ?? listed;
   // The site details arrive as a new object every render; compare them by value.
   const siteKey = JSON.stringify(preview.site);
   const html = useMemo(

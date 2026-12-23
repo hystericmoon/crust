@@ -17,6 +17,9 @@ import { ThemeToggle } from "../app-theme/ThemeToggle";
 import { PagePreview, type PreviewSite } from "../phone-sheet/PagePreview";
 import { PhoneSheet } from "../phone-sheet/PhoneSheet";
 import { sizeForTab, type SheetSize, type SheetTab } from "../phone-sheet/sheet";
+import { applyEdits } from "../client/edits";
+import { SentToYou } from "../client/SentToYou";
+import { sentWords, usePeople } from "../client/people-store";
 import { PagesTab, PublishTab } from "../phone-sheet/Tabs";
 import { placeHref } from "../app-frame/SiteNav";
 import { PhoneHistory } from "../history/PhoneHistory";
@@ -153,6 +156,22 @@ export function QuickEdit({ page: initial, githubOn, saveMessage, pages, preview
         : `Saved, but publishing didn't start: ${res.error} Try Publish on the Pages screen.`,
     );
     setBusy(false);
+  };
+
+  // F141: "Add and publish", once the client's changes are on the page here too.
+  const sent = usePeople().requests.length;
+  const [publishAdded, setPublishAdded] = useState(false);
+  useEffect(() => {
+    if (!publishAdded) return;
+    setPublishAdded(false);
+    if (todo) setStatus("Added. Fix what’s listed here first, then publish.");
+    else void saveAndPublish();
+  }, [publishAdded]); // eslint-disable-line react-hooks/exhaustive-deps
+  const addSent = (edits: Parameters<typeof applyEdits>[1]) => {
+    const next = applyEdits(page, edits);
+    setData(toPuckData(next));
+    setBefore(null);
+    if (!dirty) saveLocalDraft(next, true);
   };
 
   // F137: sample words in the header and footer stop publishing too.
@@ -300,7 +319,6 @@ export function QuickEdit({ page: initial, githubOn, saveMessage, pages, preview
         <button
           type="button"
           className="qe-publish"
-          aria-label={todo ? `Publish, ${todo} to fix` : undefined}
           onClick={() => {
             setTab("publish");
             setSize((s) => sizeForTab(s));
@@ -312,6 +330,13 @@ export function QuickEdit({ page: initial, githubOn, saveMessage, pages, preview
               {todo}
             </span>
           ) : null}
+          {todo ? <span className="af-sr">, {todo} to fix</span> : null}
+          {sent ? (
+            <span className="ps-badge" aria-hidden="true">
+              {sent} sent
+            </span>
+          ) : null}
+          {sent ? <span className="af-sr">, {sentWords(sent)}</span> : null}
         </button>
         <ThemeToggle />
       </header>
@@ -327,7 +352,10 @@ export function QuickEdit({ page: initial, githubOn, saveMessage, pages, preview
           ) : tab === "pages" ? (
             <PagesTab pages={pages && pages.length ? pages : [{ path: initial.path, title: page.title }]} current={initial.path} fullBuilder={fullBuilderHref(initial.path)} />
           ) : (
+            <>
+            {githubOn ? <div className="ps-tab-body"><SentToYou open={{ path: initial.path, apply: addSent }} onPublish={() => setPublishAdded(true)} /></div> : null}
             <PublishTab checks={checks} githubOn={githubOn} busy={busy} onPublish={() => void saveAndPublish()} onFix={fix} status={statusText} />
+            </>
           )}
         </PhoneSheet>
       </main>

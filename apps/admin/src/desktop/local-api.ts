@@ -20,6 +20,7 @@ import {
   handleStatus,
   type Env,
 } from "../../server/api";
+import { handleClient, handlePeople } from "../../server/client";
 import { handleDesigns } from "../../server/designs";
 import { handleHistory } from "../../server/history";
 import { handleMedia, handleMediaFile } from "../../server/media";
@@ -33,6 +34,7 @@ type Method = "GET" | "POST";
 /** The same addresses and methods as apps/admin/functions/api. */
 export const routes: Record<string, Partial<Record<Method, Handler>>> = {
   "/api/changes": { GET: handleChanges },
+  "/api/client": { GET: handleClient, POST: handleClient },
   "/api/delete": { POST: handleDelete },
   "/api/deleted": { GET: handleDeleted },
   "/api/designs": { GET: handleDesigns, POST: handleDesigns },
@@ -42,6 +44,7 @@ export const routes: Record<string, Partial<Record<Method, Handler>>> = {
   "/api/media": { GET: handleMedia, POST: handleMedia },
   "/api/page": { GET: handlePage },
   "/api/pages": { GET: handlePages },
+  "/api/people": { GET: handlePeople, POST: handlePeople },
   "/api/posts": { GET: handlePosts, POST: handlePosts },
   "/api/publish": { GET: handlePublish, POST: handlePublish },
   "/api/rename": { POST: handleRename },

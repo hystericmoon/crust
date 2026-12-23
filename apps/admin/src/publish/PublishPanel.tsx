@@ -55,6 +55,10 @@ function SampleContent({ pages, everyPage }: { pages: { path: string; title: str
   );
 }
 
+const PUBLISH_NOW = "crust:publish-now";
+/** F141: "Add and publish" presses this panel's Publish, with everything it checks first. */
+export const publishNow = () => window.dispatchEvent(new Event(PUBLISH_NOW));
+
 /** The latest publish, in the owner's words. */
 export function describeRun(run: PublishRun | undefined): { label: string; tone: "idle" | "busy" | "ok" | "error" } {
   if (!run) return { label: "Not published yet.", tone: "idle" };
@@ -126,6 +130,18 @@ export function PublishPanel({ githubOn, siteUrl, changes = null, titles = new M
     if (drafts.length && onSaveDrafts) setAsking(true);
     else void publish();
   };
+
+  const request = useRef(requestPublish);
+  request.current = requestPublish;
+  useEffect(() => {
+    if (!githubOn) return;
+    const on = () => {
+      publishRef.current?.focus();
+      request.current();
+    };
+    window.addEventListener(PUBLISH_NOW, on);
+    return () => window.removeEventListener(PUBLISH_NOW, on);
+  }, [githubOn]);
 
   const publish = async () => {
     if (busy) return;

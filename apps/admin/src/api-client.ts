@@ -6,11 +6,23 @@ import type { BlogSettings, DesignKind, LinkedSectionFile, MediaItem, Page, Page
 
 export type ApiResult<T = Record<string, never>> =
   | ({ ok: true } & T)
-  | { ok: false; error: string; notConfigured?: boolean; /** The thing asked for doesn't exist (404). */ missing?: boolean };
+  | {
+      ok: false;
+      error: string;
+      notConfigured?: boolean;
+      /** The thing asked for doesn't exist (404). */
+      missing?: boolean;
+      /** F141: signed in, but not invited to this site. */
+      notInvited?: boolean;
+      /** F141: what was looked at isn't what is there now. */
+      changed?: boolean;
+      /** F141: the field to put right. */
+      field?: string;
+    };
 
 const NOT_AVAILABLE = "Saving isn't available here yet.";
 
-async function call<T>(path: string, init?: RequestInit): Promise<ApiResult<T>> {
+export async function call<T>(path: string, init?: RequestInit): Promise<ApiResult<T>> {
   let res: Response;
   try {
     res = await fetch(path, { credentials: "same-origin", ...init });
@@ -29,7 +41,7 @@ async function call<T>(path: string, init?: RequestInit): Promise<ApiResult<T>> 
   }
 }
 
-const post = (body: unknown): RequestInit => ({
+export const post = (body: unknown): RequestInit => ({
   method: "POST",
   headers: { "Content-Type": "application/json", "X-Crust": "1" },
   body: JSON.stringify(body),
@@ -38,7 +50,8 @@ const post = (body: unknown): RequestInit => ({
 export const saveContent = (body: { kind: "page"; page: Page } | { kind: "site"; site: Site }) =>
   call<{ path: string; commit: string; url: string }>("/api/save", post(body));
 
-export const getStatus = () => call<{ configured: boolean; email?: string; missing?: string[] }>("/api/status");
+/** F141: `client` is there when an invited client is signed in. */
+export const getStatus = () => call<{ configured: boolean; email?: string; missing?: string[]; client?: { id: string; name: string } }>("/api/status");
 
 export interface PageSummary {
   path: string;

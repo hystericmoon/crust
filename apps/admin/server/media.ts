@@ -94,13 +94,14 @@ const checkAlt = (alt: unknown): string | null =>
  */
 export async function handleMedia(request: Request, env: Env, fetchFn: typeof fetch = fetch): Promise<Response> {
   const write = request.method === "POST";
-  const user = await gate(request, env, fetchFn, write);
+  // F141: a client may see the photos and add one; the rest of the library is the owner's.
+  const user = await gate(request, env, fetchFn, write, "anyone");
   if (user instanceof Response) return user;
   const cfg = repoFor(env);
 
   if (!write) {
     try {
-      const [items, used] = await Promise.all([readFile(cfg, MEDIA_INDEX, fetchFn).then(parseMediaIndex), usage(cfg, fetchFn)]);
+      const [items, used] = await Promise.all([readFile(cfg, MEDIA_INDEX, fetchFn).then(parseMediaIndex), user.person ? {} : usage(cfg, fetchFn)]);
       items.sort((a, b) => b.uploadedAt.localeCompare(a.uploadedAt));
       return json(200, { ok: true, items, usage: used });
     } catch (e) {
@@ -116,6 +117,8 @@ export async function handleMedia(request: Request, env: Env, fetchFn: typeof fe
   } catch {
     return fail(400, "The data sent wasn't valid JSON.");
   }
+
+  if (user.person && body.action !== "upload") return fail(403, "Your designer looks after the photo library. You can add photos to it.", { clientOnly: true });
 
   try {
     const items = parseMediaIndex(await readFile(cfg, MEDIA_INDEX, fetchFn));
@@ -147,7 +150,7 @@ export async function handleMedia(request: Request, env: Env, fetchFn: typeof fe
           { path: `${MEDIA_FOLDER}/${file}`, content: "", base64: body.data },
           { path: MEDIA_INDEX, content: serializeIndex([...items, item]) },
         ],
-        `Upload photo ${file} from the builder\n\nUploaded by ${user.email}`,
+        `Upload photo ${file} from the builder\n\nUploaded by ${user.person ? "a client" : user.email}`,
         fetchFn,
       );
       return json(200, { ok: true, item, commit: result.commit });
@@ -210,7 +213,7 @@ export async function handleMedia(request: Request, env: Env, fetchFn: typeof fe
 
 /** GET /media/<file>: a library photo, so the builder shows it at the address pages use. */
 export async function handleMediaFile(request: Request, env: Env, file: string, fetchFn: typeof fetch = fetch): Promise<Response> {
-  const user = await gate(request, env, fetchFn, false);
+  const user = await gate(request, env, fetchFn, false, "anyone");
   if (user instanceof Response) return user;
   if (!isMediaFile(file)) return new Response("Not found", { status: 404 });
   try {

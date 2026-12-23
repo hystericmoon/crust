@@ -17,6 +17,7 @@ import { addPhoto, loadMedia, removePhoto, useMedia } from "../media/store";
 import { desktopContent } from "../desktop/content";
 import { SIGN_OUT_URL } from "../sign-out";
 import { HISTORY_BUTTON, HistoryContext, HistoryPlace } from "../history/HistoryPlace";
+import { PeoplePanel } from "../client/PeoplePanel";
 import { FrameIcon, type FrameIconName } from "./icons";
 import { clearWantedPlace, OPEN_PLACE_EVENT, wantedPlace } from "./open-place";
 import { placeFromHash } from "./SiteNav";
@@ -242,7 +243,7 @@ export function MediaPanel() {
   );
 }
 
-type SitePlace = "pages" | "blog" | "media" | "header" | "footer" | "shared" | "designs" | "look" | "settings" | "help";
+type SitePlace = "pages" | "blog" | "media" | "header" | "footer" | "shared" | "designs" | "look" | "people" | "settings" | "help";
 
 const usePuck = createUsePuck();
 
@@ -356,6 +357,8 @@ export function railPlugins({ pages, hrefFor, quickEdit, pagesPanel, stylesPanel
       { id: "shared", label: "Shared sections", note: "Sections shown on several pages", icon: "layers" },
       { id: "designs", label: "Page designs", note: "Posts, the blog and “Page not found”", icon: "layout" },
       { id: "look", label: "Styles", note: "Colours, fonts, buttons and spacing", icon: "brush" },
+      // F141: the desktop app is one person on one computer; nobody signs in there.
+      { id: "people", label: "People", note: "Who may change words and photos", icon: "people", skip: desktopContent() !== null },
       { id: "settings", label: "Site settings", note: "Name, language, search, where it publishes", icon: "site" },
       { id: "help", label: "Help", note: "Shortcuts and next steps", icon: "help" },
     ];
@@ -447,6 +450,7 @@ export function railPlugins({ pages, hrefFor, quickEdit, pagesPanel, stylesPanel
           </a>
         </Panel>
       );
+    else if (place === "people") body = <PeoplePanel pages={pages()} />;
     else if (place === "settings")
       body = (
         <Panel title="Site settings">

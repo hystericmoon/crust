@@ -51,6 +51,7 @@ import {
 } from "./github";
 import { StoreError } from "./local-store";
 import type { ContentStore, Repo } from "./store";
+import { normalEmail, ownerEmails, PEOPLE_FILE, PeopleError, readPeople, renamedForPeople, type Person } from "./people";
 
 export interface Env {
   GITHUB_TOKEN?: string;
@@ -58,6 +59,10 @@ export interface Env {
   CONTENT_BRANCH?: string;
   ACCESS_TEAM_DOMAIN?: string;
   ACCESS_AUD?: string;
+  /** F141: the owner's email address (or addresses, with commas between). Without it everyone who can sign in is the owner. */
+  OWNER_EMAIL?: string;
+  /** F141: a long password that keeps the list of clients and what they send unreadable in the site's files. */
+  PEOPLE_KEY?: string;
   /**
    * F054: keep content in this store instead of GitHub (the desktop app's
    * local folder). There's no Cloudflare Access then: the app runs on the
@@ -96,8 +101,41 @@ export const githubConfig = (env: Env): GitHubConfig => ({
   branch: env.CONTENT_BRANCH || "main",
 });
 
-/** Shared gate. Returns the signed-in user, or the Response to send instead. */
-export async function gate(request: Request, env: Env, fetchFn: typeof fetch, write: boolean): Promise<AccessUser | Response> {
+/** Who is asking. `person` is there for a client (F141), and never for the owner. */
+export interface User extends AccessUser {
+  person?: Person;
+}
+
+/** Whether clients were ever invited to a repository, remembered for a minute: only asked while OWNER_EMAIL is missing. */
+const clientsSeen = new Map<string, { at: number; any: boolean }>();
+export const forgetClientsSeen = () => clientsSeen.clear();
+
+/**
+ * F141: the owner, or an invited client. Anyone else who can sign in is refused. When the settings that name the owner
+ * are gone but clients were invited, nobody gets in: treating a client as the owner would be worse than waiting.
+ */
+async function roleOf(user: AccessUser, env: Env, fetchFn: typeof fetch): Promise<User | Response> {
+  const owners = ownerEmails(env);
+  const cfg = githubConfig(env);
+  if (!owners.length) {
+    const key = `${cfg.repo}@${cfg.branch}`;
+    let seen = clientsSeen.get(key);
+    if (!env.PEOPLE_KEY && (!seen || Date.now() - seen.at > 60_000)) {
+      seen = { at: Date.now(), any: (await readFile(cfg, PEOPLE_FILE, fetchFn)) !== null };
+      clientsSeen.set(key, seen);
+    }
+    return env.PEOPLE_KEY || seen?.any ? fail(503, "Crust can't tell who the owner is: the OWNER_EMAIL setting is missing. Nobody can change the site until it's back.") : user;
+  }
+  if (owners.includes(normalEmail(user.email))) return user;
+  const person = (await readPeople(env, cfg, fetchFn)).find((p) => p.email === normalEmail(user.email));
+  return person ? { ...user, person } : fail(403, "This email address hasn't been invited to this site. Ask the site's owner to invite you.", { notInvited: true });
+}
+
+/**
+ * Shared gate. Returns the signed-in user, or the Response to send instead. Only the owner gets through, unless the
+ * endpoint says `"anyone"`: an endpoint added later is closed to clients until someone opens it on purpose.
+ */
+export async function gate(request: Request, env: Env, fetchFn: typeof fetch, write: boolean, who: "owner" | "anyone" = "owner"): Promise<User | Response> {
   const missing = env.store ? [] : missingSetup(env);
   if (missing.length) {
     return fail(503, `Saving to GitHub isn't switched on yet: ${missing.join(" and ")} still need setting up.`, { notConfigured: true });
@@ -111,14 +149,22 @@ export async function gate(request: Request, env: Env, fetchFn: typeof fetch, wr
     if (origin && origin !== new URL(request.url).origin) return fail(403, "This request came from another site.");
   }
   if (env.store) return { email: env.localUser || "you" };
+  let signedIn: AccessUser;
   try {
-    return await verifyAccessJwt(
+    signedIn = await verifyAccessJwt(
       request.headers.get("Cf-Access-Jwt-Assertion"),
       { teamDomain: env.ACCESS_TEAM_DOMAIN!, aud: env.ACCESS_AUD! },
       fetchFn,
     );
   } catch (e) {
     return fail(401, e instanceof AccessError ? e.message : "Couldn't check your sign-in.");
+  }
+  try {
+    const user = await roleOf(signedIn, env, fetchFn);
+    if (user instanceof Response || !user.person || who === "anyone") return user;
+    return fail(403, "Your designer looks after this part. You can change the words and photos on your pages.", { clientOnly: true });
+  } catch (e) {
+    return githubFailure(e);
   }
 }
 
@@ -136,7 +182,8 @@ export async function readBody(request: Request): Promise<unknown | Response> {
 export const keptIn = (env: Env) => (env.store ? "in this site" : "on GitHub");
 
 export const githubFailure = (e: unknown) =>
-  e instanceof StoreError
+  e instanceof PeopleError ? fail(500, e.message)
+    : e instanceof StoreError
     ? fail(e.status === 409 ? 409 : e.status === 404 ? 404 : e.status === 422 ? 422 : 500, e.message)
     : e instanceof GitHubError ? fail(e.status === 409 ? 409 : 502, e.message) : fail(502, "Couldn't reach GitHub. Try again in a minute.");
 
@@ -144,9 +191,9 @@ export const githubFailure = (e: unknown) =>
 export async function handleStatus(request: Request, env: Env, fetchFn: typeof fetch = fetch): Promise<Response> {
   const missing = env.store ? [] : missingSetup(env);
   if (missing.length) return json(200, { ok: true, configured: false, missing });
-  const user = await gate(request, env, fetchFn, false);
+  const user = await gate(request, env, fetchFn, false, "anyone");
   if (user instanceof Response) return user;
-  return json(200, { ok: true, configured: true, email: user.email });
+  return json(200, { ok: true, configured: true, email: user.email, ...(user.person ? { client: { id: user.person.id, name: user.person.name } } : {}) });
 }
 
 /** POST /api/save  { kind: "page", page } | { kind: "site", site } */
@@ -395,6 +442,8 @@ export async function handleRename(request: Request, env: Env, fetchFn: typeof f
         { path: pageFileFor(from), content: null },
         { path: REDIRECTS_FILE, content: serialize(redirects) },
         ...relinkChanges,
+        // F141: who may change this page, and what a client sent for it, move along.
+        ...(await renamedForPeople(env, cfg, from, to, fetchFn)),
       ],
       `Rename page ${from} to ${to} from the builder\n\nVisitors to ${from} are sent to ${to}.${links ? `\nUpdated ${links} link${links === 1 ? "" : "s"} to the new address.` : ""}\nRenamed by ${user.email}`,
       fetchFn,

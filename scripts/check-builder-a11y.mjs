@@ -156,6 +156,22 @@ const screens = [
   ["posts screen with designs", "/#/posts", null, null, [], { wait: ".dz-status" }],
   // F081: the media library's photo details with the focal point picker.
   ["media library, focal point", "/#/edit?path=/", null, '[data-puck-component^="Card"]', [], { media: true, then: ['button:has-text("Choose photo"):visible', '.mp-photo[data-file="stage.jpg"]'] }],
+  // F141: client mode. The client's side: their pages, their page, a photo, sending, the phone; someone not invited.
+  ["client, their pages", "/", null, null, [], { people: "client", wait: ".cm-page" }],
+  ["client, their page", "/#/my-page?path=%2F", null, null, ['button:has-text("Next part to change")'], { people: "client", wait: ".cm-frame" }],
+  ["client, changing a photo", "/#/my-page?path=%2F", null, null, ["frame:.cm-frame [data-cm-pill]"], { people: "client", media: true, wait: ".cm-frame" }],
+  ["client, all parts in a list", "/#/my-page?path=%2F", null, null, ['button:has-text("All parts in a list")'], { people: "client", wait: ".cm-frame" }],
+  ["client, sending", "/#/my-page?path=%2F", null, null, ['button:has-text("Send to designer")'], { people: "client", wait: ".cm-frame" }],
+  ["client, on the phone", "/#/my-page?path=%2F", null, null, [], { people: "client", wait: ".ps", phone: true }],
+  ["client, not invited", "/", null, null, [], { people: "stranger", wait: "h1" }],
+  // The owner's side: what was sent, looking at it, sending it back; People, the invitation form, and the one-time setup.
+  ["Sent to you, pages screen", "/#/", null, null, [], { people: "owner", wait: ".cm-sent" }],
+  ["Sent to you, looking at it", "/#/", null, null, [".cm-request button"], { people: "owner", wait: ".cm-sent" }],
+  ["Sent to you, sending back", "/#/", null, null, [".cm-request button", 'button:has-text("Send back…")'], { people: "owner", wait: ".cm-sent" }],
+  ["Sent to you, on the phone", "/#/edit?path=/", null, null, [".qe-publish"], { people: "owner", wait: ".qe-publish", phone: true }],
+  ["People", "/#/edit?path=%2F&mode=full&place=people", null, null, [".cm-getin summary"], { people: "owner", wait: ".cm-person" }],
+  ["People, inviting", "/#/edit?path=%2F&mode=full&place=people", null, null, [".cm-invite", '.cm-form button[type="submit"]'], { people: "owner", wait: ".cm-person" }],
+  ["People, setup", "/#/edit?path=%2F&mode=full&place=people", null, null, ['button:has-text("Make a password")'], { people: "setup", wait: ".cm-steps" }],
   // F113: the all-sites Templates list in the split, a second template on show.
   ["app Templates, split", "/#/sites?view=templates", null, null, [".as-templates li:nth-child(2) .sx-pick"], { app: "none", wait: ".sx-view iframe" }],
 ];
@@ -177,17 +193,38 @@ const historyOf = (count) => {
     page: (id) => ({ ok: true, page: id === ids[2] ? older : demoHome }),
   };
 };
+/** F141: the server's answers for the owner (one page sent, with a part both changed), a client, someone uninvited, and before setup. */
+const demoSite = JSON.parse(await readFile(new URL("../packages/render/src/fixtures/sample-content/site.json", import.meta.url), "utf8"));
+const homeWithPhoto = JSON.parse(JSON.stringify(demoHome).replace('"imageSrc":""', '"imageSrc":"/media/stage.jpg"'));
+const firstHeading = JSON.stringify(demoHome).match(/"type":"Heading","props":\{[^{}]*?"id":"([^"]+)"/)[1];
+const peopleAnswers = (who, path, method) => {
+  const request = { path: "/", title: "Home", state: "sent", reply: "", decidedAt: null, sentAt: "2026-12-22T09:00:00Z", note: "Can the button be green?", edits: [{ id: `${firstHeading}:text`, was: "Words from before", now: "Fresh bread every day" }] };
+  if (path === "/api/status") return who === "stranger" ? { ok: false, notInvited: true, error: "This email address hasn't been invited to this site." } : { ok: true, configured: true, ...(who === "client" ? { client: { id: "c1", name: "Rosa" } } : {}) };
+  if (path === "/api/client") return (q) => (q.get("path") ? { ok: true, page: homeWithPhoto, site: demoSite, sections: [], request: null } : { ok: true, name: "Rosa", pages: [{ path: "/", title: "Home", state: "returned" }, { path: "/menu", title: "Menu", state: null }] });
+  if (path === "/api/people" && method === "POST") return { ok: false, field: "name", error: "Write their name (up to 60 characters)." };
+  if (path === "/api/people")
+    return who === "setup"
+      ? { ok: true, available: true, missing: ["OWNER_EMAIL", "PEOPLE_KEY"], owners: [], people: [], requests: [] }
+      : { ok: true, available: true, missing: [], owners: ["owner@example.com"], people: [{ id: "c1", name: "Rosa", email: "rosa@bakery.example", pages: ["/"], addedAt: "2026-12-01T10:00:00Z" }], requests: [{ ...request, person: { id: "c1", name: "Rosa" } }] };
+  if (path === "/api/page" && method === "GET") return { ok: true, page: demoHome };
+  return null;
+};
 const fakeApp = await readFile(new URL("./fake-tauri.js", import.meta.url), "utf8");
 
 const server = await serve(distDir);
 const browser = await chromium.launch({ executablePath: process.env.CHROME_PATH || undefined });
 let failures = 0;
+// CHECK_PART=1/3: every third screen, so the parts can run side by side (CHECK_ONLY picks screens by name).
+const [part, parts] = (process.env.CHECK_PART ?? "1/1").split("/").map(Number);
+if (!(part >= 1 && part <= parts)) throw new Error("CHECK_PART looks like 1/3.");
+let turn = 0;
 try {
   // F085: every screen in the app's light look and in its dark look (the computer's setting, which the app follows).
   for (const scheme of ["light", "dark"])
-  for (const [name, hash, post, select, clicks = [], { app, wait, firstRun, update, media, then = [], phone, samples, history } = {}] of screens) {
+  for (const [name, hash, post, select, clicks = [], { app, wait, firstRun, update, media, then = [], phone, samples, history, people } = {}] of screens) {
     const label = `${name} (${scheme})`;
     if (process.env.CHECK_ONLY && !new RegExp(process.env.CHECK_ONLY).test(name)) continue;
+    if (turn++ % parts !== part - 1) continue;
     // F114: a phone entry is drawn at 390 × 844 (the page editor is the bottom-sheet quick edit there).
     const page = await browser.newPage({ viewport: phone ? { width: 390, height: 844 } : { width: 1440, height: 900 }, colorScheme: scheme, ...(phone ? { hasTouch: true, isMobile: true } : {}) });
     if (media) {
@@ -199,6 +236,13 @@ try {
       await page.route("**/media/*.jpg", async (r) =>
         r.fulfill({ contentType: "image/jpeg", body: await readFile(new URL(`./starter-templates/photos/${r.request().url().includes("stage") ? "signal/cinema-curtain" : "corner/tool-wall"}.jpg`, import.meta.url)) }),
       );
+    }
+    if (people) {
+      await page.route("**/api/*", (r) => {
+        const url = new URL(r.request().url());
+        const answer = peopleAnswers(people, url.pathname, r.request().method());
+        return answer ? r.fulfill({ json: typeof answer === "function" ? answer(url.searchParams) : answer }) : r.fallback();
+      });
     }
     if (history) {
       const saves = historyOf(history);
@@ -236,6 +280,10 @@ try {
         // "select:<css>=<value>" picks an option in a dropdown.
         const at = button.lastIndexOf("=");
         await page.locator(button.slice(7, at)).first().selectOption(button.slice(at + 1));
+      } else if (button.startsWith("frame:")) {
+        // "frame:<iframe> <css>" presses something inside a frame.
+        const [frame, ...rest] = button.slice(6).split(" ");
+        await page.frameLocator(frame).locator(rest.join(" ")).first().click();
       } else await page.locator(button).first().click();
       await page.waitForTimeout(800);
     }

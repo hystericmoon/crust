@@ -13,16 +13,17 @@ message the owner asked for every time). Content JSON: `crust-content-format`.
 The message after every `/clear` stays the same: "Read HANDOVER.md on
 branch <branch> and continue".
 
-Last updated: 2026-12-23 (F140 version history built); branch `ccr-d50f7e80-weuq18`.
+Last updated: 2026-12-23 (F141 client mode built); branch `ccr-d50f7e80-weuq18`.
 
-## Now: F139 if unblocked, otherwise F141 (owner, 2026-12-22)
+## Now: F139, once his Google setup is done; nothing else is unbuilt
 
-1. **F139** Google sign-in waits for his setup (BLOCKED.md). If still blocked, go on with **F141** client mode
-   (https://claude.ai/artifact/ANAvt2ADVfaW6eJRuogAc1): options drawn 2026-12-23,
-   https://claude.ai/artifact/UQvNid8UwrD9uzxfKD66ZW (`design/f141-client-mode-2026-12-23.html`), recommended A1. **Wait for his pick.**
-2. **Waiting for his review:** F136 guided start, F137 sample words, F138 one Undo, F140 version history (DECISIONS by id; code in
-   `apps/admin/src/first-run/`, `page-first/`, `undo/`, `history/` and `server/history.ts`).
-3. **Desktop app:** 0.1.3 is out. F136, F137, F138 and F140 come with the next version: ask him before releasing it.
+1. **F139** Google sign-in waits for his setup (BLOCKED.md, docs/setup-google-login.md). Until then: record his reviews, fix what he
+   names, and propose; new features are his to add.
+2. **F141 client mode** is built (DECISIONS "F141"). It switches on with two settings only he can make (docs/setup-client-mode.md). When he
+   says "done": the editor has to be deployed once more (any merge to main does it), then check that he still gets the builder and that
+   People shows him as owner. Code: `apps/admin/src/client/`, `server/people.ts`, `server/client.ts`.
+3. **Waiting for his review:** F136 guided start, F137 sample words, F138 one Undo, F140 version history, F141 client mode (DECISIONS by id).
+4. **Desktop app:** 0.1.3 is out. F136, F137, F138 and F140 come with the next version: ask him before releasing it.
 - **The live store:** ask him before publishing again.
 - **F130 audit, still open:** A-02, D-16, BC-12, BC-13 (DECISIONS "F130 second pass" and "F130, Bistro and Counsel").
 
@@ -63,7 +64,8 @@ a small Team bio edit, and Claude checks that the commit reached main and Vercel
 
 ## Working tips
 
-- Run `npm run build` before `npm run check:builder`: it tests the last built admin.
+- Run `npm run build` before `npm run check:builder`: it tests the last built admin. All screens take about 18 minutes; run
+  `CHECK_PART=1/3`, `2/3` and `3/3` side by side instead.
 - Screenshots: photos fade in on scroll, so use `reducedMotion: 'reduce'` or they come out blank.
 - `store:pictures` does not rebuild demos; to rebuild with new CSS: `npx tsx scripts/store/demos-build.ts <empty dir>`.
 - Bring the branch up to date with `git merge origin/main` (force-push is denied).
@@ -88,7 +90,7 @@ The main session's model per feature. Helpers always run on Sonnet 5.6 (CLAUDE.m
 
 ## Where things stand
 
-- **main** has everything through F140. **One PR per feature**; the session branch is brought up to date from main after each merge.
+- **main** has everything through F141. **One PR per feature**; the session branch is brought up to date from main after each merge.
 - **Merge and publish are automatic** since 2026-11-11 (`automerge.yml`; label a PR `hold` to stop it).
 - **Live site** https://crust-site.pages.dev. **Admin** https://crust-admin.pages.dev (main). Preview of the session
   branch: https://ccr-d50f7e80-weuq18.crust-admin.pages.dev (can't save).
