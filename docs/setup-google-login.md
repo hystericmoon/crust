@@ -8,6 +8,7 @@ and tell Claude. The email code keeps working, so you can't lock yourself out.
 ## 1. Find your team name (Cloudflare)
 
 Open **dash.cloudflare.com → Zero Trust → Settings → Team name and domain**. Write down the team name. Below it is called `TEAM`.
+For Crust it is `snowy-lake-e37d` (checked 2026-12-23).
 
 ## 2. Make the sign-in key (Google)
 
