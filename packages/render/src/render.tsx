@@ -1,6 +1,6 @@
 import { assertGradientsRead, config, HEADER_V2_CSS, needsHeaderV2Css, ICONS_CSS, needsIconCss, BLOCKS_V3_CSS, needsBlocksV3Css, SHOWPIECES_CSS, needsShowpiecesCss, hasVideoEmbed, VIDEO_EMBED_SCRIPT, INTERACTIVE_CSS, needsInteractiveCss, hasMapEmbed, interactiveTags, motionCss, heroStyle, hasDropdowns, DROPDOWN_SCRIPT, headerRoom, CONTACT_FORM_SCRIPT, hasBackgroundVideo, headerOverStyle, onlyFirstHeaderOver, VIDEO_SCRIPT, type SectionStyleId, fontPreloads, FormsContext, MissingLinkedSection, resolveLinkedSections, type LinkedSectionFile, hasContactForm, MediaContext, mediaFileOf, migrateChrome, variantFile, PageDesignContext, sortPosts, NOT_FOUND_TITLE, type PageDesignData, type PageDesigns, type FormsSetup, SiteFooterView, SiteHeaderView, tokensToCss, type MediaItem, type Page, type Post, type Site } from "@crust/blocks";
 import type { ComponentData, Data } from "@puckeditor/core";
-import type { ReactNode } from "react";
+import { createContext, useContext, type ReactNode } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 
 type AnyComponentConfig = {
@@ -24,11 +24,26 @@ function renderItem(item: ComponentData, editing = false): ReactNode {
     }
   }
   const id = String(item.props.id ?? item.type);
-  return <ComponentShell key={id} render={component.render} props={props} editing={editing} />;
+  return <ComponentShell key={id} id={id} render={component.render} props={props} editing={editing} />;
 }
 
-function ComponentShell({ render, props, editing }: { render: AnyComponentConfig["render"]; props: Record<string, unknown>; editing: boolean }) {
-  return <>{render({ ...props, puck: { isEditing: editing } })}</>;
+/** F140: blocks to point out in a comparison. Each gets a <crust-mark> around it; null (publishing) adds nothing. */
+const MarkContext = createContext<ReadonlySet<string> | null>(null);
+export const MARK_TAG = "crust-mark";
+
+function ComponentShell({ id, render, props, editing }: { id: string; render: AnyComponentConfig["render"]; props: Record<string, unknown>; editing: boolean }) {
+  const marked = useContext(MarkContext)?.has(id);
+  const drawn = <>{render({ ...props, puck: { isEditing: editing } })}</>;
+  return marked ? <crust-mark data-id={id}>{drawn}</crust-mark> : drawn;
+}
+
+declare module "react" {
+  // eslint-disable-next-line @typescript-eslint/no-namespace
+  namespace JSX {
+    interface IntrinsicElements {
+      "crust-mark": { "data-id": string; children?: ReactNode };
+    }
+  }
 }
 
 /** With the media library (F034), uploaded photos get their size and a srcset of resized copies. */
@@ -71,13 +86,14 @@ function pageLevel(items: ComponentData[], editing = false): ReactNode[] {
   return out;
 }
 
-export function renderBody(data: Data, media?: MediaItem[], forms?: FormsSetup, latest?: PageDesignData): string {
+export function renderBody(data: Data, media?: MediaItem[], forms?: FormsSetup, latest?: PageDesignData, mark?: ReadonlySet<string>): string {
   // F073: only the first block can carry the header.
   const inner = withMedia(<>{pageLevel(onlyFirstHeaderOver(data.content))}</>, media);
   // F119: "Latest posts" reads the newest posts from the design context.
   const blocks = latest ? <PageDesignContext.Provider value={latest}>{inner}</PageDesignContext.Provider> : inner;
   // F037: contact forms post to the Worker and come back to this page.
-  return toHtml(forms ? <FormsContext.Provider value={forms}>{blocks}</FormsContext.Provider> : blocks);
+  const body = forms ? <FormsContext.Provider value={forms}>{blocks}</FormsContext.Provider> : blocks;
+  return toHtml(mark ? <MarkContext.Provider value={mark}>{body}</MarkContext.Provider> : body);
 }
 
 /**
@@ -152,6 +168,8 @@ export interface RenderOptions {
   designs?: PageDesigns;
   /** Every post (F119): "Latest posts" blocks on pages and posts show the newest of them. */
   posts?: Post[];
+  /** F140: ids of blocks to wrap in <crust-mark>, for the builder's version history. Never set when publishing. */
+  mark?: ReadonlySet<string>;
 }
 
 /** F119: what "Latest posts" blocks read (newest first, without the posts' own blocks). */
@@ -188,7 +206,7 @@ export function renderPage(site: Site, input: Page, baseCss: string, options: Re
       title: page.title,
       // F094: the site's default description fills in for a page with none of its own.
       description: page.description.trim() ? page.description : (site.seo?.description ?? page.description),
-      body: renderBody(page.puck, options.media, formsFor(options, page.path), latestFor(site, options)),
+      body: renderBody(page.puck, options.media, formsFor(options, page.path), latestFor(site, options), options.mark),
       head: turnstileTag(options, page.puck) + videoTag(page.puck),
       headerOver: headerOverStyle(page.puck.content) ?? undefined,
       hero: heroStyle(page.puck.content) ?? undefined,

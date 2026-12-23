@@ -179,9 +179,9 @@ export class LocalStore implements ContentStore {
     return null;
   }
 
-  async recentCommits(path: string, perPage = 50): Promise<CommitSummary[]> {
+  async recentCommits(path: string, perPage = 50, from?: string): Promise<CommitSummary[]> {
     const out: CommitSummary[] = [];
-    for await (const { sha, commit, parentTree } of this.walk()) {
+    for await (const { sha, commit, parentTree } of this.walk(from)) {
       if (diff(parentTree, commit.tree).some((f) => inFolder(f.path, path))) {
         out.push({ sha, parent: commit.parent, message: commit.message, date: commit.date });
         if (out.length === perPage) break;
@@ -268,9 +268,9 @@ export class LocalStore implements ContentStore {
     return sha;
   }
 
-  /** Commits from the newest back, each with its parent's files. */
-  private async *walk(): AsyncGenerator<{ sha: string; commit: Commit; parentTree: Record<string, string> }> {
-    let sha = await this.head();
+  /** Commits from the newest (or `from`) back, each with its parent's files. */
+  private async *walk(from?: string): AsyncGenerator<{ sha: string; commit: Commit; parentTree: Record<string, string> }> {
+    let sha = from ?? (await this.head());
     for (let n = 0; sha && n < HISTORY_DEPTH; n++) {
       const commit = await this.commit(sha);
       const parentTree = commit.parent ? (await this.commit(commit.parent)).tree : {};

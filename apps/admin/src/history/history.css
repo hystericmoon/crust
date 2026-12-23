@@ -1,0 +1,95 @@
+/* F140: version history (A1). The list in the sidebar, then and now over the canvas. Tokens only. A picked version is
+   told by its bar and pressed state, never by colour alone; "Different" is written on every outline. */
+.hi-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.hi-open-button { gap: 6px; }
+.hi-title:focus, .hi-stage-title:focus, .hi-phone .ps-h:focus { outline: none; }
+
+.hi-list, .hi-saves, .hi-lines { list-style: none; margin: 0; padding: 0; }
+.hi-list { display: grid; gap: 4px; }
+.hi-version {
+  position: relative; display: grid; gap: 2px; width: 100%; min-height: 44px; padding: 8px 10px 8px 14px; border: 1px solid transparent; border-radius: 8px;
+  background: transparent; color: var(--app-ink); font: inherit; text-align: left; cursor: pointer;
+}
+.hi-version:hover { background: var(--app-hover); }
+.hi-version[aria-pressed="true"] { background: var(--app-acc-soft); border-color: var(--app-acc); }
+.hi-version[aria-pressed="true"]::before { content: ""; position: absolute; left: 4px; top: 8px; bottom: 8px; width: 4px; border-radius: 2px; background: var(--app-acc); }
+.hi-when { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 6px; font-weight: 600; }
+.hi-what { font-size: 13px; line-height: 1.4; color: var(--app-mute); overflow-wrap: anywhere; }
+.hi-version[aria-pressed="true"] .hi-what { color: var(--app-ink); }
+.hi-tag { padding: 0 7px; border: 1px solid var(--app-line-strong); border-radius: 999px; background: var(--app-panel); color: var(--app-ink); font-size: 12px; font-weight: 600; line-height: 18px; }
+.hi-open, .hi-link {
+  display: inline-flex; align-items: center; gap: 4px; min-height: 28px; padding: 0 8px; border: 0; border-radius: 6px; background: transparent;
+  color: var(--app-acc-ink, var(--app-ink)); font: inherit; font-size: 13px; font-weight: 500; cursor: pointer;
+}
+.hi-open { margin-left: 8px; }
+.hi-open:hover, .hi-link:hover { background: var(--app-hover); text-decoration: underline; }
+.hi-saves { display: grid; gap: 2px; margin: 2px 0 6px 14px; padding-left: 8px; border-left: 2px solid var(--app-line); }
+.hi-saves .hi-when { font-weight: 500; }
+.hi-more { justify-content: center; }
+.hi-more[aria-disabled="true"] { color: var(--app-mute); cursor: default; }
+.hi-empty { display: grid; gap: 6px; justify-items: start; padding: 14px; border: 1px dashed var(--app-line-strong); border-radius: 10px; font-size: 14px; line-height: 1.5; }
+.hi-empty h3 { margin: 0; font-size: 15px; }
+.hi-empty p { margin: 0; color: var(--app-mute); }
+.hi-note { margin: 0; font-size: 13px; line-height: 1.5; color: var(--app-mute); }
+/* Only there for the keyboard: past the rest of the list, to the pages. */
+.hi-skip { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); border: 0; }
+.hi-skip:focus-visible {
+  position: static; width: auto; height: auto; min-height: 32px; margin: 4px 0; padding: 0 12px; clip-path: none; border: 1px solid var(--app-line-strong); border-radius: 8px;
+  background: var(--app-panel); color: var(--app-ink); font: inherit; font-weight: 500;
+}
+
+/* Over the canvas */
+:root[data-history] .Puck [class*="_PuckCanvas_"] { position: relative; }
+.hi-stage { position: absolute; inset: 0; z-index: 6; display: flex; flex-direction: column; min-height: 0; background: var(--app-canvas); color: var(--app-ink); font: 14px/1.5 var(--app-font); }
+.hi-bar { flex: none; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; padding: 10px 16px; background: var(--app-panel); border-bottom: 1px solid var(--app-line); }
+.hi-stage-title { flex: 1 1 160px; min-width: 0; margin: 0; font-size: 15px; font-weight: 600; overflow-wrap: anywhere; }
+.hi-button {
+  min-height: 36px; padding: 0 14px; border: 1px solid var(--app-line-strong); border-radius: var(--app-r-btn, 8px); background: var(--app-panel); color: var(--app-ink);
+  font: inherit; font-weight: 600; cursor: pointer;
+}
+.hi-button:hover { background: var(--app-hover); }
+.hi-primary, .hi-primary:hover { background: var(--app-pri); border-color: var(--app-pri); color: var(--app-pri-fg); }
+.hi-seg { display: inline-flex; border: 1px solid var(--app-line-strong); border-radius: 8px; overflow: clip; background: var(--app-panel); }
+.hi-seg button { min-height: 34px; padding: 0 12px; border: 0; background: transparent; color: var(--app-ink); font: inherit; font-weight: 500; cursor: pointer; }
+.hi-seg button + button { border-left: 1px solid var(--app-line-strong); }
+.hi-seg button:hover { background: var(--app-hover); }
+.hi-seg button[aria-pressed="true"] { background: var(--app-acc-soft); font-weight: 700; box-shadow: inset 0 -3px 0 var(--app-acc); }
+.hi-stage :is(a, button, iframe):focus-visible, .hi-phone-stage :is(button, iframe):focus-visible { outline: 3px solid var(--app-acc); outline-offset: 2px; }
+.hi-seg button:focus-visible { outline-offset: -3px !important; }
+.hi-said { flex: none; display: grid; gap: 4px; justify-items: start; max-height: 38%; overflow: auto; padding: 10px 16px; background: var(--app-panel); border-bottom: 1px solid var(--app-line); }
+.hi-count { margin: 0; font-weight: 600; }
+.hi-count:empty { display: none; }
+.hi-lines { display: flex; flex-wrap: wrap; gap: 4px 6px; font-size: 13px; }
+.hi-lines li { display: inline-flex; align-items: center; min-height: 28px; max-width: 100%; }
+.hi-line {
+  min-height: 28px; max-width: 100%; padding: 3px 10px; border: 1px solid var(--app-line-strong); border-radius: 8px; background: transparent; color: var(--app-ink);
+  font: inherit; text-align: left; overflow-wrap: anywhere; cursor: pointer;
+}
+.hi-line:hover { background: var(--app-hover); }
+
+.hi-pages { flex: 1 1 0; min-height: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; padding: 12px 16px 16px; }
+.hi-pages[data-side="both"] { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.hi-side { display: flex; flex-direction: column; gap: 6px; min-width: 0; min-height: 0; }
+.hi-side-title { margin: 0; font-size: 13px; font-weight: 600; }
+.hi-frame-box { flex: 1 1 0; min-height: 0; overflow: hidden; border: 1px solid var(--app-line-strong); border-radius: 8px; background: var(--app-panel); }
+.hi-frame { display: block; width: 100%; height: 100%; border: 0; transform-origin: 0 0; }
+.hi-frame-box:has(iframe:focus-visible) { outline: 3px solid var(--app-acc); outline-offset: 2px; }
+.hi-undrawn { padding: 16px; border: 1px dashed var(--app-line-strong); border-radius: 8px; }
+
+/* Phone: 44 px targets, the switch above the page */
+.hi-phone-open { display: inline-flex; align-items: center; gap: 8px; align-self: flex-start; }
+.hi-phone-back { display: inline-flex; align-items: center; gap: 8px; }
+.hi-phone :is(.hi-open, .hi-link, .hi-line, .af-panel-link) { min-height: 44px; }
+.hi-phone-head { display: flex; align-items: center; gap: 12px; }
+.hi-phone-lines { padding: 4px 0 8px 14px; }
+.hi-phone-lines .hi-lines { display: grid; }
+.hi-phone .hi-phone-foot { display: flex; flex-direction: row; flex-wrap: wrap; align-items: center; gap: 8px 12px; }
+.hi-phone-foot .hi-count { flex: 1; font-size: 0.9375rem; }
+.hi-phone-stage { display: flex; flex-direction: column; height: 100%; min-height: 0; color: var(--app-ink); font: 14px/1.5 var(--app-font); }
+.hi-phone-stage .hi-seg { flex: none; border-width: 0 0 1px; border-radius: 0; }
+.hi-phone-stage .hi-seg button { flex: 1; min-height: 44px; }
+.hi-phone-stage .hi-pages { padding: 6px 8px 0; }
+
+@media (forced-colors: active) {
+  .hi-version[aria-pressed="true"], .hi-seg button[aria-pressed="true"] { outline: 2px solid Highlight; outline-offset: -2px; }
+}

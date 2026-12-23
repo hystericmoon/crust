@@ -13,15 +13,15 @@ message the owner asked for every time). Content JSON: `crust-content-format`.
 The message after every `/clear` stays the same: "Read HANDOVER.md on
 branch <branch> and continue".
 
-Last updated: 2026-12-23 (F138 one Undo built); branch `ccr-d50f7e80-weuq18`.
+Last updated: 2026-12-23 (F140 version history built); branch `ccr-d50f7e80-weuq18`.
 
-## Now: F140 (or F139 if unblocked), then F141 (owner, 2026-12-22)
+## Now: F139 if unblocked, otherwise F141 (owner, 2026-12-22)
 
-1. **F139** Google sign-in waits for his setup (BLOCKED.md). If still blocked, build **F140** version history, then **F141** client mode:
-   https://claude.ai/artifact/ANAvt2ADVfaW6eJRuogAc1. F140's options are drawn and wait for his pick: https://claude.ai/artifact/8hUyLB34cTLuxz9z8fT6Un
-   (`design/f140-version-history-2026-12-23.html`; recommended "A1": list with then and now side by side, one entry per sitting). F141 needs its own snapshot first.
-2. **Waiting for his review:** F136 guided start, F137 sample words, F138 one Undo (DECISIONS by id; code in `apps/admin/src/first-run/`, `page-first/`, `undo/`).
-3. **Desktop app:** 0.1.3 is out. F136, F137 and F138 come with the next version: ask him before releasing it.
+1. **F139** Google sign-in waits for his setup (BLOCKED.md). If still blocked, go on with **F141** client mode
+   (https://claude.ai/artifact/ANAvt2ADVfaW6eJRuogAc1): it needs its own design snapshot first, and he picks.
+2. **Waiting for his review:** F136 guided start, F137 sample words, F138 one Undo, F140 version history (DECISIONS by id; code in
+   `apps/admin/src/first-run/`, `page-first/`, `undo/`, `history/` and `server/history.ts`).
+3. **Desktop app:** 0.1.3 is out. F136, F137, F138 and F140 come with the next version: ask him before releasing it.
 - **The live store:** ask him before publishing again.
 - **F130 audit, still open:** A-02, D-16, BC-12, BC-13 (DECISIONS "F130 second pass" and "F130, Bistro and Counsel").
 
@@ -87,7 +87,7 @@ The main session's model per feature. Helpers always run on Sonnet 5.6 (CLAUDE.m
 
 ## Where things stand
 
-- **main** has everything through F138. **One PR per feature**; the session branch is brought up to date from main after each merge.
+- **main** has everything through F140. **One PR per feature**; the session branch is brought up to date from main after each merge.
 - **Merge and publish are automatic** since 2026-11-11 (`automerge.yml`; label a PR `hold` to stop it).
 - **Live site** https://crust-site.pages.dev. **Admin** https://crust-admin.pages.dev (main). Preview of the session
   branch: https://ccr-d50f7e80-weuq18.crust-admin.pages.dev (can't save).

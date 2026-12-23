@@ -28,7 +28,8 @@ export type Direction = "undo" | "redo";
 
 /** What the message on screen says; `count` goes up each time, so the same words twice are read out again. */
 export interface Note {
-  direction: Direction;
+  /** "did": a big change just made (a version brought back), said with Undo beside it. */
+  direction: Direction | "did";
   label: string;
   count: number;
 }
@@ -53,6 +54,8 @@ export function createTimeline(now: () => number = () => Date.now()) {
   const appliers: Appliers = { page: null, site: null };
   let last = -Infinity;
   let count = 0;
+  /** F140: what the next page step is called, and what to say about it at once. */
+  let named: { label: string; said: string } | null = null;
   const set = (next: Partial<TimelineState>) => {
     state = { ...state, ...next };
     listeners.forEach((l) => l());
@@ -99,7 +102,13 @@ export function createTimeline(now: () => number = () => Date.now()) {
     },
     recordPage(id: string, label: string) {
       last = -Infinity;
-      push({ kind: "page", id, label });
+      push({ kind: "page", id, label: named?.label ?? label });
+      if (named) set({ note: { direction: "did", label: named.said, count: ++count } });
+      named = null;
+    },
+    /** The change about to be made to the page has a name of its own, and a message. */
+    namePage(label: string, said: string) {
+      named = { label, said };
     },
     /** `shown`: the site before the change as the panels showed it, when that differs from the draft (an automatic menu). */
     recordSite(before: SiteSnapshot, after: SiteSnapshot, options: { savedNow?: boolean; label?: string; shown?: SiteSnapshot } = {}) {
@@ -130,6 +139,7 @@ export function createTimeline(now: () => number = () => Date.now()) {
     },
     /** The page closed (or was replaced by another tab's version): its steps can't be taken back any more. */
     dropPage() {
+      named = null;
       if (!state.steps.some((s) => s.kind === "page") && !state.note) return;
       const before = state.steps.slice(0, state.at).filter((s) => s.kind === "site").length;
       set({ steps: state.steps.filter((s) => s.kind === "site"), at: before, note: null });

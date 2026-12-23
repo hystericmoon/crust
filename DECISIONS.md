@@ -992,3 +992,16 @@ Owner chose 2A (https://claude.ai/artifact/XbbzAiXRsqKyso1Ef8cfYE). Code: `apps/
 - **The open panel and selection do not jump** on Undo; the message says what changed (WCAG 4.1.3), without moving focus and without a time limit (2.2.1). It sits over the page, above the bottom navigation in a narrow window.
 - **Preview bug found on the way:** Puck skips a style sheet it has seen before, so returning to an earlier style left the preview unstyled. Each update now has its own number.
 - **Not covered:** the phone's quick edit and the old Site settings screen keep what they had.
+
+## 2026-12-23 F140 version history (owner's pick)
+
+- **Owner chose A1** on https://claude.ai/artifact/8hUyLB34cTLuxz9z8fT6Un: a list in the sidebar with then and now side by side, one entry per sitting (a break of 30 minutes starts a new one; an entry opens to show its saves).
+- **Nothing new is stored.** Every save is already kept (the web editor's saves, and the desktop app's site folder), so History only reads them. The options page said the desktop app starts empty: that was wrong. It has kept every save all along, so its History shows them from the first day.
+- **Page only:** words, photos and blocks, with the page's title and search details. Versions are drawn with today's colours, header and footer, and the panel says so. A page's history follows it through a change of address and stops at a page that was deleted for good.
+- **Bringing back is an ordinary change:** it goes on top as a new version, Undo takes it back, visitors see it after publishing. No "Are you sure?" because nothing can be lost. On the phone it waits for Save, like every change there.
+- **Never by colour alone:** each difference is a sentence, and the outline on the page carries the word "Different". A sentence is a button that scrolls both pages to its place. While History is open the covered page can't be reached with the keyboard, and nothing inside the two drawings can be pressed.
+- **Narrow windows** show Then or Now, not both: under 720 px two pages are too small to read.
+- **The list opens on the sitting before this one**, so there is a comparison at once. Ten entries at a time; older ones on request.
+- **A version with a block Crust no longer has** can be read but not brought back.
+- **Sidebar no longer rebuilt when a page's title changes:** it would have closed History (and lost the keyboard's place).
+- Built before F139, which it is listed after, because F139 waits for the owner's Google setup; neither needs the other.

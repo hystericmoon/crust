@@ -99,6 +99,26 @@ export interface DeletedPage {
 export const getDeleted = () => call<{ pages: DeletedPage[] }>("/api/deleted");
 export const restorePage = (d: DeletedPage) => call<{ page: Page; redirects?: string[]; skipped?: string[] }>("/api/restore", post({ path: d.path, commit: d.commit }));
 
+/** One saved version of a page (F140). `at` is the page's address then (it may have been renamed since). */
+export interface PageVersion {
+  id: string;
+  at: string;
+  date: string;
+  /** The version of the site just before this save; null for the site's very first one. */
+  parent: string | null;
+}
+export interface HistoryCursor {
+  from: string;
+  at: string;
+}
+/** `live`: the version visitors see now. `next`: where to go on for older ones; null at the end. */
+export const getHistory = (path: string, cursor?: HistoryCursor) =>
+  call<{ versions: PageVersion[]; live: string | null; next: HistoryCursor | null }>(
+    `/api/history?path=${encodeURIComponent(path)}${cursor ? `&from=${encodeURIComponent(cursor.from)}&at=${encodeURIComponent(cursor.at)}` : ""}`,
+  );
+export const getPageVersion = (path: string, version: string, at: string) =>
+  call<{ page: Page }>(`/api/history?path=${encodeURIComponent(path)}&version=${encodeURIComponent(version)}&at=${encodeURIComponent(at)}`);
+
 /** My layouts (F027): sections and pages saved to reuse, in content/layouts/. */
 export const listLayouts = () => call<{ layouts: SavedLayout[] }>("/api/layouts");
 export const saveLayout = (layout: Pick<SavedLayout, "name" | "kind" | "content">) =>

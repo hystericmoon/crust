@@ -9,13 +9,14 @@ import { blocksPlugin, createUsePuck, Puck, type Plugin } from "@puckeditor/core
 import { formatBytes, type MediaItem } from "@crust/blocks";
 import { openKeyboardHelp } from "../keyboard/KeyboardEditing";
 import { openLayoutGallery } from "../layouts/library";
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useContext, useEffect, useMemo, useRef, useState } from "react";
 import { filterMedia } from "../media/MediaPicker";
 import { PhotoGrid } from "../media/PhotoGrid";
 import { ACCEPT } from "../media/shrink";
 import { addPhoto, loadMedia, removePhoto, useMedia } from "../media/store";
 import { desktopContent } from "../desktop/content";
 import { SIGN_OUT_URL } from "../sign-out";
+import { HISTORY_BUTTON, HistoryContext, HistoryPlace } from "../history/HistoryPlace";
 import { FrameIcon, type FrameIconName } from "./icons";
 import { clearWantedPlace, OPEN_PLACE_EVENT, wantedPlace } from "./open-place";
 import { placeFromHash } from "./SiteNav";
@@ -274,10 +275,33 @@ export function railPlugins({ pages, hrefFor, quickEdit, pagesPanel, stylesPanel
 
   function ThisPage() {
     const picked = usePuck((s) => !!s.appState.ui.itemSelector);
+    // F140: the page's earlier versions, only where the page has any to show (not for posts or shared sections).
+    const hasHistory = useContext(HistoryContext) !== null;
+    const [history, setHistory] = useState(false);
+    useEffect(() => {
+      if (picked) setHistory(false);
+    }, [picked]);
     if (picked) return <SectionSettings />;
+    if (history && hasHistory) {
+      return (
+        <HistoryPlace
+          onClose={() => {
+            setHistory(false);
+            requestAnimationFrame(() => document.getElementById(HISTORY_BUTTON)?.focus());
+          }}
+        />
+      );
+    }
     return (
       <div className="af-place">
-        <h2 className="af-panel-title">This page</h2>
+        <div className="hi-head">
+          <h2 className="af-panel-title">This page</h2>
+          {hasHistory ? (
+            <button type="button" id={HISTORY_BUTTON} className="af-panel-link hi-open-button" onClick={() => setHistory(true)}>
+              <FrameIcon name="history" size={14} /> History
+            </button>
+          ) : null}
+        </div>
         <button
           type="button"
           className="af-panel-link af-add-section"
