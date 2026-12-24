@@ -1512,8 +1512,7 @@
       "depends_on": ["F141"],
       "done_check": "npm test -- menu && npm run typecheck && npm run check:builder",
       "passes": true,
-      "needs_review": true,
-      "reviewed": true
+      "needs_review": true
     },
     {
       "id": "F143",
@@ -1522,8 +1521,7 @@
       "depends_on": ["F142"],
       "done_check": "npm test -- settings && npm run typecheck && npm run check:builder",
       "passes": true,
-      "needs_review": true,
-      "reviewed": true
+      "needs_review": true
     },
     {
       "id": "F144",
@@ -1532,8 +1530,7 @@
       "depends_on": ["F143"],
       "done_check": "npm test -- design && npm run typecheck && npm run check:builder",
       "passes": true,
-      "needs_review": true,
-      "reviewed": true
+      "needs_review": true
     },
     {
       "id": "F145",
@@ -1542,8 +1539,7 @@
       "depends_on": ["F144"],
       "done_check": "npm test -- design && npm run typecheck && npm run check:builder",
       "passes": true,
-      "needs_review": true,
-      "reviewed": true
+      "needs_review": true
     },
     {
       "id": "F146",
@@ -1552,8 +1548,7 @@
       "depends_on": ["F145"],
       "done_check": "npm test -- app-frame && npm run typecheck && npm run check:builder",
       "passes": true,
-      "needs_review": true,
-      "reviewed": true
+      "needs_review": true
     },
     {
       "id": "F147",
@@ -1570,7 +1565,7 @@
       "description": "Thumbnails, an In your site's menu group with move up and move down, and labels only for exceptions. Owner chose direction A on https://claude.ai/artifact/QacXLBECMEUHf8jd9hA33e and approved the eight steps on 2026-12-24 (docs/admin-redesign.md).",
       "depends_on": ["F147"],
       "done_check": "npm test -- pages posts && npm run typecheck && npm run check:builder",
-      "passes": false,
+      "passes": true,
       "needs_review": true
     },
     {

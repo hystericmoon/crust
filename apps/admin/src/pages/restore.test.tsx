@@ -34,7 +34,7 @@ describe("restore: recently deleted", () => {
     await tick();
     expect(onRestore).toHaveBeenCalledWith(deleted[1]);
     expect(screen.getByText("Restored “Team” at /team. It goes live again the next time you publish.")).toBeTruthy();
-    expect(document.activeElement).toBe(screen.getByRole("heading", { name: "Pages" }));
+    expect(document.activeElement).toBe(screen.getByRole("heading", { level: 1 }));
   });
 
   it("shows why a restore didn't work", async () => {

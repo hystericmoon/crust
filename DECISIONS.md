@@ -1136,3 +1136,26 @@ Owner chose 2A (https://claude.ai/artifact/XbbzAiXRsqKyso1Ef8cfYE). Code: `apps/
 - **Unsaved Design or Settings changes** are named in the panel, because they don't go live until they're saved.
 - **What clients sent** is at the top of the panel, no longer on Pages.
 - **Unchanged:** quick edit on a phone keeps "Save and publish" and its own checks; client mode has Send. The old address `#/?focus=publish` opens the panel.
+
+## F142 to F147: the reviews are open again (2026-12-24)
+
+- **He told us he had not tested the steps he had passed in chat** ("I have not been testing … we can test in the end"). `reviewed` is taken off F142 to
+  F146 and F147 stays open. The lines above that say he passed a step are what he wrote at the time. His design choices in the same messages stand
+  (five rows in Design, Esc closes the phone menu).
+- **New way of working for this redesign:** Claude finishes F148 and F149 without waiting, runs one end-to-end test of the whole admin, and gives him one
+  list to try at the end.
+
+## F148 The Pages and Posts lists (2026-12-24)
+
+- **Real miniatures.** The picture beside a page or post is the page itself, drawn small with the site's own styles, so it can't go out of date. Rows are
+  drawn only when they come near the screen, three at a time, and a page is read again only after it changed. A post with a cover photo shows the photo.
+- **Labels only for exceptions.** Live, saved and built-in pages say nothing; a label appears for "Not live yet", "Edits not live yet", "Changes not saved",
+  "Only in this browser" and "3 things to replace". When every row has a label, none of them stands out.
+- **Two buttons instead of the grip** for the order in the menu. They are visible, work by keyboard and touch, and say where the page ended up. Dragging a
+  row still works. The buttons are away while finding a page, because the pages in between may be hidden.
+- **Home has a group of its own,** "First page visitors see". Its place in the menu, if it has one, is changed in Design.
+- **Links in the menu that aren't pages** (Notes, outside links) are named under the group with a link to the menu in Design, since otherwise the list
+  and the site's menu seem to disagree.
+- **Sample content is pointed out above the list,** with a button to the first page that has it.
+- **New page stays in the top bar,** beside Publish, where Settings and Design have their buttons too. Publish is the only filled button.
+- **Posts look the same as Pages.** Delete moved into the row's "···" menu and still asks first.

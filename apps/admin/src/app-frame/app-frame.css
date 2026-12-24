@@ -23,6 +23,7 @@
 
 /* Where you are */
 .af-title { margin: 0; font-size: 15px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.af-title:focus-visible { outline: 3px solid var(--app-acc); outline-offset: 2px; border-radius: 4px; }
 .af-sep { width: 1px; height: 20px; background: var(--app-line); flex: none; }
 .af-switch {
   display: inline-flex; align-items: center; gap: 8px; min-height: 36px; padding: 0 4px 0 10px;
@@ -71,7 +72,7 @@
 .af-icon-button:is(:disabled, [aria-disabled="true"]) { cursor: default; opacity: 0.45; }
 .af-divider { width: 1px; height: 22px; margin: 0 4px; background: var(--app-line); }
 .af-button, .af-tools .st-button, .af-tools .crust-header-link {
-  display: inline-flex; align-items: center; min-height: 36px; padding: 0 12px;
+  display: inline-flex; align-items: center; gap: 6px; min-height: 36px; padding: 0 12px;
   border: 1px solid var(--app-line-strong); border-radius: 8px; background: transparent;
   color: var(--app-ink); font: inherit; font-weight: 500; text-decoration: none; cursor: pointer; white-space: nowrap;
 }

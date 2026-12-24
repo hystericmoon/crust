@@ -42,10 +42,10 @@ describe("audit A006: layout cards", () => {
 describe("audit A309: pages list on a phone", () => {
   const sheet = css("pages-panel/pages-panel.css");
   const touch = "@media (pointer: coarse), (max-width: 640px)";
-  it("page names, the drag handle, More and menu items are 44px on touch or narrow screens", () => {
-    expect(px(rule(sheet, ".pp-grip", touch), "min-height")).toBeGreaterThanOrEqual(44);
-    expect(px(rule(sheet, ".pp-grip", touch), "min-width")).toBeGreaterThanOrEqual(44);
-    expect(px(rule(sheet, ".pp-more", touch), "min-height")).toBeGreaterThanOrEqual(44);
+  it("page names, Move up and down, More and menu items are 44px on touch or narrow screens", () => {
+    expect(px(rule(sheet, ".pp-more, .pp-move", touch), "min-height")).toBeGreaterThanOrEqual(44);
+    expect(px(rule(sheet, ".pp-more, .pp-move", touch), "min-width")).toBeGreaterThanOrEqual(44);
+    expect(px(rule(sheet, ".pp-more, .pp-move", touch), "min-height")).toBeGreaterThanOrEqual(44);
     expect(px(rule(sheet, ".pp-name a", touch), "min-height")).toBeGreaterThanOrEqual(44);
     expect(px(rule(sheet, ".pp-menu :is(a, button)", touch), "min-height")).toBeGreaterThanOrEqual(44);
   });

@@ -142,6 +142,10 @@ const screens = [
   ["phone Settings", "/#/settings", null, null, [], { phone: true, wait: ".se" }],
   // F091, F146: a page's menu open, on the Pages screen.
   ["Pages, page menu", "/#/", null, null, ['button[aria-label^="More for"]', '.pp-menu'], { wait: ".pp-item" }],
+  // F148: the lists on a phone, and a post's menu with the question before deleting.
+  ["phone Pages, page menu", "/#/", null, null, ['button[aria-label^="More for"]', ".pp-menu"], { phone: true, wait: ".pp-item .th iframe" }],
+  ["Posts, deleting one", "/#/posts", null, null, ['button[aria-label^="More for"]', ".pp-menu .pp-danger"], { wait: ".pp-item .th iframe" }],
+  ["phone Posts", "/#/posts", null, null, [], { phone: true, wait: ".pp-item .th iframe" }],
   // F098: the one full-screen gallery: opened from This page, a layout chosen, the Hero topic, and the Mine tab.
   ["layout gallery", "/#/edit?path=/", null, null, ['.af-add-section', "dialog[open]"]],
   ["layout gallery, Hero chosen", "/#/edit?path=/", null, null, ['.af-add-section', '.ag-filter-option:has-text("Hero")', ".lg-card-button"]],

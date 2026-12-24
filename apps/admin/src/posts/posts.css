@@ -1,16 +1,9 @@
-/* Posts screen (F035). Matches the Pages screen. */
-.po-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
-.po-row { display: flex; align-items: center; gap: 12px 16px; flex-wrap: wrap; padding: 12px 0; border-top: 1px solid var(--st-divider); }
-.po-row:first-child { border-top: 0; }
-.po-main { display: flex; flex-direction: column; gap: 2px; flex: 1 1 260px; min-width: 0; }
-.po-title { font-weight: 600; overflow-wrap: anywhere; }
-/* F069: the same quiet links as the Pages list, not the browser's blue. */
-.po-title, .po-lede a { color: var(--st-text); text-underline-offset: 0.2em; }
-.po-meta { color: var(--st-muted); font-size: 0.875rem; }
-.po-confirm { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+/* Posts screen (F035, F148). Its rows are the Pages list's (pages-panel.css). */
+.po-lede a, .po-design a { color: var(--app-acc); text-underline-offset: 0.2em; }
+.po-design { margin: 0; color: var(--st-muted); font-size: 0.9375rem; line-height: 1.5; }
+.po-confirm { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; padding: 0 8px 14px; }
 .po-danger { background: var(--st-danger); border-color: var(--st-danger); color: var(--app-danger-fg); }
 .po-danger:hover { background: var(--app-danger-hover); }
-.po-ask { color: var(--st-danger); border-color: var(--st-danger); }
 .po-empty { margin: 0; color: var(--st-muted); }
 .po-form { display: grid; gap: 14px; margin-top: 16px; }
 /* A109: the required mark is text, not only colour. */

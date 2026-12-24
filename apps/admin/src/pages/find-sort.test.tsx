@@ -1,5 +1,5 @@
 // @vitest-environment happy-dom
-import { act, cleanup, fireEvent, render, screen, within } from "@testing-library/react";
+import { act, cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { afterEach, describe, expect, it } from "vitest";
 import { matchesQuery, sortRows } from "./list-view";
 import { PageList } from "./PageList";
@@ -62,11 +62,19 @@ describe("find-sort: page list", () => {
     expect(titles()).toHaveLength(6);
   });
 
-  it("lists the pages in the menu first, in menu order, then the others by address", () => {
+  it("lists Home, then the pages in the menu, in menu order, then the others by address", () => {
     const menu = [{ label: "Contact", href: "/contact" }, { label: "Elsewhere", href: "https://example.com" }, { label: "About", href: "/about" }];
     render(<PageList siteName="Demo" rows={rows} menu={menu} sourceNote="" onCreate={() => {}} />);
-    expect(titles()).toEqual(["Contact", "About us", "Home", "Café opening", "Services", "Our team"]);
-    const inMenu = screen.getByRole("region", { name: "In the menu" });
-    expect(within(inMenu).getAllByRole("link").map((a) => a.textContent)).toEqual(["Contact", "About us"]);
+    expect(titles()).toEqual(["Home", "Contact", "About us", "Café opening", "Services", "Our team"]);
+    const inMenu = screen.getByRole("region", { name: "In your site’s menu" });
+    expect(Array.from(inMenu.querySelectorAll(".pp-name a")).map((a) => a.textContent)).toEqual(["Contact", "About us"]);
+  });
+
+  it("has no Move up or down while finding: pages in between may be hidden", () => {
+    const menu = [{ label: "Contact", href: "/contact" }, { label: "About", href: "/about" }];
+    render(<PageList siteName="Demo" rows={rows} menu={menu} onMenuChange={() => {}} sourceNote="" onCreate={() => {}} />);
+    expect(screen.getByRole("button", { name: "Move Contact down in the menu" })).toBeTruthy();
+    fireEvent.change(screen.getByLabelText("Find a page"), { target: { value: "contact" } });
+    expect(screen.queryByRole("button", { name: "Move Contact down in the menu" })).toBeNull();
   });
 });

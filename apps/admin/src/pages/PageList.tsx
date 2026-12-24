@@ -1,5 +1,6 @@
 import type { MenuLink, Page } from "@crust/blocks";
 import type { DeletedPage } from "../api-client";
+import { FrameIcon } from "../app-frame/icons";
 import { AppTopBar } from "../app-frame/AppTopBar";
 import { useRef, useState, type ReactNode } from "react";
 import type { LinkingPage, PageAction } from "./PageActions";
@@ -15,7 +16,7 @@ export interface PageListProps {
   siteName: string;
   /** null while loading. */
   rows: PageRow[] | null;
-  /** Where the list came from, said plainly under the heading. */
+  /** Where the list came from, said plainly above the list; "" when there is nothing to say. */
   sourceNote: string;
   loadError?: string;
   /** Loads the list again after a load error. */
@@ -40,7 +41,7 @@ export interface PageListProps {
   liveKnown?: boolean;
   /** Shown first: after starting from a template (F048). */
   notice?: ReactNode;
-  /** F091: the header menu and a way to save it; the pages it links to are "In the menu". */
+  /** F091: the header menu and a way to save it; the pages it links to are "In your site's menu". */
   menu?: MenuLink[];
   onMenuChange?: (menu: MenuLink[]) => void;
   /** F091: makes a copy of a page. */
@@ -51,6 +52,7 @@ export interface PageListProps {
 
 export function PageList({ allSites = false, siteName, rows, sourceNote, loadError, onRetry, onCreate, githubOn = false, onRename, onDelete, findLinks, deleted, onRestore, onSaveDraft, onDuplicate, liveKnown = false, notice, menu = [], onMenuChange }: PageListProps) {
   const [creating, setCreating] = useState(false);
+  const headingRef = useRef<HTMLHeadingElement>(null);
   const newPageRef = useRef<HTMLButtonElement>(null);
   return (
     <div className="st">
@@ -59,7 +61,7 @@ export function PageList({ allSites = false, siteName, rows, sourceNote, loadErr
         siteName={siteName}
         allSites={allSites}
         where={
-          <h1 className="af-title">
+          <h1 className="af-title" ref={headingRef} tabIndex={-1}>
             <span className="pg-sr">{siteName}: </span>Pages
           </h1>
         }
@@ -72,6 +74,7 @@ export function PageList({ allSites = false, siteName, rows, sourceNote, loadErr
             aria-controls="new-page"
             onClick={() => setCreating((c) => !c)}
           >
+            <FrameIcon name="add" />
             New page
           </button>
         }
@@ -90,26 +93,24 @@ export function PageList({ allSites = false, siteName, rows, sourceNote, loadErr
         {notice}
         <UpdateBanner />
 
-        {/* F091: the Pages panel replaces the table; the editor's left bar shows the same panel. */}
-        <section className="st-card">
-          <PagesPanel
-            rows={rows}
-            menu={menu}
-            onMenuChange={onMenuChange}
-            sourceNote={sourceNote}
-            loadError={loadError}
-            onRetry={onRetry}
-            githubOn={githubOn}
-            liveKnown={liveKnown}
-            onRename={onRename}
-            onDelete={onDelete}
-            findLinks={findLinks}
-            onSaveDraft={onSaveDraft}
-            onDuplicate={onDuplicate}
-            deleted={deleted}
-            onRestore={onRestore}
-          />
-        </section>
+        <PagesPanel
+          headingRef={headingRef}
+          rows={rows}
+          menu={menu}
+          onMenuChange={onMenuChange}
+          sourceNote={sourceNote}
+          loadError={loadError}
+          onRetry={onRetry}
+          githubOn={githubOn}
+          liveKnown={liveKnown}
+          onRename={onRename}
+          onDelete={onDelete}
+          findLinks={findLinks}
+          onSaveDraft={onSaveDraft}
+          onDuplicate={onDuplicate}
+          deleted={deleted}
+          onRestore={onRestore}
+        />
       </main>
     </div>
   );

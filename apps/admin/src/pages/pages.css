@@ -1,6 +1,6 @@
 /* Page list, new page form and publish panel. Builds on the .st admin
    variables from settings.css. */
-.pg { display: grid; gap: 16px; max-width: 960px; margin: 0 auto; padding: 24px; }
+.pg { display: grid; gap: 24px; max-width: 920px; grid-template-columns: minmax(0, 1fr); margin: 0 auto; padding: 24px; }
 .st-link-button { display: inline-flex; align-items: center; text-decoration: none; }
 
 .pg-table { width: 100%; border-collapse: collapse; }
