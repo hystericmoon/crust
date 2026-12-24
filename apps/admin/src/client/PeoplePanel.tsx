@@ -1,4 +1,4 @@
-/** F141: People, in Your site. Who may change words and photos, on which pages. Crust sends no emails: the owner passes the link on. */
+/** F141: People, in Settings (which draws the heading). Who may change words and photos, on which pages. Crust sends no emails: the owner passes the link on. */
 import { useEffect, useId, useRef, useState } from "react";
 import { invitePerson, removePerson, updatePerson, type Person, type PersonDetails } from "./api";
 import { loadPeople, setPeople, usePeople } from "./people-store";
@@ -12,7 +12,7 @@ export function PeoplePanel({ pages }: { pages: PageName[] }) {
   const [mode, setMode] = useState<Mode>({ kind: "list" });
   const [said, setSaid] = useState("");
   const [invited, setInvited] = useState<string | null>(null);
-  const box = useRef<HTMLElement>(null);
+  const box = useRef<HTMLDivElement>(null);
   useEffect(() => {
     void loadPeople();
   }, []);
@@ -98,13 +98,12 @@ export function PeoplePanel({ pages }: { pages: PageName[] }) {
       </>
     );
   return (
-    <section className="af-panel cm-people-panel" aria-label="People" ref={box}>
-      <h2 className="af-panel-title">People</h2>
+    <div className="af-panel cm-people-panel" ref={box}>
       <p className="cm-said" role="status">
         {said}
       </p>
       {body}
-    </section>
+    </div>
   );
 }
 

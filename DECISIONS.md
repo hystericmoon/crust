@@ -1030,3 +1030,36 @@ Owner chose 2A (https://claude.ai/artifact/XbbzAiXRsqKyso1Ef8cfYE). Code: `apps/
 - Google and the email code are set up in Cloudflare Access; Crust's own code doesn't know which one was used, so saving, publishing and signing out take the same path.
 - **Expired sign-in found on the way:** Access redirected the save to its own page, the browser blocked that, and Crust said "check your connection". Every request now sends `X-Requested-With: XMLHttpRequest`, for which Access answers 401 (checked on the live address), and any 401 reads "Your sign-in has run out" with what to do.
 - The message sends people to a new tab instead of reloading, so an unsaved change stays on screen.
+
+## 2026-12-24 Admin redesign: direction A
+
+- **He chose "clear rooms"** over "straight onto your site" (B) and "Write or Design" (C). Why, the order and the rules: `docs/admin-redesign.md`.
+- **Order of the steps:** the menu first (his first complaint). Settings and Design get their own pages before the editor's "Your site" tab goes, so nothing is ever without a home.
+- **He approved the eight steps** (2026-12-24): F142 to F149.
+
+## F142 The menu stays put (2026-12-24)
+
+- **Only the person changes the menu's shape.** The narrow rail in the editor is gone; `navMode` only tells the all-sites menu from a site's menu.
+- **Before they choose, the window's width decides** (1280 px and up: wide), on every screen alike. A wide menu and the editor's 380 px sidebar leave
+  too little of the site in a smaller window. The first press of the button settles it for that browser (`crust:menu`).
+- **The names beside collapsed icons are the items' own labels**, not a separate tooltip, so screen readers hear the same name in both shapes.
+  They show on hover and keyboard focus, the pointer can move onto them, and Escape hides them (WCAG 1.4.13).
+- **The button's words change** ("Collapse menu", "Expand menu"), so it has no `aria-expanded` as well: both together would say it twice.
+- **The count of changes left the menu's foot:** the top bar of the same screens already says it.
+- **Photos moved up** beside Pages and Posts, with a line before Layout, Styles and Settings: content first, then the whole site. The address stays `#/media`.
+- **Help opens a small panel** (how saving and publishing work, keyboard shortcuts). Sign out stays in the editor's own Help for phones, where the sheet replaces the menu.
+
+## F143 Settings gets its own page (2026-12-24)
+
+- **He passed the menu (F142)** in chat on 2026-12-24.
+- **Everything shows at once, in the order people need it.** The old dialog hid the fields behind Edit buttons. Only the long or rare forms still open
+  on a button: your own web address, save as template, theme pack.
+- **One Save at the foot, always in view.** It is the same draft as Styles and Layout, so Save there and here save the same things. People and
+  "Bring back my previous site" act at once, as before.
+- **Web address says where the site is now**, from the last publish, also for a site on its free address.
+- **Closing the address field drops a wrong address.** In the old dialog it could keep Save blocked from inside a closed row.
+- **Templates and theme packs came along**, so nothing is without a home until Design is built (F144, F145). "Bring back my previous site" also stays on Pages until the list is redrawn (F148).
+- **Addresses:** `#/settings` is the page and `?group=address|people|template|theme-pack` lands on a part. Other groups still lead to Styles or Layout; `place=settings` and `place=people` lead here.
+- **Desktop app:** "Where it publishes" in place of People.
+- **The builder scan failed once in CI on F142** (contrast, in the old dialog, opened by accident by the scan's click on `.sp-head`); it passed in seven local runs. The dialog and that button are gone, and the save bar here has a solid background. F143 therefore went into the same PR (#186).
+- **Known gap:** `scripts/audit/capture.mjs` still looks for the settings screen that F117 removed (S47 to S58, S69). Fix it with the next audit, once Design exists.

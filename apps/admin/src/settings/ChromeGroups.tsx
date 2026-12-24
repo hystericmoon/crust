@@ -23,6 +23,7 @@ import {
 } from "@crust/blocks";
 import { useId, useState } from "react";
 import { RadioGroup, StyleTiles } from "../sections/controls";
+import { placeHref } from "../app-frame/SiteNav";
 import { sectionEditorHref } from "../linked/fields";
 import { useLinkedSections } from "../linked/store";
 import { MenuEditor } from "./MenuEditor";
@@ -732,7 +733,7 @@ function FooterKind({
             {current ? (
               <a
                 className="st-button st-link-button"
-                href={sectionEditorHref(current.id, "#/settings")}
+                href={sectionEditorHref(current.id, placeHref("footer"))}
               >
                 Edit “{current.name}” in the builder
               </a>

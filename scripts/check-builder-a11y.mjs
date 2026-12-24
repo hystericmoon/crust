@@ -59,6 +59,10 @@ const screens = [
   // F137: a template just applied: the open "To replace" list, with the header's and footer's sample words, and one of their fields.
   ["To replace list, every page and this page", "/#/edit?path=/", null, null, ["button:has(.ph-count)"], { samples: true }],
   ["To replace, Change opens the header settings", "/#/edit?path=/", null, null, ["button:has(.ph-count)", "[data-ph-change]"], { samples: true }],
+  // F142: the left menu, folded and wide, and its Help.
+  ["menu folded, a name showing", "/#/posts", null, null, ['.sn-fold:has-text("Collapse menu")'], { wait: ".sn-fold" }],
+  ["menu wide in the editor", "/#/edit?path=/", null, null, ['.sn-fold:has-text("Collapse menu")', '.sn-fold:has-text("Expand menu")']],
+  ["menu Help", "/#/posts", null, null, ['.sn-foot button:has-text("Help")'], { wait: ".sn-fold" }],
   ["post builder", "/#/post?slug=check-post", samplePost, null],
   ["template gallery", "/#/templates", null, null],
   ["template preview", "/#/templates", null, null, [".tp-card[id]"]],
@@ -89,7 +93,7 @@ const screens = [
   ["app Sites screen, update ready", "/#/sites", null, null, ['button:has-text("Check for updates")'], { app: "none", update: "available", wait: ".up-about" }],
   ["app What's new dialog", "/#/sites", null, null, ['button:has-text("Check for updates")', '.up-banner button:has-text("What\'s new")', "dialog[open]"], { app: "none", update: "available", wait: ".up-about" }],
   ["app Pages screen, update ready", "/#/sites", null, null, ['button:has-text("Check for updates")', ".sn-link[href=\"#/\"]"], { app: "none", update: "available", wait: ".up-about" }],
-  // F117: Layout, Styles and Settings open the editor's "Your site" list (the standalone settings screen is gone).
+  // F117: Layout and Styles open the editor's "Your site" list (the standalone settings screen is gone).
   ["Styles from the site menu (F117 route)", "/#/edit?path=%2F&mode=full&place=look", null, null, [], { wait: ".sp-head" }],
   ["Styles from the site menu, Type open", "/#/edit?path=%2F&mode=full&place=look", null, null, ['.sp-row-h button:has-text("Type")'], { wait: ".sp-head" }],
   ["Old settings address goes to Styles", "/#/settings?group=typography", null, null, [], { wait: ".sp-head" }],
@@ -99,7 +103,7 @@ const screens = [
   ["Section Style tab, video", "/#/edit?path=/", null, '[data-puck-component^="Section"]', [], { then: ['.tb-tab:has-text("Style"):visible', '[aria-label="Background"] .sx-seg-option:has-text("Video"):visible'] }],
   // F080: saving a section's style (the name form), and the layout gallery with the new layouts and the "Simple" group.
   ["Section Style tab, saving a style", "/#/edit?path=/", null, '[data-puck-component^="Section"]', [], { then: ['.tb-tab:has-text("Style"):visible', ".es-save:visible"] }],
-  // F093: the Styles panel (a group opened) and the Site settings sheet, which the scan did not open before.
+  // F093: the Styles panel (a group opened), which the scan did not open before.
   ["Styles panel", "/#/edit?path=/", null, null, ['[class*="NavItem-link"]:has-text("Your site")', '.af-place-link:has(strong:text-is("Styles"))', ".sp-head"]],
   ["Styles panel, Colours open", "/#/edit?path=/", null, null, ['[class*="NavItem-link"]:has-text("Your site")', '.af-place-link:has(strong:text-is("Styles"))', '.sp-row-h button:has-text("Colours")']],
   // F138: a style picked and taken back: the message with Redo, over the canvas.
@@ -122,9 +126,11 @@ const screens = [
   ["Your site, Header and menu", "/#/edit?path=/", null, null, ['[class*="NavItem-link"]:has-text("Your site")', '.af-place-link:has(strong:text-is("Header and menu"))', ".pd-path-here"]],
   ["Your site, Shared sections", "/#/edit?path=/", null, null, ['[class*="NavItem-link"]:has-text("Your site")', '.af-place-link:has(strong:text-is("Shared sections"))', ".pd-path-here"]],
   ["Your site, Page designs", "/#/edit?path=/", null, null, ['[class*="NavItem-link"]:has-text("Your site")', '.af-place-link:has(strong:text-is("Page designs"))', ".pd-path-here"]],
-  ["Site settings sheet", "/#/edit?path=/", null, null, ['[class*="NavItem-link"]:has-text("Your site")', '.af-place-link:has(strong:text-is("Site settings"))', "button.af-panel-link:has-text('Site settings')", "dialog[open]"]],
-  // F094: the sheet with Search defaults opened in place.
-  ["Site settings sheet, Search defaults open", "/#/edit?path=/", null, null, ['[class*="NavItem-link"]:has-text("Your site")', '.af-place-link:has(strong:text-is("Site settings"))', "button.af-panel-link:has-text('Site settings')", 'dialog[open] button[aria-label="Edit Search defaults"]']],
+  // F143: Settings is a screen: as it opens, the address and a template form open, with something wrong, on the phone.
+  ["Settings", "/#/settings", null, null, [], { wait: ".se" }],
+  ["Settings, web address open", "/#/settings?group=address", null, null, [], { wait: "#site-address" }],
+  ["Settings, template and theme pack", "/#/settings?group=template", null, null, ['button:has-text("Use a theme pack")'], { wait: ".se" }],
+  ["phone Settings", "/#/settings", null, null, [], { phone: true, wait: ".se" }],
   // F091: the Pages panel in the left bar, and a page's menu open.
   ["Pages panel", "/#/edit?path=/", null, null, ['[class*="NavItem-link"]:has-text("Your site")', '.af-place-link:has(strong:text-is("Pages"))', '.pp-group-title:has-text("In the menu")']],
   ["Pages panel, page menu", "/#/edit?path=/", null, null, ['[class*="NavItem-link"]:has-text("Your site")', '.af-place-link:has(strong:text-is("Pages"))', 'button[aria-label^="More for"]', '.pp-menu']],
@@ -169,9 +175,9 @@ const screens = [
   ["Sent to you, looking at it", "/#/", null, null, [".cm-request button"], { people: "owner", wait: ".cm-sent" }],
   ["Sent to you, sending back", "/#/", null, null, [".cm-request button", 'button:has-text("Send back…")'], { people: "owner", wait: ".cm-sent" }],
   ["Sent to you, on the phone", "/#/edit?path=/", null, null, [".qe-publish"], { people: "owner", wait: ".qe-publish", phone: true }],
-  ["People", "/#/edit?path=%2F&mode=full&place=people", null, null, [".cm-getin summary"], { people: "owner", wait: ".cm-person" }],
-  ["People, inviting", "/#/edit?path=%2F&mode=full&place=people", null, null, [".cm-invite", '.cm-form button[type="submit"]'], { people: "owner", wait: ".cm-person" }],
-  ["People, setup", "/#/edit?path=%2F&mode=full&place=people", null, null, ['button:has-text("Make a password")'], { people: "setup", wait: ".cm-steps" }],
+  ["People", "/#/settings?group=people", null, null, [".cm-getin summary"], { people: "owner", wait: ".cm-person" }],
+  ["People, inviting", "/#/settings?group=people", null, null, [".cm-invite", '.cm-form button[type="submit"]'], { people: "owner", wait: ".cm-person" }],
+  ["People, setup", "/#/settings?group=people", null, null, ['button:has-text("Make a password")'], { people: "setup", wait: ".cm-steps" }],
   // F113: the all-sites Templates list in the split, a second template on show.
   ["app Templates, split", "/#/sites?view=templates", null, null, [".as-templates li:nth-child(2) .sx-pick"], { app: "none", wait: ".sx-view iframe" }],
 ];

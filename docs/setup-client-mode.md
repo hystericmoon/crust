@@ -5,7 +5,7 @@ Free: Cloudflare lets up to 50 people sign in. If a page asks for a card, stop a
 
 ## Once: two settings (about five minutes)
 
-The same steps are on screen in the editor: **Your site → People**.
+The same steps are on screen in the editor: **Settings → People**.
 
 1. Open **dash.cloudflare.com → Workers & Pages → crust-admin → Settings → Variables and Secrets**, for **Production**.
 2. Add `OWNER_EMAIL`, type Text: the email address you sign in with yourself. Two addresses can be separated by a comma.
@@ -18,7 +18,7 @@ Do this **before** letting a client's address in at Cloudflare. Until `OWNER_EMA
 
 ## For each client
 
-1. **Your site → People → Invite a person:** name, email address, and the pages they may change.
+1. **Settings → People → Invite a person:** name, email address, and the pages they may change.
 2. Open **Zero Trust → Access → Applications → Crust admin → Policies**, and add their address next to yours.
 3. Send them the link yourself (**Copy an invitation**). Crust sends no emails. They sign in with a code by email, or with Google
    once that is set up.

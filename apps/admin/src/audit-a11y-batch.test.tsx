@@ -16,12 +16,10 @@ describe("audit: accessibility batch", () => {
     expect(bar).toContain('role: "group", "aria-label": "Site and publishing"');
     expect(src("app-frame/EditorBar.tsx")).toContain("landmark={false}");
   });
-  it("A112: Styles panel has one heading, one intro and a clear settings link", () => {
+  it("A112: Styles panel has one heading and one intro", () => {
     const p = src("styles-panel/StylesPanel.tsx");
     expect(p.match(/>Styles<\//g)).toHaveLength(1);
     expect(p).not.toContain("A complete look in one tap");
-    expect(p).toContain('label="Open all site settings"');
-    expect(src("styles-panel/SiteSettingsSheet.tsx")).toContain('label = "Site settings"');
   });
   it("A306: design editor has an h1 and a 'Back to' link", () => {
     const d = src("designs/DesignEditor.tsx");

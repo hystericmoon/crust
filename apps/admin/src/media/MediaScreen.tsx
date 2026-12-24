@@ -5,7 +5,7 @@ import { MediaPanel } from "../app-frame/rail";
 export function MediaScreen() {
   return (
     <div className="st">
-      <AppTopBar where={<h1 className="af-title">Media</h1>} />
+      <AppTopBar where={<h1 className="af-title">Photos</h1>} />
       <main className="pg" style={{ maxWidth: 720 }}>
         <MediaPanel />
       </main>

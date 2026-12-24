@@ -1,0 +1,40 @@
+/* F143: the Settings screen. Names on the left, fields on the right; one column when narrow. App tokens only. */
+.se { max-width: 960px; margin: 0 auto; padding: 0 24px; }
+.se-part { display: grid; grid-template-columns: minmax(0, 14rem) minmax(0, 1fr); gap: 12px 40px; padding: 28px 0; border-top: 1px solid var(--app-line); }
+.se-part:first-child { border-top: 0; }
+.se-part > h2 { place-self: start; margin: 0; font-size: 1.125rem; font-weight: 600; line-height: 1.4; scroll-margin-top: 88px; }
+.se-body { display: grid; gap: 20px; justify-items: start; min-width: 0; max-width: 36rem; }
+.se-body > * { max-width: 100%; }
+.se-body .st-help, .se-line { margin: 0; }
+.se-google + .st-help { margin-top: -10px; }
+.se-field { display: grid; gap: 6px; width: 100%; }
+.se-field .st-input { width: 100%; box-sizing: border-box; }
+.se-field .st-error { margin: 0; }
+.se-short { max-width: 16rem; }
+.se-google { display: grid; gap: 4px; width: 100%; box-sizing: border-box; padding: 16px 20px; border: 1px solid var(--app-line); border-radius: 12px; background: var(--app-panel); overflow-wrap: anywhere; }
+.se-google-url { color: var(--app-mute); font-size: 0.875rem; }
+.se-google-title { color: var(--app-acc); font-size: 1.25rem; line-height: 1.3; }
+.se-google-text { font-size: 0.9375rem; }
+.se-address { overflow-wrap: anywhere; }
+.se-item { display: grid; gap: 8px; justify-items: start; width: 100%; }
+.se-item + .se-item { padding-top: 20px; border-top: 1px solid var(--app-line); }
+.se-item > h3 { margin: 0; font-size: 1rem; font-weight: 600; }
+.se-reveal { width: 100%; box-sizing: border-box; padding: 20px; border: 1px solid var(--app-line); border-radius: 12px; background: var(--app-panel); }
+.se-reveal[hidden] { display: none; }
+.se .cm-people-panel { width: 100%; padding: 0; }
+.se .cm-invite { justify-self: start; }
+.se .sp-save { z-index: 2; margin: 0 -24px; padding: 12px 24px; background: var(--app-bg); }
+.se .sp-save .sp-status { font-size: 0.875rem; }
+/* The save bar and the top bar never cover the field that has focus (WCAG 2.4.11). */
+html:has(.se) { scroll-padding: 88px 0 96px; }
+
+@media (max-width: 760px) {
+  .se { padding: 0 16px; }
+  .se-part { grid-template-columns: minmax(0, 1fr); padding: 24px 0; }
+  .se .sp-save { margin: 0 -16px; padding: 10px 16px; }
+}
+/* On a phone the menu is a bar at the bottom: the save bar sits right above it. */
+@media (max-width: 700px) {
+  .se .sp-save { bottom: 64px; }
+  html:has(.se) { scroll-padding-bottom: 180px; }
+}

@@ -1,7 +1,7 @@
 /**
- * F093: the settings groups are used on the Site settings screen and inside
- * the builder's Site settings sheet, one level deeper there. A group's
- * headings say their level on the screen (3, 4); the sheet shifts them by one
+ * F093: a settings group is used under an h2, or inside a part of the Settings
+ * screen that has its own h3, one level deeper. A group's headings say their
+ * level under an h2 (3, 4); the deeper place shifts them by one
  * so the order never skips or repeats a level.
  */
 import { createContext, useContext, type HTMLAttributes } from "react";

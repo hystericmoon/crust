@@ -5,6 +5,9 @@ import { H } from "./heading";
 
 export const CUSTOM_DOMAIN_GUIDE = "https://github.com/hystericmoon/crust/blob/main/docs/setup-custom-domain.md";
 
+/** The field's name among the ones that block Save. */
+export const SITE_ADDRESS_FIELD = "site-address";
+
 export function SiteAddressGroup({
   value,
   onChange,
@@ -15,7 +18,7 @@ export function SiteAddressGroup({
   onChange: (baseUrl: string) => void;
   onValidity: (field: string, valid: boolean) => void;
 }) {
-  const id = "site-address";
+  const id = SITE_ADDRESS_FIELD;
   const [raw, setRaw] = useState(() => siteHost(value));
   const result = normalizeSiteAddress(raw);
   const host = result.ok ? siteHost(result.url) : "";

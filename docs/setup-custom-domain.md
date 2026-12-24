@@ -56,7 +56,7 @@ root** → **Deploy**. Free.
 
 ## 4. Tell Crust
 
-1. In the admin: **Site settings** → **Site address**. Type `studio.com`
+1. In the admin: **Settings** → **Web address** → **Use your own address**. Type `studio.com`
    (the one you chose; `www.studio.com` works too). **Save**.
 2. **Publish**. When it's done, the Publish panel says "Live at
    studio.com" and **Open live site** opens it.
@@ -83,5 +83,5 @@ The form only accepts messages from one address, so tell it the new one:
 - The free `crust-site.pages.dev` address keeps working too, and tells
   search engines that your domain is the real one.
 
-To go back to the free address, clear the field in Site settings → Site
+To go back to the free address, clear the field in Settings → Web
 address, Save and publish.

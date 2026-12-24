@@ -16,10 +16,10 @@
 @media (pointer: coarse), (max-width: 640px) {
   .un-button { min-width: 44px; min-height: 44px; }
 }
-/* Beside the sidebar (F107: 72px of site menu and 380px of panel), centred over the site, so it never covers the Save or Undo buttons. */
+/* Beside the sidebar (F107: the site menu, wide or folded, and 380px of panel), centred over the site, so it never covers the Save or Undo buttons. */
 @media (min-width: 900px) {
-  .un-note { left: calc(50% + 226px); }
-  .un-note[data-open] { width: max-content; max-width: min(32rem, calc(100vw - 484px)); }
+  .un-note { left: calc(50% + (var(--sn-w, 72px) + 380px) / 2); }
+  .un-note[data-open] { width: max-content; max-width: min(32rem, calc(100vw - var(--sn-w, 72px) - 412px)); }
 }
 /* Above the bottom navigation of a small window (app-frame.css), which it would otherwise keep covered. */
 @media (max-width: 700px) {

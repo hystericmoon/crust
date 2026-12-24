@@ -193,7 +193,7 @@ export function DesktopPublishPanel({ publisher, siteUrl, hosts, title = "Publis
           {hostUrl
             ? `Your site's own address isn't set, so links shared from it and the sitemap use ${hostUrl.replace(/^https:\/\//, "")}, where it's published. Using your own domain? Set it in `
             : "Your site's address isn't set yet, so links shared from it and the sitemap use example.pages.dev. Set it in "}
-          <a href="#/settings">Site settings → Site address</a>.
+          <a href="#/settings?group=address">Settings → Web address</a>.
         </p>
       ) : null}
 

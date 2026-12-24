@@ -64,7 +64,7 @@ import { PlaceholderChecklist, PlaceholderWatcher } from "./placeholders/Checkli
 import { withSectionEditing } from "./sections/editing";
 import { withSettingsTabs } from "./tabs/tabs";
 import { SiteStyleContext, type SiteStyle } from "./sections/site-style";
-import { legacySettingsHash, placeFromHash } from "./app-frame/SiteNav";
+import { legacySettingsHash, placeFromHash, settingsGroup, type SettingsGroup } from "./app-frame/SiteNav";
 import { bundledLoader, githubLoader } from "./templates/collect";
 import { currentSiteNow } from "./templates/current";
 import { TemplateBanner } from "./templates/TemplateBanner";
@@ -84,7 +84,7 @@ import { railPlugins } from "./app-frame/rail";
 import { StylesPanelContext } from "./styles-panel/context";
 import { ChromePanel, StylesPanel } from "./styles-panel/StylesPanel";
 import { SpecimenOverlay } from "./styles-panel/Specimen";
-import { SiteSettingsButton } from "./styles-panel/SiteSettingsSheet";
+import { SettingsScreen } from "./settings/SettingsScreen";
 import "./page-first/page-first.css";
 import { PageFirstContext, PageFirstWatcher, SettingsButton, SettingsPanel, withSettingsLabel } from "./page-first/PageFirst";
 import { HistoryContext } from "./history/HistoryPlace";
@@ -155,14 +155,17 @@ export type Route =
   /** F057: the desktop app's Sites screen. */
   | { name: "sites" }
   /** F100: Media, from the site menu. */
-  | { name: "media" };
+  | { name: "media" }
+  /** F143: the Settings screen; `group` is the part an address names. */
+  | { name: "settings"; group?: SettingsGroup };
 
 export function parseRoute(hash: string): Route {
-  // F117: the old Site settings screen is gone; its address leads into the editor's "Your site" list.
+  // F117, F143: addresses from before a screen moved lead to its new place.
   hash = legacySettingsHash(hash) ?? hash;
   if (hash.startsWith("#/templates")) return { name: "templates" };
   if (hash.startsWith("#/sites")) return { name: "sites" };
   if (hash.startsWith("#/media")) return { name: "media" };
+  if (hash.startsWith("#/settings")) return { name: "settings", group: settingsGroup(hash) };
   if (hash.startsWith("#/posts")) return { name: "posts" };
   if (hash.startsWith("#/post?")) {
     const slug = new URLSearchParams(hash.split("?")[1] ?? "").get("slug");
@@ -285,7 +288,9 @@ function AppScreens() {
   useEffect(() => {
     document.title =
       route.name === "media"
-        ? "Media · Crust"
+        ? "Photos · Crust"
+        : route.name === "settings"
+          ? "Settings · Crust"
         : route.name === "edit"
           ? `Editing ${route.path} · Crust`
           : route.name === "posts"
@@ -331,7 +336,7 @@ function AppScreens() {
     }
     return saveMessage(result, local, "Site settings");
   };
-  const pageOptions = usePageOptions(githubOn,  route.name === "edit" || route.name === "pages");
+  const pageOptions = usePageOptions(githubOn, route.name === "edit" || route.name === "pages" || route.name === "settings");
   // F091: the pages panel's "In the menu" is the header menu. A site whose header was never edited gets its menu
   // from its pages at publish time, so until then every page counts as in the menu.
   const menuIsAutomatic = site.header === undefined && sameChrome(savedChrome, defaultChrome);
@@ -471,6 +476,18 @@ function AppScreens() {
   }
 
   if (route.name === "media") return <MediaScreen />;
+
+  if (route.name === "settings") {
+    if (githubOn === null) return <Loading />;
+    return (
+      <SiteStyleContext.Provider value={siteStyle}>
+        <StylesPanelContext.Provider value={stylesPanelState(githubOn)}>
+          <SettingsScreen group={route.group} />
+        </StylesPanelContext.Provider>
+        <MediaPicker />
+      </SiteStyleContext.Provider>
+    );
+  }
 
   if (route.name === "templates") {
     if (githubOn === null) return <Loading />;
@@ -777,7 +794,7 @@ function Builder({ path, githubOn, onSaved, pages, preview }: { preview: Preview
   const pagesNow = useRef(pages);
   pagesNow.current = pages;
   const plugins = useMemo(
-    () => railPlugins({ pages: () => pagesNow.current, hrefFor: editHref, quickEdit: `#/edit?path=${encodeURIComponent(path)}&mode=quick`, pagesPanel: () => <PagesRail />, stylesPanel: () => <StylesPanel />, chromePanel: (part) => <ChromePanel part={part} />, siteSettings: () => <SiteSettingsButton className="st-button af-panel-link" />, publish: { panel: () => <BuilderPublish githubOn={githubOn} />, siteDescription: loadSavedDetails(detailsOf(site)).seo.description ?? "", path, onAdded: onSaved } }),
+    () => railPlugins({ pages: () => pagesNow.current, hrefFor: editHref, quickEdit: `#/edit?path=${encodeURIComponent(path)}&mode=quick`, pagesPanel: () => <PagesRail />, stylesPanel: () => <StylesPanel />, chromePanel: (part) => <ChromePanel part={part} />, publish: { panel: () => <BuilderPublish githubOn={githubOn} />, siteDescription: loadSavedDetails(detailsOf(site)).seo.description ?? "", path, onAdded: onSaved } }),
     [path, githubOn, onSaved],
   );
 

@@ -78,7 +78,7 @@ describe("accessibility: landmarks, h1 and panel names", () => {
     expect(document.querySelector("[aria-grabbed]")).toBeNull();
   });
 
-  it("settings groups step down one heading level inside the Site settings sheet", () => {
+  it("settings groups step down one heading level inside a part that has its own h3", () => {
     const group = <SiteAddressGroup value="https://example.com" onChange={() => undefined} onValidity={() => undefined} />;
     const { container, rerender } = render(group);
     expect(container.querySelectorAll("h3").length).toBeGreaterThan(0);

@@ -15,7 +15,7 @@
  */
 import { isInlineEditing, isInlineType, startInlineEdit } from "../inline-text/store";
 import { ActionBar, createUsePuck, useGetPuck, type ComponentData, type Config, type Data } from "@puckeditor/core";
-import { useEffect, useRef, useSyncExternalStore, type ReactNode } from "react";
+import { useEffect, useSyncExternalStore, type ReactNode } from "react";
 import { SectionToolbar } from "../sections/editing";
 import { returnToBox } from "../page-drawing/return";
 import { availableMoves, planInsert, planMove, type MoveKind } from "./moves";
@@ -23,6 +23,7 @@ import { installDragStatus } from "./drag-status";
 import { installFocusClear } from "./focus-clear";
 import { installPuckChromeFixes } from "./puck-chrome";
 import { installTooltips } from "./tooltips";
+import { KeyboardHelp, openKeyboardHelp } from "./KeyboardHelp";
 
 type PuckApi = ReturnType<ReturnType<typeof useGetPuck>>;
 const usePuckSelector = createUsePuck();
@@ -45,58 +46,6 @@ const subscribe = (l: () => void) => {
   listeners.add(l);
   return () => listeners.delete(l);
 };
-
-// --- Help dialog ----------------------------------------------------------
-
-let helpOpener: (() => void) | null = null;
-export const openKeyboardHelp = () => helpOpener?.();
-
-const shortcuts: [string, string][] = [
-  ["Tab", "Move between blocks on the page"],
-  ["Enter", "Select the block and edit it in the panel on the right; on a heading or text, type right on the page (Escape to finish)"],
-  ["Alt + ↑ / ↓", "Move the block up or down"],
-  ["Alt + ←", "Move the block out of its section or column"],
-  ["Alt + →", "Move the block into the section or columns above it"],
-  ["Alt + Shift + ← / →", "Move the block to the previous or next column"],
-  ["Enter", "In the block list: add that block after the selected one (or at the end of the last section)"],
-  ["Layouts", "Top-bar button: add a designed section or a whole page after the selected section (or at the end)"],
-  ["Ctrl or ⌘ + Z", "Undo the last change, on the page or in Styles, Header and Footer (add Shift to redo)"],
-  ["Escape", "Deselect"],
-  ["?", "Show these shortcuts"],
-];
-
-function KeyboardHelp() {
-  const ref = useRef<HTMLDialogElement>(null);
-  useEffect(() => {
-    helpOpener = () => ref.current?.showModal();
-    return () => {
-      helpOpener = null;
-    };
-  }, []);
-  return (
-    <dialog ref={ref} className="kb-help" aria-labelledby="kb-help-title">
-      <h2 id="kb-help-title">Keyboard shortcuts</h2>
-      <p>On a Mac, Alt is the Option key. The same moves are buttons on the selected block.</p>
-      <table>
-        <tbody>
-          {shortcuts.map(([keys, what]) => (
-            <tr key={keys + what}>
-              <th scope="row">
-                <kbd>{keys}</kbd>
-              </th>
-              <td>{what}</td>
-            </tr>
-          ))}
-        </tbody>
-      </table>
-      <form method="dialog">
-        <button className="kb-help-close" autoFocus>
-          Close
-        </button>
-      </form>
-    </dialog>
-  );
-}
 
 // --- Actions ----------------------------------------------------------------
 
