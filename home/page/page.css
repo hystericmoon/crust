@@ -5,7 +5,7 @@
 @font-face{font-family:Hanken;src:url(fonts/hanken-grotesk-latin.woff2) format("woff2");font-weight:100 900;font-display:swap}
 @font-face{font-family:Bricolage;src:url(fonts/bricolage-grotesque-latin.woff2) format("woff2");font-weight:200 800;font-display:swap}
 
-/* Each look is a real Crust template: its paper, ink, colour and headline font. --fit evens out the size of the fonts. */
+/* Each look is a real cRust template: its paper, ink, colour and headline font. --fit evens out the size of the fonts. */
 :root{--paper:#F7F1EE;--card:#fff;--ink:#2A1416;--soft:#6B4F51;--main:#6E1F2B;--on:#fff;--head:Bodoni,Georgia,serif;--fit:1;--track:-.025em;--w:500;--lead:1;--ease:cubic-bezier(.2,.8,.2,1);--pad:clamp(20px,4.4vw,72px)}
 [data-look="1"]{--paper:#032615;--card:#143423;--ink:#EEE7D8;--soft:#A9C2AE;--main:#CAE430;--on:#012111;--head:Prata,Georgia,serif;--fit:.88;--track:-.02em;--w:400;--lead:1.08}
 [data-look="2"]{--paper:#9FE5C8;--card:#EAF7F1;--ink:#0F2A2E;--soft:#24474A;--main:#0B5C55;--on:#fff;--head:League,Impact,sans-serif;--fit:1.36;--track:-.005em;--w:400;--lead:.92}
@@ -13,6 +13,7 @@
 [data-look="4"]{--paper:#CFE1F7;--card:#F3F8FE;--ink:#0B1E3F;--soft:#34486E;--main:#B8290F;--on:#fff;--head:Hanken,system-ui,sans-serif;--fit:.96;--track:-.045em;--w:600;--lead:.98}
 [data-look="5"]{--paper:#FFF3D6;--card:#fff;--ink:#1F1A2E;--soft:#5C5470;--main:#5B3DF5;--on:#fff;--head:Bricolage,system-ui,sans-serif;--fit:.95;--track:-.045em;--w:750;--lead:.96}
 
+@media (prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}
 *{box-sizing:border-box;margin:0}
 html{scroll-behavior:smooth;scroll-padding-top:96px;background:var(--paper)}
 body{font:400 18px/1.55 Hanken,system-ui,sans-serif;color:var(--ink);overflow-x:clip;-webkit-font-smoothing:antialiased}
@@ -143,7 +144,7 @@ footer a{min-height:44px;display:inline-flex;align-items:center}
 
 @media (max-width:880px){
  body{font-size:17px}
- .bar{padding-left:18px;gap:0}.bar nav{display:none}.pause span{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}.pause{padding:0 14px}
+ .bar{padding-left:18px;gap:0}.bar nav a{padding:0 8px;font-size:15px}.bar .btn.small{display:none}.bar .logo{font-size:calc(1.3rem*var(--fit))}.pause span{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}.pause{padding:0 14px}
  .hero{grid-template:auto 1fr auto/minmax(0,1fr);padding-top:92px;row-gap:0}
  h1{font-size:calc(min(13.4vw,4.6rem)*var(--fit));min-height:calc(min(13.4vw,4.6rem)*2.3)}
  .lead{margin:16px 0 18px}

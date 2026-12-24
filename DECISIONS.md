@@ -1205,6 +1205,10 @@ Owner chose 2A (https://claude.ai/artifact/XbbzAiXRsqKyso1Ef8cfYE). Code: `apps/
   Community. The colours, fonts and pictures are the templates' own, and the editor pictures are real captures. A slow device gets a softer picture.
 - **Calm behind words:** each world fades to the template's own paper colour where text stands. Lowest measured contrast on the first and last
   screens is 6.7, in six looks at four widths. Motion pauses with one button and starts still under reduced motion; picking a look stops the automatic change.
-- Going live stays a hand-started "Publish home" run, after he has seen the preview.
+- He said yes to going live on 2026-12-24; the first run was started from the work branch, before the merge. "Publish home" stays started by hand.
+- **Inner pages** (owner, 2026-12-24: "build the inner pages too"): `scripts/home-pages.mjs` writes them at build time from `templates/*.crust`,
+  `store/list.json` and the app's version files, so a new template or version only needs a new "Publish home" run. A template's page wears that template's look;
+  two more backgrounds (ribbed glass, cut paper) take any template's colours. A new template needs a line in `WORLDS` (the build says so).
+  The other pages keep the look picked last on the home page. The old store stays up: the live demos, paid delivery and the app's catalogue use it.
 - **The name is written cRust** (owner, 2026-12-24: "cRust = CMS Rust"), also at the start of a sentence. The home page uses it first. Code names, addresses,
   the `.crust` file type and folder names stay in small letters.

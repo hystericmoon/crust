@@ -1,13 +1,15 @@
-// Builds the Crust home page: copies home/page to dist/home and adds the version of each
+// Builds the cRust home page: copies home/page to dist/home, writes the inner pages and adds the version of each
 // file to its links, so a visitor never gets old styles with a new page.
 // Usage: node scripts/build-home.mjs [out]
 import { createHash } from "node:crypto";
 import { cpSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
+import { HOME, writePages } from "./home-pages.mjs";
 
 const out = process.argv[2] ?? "dist/home";
 rmSync(out, { recursive: true, force: true });
 cpSync("home/page", out, { recursive: true });
+const pages = ["index.html", ...writePages(out)];
 
 const version = (file) => createHash("sha256").update(readFileSync(join(out, file))).digest("hex").slice(0, 10);
 const stamp = (file, names) => {
@@ -15,11 +17,14 @@ const stamp = (file, names) => {
   for (const name of names) text = text.replaceAll(`${name}"`, `${name}?v=${version(name)}"`);
   writeFileSync(join(out, file), text);
 };
-stamp("page.js", ["worlds.js"]);
-stamp("index.html", ["page.css", "page.js"]);
+stamp("motion.js", ["worlds.js"]);
+stamp("page.js", ["worlds.js", "motion.js"]);
+stamp("inner.js", ["worlds.js", "motion.js"]);
+for (const page of pages) stamp(page, ["look.js", "page.css", "inner.css", "page.js", "inner.js"].filter((f) => readFileSync(join(out, page), "utf8").includes(`${f}"`)));
 
 writeFileSync(join(out, "robots.txt"), "User-agent: *\nAllow: /\nSitemap: https://crust-home.pages.dev/sitemap.xml\n");
-writeFileSync(join(out, "sitemap.xml"), '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>https://crust-home.pages.dev/</loc></url></urlset>\n');
+const addresses = pages.filter((p) => p !== "404.html").map((p) => `${HOME}/${p.replace(/index\.html$/, "")}`);
+writeFileSync(join(out, "sitemap.xml"), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${addresses.map((a) => `<url><loc>${a}</loc></url>`).join("")}</urlset>\n`);
 writeFileSync(join(out, "_headers"), `/*
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin
@@ -27,4 +32,4 @@ writeFileSync(join(out, "_headers"), `/*
 /fonts/*
   Cache-Control: public, max-age=31536000, immutable
 `);
-console.log(`Home page: ${out}`);
+console.log(`Home page: ${out} (${pages.length} pages)`);

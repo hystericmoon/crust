@@ -1,10 +1,10 @@
-# The Crust home page (home/page, written by hand). Runs only when started by
-# hand (Actions → Publish home → Run workflow), so nothing goes live by
-# accident. Copies home/page to dist/home, runs the accessibility check, and
-# deploys to the Cloudflare Pages project "crust-home". Uses the same
-# Cloudflare secrets as the site and the store. The templates, help and
-# licence pages live on the store; the Download button goes to the downloads
-# site (crust-downloads).
+# The cRust home page (home/page, written by hand) and its inner pages
+# (scripts/home-pages.mjs). Runs only when started by hand (Actions → Publish
+# home → Run workflow), so nothing goes live by accident. Builds dist/home,
+# checks the installers exist, runs the accessibility check, and deploys to the
+# Cloudflare Pages project "crust-home", with the same Cloudflare secrets as the
+# site and the store. Run it after a new desktop version or template, so the
+# download and template pages follow. The live demos stay on the store.
 name: Publish home
 
 on:
@@ -69,6 +69,12 @@ jobs:
 
       - name: Build the page
         run: node scripts/build-home.mjs dist/home
+
+      - name: Check the installers can be downloaded
+        run: |
+          grep -oE 'https://github.com/[^"]+/releases/download/[^"]+' dist/home/download/index.html | sort -u | while read -r url; do
+            curl -fsSIL --retry 3 -o /dev/null "$url" || { echo "::error::$url can't be downloaded. Has this version been released?"; exit 1; }
+          done
 
       - name: Install Chromium for the accessibility check
         run: npx playwright-core install --with-deps chromium

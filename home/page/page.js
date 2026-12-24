@@ -1,4 +1,5 @@
 import { makeWorld, still } from "./worlds.js";
+import { memory, motionButton } from "./motion.js";
 
 const $ = (s) => document.querySelector(s);
 const root = document.documentElement;
@@ -14,10 +15,10 @@ const LOOKS = [
 
 /** ?look=3 opens the page in that look and keeps it there. */
 const held = new URLSearchParams(location.search).get("look");
-let look = LOOKS[held] ? Number(held) : 0;
-let moving = !still.matches;
+let look = Number(root.dataset.look);
 let timer = 0;
 const world = makeWorld($("#world"), look);
+const motion = motionButton(world, (on) => { if (on) play(); else rest(); });
 
 // --- Changing the whole page ---
 function picture(box, src, alt, sizes) {
@@ -30,7 +31,7 @@ function picture(box, src, alt, sizes) {
     const old = [...box.children];
     if (old.length) { img.className = "in"; old.forEach((o) => { o.alt = ""; }); }
     box.append(img);
-    setTimeout(() => old.forEach((o) => o.remove()), moving && old.length ? 1200 : 0);
+    setTimeout(() => old.forEach((o) => o.remove()), motion.state.moving && old.length ? 1200 : 0);
   });
 }
 function wear(next, from) {
@@ -42,7 +43,7 @@ function wear(next, from) {
   show(l);
   const h1 = $("h1");
   h1.classList.remove("swap");
-  if (moving) { void h1.offsetWidth; h1.classList.add("swap"); }
+  if (motion.state.moving) { void h1.offsetWidth; h1.classList.add("swap"); }
 }
 function show(l) {
   const editor = $("#editor"), phone = $("#phone");
@@ -60,7 +61,7 @@ LOOKS.forEach((l, n) => {
   label.className = "pick";
   label.style.cssText = `--p:${l.paper};--i:${l.ink}`;
   label.innerHTML = `<input type="radio" name="look" value="${n}"${n === look ? " checked" : ""}><span><i style="--g:${l.glow}"></i>${l.name}</span>`;
-  label.firstChild.addEventListener("change", () => { rest(); wear(n, label); });
+  label.firstChild.addEventListener("change", () => { rest(); wear(n, label); memory.set("crust-look", String(n)); });
   dock.append(label);
 });
 root.dataset.look = String(look);
@@ -69,7 +70,7 @@ show(LOOKS[look]);
 const rest = () => { clearInterval(timer); timer = 0; };
 const play = () => {
   rest();
-  if (moving && held === null) timer = setInterval(() => {
+  if (motion.state.moving && held === null) timer = setInterval(() => {
     if (document.hidden || scrollY > innerHeight * 0.4) return;
     const n = (look + 1) % LOOKS.length;
     dock.children[n].firstChild.checked = true;
@@ -78,22 +79,12 @@ const play = () => {
 };
 dock.addEventListener("focusin", rest);
 
-// --- Pause ---
-const pause = $("#pause");
-function motion(on) {
-  moving = on;
-  root.classList.toggle("still", !on);
-  pause.lastElementChild.textContent = on ? "Pause motion" : "Play motion";
-  if (on) { world.start(); play(); } else { world.stop(); rest(); }
-}
-pause.addEventListener("click", () => motion(!moving));
-still.addEventListener("change", () => motion(!still.matches));
-motion(moving);
+motion.begin();
 
 // --- Depth that follows the pointer ---
 const rig = $("#rig");
 addEventListener("pointermove", (e) => {
-  if (!moving || e.pointerType !== "mouse" || scrollY > innerHeight) return;
+  if (!motion.state.moving || e.pointerType !== "mouse" || scrollY > innerHeight) return;
   rig.style.setProperty("--ry", `${((e.clientX / innerWidth - 0.5) * 9).toFixed(2)}deg`);
   rig.style.setProperty("--rx", `${((0.5 - e.clientY / innerHeight) * 6).toFixed(2)}deg`);
 }, { passive: true });

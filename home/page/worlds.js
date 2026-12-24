@@ -3,7 +3,7 @@
 // Without WebGL the page keeps its plain background colour, and nothing else changes.
 
 const HEAD = `precision highp float;
-uniform vec2 R,M,O;uniform float T,K;uniform int A,B;
+uniform vec2 R,M,O;uniform float T,K;uniform int A,B;uniform vec3 C0,C1,C2;
 float h1(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}
 vec2 h2(vec2 p){float n=h1(p);return vec2(n,h1(p+n+3.1));}
 float ns(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*f*(f*(f*6.-15.)+10.);return mix(mix(h1(i),h1(i+vec2(1,0)),f.x),mix(h1(i+vec2(0,1)),h1(i+vec2(1,1)),f.x),f.y);}
@@ -67,7 +67,20 @@ vec3 w5(vec2 u,vec2 q){float k=R.x/R.y,w=wide();vec3 base=vec3(1.,.953,.839),c=m
    vec3 a=m<1.?vec3(1.,.42,.10):m<2.?vec3(.96,.22,.48):m<3.?vec3(.40,.24,.95):m<4.?vec3(1.,.74,.08):vec3(.62,.80,.16);
    float df=.5+.5*dot(n,L);float tex=.94+.10*f2(n.xy*9.+f*7.);vec3 o=a*(.34+.86*df*df)*tex;o+=mix(a,vec3(1),.55)*pow(1.-z,2.6)*.55;o+=vec3(1)*pow(max(dot(reflect(-L,n),vec3(0,0,1)),0.),38.)*.75;o+=vec3(1.,.93,.82)*smoothstep(.2,1.,-n.y)*.13;hit=mix(c,o,smoothstep(1.,.975,l));}}}
  if(best>-1.)c=hit;return mix(c,base,quiet(u)*.965);}
-vec3 world(int i,vec2 u,vec2 q){if(i==0)return w0(u,q);if(i==1)return w1(u,q);if(i==2)return w2(u,q);if(i==3)return w3(u,q);if(i==4)return w4(u,q);return w5(u,q);}
+// Fluted glass: soft colour seen through ribbed glass, in the template's colours.
+vec3 w6(vec2 u,vec2 q){float rib=q.x*15.+q.y*2.6,f=fract(rib)-.5;vec2 p=q+vec2(f*.16,f*.03);float t=T*.10;
+ vec2 w=vec2(f2(p*1.3+vec2(t,-t)),f2(p*1.3+vec2(7.-t,t)))-.5;p+=w*.9;float k=R.x/R.y;
+ float a=smoothstep(.75,.05,length((p-vec2(k*mix(.55,.76,wide())+sin(t*2.)*.18,.62+cos(t*1.6)*.18))*vec2(.9,1.1)));
+ float b=smoothstep(.80,.05,length((p-vec2(k*mix(.85,.98,wide())+cos(t*1.7)*.14,.16+sin(t*2.2)*.14))));
+ vec3 c=C0;c=mix(c,C2,clamp(b*1.15,0.,1.));c=mix(c,C1,clamp(a*1.1,0.,1.));c*=.90+.20*(1.-abs(f)*2.);c+=smoothstep(.40,.5,abs(f))*.10*(a+b);return mix(c,C0,quiet(u)*.965);}
+// Cut paper: sheets of coloured paper, one above the other, each with its shadow.
+vec3 w7(vec2 u,vec2 q){float k=R.x/R.y;vec3 c=C0;vec2 o=vec2(k*mix(.70,1.02,wide()),mix(.05,.34,wide()));
+ for(int i=0;i<7;i++){float f=float(i),z=f/6.;vec2 d=q-o-(M-.5)*.05*z;float an=atan(d.y,d.x);vec2 s=vec2(cos(an),sin(an))*1.15;
+  float rad=mix(.98,.16,z)*(1.+(f2(s+f*3.7+T*(.035+.01*f))-.5)*.72);float l=length(d+vec2(.012,-.018))-rad,e=length(d)-rad;
+  c*=1.-.34*exp(-max(l,0.)*26.)*step(0.,e);float m=mod(f,3.);vec3 p=m<1.?mix(C0,C2,.45):m<2.?C2:C1;p=mix(p,p*1.12+.02,smoothstep(.0,-.3,e));p*=.965+.07*ns(q*vec2(210.,230.));
+  c=mix(c,p+smoothstep(-.006,0.,e)*.10,smoothstep(.0015,-.0015,e));}
+ return mix(c,C0,quiet(u)*.965);}
+vec3 world(int i,vec2 u,vec2 q){if(i==0)return w0(u,q);if(i==1)return w1(u,q);if(i==2)return w2(u,q);if(i==3)return w3(u,q);if(i==4)return w4(u,q);if(i==5)return w5(u,q);if(i==6)return w6(u,q);return w7(u,q);}
 `;
 
 const MAIN = `
@@ -80,7 +93,8 @@ void main(){vec2 u=gl_FragCoord.xy/R;float k=R.x/R.y;vec2 q=vec2(u.x*k,u.y);vec3
 
 export const still = matchMedia("(prefers-reduced-motion: reduce)");
 
-export function makeWorld(canvas, first) {
+/** `colours`: paper, main and accent (hex), for the two worlds that take a template's own colours. */
+export function makeWorld(canvas, first, colours) {
   const gl = canvas.getContext("webgl", { antialias: false, powerPreference: "high-performance" });
   const nothing = { go() {}, stop() {}, start() {}, show() {} };
   if (!gl) return nothing;
@@ -97,7 +111,9 @@ export function makeWorld(canvas, first) {
   gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
   gl.enableVertexAttribArray(0);
   gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
-  const U = Object.fromEntries(["R", "M", "O", "T", "K", "A", "B"].map((n) => [n, gl.getUniformLocation(program, n)]));
+  const U = Object.fromEntries(["R", "M", "O", "T", "K", "A", "B", "C0", "C1", "C2"].map((n) => [n, gl.getUniformLocation(program, n)]));
+
+  (colours ?? []).forEach((c, i) => gl.uniform3f(U[`C${i}`], ...[1, 3, 5].map((k) => parseInt(c.slice(k, k + 2), 16) / 255)));
 
   let from = first, to = first, mix = 1, origin = [0.5, 0], time = 30, last = 0, frame = 0, moving = !still.matches, seen = true;
   let mouse = [0.5, 0.5], aim = [0.5, 0.5], quality = 0.62, slow = 0;

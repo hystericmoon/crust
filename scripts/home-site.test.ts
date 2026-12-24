@@ -1,4 +1,4 @@
-/** The Crust home page (home/page, written by hand) and the workflow that publishes it. */
+/** The cRust home page (home/page, written by hand), its inner pages (scripts/home-pages.mjs) and the workflow that publishes it. */
 import { spawnSync } from "node:child_process";
 import { existsSync, mkdtempSync, readdirSync, readFileSync, statSync } from "node:fs";
 import { tmpdir } from "node:os";
@@ -7,7 +7,6 @@ import { describe, expect, it } from "vitest";
 import { parse } from "yaml";
 
 const PAGE = "home/page";
-const DOWNLOADS = "https://crust-downloads.pages.dev";
 const html = readFileSync(`${PAGE}/index.html`, "utf8");
 const css = readFileSync(`${PAGE}/page.css`, "utf8");
 const js = readFileSync(`${PAGE}/page.js`, "utf8");
@@ -25,19 +24,19 @@ const contrast = (a: string, b: string) => {
 const looks = [...js.matchAll(/\{ id: "(\w+)".*?paper: "(#\w+)", ink: "(#\w+)", main: "(#\w+)", on: "(#\w+)"/g)].map(([, id, paper, ink, main, on]) => ({ id: id!, paper: paper!, ink: ink!, main: main!, on: on! }));
 
 describe("home page: words and links", () => {
-  it("has one h1, headings in order, and a Download button to the downloads site", () => {
+  it("has one h1, headings in order, and a Download button", () => {
     const levels = [...html.matchAll(/<h([1-6])/g)].map((m) => m[1]);
     expect(levels[0]).toBe("1");
     expect(levels.slice(1).every((l) => l === "2")).toBe(true);
-    expect(html).toContain(`href="${DOWNLOADS}">Download cRust</a>`);
+    expect(html).toContain('href="/download/">Download cRust</a>');
   });
 
-  it("only links to Crust's own sites and to parts of itself", () => {
+  it("only links to its own pages, the example site and parts of itself", () => {
     const links = [...html.matchAll(/<a [^>]*href="([^"]+)"/g)].map((m) => m[1]!);
     expect(links.length).toBeGreaterThan(8);
     for (const href of links) {
       if (href.startsWith("#")) expect(html, href).toContain(`id="${href.slice(1)}"`);
-      else expect(href).toMatch(/^https:\/\/crust-(store|downloads|showcase)\.pages\.dev(\/|$)/);
+      else expect(href).toMatch(/^(\/|\/(templates|help|licence|download)\/|https:\/\/crust-showcase\.pages\.dev)$/);
     }
   });
 
@@ -69,7 +68,7 @@ describe("home page: the six looks", () => {
 describe("home page: motion", () => {
   it("can be paused, and starts still for people who asked for less motion", () => {
     expect(html).toMatch(/<button[^>]*id="pause"/);
-    expect(js).toContain("let moving = !still.matches");
+    expect(readFileSync(`${PAGE}/motion.js`, "utf8")).toContain("moving: !still.matches");
     expect(readFileSync(`${PAGE}/worlds.js`, "utf8")).toContain("prefers-reduced-motion: reduce");
     expect(css).toContain(".still *,");
   });
@@ -86,15 +85,52 @@ describe("home page: files", () => {
     expect(built).toMatch(/page\.js\?v=\w{10}"/);
     expect(readFileSync(join(out, "page.js"), "utf8")).toMatch(/worlds\.js\?v=\w{10}"/);
     // Not the sample code printed on the page.
-    const asked = [...built.replace(/<pre>[\s\S]*?<\/pre>/g, "").matchAll(/(?:src|href)="((?!https?:|#)[^"?]+)/g), ...css.matchAll(/url\(([^)]+)\)/g)].map((m) => m[1]!);
+    const asked = [...built.replaceAll(/href="\/[a-z]*\/?"/g, "").replace(/<pre>[\s\S]*?<\/pre>/g, "").matchAll(/(?:src|href)="((?!https?:|#)[^"?]+)/g), ...css.matchAll(/url\(([^)]+)\)/g)].map((m) => m[1]!);
     expect(asked.length).toBeGreaterThan(10);
     for (const f of asked) expect(existsSync(join(out, f)), f).toBe(true);
     for (const id of js.slice(js.indexOf("const SITES")).split("\n")[0]!.match(/"\w+"/g)!) expect(existsSync(join(out, `img/site-${id.slice(1, -1)}.webp`)), id).toBe(true);
     expect(existsSync(join(out, "img/share.jpg"))).toBe(true);
   });
 
+  const pages = (readdirSync(out, { recursive: true }) as string[]).filter((f) => f.endsWith(".html"));
+  const read = (f: string) => readFileSync(join(out, f), "utf8");
+  const store = JSON.parse(readFileSync("store/list.json", "utf8")).templates as { id: string }[];
+
+  it("has a page for every template in the store's list, linked from the list", () => {
+    expect(pages).toHaveLength(store.length + 6);
+    for (const { id } of store) {
+      expect(read("templates/index.html"), id).toContain(`href="/templates/${id}/"`);
+      expect(read(`templates/${id}/index.html`), id).toContain(`https://crust-store.pages.dev/demos/${id}/`);
+      expect(read("sitemap.xml"), id).toContain(`/templates/${id}/</loc>`);
+    }
+  });
+
+  it("every inner page has one h1, headings in order, its own title, and links and files that exist", () => {
+    expect(new Set(pages.map((f) => /<title>(.*?)<\/title>/.exec(read(f))![1])).size).toBe(pages.length);
+    for (const f of pages.filter((p) => p !== "index.html")) {
+      const page = read(f);
+      const levels = [...page.matchAll(/<h([1-6])/g)].map((m) => Number(m[1]));
+      expect(levels.filter((l) => l === 1), f).toHaveLength(1);
+      levels.reduce((before, l) => (expect(l, f).toBeLessThanOrEqual(before + 1), l), 0);
+      for (const [, to] of page.matchAll(/(?:src|href)="(\/[^"?]*)[^"]*"|url\((\/[^)]+)\)/g)) {
+        if (!to) continue;
+        const [path, id] = to.split("#");
+        const file = path!.endsWith("/") ? `${path}index.html` : path!;
+        expect(existsSync(join(out, file)), `${f}: ${to}`).toBe(true);
+        if (id) expect(read(file), to).toContain(`id="${id}"`);
+      }
+      expect(page, f).not.toMatch(/\bCrust\b(?!_)/);
+      for (const [tag] of page.matchAll(/<img [^>]*>/g)) expect(tag).toMatch(/ alt="/);
+    }
+  });
+
+  it("offers the installers of the app's current version", () => {
+    const { version } = JSON.parse(readFileSync("crates/crust-desktop/tauri.conf.json", "utf8"));
+    for (const end of ["universal.dmg", "x64-setup.exe", "amd64.AppImage", "amd64.deb"]) expect(read("download/index.html")).toContain(`/v${version}/Crust_${version}_${end}"`);
+  });
+
   it("stays light: no picture over 200 KB", () => {
-    for (const f of readdirSync(`${PAGE}/img`)) expect(statSync(`${PAGE}/img/${f}`).size, f).toBeLessThan(200_000);
+    for (const f of (readdirSync(`${PAGE}/img`, { recursive: true }) as string[]).filter((n) => n.includes("."))) expect(statSync(`${PAGE}/img/${f}`).size, f).toBeLessThan(200_000);
   });
 
   it("only uses fonts Crust already ships, with their licence", () => {
