@@ -103,6 +103,14 @@ describe("posts API (F035)", () => {
     expect(saved.title).toBe("Opening day");
   });
 
+  it("doesn't bring back a post that was deleted while it was open elsewhere", async () => {
+    const p = newPost("Gone", "gone", "2026-10-01");
+    expect((await post({ action: "save", post: p, existing: true })).status).toBe(410);
+    expect(commits).toHaveLength(0);
+    expect((await post({ action: "save", post: p })).status).toBe(200);
+    expect((await post({ action: "save", post: p, existing: true })).status).toBe(200);
+  });
+
   it("refuses a post with problems, listing them", async () => {
     const res = await post({ action: "save", post: { ...newPost("", "x", "2026-02-30"), cover: "/media/a.jpg" } });
     expect(res.status).toBe(422);

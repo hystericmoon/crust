@@ -31,6 +31,7 @@ import {
   type Opened,
   localDrafts,
   mergePageRows,
+  removeLocalDraft,
   saveLocalDraft,
   toPuckData,
 } from "./pages/store";
@@ -678,6 +679,7 @@ function Pages({ githubOn, round, menu, onMenuChange }: { githubOn: boolean | nu
       onSaveDraft={saveDraft}
       liveKnown={githubOn === true && changes !== null}
       onCreate={(page) => {
+        removeLocalDraft(page.path); // an old copy of a deleted page at this address doesn't make this one old
         saveLocalDraft(page, false);
         location.hash = editHref(page.path);
       }}

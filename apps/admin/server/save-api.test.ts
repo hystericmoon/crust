@@ -269,6 +269,16 @@ describe("save-api: saving", () => {
     expect(commits[0]?.path).toBe("content/pages/index.json");
   });
 
+  it("doesn't bring back a page that was deleted while it was open elsewhere", async () => {
+    const send = async (existing?: boolean) => handleSave(await post("/api/save", { kind: "page", page: page({ path: "/gone" }), existing }), env, fakeFetch);
+    const res = await send(true);
+    expect(res.status).toBe(410);
+    expect((await res.json()).error).toContain("Recently deleted");
+    expect(files.has("content/pages/gone.json")).toBe(false);
+    expect((await send()).status).toBe(200); // a new page
+    expect((await send(true)).status).toBe(200); // still there
+  });
+
   it("commits Site settings to content/site.json", async () => {
     const res = await handleSave(await post("/api/save", { kind: "site", site: site() }), env, fakeFetch);
     expect(res.status).toBe(200);

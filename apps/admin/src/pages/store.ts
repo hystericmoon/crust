@@ -9,6 +9,7 @@ import type { Data } from "@puckeditor/core";
 import { seoFromRoot, seoToRoot } from "../seo/fields";
 import { desktopContent } from "../desktop/content";
 import { getPage } from "../api-client";
+import { forgetOnSite, wasOnSite } from "../on-site";
 import { templateBase } from "../templates/local-site";
 import { draftsChanged } from "../publish/drafts-event";
 
@@ -18,6 +19,8 @@ export interface LocalDraft {
   updatedAt: string;
   /** True once the same version was saved. */
   savedToGitHub: boolean;
+  /** The site has had this page: if it's gone, it was deleted, and isn't new. */
+  onSite?: true;
 }
 
 export interface PageRow {
@@ -105,7 +108,8 @@ export function getLocalDraft(path: string): LocalDraft | null {
 /** Returns false when the browser refuses to store it. */
 export function saveLocalDraft(page: Page, savedToGitHub: boolean, now = new Date()): boolean {
   try {
-    const draft: LocalDraft = { page, updatedAt: now.toISOString(), savedToGitHub };
+    const onSite = savedToGitHub || wasOnSite("page", page.path) || getLocalDraft(page.path)?.onSite;
+    const draft: LocalDraft = { page, updatedAt: now.toISOString(), savedToGitHub, ...(onSite ? { onSite } : {}) };
     localStorage.setItem(PREFIX + page.path, JSON.stringify(draft));
     draftsChanged();
     return true;
@@ -139,11 +143,12 @@ export async function loadPage(path: string, githubOn: boolean): Promise<Opened<
     saveLocalDraft(draft.page, true);
     return { value: draft.page };
   }
-  return { value: draft.page, unsaved: !remote.ok && remote.missing ? "new" : "changed" };
+  return { value: draft.page, unsaved: !remote.ok && remote.missing && !draft.onSite ? "new" : "changed" };
 }
 
 /** Forgets the browser draft of a page (F015 delete). */
 export function removeLocalDraft(path: string) {
+  forgetOnSite("page", path);
   try {
     localStorage.removeItem(PREFIX + path);
   } catch {

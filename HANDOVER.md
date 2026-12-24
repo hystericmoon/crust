@@ -24,8 +24,11 @@ Last updated: 2026-12-24 (end-to-end test of the admin done, eleven fixes; he tr
    - Open: his Google address differs from his Claude account's address. Ask whether he added it to the Crust admin policy or it was there
      already; every address he signs in with has to be in `OWNER_EMAIL` (item 2). Never write his addresses in this public repository.
    - After F139: guide him one step at a time through docs/setup-client-mode.md (item 2), waiting for his "ok" after each.
-   - **Admin redesign (F142 to F149) and the end-to-end test are done** (DECISIONS "End-to-end test"; `npm run check:e2e`). He got one short list to try
-     everything himself; he hasn't tested any step yet. Record a Pass only when he says he tested it.
+   - **Admin redesign (F142 to F149) and the end-to-end test are done** (DECISIONS "End-to-end test"; `npm run check:e2e`). He got a list of eight
+     steps to try himself. Claude ran all eight on a copy (`scripts/e2e/checklist.ts`) and fixed two things; he hasn't said he tested any step yet. Record a Pass only when he says he tested it.
+   - **Home page redesign, asked 2026-12-24:** https://crust-home.pages.dev is "very ugly" beside his Adwam and Haho Learn pages. He wants it "super modern, full of
+     visualization, full of background animation, like animated gradient". **Plan first, with pictures; build nothing until he picks a direction.** Not in features.json.
+     **This is the next thing to do:** draft plan, three directions and the next step are in `docs/home-redesign.md`; no pictures drawn yet.
 2. **F141 client mode** is built (DECISIONS "F141"). It switches on with two settings only he can make (docs/setup-client-mode.md). When he
    says "done": the editor has to be deployed once more (any merge to main does it), then check that he still gets the builder and that
    People shows him as owner. Code: `apps/admin/src/client/`, `server/people.ts`, `server/client.ts`.

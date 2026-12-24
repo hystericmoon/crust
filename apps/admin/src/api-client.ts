@@ -2,6 +2,7 @@
  * Browser side of the admin API (apps/admin/server). Every call resolves to
  * a plain result; it never throws, so the UI always has a message to show.
  */
+import { forgetOnSite, seenOnSite, wasOnSite } from "./on-site";
 import type { BlogSettings, DesignKind, LinkedSectionFile, MediaItem, Page, PageDesign, PageDesigns, Post, SavedLayout, Site } from "@crust/blocks";
 
 export type ApiResult<T = Record<string, never>> =
@@ -53,8 +54,23 @@ export const post = (body: unknown): RequestInit => ({
   body: JSON.stringify(body),
 });
 
-export const saveContent = (body: { kind: "page"; page: Page } | { kind: "site"; site: Site }) =>
-  call<{ path: string; commit: string; url: string }>("/api/save", post(body));
+/** Remembers what the site has, from an answer about one page or post. */
+function noted<T>(kind: "page" | "post", at: string, res: ApiResult<T>): ApiResult<T> {
+  if (res.ok) seenOnSite(kind, at);
+  return res;
+}
+/** Looks one up: "not there" makes its address free for a new one. */
+function lookedUp<T>(kind: "page" | "post", at: string, res: ApiResult<T>): ApiResult<T> {
+  if (!res.ok && res.missing) forgetOnSite(kind, at);
+  return noted(kind, at, res);
+}
+const existing = (kind: "page" | "post", at: string) => (wasOnSite(kind, at) ? { existing: true } : {});
+
+type Saved = { path: string; commit: string; url: string };
+export const saveContent = async (body: { kind: "page"; page: Page } | { kind: "site"; site: Site }) =>
+  body.kind === "site"
+    ? call<Saved>("/api/save", post(body))
+    : noted("page", body.page.path, await call<Saved>("/api/save", post({ ...body, ...existing("page", body.page.path) })));
 
 /** F141: `client` is there when an invited client is signed in. */
 export const getStatus = () => call<{ configured: boolean; email?: string; missing?: string[]; client?: { id: string; name: string } }>("/api/status");
@@ -68,7 +84,7 @@ export interface PageSummary {
   placeholders?: number;
 }
 export const listPages = () => call<{ pages: PageSummary[] }>("/api/pages");
-export const getPage = (path: string) => call<{ page: Page }>(`/api/page?path=${encodeURIComponent(path)}`);
+export const getPage = async (path: string) => lookedUp("page", path, await call<{ page: Page }>(`/api/page?path=${encodeURIComponent(path)}`));
 
 export interface PublishRun {
   id: number;
@@ -166,8 +182,8 @@ export const resetDesign = (kind: DesignKind) => call<{ commit: string | null }>
 /** Blog posts (F035): content/posts/<slug>.json; list page title and intro in content/blog.json. */
 export type PostSummary = Omit<Post, "puck">;
 export const listPosts = () => call<{ posts: PostSummary[]; blog: BlogSettings }>("/api/posts");
-export const getPost = (slug: string) => call<{ post: Post }>(`/api/posts?slug=${encodeURIComponent(slug)}`);
-export const savePost = (p: Post) => call<{ post: Post }>("/api/posts", post({ action: "save", post: p }));
+export const getPost = async (slug: string) => lookedUp("post", slug, await call<{ post: Post }>(`/api/posts?slug=${encodeURIComponent(slug)}`));
+export const savePost = async (p: Post) => noted("post", p.slug, await call<{ post: Post }>("/api/posts", post({ action: "save", post: p, ...existing("post", p.slug) })));
 export const deletePost = (slug: string) => call("/api/posts", post({ action: "delete", slug }));
 export const saveBlog = (blog: BlogSettings) => call<{ blog: BlogSettings }>("/api/posts", post({ action: "blog", blog }));
 

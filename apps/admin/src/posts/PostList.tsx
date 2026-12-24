@@ -65,6 +65,7 @@ export function PostList({ siteName, githubOn, language }: { siteName: string; g
 
   const create = async (input: { title: string; slug: string; date: string }): Promise<string | null> => {
     const post = newPost(input.title, input.slug, input.date);
+    removeLocalPost(post.slug); // an old copy of a deleted post at this address doesn't make this one old
     if (githubOn) {
       const res = await savePost(post);
       if (!res.ok) return `Not created: ${res.error}`;

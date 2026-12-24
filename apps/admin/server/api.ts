@@ -181,6 +181,12 @@ export async function readBody(request: Request): Promise<unknown | Response> {
 /** Where content is kept, for messages: "on GitHub", or "in this site" with the app's store (F054). */
 export const keptIn = (env: Env) => (env.store ? "in this site" : "on GitHub");
 
+/** Saving something that was there when it was opened and isn't now: it stays deleted until someone brings it back. */
+export const goneMessage = (what: "page" | "post") =>
+  what === "page"
+    ? "This page was deleted or got a new address somewhere else. To keep working on it, open Pages, bring it back from Recently deleted, then try again here."
+    : "This post was deleted somewhere else, so it stays deleted. To keep your copy, reload this screen and press Save them now.";
+
 export const githubFailure = (e: unknown) =>
   e instanceof PeopleError ? fail(500, e.message)
     : e instanceof StoreError
@@ -202,7 +208,7 @@ export async function handleSave(request: Request, env: Env, fetchFn: typeof fet
   if (user instanceof Response) return user;
   const body = await readBody(request);
   if (body instanceof Response) return body;
-  const { kind, page, site } = (body ?? {}) as { kind?: string; page?: unknown; site?: unknown };
+  const { kind, page, site, existing } = (body ?? {}) as { kind?: string; page?: unknown; site?: unknown; existing?: unknown };
 
   let path: string;
   let content: string;
@@ -225,6 +231,7 @@ export async function handleSave(request: Request, env: Env, fetchFn: typeof fet
   }
 
   try {
+    if (kind === "page" && existing === true && (await readFile(repoFor(env), path, fetchFn)) === null) return fail(410, goneMessage("page"));
     const result = await putFile(repoFor(env), path, content, `${message}\n\nSaved by ${user.email}`, fetchFn);
     return json(200, { ok: true, path, commit: result.commit, url: result.url });
   } catch (e) {
