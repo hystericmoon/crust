@@ -17,10 +17,9 @@ import { addPhoto, loadMedia, removePhoto, useMedia } from "../media/store";
 import { desktopContent } from "../desktop/content";
 import { SIGN_OUT_URL } from "../sign-out";
 import { HISTORY_BUTTON, HistoryContext, HistoryPlace } from "../history/HistoryPlace";
-import { PeoplePanel } from "../client/PeoplePanel";
 import { FrameIcon, type FrameIconName } from "./icons";
 import { clearWantedPlace, OPEN_PLACE_EVENT, wantedPlace } from "./open-place";
-import { placeFromHash } from "./SiteNav";
+import { placeFromHash, placeHref } from "./SiteNav";
 import { isInlineEditing } from "../inline-text/store";
 import { InLeftPanel, NextStepsLink } from "../page-first/PageFirst";
 import { PageDrawing } from "../page-drawing/PageDrawing";
@@ -38,7 +37,6 @@ export interface RailOptions {
   pagesPanel?: () => React.ReactElement;
   /** F092: the full Styles panel, and the button that opens the Site settings sheet (replace the plain links). */
   stylesPanel?: () => React.ReactElement;
-  siteSettings?: () => React.ReactElement;
   /** The post editor has no Pages panel (a post is not a page). */
   hidePages?: boolean;
   /** F110: the Header and menu, and Footer, panels (they need the styles context). */
@@ -243,11 +241,11 @@ export function MediaPanel() {
   );
 }
 
-type SitePlace = "pages" | "blog" | "media" | "header" | "footer" | "shared" | "designs" | "look" | "people" | "settings" | "help";
+type SitePlace = "pages" | "blog" | "media" | "header" | "footer" | "shared" | "designs" | "look" | "help";
 
 const usePuck = createUsePuck();
 
-export function railPlugins({ pages, hrefFor, quickEdit, pagesPanel, stylesPanel, siteSettings, hidePages, chromePanel, publish }: RailOptions): Plugin[] {
+export function railPlugins({ pages, hrefFor, quickEdit, pagesPanel, stylesPanel, hidePages, chromePanel, publish }: RailOptions): Plugin[] {
   const blocks = blocksPlugin();
   /** F099: a picked block's settings, in plain fields, in the sidebar. F109: under the path (page › its sections › it). */
   function SectionSettings() {
@@ -320,7 +318,7 @@ export function railPlugins({ pages, hrefFor, quickEdit, pagesPanel, stylesPanel
   }
 
   function YourSite() {
-    // F117: Layout, Styles and Settings in the site menu open the editor with this list already on their place.
+    // F117: Layout and Styles in the site menu open the editor with this list already on their place.
     const [place, setPlace] = useState<SitePlace | null>(() => (wantedPlace() as SitePlace | null) ?? (typeof location === "undefined" ? null : (placeFromHash(location.hash) as SitePlace | null)));
     // F137: another part of the builder can open a place ("Change" in the To replace list).
     useEffect(() => {
@@ -357,9 +355,6 @@ export function railPlugins({ pages, hrefFor, quickEdit, pagesPanel, stylesPanel
       { id: "shared", label: "Shared sections", note: "Sections shown on several pages", icon: "layers" },
       { id: "designs", label: "Page designs", note: "Posts, the blog and “Page not found”", icon: "layout" },
       { id: "look", label: "Styles", note: "Colours, fonts, buttons and spacing", icon: "brush" },
-      // F141: the desktop app is one person on one computer; nobody signs in there.
-      { id: "people", label: "People", note: "Who may change words and photos", icon: "people", skip: desktopContent() !== null },
-      { id: "settings", label: "Site settings", note: "Name, language, search, where it publishes", icon: "site" },
       { id: "help", label: "Help", note: "Shortcuts and next steps", icon: "help" },
     ];
     if (!place) {
@@ -430,7 +425,7 @@ export function railPlugins({ pages, hrefFor, quickEdit, pagesPanel, stylesPanel
       ) : (
         <Panel title="Styles">
           <p className="af-panel-note">Colours, fonts, buttons, spacing and the header and footer, for the whole site.</p>
-          <a className="af-panel-link" href="#/settings">
+          <a className="af-panel-link" href={placeHref("look")}>
             Open styles
           </a>
           <p className="af-panel-note">To style one section, select it on the page.</p>
@@ -447,25 +442,6 @@ export function railPlugins({ pages, hrefFor, quickEdit, pagesPanel, stylesPanel
           </a>
           <a className="af-panel-link" href="#/design?kind=blog">
             Blog page design
-          </a>
-        </Panel>
-      );
-    else if (place === "people") body = <PeoplePanel pages={pages()} />;
-    else if (place === "settings")
-      body = (
-        <Panel title="Site settings">
-          {siteSettings ? (
-            siteSettings()
-          ) : (
-            <a className="af-panel-link" href="#/settings">
-              Site settings
-            </a>
-          )}
-          <a className="af-panel-link" href="#/templates">
-            Start from a template
-          </a>
-          <a className="af-panel-link" href="#/design?kind=notFound">
-            “Page not found” design
           </a>
         </Panel>
       );

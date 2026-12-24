@@ -4,6 +4,7 @@ User-visible changes, newest first, in plain language.
 
 ## Unreleased
 
+- **Settings has its own page (2026-12-24, F143).** Settings in the menu opens a page instead of your home page in the editor. Your site's name, what it's about, its language, a preview of how it looks on Google, the sharing picture, your web address, the people you invite, templates, theme packs and "Bring back my previous site" are all there, with one Save at the bottom. Web address shows where your site is now. Old bookmarks still lead to the right place. People and Site settings are no longer in the editor's Your site list.
 - **The menu stays put (2026-12-24, F142).** The menu on the left now looks the same on every screen, the page editor included. A button at its top collapses it to icons or expands it again, and your browser remembers which. Collapsed, each icon shows its name when you point at it or reach it with the keyboard. In a small window it starts collapsed, so the page you edit keeps its room. Media is now called Photos and sits with Pages and Posts. Help and Sign out are at the foot. The phone keeps its bar at the bottom.
 - **Clearer words when your sign-in runs out (2026-12-23, F139).** If you leave the editor open until your sign-in ends, a save now says so and tells you to sign in again in a new tab. Before, it blamed your connection. Your changes stay in the browser meanwhile.
 - **Sign in with Google (2026-12-23, F139).** The web editor's sign-in shows Google next to the email code. Both work.

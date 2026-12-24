@@ -1428,3 +1428,7 @@ Older entries: docs/archive/progress-history.md.
 - Next: F130 audit of all ten templates with the Design plugin (owner enabled it 2026-12-17; it loads in a new session, so F130 starts after a `/clear`). First fix (owner chose option A, 2026-12-17): opening buttons sit together with a 12px gap via a new Columns width "Fit content"; Writer's primary button has no fill. Audit notes so far: the Latest posts block's "All posts" link is default browser blue and the block sits inset from the page edge (seen on Writer).
 
 - **2026-12-18, F131: new Stay template.** The first of five larger templates designed with Hallmark: "Wren Hollow", a made-up four-room guesthouse in the hills. Seven pages (Home, Rooms, Breakfast, The area, Your stay, About, Book) and a Journal with five posts. Look Hedgerow · Hedge. Twelve CC0/public-domain Wikimedia photos in ASSET_LICENSES.md. Booking is the form block (site form inbox). Store entry with pictures. Waits for the owner's review: open the store, pick Stay, look at Rooms and Book on phone and desktop.
+
+- **2026-12-24, F142: the menu stays put** (step 1 of 8 of the admin redesign, `docs/admin-redesign.md`). One menu on every screen, with a button to
+  collapse or expand it. **To try:** open a page and go back to Pages: the menu doesn't change. Collapse it, and point at an icon. **Next:** step 2,
+  Settings gets its own page (F143), after he has tried this one. F139 still needs one save and publish from him.

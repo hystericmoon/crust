@@ -129,7 +129,7 @@ export function TemplateGroup({
           </p>
         </div>
       </div>
-      <p className="st-help">What you see in Site settings goes in, saved or not. Page edits kept only in this browser don't.</p>
+      <p className="st-help">The settings and styles you see now go in, saved or not. Page edits kept only in this browser don't.</p>
       <button type="button" className="st-button st-button-primary" onClick={save} aria-disabled={busy || undefined}>
         {busy ? "Saving template…" : "Save as template"}
       </button>

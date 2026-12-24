@@ -1,4 +1,4 @@
-/** F092: what the Styles panel and the Site settings sheet need from the screen around the editor (colours and type come from SiteStyleContext). */
+/** F092: what the Styles panel and the Settings screen need from the screen around the editor (colours and type come from SiteStyleContext). */
 import { createContext, useContext } from "react";
 import type { ChromePlaceholder, Site, SiteChrome } from "@crust/blocks";
 import type { SiteDetails } from "../chrome-store";

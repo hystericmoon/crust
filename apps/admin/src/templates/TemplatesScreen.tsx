@@ -213,7 +213,7 @@ export function TemplatesScreen({ siteName, githubOn, currentSite, sources: give
             <div className="tp-card tp-card-file">
               <label htmlFor={fileId} className="tp-file-label">
                 <strong>Open a template file…</strong>
-                <span>A .crust file made with Site settings → Template, or sent to you.</span>
+                <span>A .crust file made with Settings → Save as template, or sent to you.</span>
               </label>
               <input id={fileId} type="file" accept=".crust,application/json" onChange={openFile} />
             </div>
@@ -684,8 +684,8 @@ function ConfirmDialog({
               ))}
               <p>
                 {githubOn
-                  ? "Your current site stays in the history. To undo this, open Pages and choose “Bring back my previous site”."
-                  : "Your current site is kept in this browser. To undo this, open Pages and choose “Bring back my previous site”."}
+                  ? "Your current site stays in the history. To undo this, open Settings and choose “Bring back my previous site”."
+                  : "Your current site is kept in this browser. To undo this, open Settings and choose “Bring back my previous site”."}
               </p>
             </>
           ) : (

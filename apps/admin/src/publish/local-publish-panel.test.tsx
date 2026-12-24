@@ -126,6 +126,6 @@ describe("the app's Publish card", () => {
 
   it("points to Site settings while the site's address is the placeholder", () => {
     render(<DesktopPublishPanel publisher={publisher()} siteUrl="https://example.pages.dev/" />);
-    expect(screen.getByRole("link", { name: "Site settings → Site address" }).getAttribute("href")).toBe("#/settings");
+    expect(screen.getByRole("link", { name: "Settings → Web address" }).getAttribute("href")).toBe("#/settings?group=address");
   });
 });

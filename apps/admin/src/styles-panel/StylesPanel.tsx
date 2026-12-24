@@ -24,7 +24,6 @@ import { useSiteStyle } from "../sections/site-style";
 import { ButtonOptions, CardOptions, LinkOptions, MotionOptions, TypeOptions } from "../settings/StyleGroups";
 import { FooterOptions, HeaderOptions } from "../settings/ChromeGroups";
 import { ColorRow, ContrastPanel, FontField, FontPairs, NumberField, StyleLibrary, fontWeightNote } from "../settings/SiteSettings";
-import { SiteSettingsButton } from "./SiteSettingsSheet";
 import { SaveBar, useInvalid } from "./useStyleSave";
 import { useTimeline } from "../undo/timeline";
 import { useStylesPanel } from "./context";
@@ -250,7 +249,6 @@ export function StylesPanel() {
     <section className="af-panel sp" aria-label="Styles">
       <div className="sp-head">
         <h2 className="af-panel-title" id={`${uid}-styles-h`} tabIndex={-1}>Styles</h2>
-        <SiteSettingsButton label="Open all site settings" />
       </div>
       <p className="af-panel-note">How the whole site looks: pick a complete look below; spacing, page width and your pages stay as they are. To style one section, select it on the page.</p>
       <div className="sp-specimen-row">

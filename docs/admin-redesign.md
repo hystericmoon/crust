@@ -1,7 +1,7 @@
 # Admin redesign: "Clear rooms"
 
 The owner chose direction A on 2026-12-24. Drawings: https://claude.ai/artifact/QacXLBECMEUHf8jd9hA33e (the plan is the top row).
-**Status: he approved the eight steps on 2026-12-24. They are F142 to F149 in `features.json`. Step 1 (F142) is built; he tries each step before
+**Status: he approved the eight steps on 2026-12-24. They are F142 to F149 in `features.json`. Step 1 (F142) passed, step 2 (F143) is built; he tries each step before
 the next one starts.**
 
 The idea: one menu with five places (Pages, Posts, Photos, Design, Settings), each thing in one of them. The editor is for one page
@@ -12,7 +12,8 @@ One PR per step, in this order. Every step goes live by itself, so the admin has
 1. **The menu stays put.** Same shape on every screen, the editor included; a collapse and expand button, remembered per browser. Collapsed icons
    show their name on hover and on keyboard focus. Media is renamed Photos. Help and Sign out at the foot. Layout and Styles stay until step 3.
 2. **Settings gets its own page** (`#/settings`): name, description, language, Google preview, web address, people, previous site.
-   It leaves the editor's "Your site" list.
+   It leaves the editor's "Your site" list. Built with "Templates and files" on it too (save as template, theme pack, start from a template),
+   because they were in the old dialog; steps 3 and 4 decide whether they move to Design.
 3. **Design, part one** (`#/design-site` or similar; `#/design?` is taken): colours, fonts, buttons and shapes, header, menu and footer,
    with a live preview. Layout and Styles leave the menu, which now has five items; the phone bar shows all five, without More.
    The 15 groups in `settings/SiteSettings.tsx` all need a home here.

@@ -2,7 +2,7 @@
  * F048 on the Pages screen: after "Start from a template", says so and
  * offers "Bring back my previous site" (asked first, like applying).
  */
-import { useEffect, useId, useRef, useState } from "react";
+import { useEffect, useId, useRef, useState, type ReactNode } from "react";
 import { lastTemplate } from "../api-client";
 import { Dialog, focusAfterDialog } from "../pages/PageActions";
 import { beforeTemplate, forgetBrowserSite, setJustApplied, takeJustApplied } from "./local-site";
@@ -20,13 +20,9 @@ const reload = () => {
   location.reload();
 };
 
-export function TemplateBanner({ githubOn, onDone = reload }: { githubOn: boolean | null; onDone?: () => void }) {
-  const [just] = useState(takeJustApplied);
+/** The template this site was switched to last, while the site from before it can still come back. */
+function useLastSwitch(githubOn: boolean | null): Switch | null {
   const [last, setLast] = useState<Switch | null>(null);
-  const [asking, setAsking] = useState(false);
-  const headingRef = useRef<HTMLHeadingElement>(null);
-  const buttonRef = useRef<HTMLButtonElement>(null);
-
   useEffect(() => {
     if (githubOn === null) return;
     const kept = beforeTemplate();
@@ -41,6 +37,48 @@ export function TemplateBanner({ githubOn, onDone = reload }: { githubOn: boolea
       setLast(found ? { name: found.name, commit: found.commit } : null);
     });
   }, [githubOn]);
+  return last;
+}
+
+/** The button, and the question it asks first. */
+function BringBackButton({ last, onDone }: { last: Switch; onDone: () => void }) {
+  const [asking, setAsking] = useState(false);
+  const buttonRef = useRef<HTMLButtonElement>(null);
+  return (
+    <div>
+      <button ref={buttonRef} type="button" className="st-button" onClick={() => setAsking(true)}>
+        Bring back my previous site
+      </button>
+      {asking ? (
+        <BringBackDialog
+          last={last}
+          onClose={() => {
+            setAsking(false);
+            focusAfterDialog(() => buttonRef.current);
+          }}
+          onDone={onDone}
+        />
+      ) : null}
+    </div>
+  );
+}
+
+/** F143: the same offer in Settings; nothing while there is no site to bring back. */
+export function PreviousSite({ githubOn, wrap, onDone = reload }: { githubOn: boolean | null; wrap: (children: ReactNode) => ReactNode; onDone?: () => void }) {
+  const last = useLastSwitch(githubOn);
+  if (!last) return null;
+  return wrap(
+    <>
+      <p className="st-help">The site you had before the “{last.name}” template is still kept.</p>
+      <BringBackButton last={last} onDone={onDone} />
+    </>,
+  );
+}
+
+export function TemplateBanner({ githubOn, onDone = reload }: { githubOn: boolean | null; onDone?: () => void }) {
+  const [just] = useState(takeJustApplied);
+  const last = useLastSwitch(githubOn);
+  const headingRef = useRef<HTMLHeadingElement>(null);
 
   useEffect(() => {
     if (just) headingRef.current?.focus();
@@ -56,22 +94,8 @@ export function TemplateBanner({ githubOn, onDone = reload }: { githubOn: boolea
       {last ? (
         <>
           <p>Pages with sample text or photos say how many are left to replace. Publishing waits until none are left.</p>
-          <div>
-            <button ref={buttonRef} type="button" className="st-button" onClick={() => setAsking(true)}>
-              Bring back my previous site
-            </button>
-          </div>
+          <BringBackButton last={last} onDone={onDone} />
         </>
-      ) : null}
-      {asking && last ? (
-        <BringBackDialog
-          last={last}
-          onClose={() => {
-            setAsking(false);
-            focusAfterDialog(() => buttonRef.current);
-          }}
-          onDone={onDone}
-        />
       ) : null}
     </section>
   );

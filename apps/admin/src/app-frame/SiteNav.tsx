@@ -29,8 +29,8 @@ interface Item {
   divider?: boolean;
 }
 
-/** F117: the places of the editor's "Your site" list that Layout, Styles and Settings open (one list, everywhere). */
-export const SITE_PLACES = ["pages", "blog", "media", "header", "footer", "shared", "designs", "look", "people", "settings", "help"] as const;
+/** F117: the places of the editor's "Your site" list that Layout and Styles open (one list, everywhere). */
+export const SITE_PLACES = ["pages", "blog", "media", "header", "footer", "shared", "designs", "look", "help"] as const;
 export type SitePlaceId = (typeof SITE_PLACES)[number];
 
 /** The editor with "Your site" open on a place. `mode=full` keeps phones in the editor (they get quick edit otherwise). */
@@ -45,13 +45,27 @@ export function placeFromHash(hash: string): SitePlaceId | null {
   return SITE_PLACES.find((x) => x === p) ?? null;
 }
 
-/** F117: the old standalone Site settings address (#/settings?group=x) and where it leads now; null for any other address. */
+/** F143: the parts of the Settings screen an address can name (#/settings?group=address). */
+export const SETTINGS_GROUPS = ["address", "people", "template", "theme-pack"] as const;
+export type SettingsGroup = (typeof SETTINGS_GROUPS)[number];
+const groupOf = (hash: string) => new URLSearchParams(hash.split("?")[1] ?? "").get("group");
+export const settingsGroup = (hash: string): SettingsGroup | undefined => SETTINGS_GROUPS.find((g) => g === groupOf(hash));
+
+/**
+ * An address from before a screen moved, and where it leads now; null for any other address. F117: #/settings?group=x
+ * was the old Site settings screen; header, footer and the look are in the editor's "Your site" list. F143: Settings
+ * and People were places of that list; they are the Settings screen now.
+ */
 export function legacySettingsHash(hash: string): string | null {
+  if (hash.startsWith("#/edit")) {
+    const place = new URLSearchParams(hash.split("?")[1] ?? "").get("place");
+    return place === "settings" ? "#/settings" : place === "people" ? "#/settings?group=people" : null;
+  }
   if (!hash.startsWith("#/settings")) return null;
-  const group = new URLSearchParams(hash.split("?")[1] ?? "").get("group");
-  const place: SitePlaceId =
-    group === "header" || group === "footer" ? group : group === "address" || group === "template" ? "settings" : "look";
-  return placeHref(place);
+  const group = groupOf(hash);
+  if (group === "header" || group === "footer") return placeHref(group);
+  if (settingsGroup(hash) || (group === null && /^#\/settings\/?(\?|$)/.test(hash))) return null;
+  return placeHref("look");
 }
 
 export const NAV_ITEMS: Item[] = [
@@ -60,12 +74,12 @@ export const NAV_ITEMS: Item[] = [
   { id: "media", label: "Photos", href: "#/media", icon: "media", more: true },
   { id: "layout", label: "Layout", href: placeHref("header"), icon: "layout", divider: true },
   { id: "styles", label: "Styles", href: placeHref("look"), icon: "brush" },
-  { id: "settings", label: "Settings", href: placeHref("settings"), icon: "site", more: true },
+  { id: "settings", label: "Settings", href: "#/settings", icon: "site", more: true },
 ];
 
 /** Which menu item a screen belongs to (null: none, like the all-sites screen). */
 export function navCurrent(hash: string): NavId | null {
-  const h = hash || "#/";
+  const h = legacySettingsHash(hash) ?? (hash || "#/");
   if (h.startsWith("#/sites")) return null;
   if (h.startsWith("#/posts") || h.startsWith("#/post?")) return "posts";
   if (h.startsWith("#/media")) return "media";
@@ -74,13 +88,8 @@ export function navCurrent(hash: string): NavId | null {
     return kind === "notFound" ? "pages" : "posts";
   }
   const place = placeFromHash(h);
-  if (place) return place === "header" || place === "footer" ? "layout" : place === "look" ? "styles" : place === "settings" || place === "people" ? "settings" : "pages";
-  if (h.startsWith("#/settings")) {
-    const group = new URLSearchParams(h.split("?")[1] ?? "").get("group") ?? "presets";
-    if (group === "header" || group === "footer") return "layout";
-    if (group === "address" || group === "template") return "settings";
-    return "styles";
-  }
+  if (place) return place === "header" || place === "footer" ? "layout" : place === "look" ? "styles" : "pages";
+  if (h.startsWith("#/settings")) return "settings";
   // Pages, the page editor, a linked section and Start from a template all live under Pages.
   return "pages";
 }

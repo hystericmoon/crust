@@ -1512,7 +1512,8 @@
       "depends_on": ["F141"],
       "done_check": "npm test -- menu && npm run typecheck && npm run check:builder",
       "passes": true,
-      "needs_review": true
+      "needs_review": true,
+      "reviewed": true
     },
     {
       "id": "F143",
@@ -1520,7 +1521,7 @@
       "description": "A Settings screen for the site's name, description, language, Google preview, web address, people and previous site. It leaves the editor's Your site list; old addresses still lead there. Owner chose direction A on https://claude.ai/artifact/QacXLBECMEUHf8jd9hA33e and approved the eight steps on 2026-12-24 (docs/admin-redesign.md).",
       "depends_on": ["F142"],
       "done_check": "npm test -- settings && npm run typecheck && npm run check:builder",
-      "passes": false,
+      "passes": true,
       "needs_review": true
     },
     {

@@ -100,7 +100,8 @@ describe("pages: routes", () => {
   it("parses the admin's addresses", () => {
     expect(parseRoute("")).toEqual({ name: "edit", path: "/" });
     expect(parseRoute("#/")).toEqual({ name: "pages" });
-    // F117: the old settings address leads into the editor's Your site list.
+    // F143: Settings is a screen; F117: an old settings address leads into the editor's Your site list.
+    expect(parseRoute("#/settings")).toEqual({ name: "settings", group: undefined });
     expect(parseRoute("#/settings/contrast")).toEqual({ name: "edit", path: "/", place: "look" });
     expect(parseRoute("#/edit?path=%2Fabout")).toEqual({ name: "edit", path: "/about" });
     expect(parseRoute("#/edit")).toEqual({ name: "pages" });

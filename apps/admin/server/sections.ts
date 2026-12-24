@@ -134,7 +134,7 @@ export async function handleSections(request: Request, env: Env, fetchFn: typeof
         // F118: the footer is a use too; it's undone in Site settings → Footer, not on a page.
         const inFooter = usedOn.some((u) => u.title === FOOTER_USE.title);
         const where = usedOn.length === 1 ? (inFooter ? "your site footer" : "a page") : `${usedOn.length} places`;
-        const fix = inFooter ? "Unlink or remove it there first (the footer: Site settings → Footer)." : "Unlink or remove it there first.";
+        const fix = inFooter ? "Unlink or remove it there first (the footer: Styles → Footer)." : "Unlink or remove it there first.";
         return json(409, { ok: false, error: `“${current.name}” is still on ${where}: ${names}. ${fix}`, usedOn });
       }
       const result = await commitFiles(cfg, [{ path: sectionFileFor(id), content: null }], `Delete linked section "${current.name}" from the builder\n\nDeleted by ${user.email}`, fetchFn);

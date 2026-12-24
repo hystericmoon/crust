@@ -83,7 +83,7 @@ scripts/               init.sh and other helpers
 
 `puck` is Puck's own `Data` shape: a block tree, never raw HTML.
 
-`baseUrl` is the site's own address (F044: edited in Site settings → Site
+`baseUrl` is the site's own address (F044: edited in Settings → Web
 address): `https://` plus the domain, no path. `https://example.pages.dev`
 means "not set"; publishing then uses the Cloudflare Pages address, and it
 uses the own domain only once Cloudflare reports it connected.
@@ -253,7 +253,7 @@ and `baseUrl` stay), its photos join `content/media/`, its layouts join
 back my previous site" undoes.
 
 Template files (`<name>.crust`, added with F045) hold a whole site and are
-downloaded from Site settings → Template, never stored in `content/`:
+downloaded from Settings → Save as template, never stored in `content/`:
 ```json
 { "format": "crust-template", "version": 1, "name": "…", "description": "…", "exportedAt": "…",
   "site": { "name": "…", "language": "en" }, "tokens": { … }, "header": { … }, "footer": { … },

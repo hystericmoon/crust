@@ -191,7 +191,7 @@ describe("app frame: the top bar", () => {
     expect(navCurrent("#/settings?group=header")).toBe("layout");
     expect(navCurrent("#/settings?group=footer")).toBe("layout");
     expect(navCurrent("#/settings?group=colours")).toBe("styles");
-    expect(navCurrent("#/settings")).toBe("styles");
+    expect(navCurrent("#/settings")).toBe("settings");
     expect(navCurrent("#/settings?group=address")).toBe("settings");
     expect(navCurrent("#/edit?path=%2F&mode=full&place=header")).toBe("layout");
     expect(navCurrent("#/edit?path=%2F&mode=full&place=look")).toBe("styles");
@@ -230,7 +230,7 @@ describe("app frame: the left icon bar", () => {
     const Render = plugins.find((p) => p.name === "your-site")!.render!;
     render(<Render />);
     const labels = screen.getAllByRole("button").map((b) => b.querySelector("strong")?.textContent);
-    expect(labels).toEqual(["Pages", "Blog", "Photos", "Header and menu", "Footer", "Shared sections", "Page designs", "Styles", "People", "Site settings", "Help"]);
+    expect(labels).toEqual(["Pages", "Blog", "Photos", "Header and menu", "Footer", "Shared sections", "Page designs", "Styles", "Help"]);
     fireEvent.click(screen.getByRole("button", { name: /^Pages/ }));
     expect(screen.getByRole("link", { name: /About/ }).getAttribute("href")).toBe("#/edit?path=/about");
     expect(screen.getByRole("link", { name: "Manage pages" }).getAttribute("href")).toBe("#/");

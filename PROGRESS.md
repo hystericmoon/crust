@@ -6,9 +6,10 @@ entry to docs/archive/progress-history.md.
 
 ## Current
 
-- **2026-12-24, F142: the menu stays put** (step 1 of 8 of the admin redesign, `docs/admin-redesign.md`). One menu on every screen, with a button to
-  collapse or expand it. **To try:** open a page and go back to Pages: the menu doesn't change. Collapse it, and point at an icon. **Next:** step 2,
-  Settings gets its own page (F143), after he has tried this one. F139 still needs one save and publish from him.
+- **2026-12-24, F143: Settings gets its own page** (step 2 of 8 of the admin redesign, `docs/admin-redesign.md`). Name, what the site is about, language,
+  the Google preview, web address, people, templates and the previous site stand on one page; the settings dialog is gone. **To try:** press Settings,
+  change "What it's about" and watch the Google preview, then Save. Look at it on the phone too (More, Settings). **Next:** step 3, Design part one
+  (F144), after he has tried this one. He passed the menu (F142). F139 still needs one save and publish from him.
 - **2026-12-22, his answers:** Gather passed, the store is published, app 0.1.3 is out.
 - **2026-12-22, builder audit from a blank site:** 22 findings, all fixed except one design choice. **To try:** delete a section, Undo, reload: it stays. On a phone, open Styles.
 - **2026-12-22, template reviews:** fourteen of fifteen passed. Gather is recoloured in Mint and teal. **To try:** the builder's Templates, "Gather". Guided start: option C chosen.
