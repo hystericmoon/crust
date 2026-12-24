@@ -2,13 +2,19 @@
 .ds { display: grid; grid-template-columns: minmax(340px, 420px) minmax(0, 1fr); align-items: start; }
 .ds-controls { box-sizing: border-box; display: flex; flex-direction: column; min-width: 0; min-height: calc(100dvh - 52px); border-right: 1px solid var(--app-line); background: var(--app-bg); }
 .ds-list, .ds-part { flex: 1; min-width: 0; padding: 24px 20px 32px; }
-.ds-list ul { list-style: none; margin: 16px 0 0; padding: 0; display: grid; gap: 4px; }
-.ds-lede { margin: 0; padding: 0 12px; color: var(--app-mute); font-size: 0.9375rem; }
+.ds-list ul, .ds-items { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
+/* F145: the list in two, each half named. */
+.ds-shelf { margin: 0 0 4px; padding: 0 12px; color: var(--app-mute); font-size: 0.9375rem; font-weight: 500; line-height: 1.4; }
+.ds-group + .ds-group { margin-top: 16px; padding-top: 20px; border-top: 1px solid var(--app-line); }
 .ds-row { display: flex; align-items: center; gap: 14px; min-height: 64px; box-sizing: border-box; padding: 12px; border-radius: 10px; color: var(--app-ink); text-decoration: none; }
 .ds-row > svg { flex: none; color: var(--app-mute); }
 .ds-row:hover { background: var(--app-hover); }
 .ds-row-words { flex: 1; min-width: 0; display: grid; gap: 2px; }
 .ds-row-words strong { display: inline-flex; align-items: center; gap: 8px; font-size: 1rem; font-weight: 600; }
+.ds-row-edit { flex: none; display: inline-flex; align-items: center; gap: 4px; color: var(--app-acc); font-size: 0.9375rem; font-weight: 600; }
+.ds-items { margin: 0 -12px; }
+/* The one in the preview: a bar as well as a tint, so colour is not the only cue. */
+.ds-row.is-shown { background: var(--app-hover); box-shadow: inset 3px 0 0 var(--app-acc); }
 .ds-row-note { color: var(--app-mute); font-size: 0.875rem; line-height: 1.4; }
 .ds-row-fails { color: var(--app-danger); font-size: 0.875rem; font-weight: 600; }
 .ds-back { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; margin-left: -4px; padding: 0 10px 0 4px; border-radius: 8px; color: var(--app-acc); font-weight: 600; text-decoration: none; }
@@ -19,7 +25,12 @@
 .ds-part > .sp-status:not(:empty) { margin-top: 10px; }
 .ds-part > .sp-status + * { margin-top: 20px; }
 .ds-lead { display: grid; gap: 16px; }
-.ds-lead + .sp-list { margin-top: 20px; }
+.ds-lead + .sp-list, .ds-after { margin-top: 24px; }
+.ds-block { display: grid; gap: 8px; justify-items: start; }
+.ds-block h3 { margin: 0; font-size: 1rem; font-weight: 600; }
+.ds-block .st-button { margin-top: 4px; }
+.ds-how { margin: 20px 0 0; }
+.ds-empty { margin: 0; padding: 20px; border: 1px dashed var(--app-line-strong); border-radius: 10px; text-align: center; color: var(--app-mute); }
 .ds-part .st-card { padding: 16px; margin: 0; }
 .ds-controls .sp-save { z-index: 3; padding: 12px 20px; background: var(--app-bg); }
 .ds-aside { position: sticky; top: 52px; min-width: 0; padding: 20px; }
@@ -54,3 +65,7 @@ html:has(.ds) { scroll-padding: 88px 0 96px; }
   .ds-controls .sp-save { bottom: 57px; padding: 10px 16px; }
   html:has(.ds) { scroll-padding-bottom: 180px; }
 }
+/* Undo and Publish stay in reach of a long list, and the preview sits right under them. */
+@media (min-width: 900px) { .st:has(> .ds) > .af-top { position: sticky; top: 0; z-index: 5; } }
+.ds-part .st-help a, .po-design a { color: var(--app-acc); text-underline-offset: 0.2em; }
+.ds-block .st-help { margin: 0; }

@@ -18,6 +18,8 @@ import { cardPicture, pictureFor, premiumTemplates, templateUpdate, type Catalog
 import { gallerySources, readTemplateText, type GallerySource, type Template } from "./sources";
 import { applyLocally, applyOnGitHub, previewHtml, replacePlan, templateFacts, type ApplyStep, type CurrentSite, type PreviewTarget, type ReplacePlan } from "./start";
 import "./templates.css";
+import { FrameIcon } from "../app-frame/icons";
+import { designScreenHref } from "../app-frame/SiteNav";
 import { ThemeToggle } from "../app-theme/ThemeToggle";
 import { listArrows, useHoverPick } from "../sites/split";
 
@@ -171,6 +173,10 @@ export function TemplatesScreen({ siteName, githubOn, currentSite, sources: give
         }
       />
       <main className="pg sx-side" onKeyDown={listArrows}>
+        <a className="ds-back" href={designScreenHref("templates")}>
+          <FrameIcon name="back" size={16} />
+          Design
+        </a>
         <p className="st-lede">
           Pick a template to look through its pages. Nothing changes until you choose “Use this template” and confirm; even then your
           previous site can be brought back.
@@ -213,7 +219,7 @@ export function TemplatesScreen({ siteName, githubOn, currentSite, sources: give
             <div className="tp-card tp-card-file">
               <label htmlFor={fileId} className="tp-file-label">
                 <strong>Open a template file…</strong>
-                <span>A .crust file made with Settings → Save as template, or sent to you.</span>
+                <span>A .crust file made with Design → Templates → Save as template, or sent to you.</span>
               </label>
               <input id={fileId} type="file" accept=".crust,application/json" onChange={openFile} />
             </div>

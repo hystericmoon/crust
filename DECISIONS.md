@@ -1087,3 +1087,19 @@ Owner chose 2A (https://claude.ai/artifact/XbbzAiXRsqKyso1Ef8cfYE). Code: `apps/
 - **Two accessibility fixes on the way:** "Put under above" in the menu editor now has a name that starts with its visible words (WCAG 2.5.3), and the
   Outline sample button is drawn on the site's own page colour, so it can be read on dark sites.
 - **Lost since F143, on purpose not rebuilt:** a theme pack no longer previews on a page before it is brought in. F145 decides where theme packs live.
+
+## F145 Design, part two (2026-12-24)
+
+- **He passed Design, part one (F144)** in chat on 2026-12-24.
+- **The list has two named halves:** "The look of every page" (his five rows) and "Used in several places" (Special pages, Shared sections, Templates).
+  Eight rows in one run are slow to scan; two named groups say what kind of change each one makes.
+- **Special pages and shared sections show in the preview** on hover or keyboard focus, and also from the preview's own picker. Edit opens the same
+  editors as before (`#/design?kind=…`, `#/section?id=…`); Back returns to the row it came from.
+- **A theme pack lives in Ready-made styles**, because it is a look; a template is a whole site, so it has its own row. The pack previews on the page
+  again before it is brought in (lost in F143).
+- **One home each:** "Page not found" left the Pages list, the two design cards left Posts (one link stays there, since people look for it there), and
+  "Shared sections" and "Page designs" left the editor's Your site list. "Templates and files" left Settings; "Bring back my previous site" stays there.
+- **Different from the drawing:** the Templates row has a button, "See the templates", instead of small pictures. Each template file is 1 to 6 MB, too much
+  to load for a row. The pictures are on the screen behind the button.
+- **On a computer the top bar of Design stays in view** while the list scrolls, so Undo and Publish stay in reach.
+- **Proposal (not built):** rename and delete a shared section from its row. The code to do it exists, but no screen offers it.

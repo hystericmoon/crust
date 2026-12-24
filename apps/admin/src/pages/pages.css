@@ -110,7 +110,7 @@
 .pg-status.is-live .pg-dot { background: var(--st-ok); }
 .pg-status.is-new .pg-dot, .pg-status.is-edited .pg-dot { border: 2px solid var(--st-pending); }
 .pg-status.is-unsaved .pg-dot, .pg-status.is-local .pg-dot { border: 2px solid var(--st-muted); }
-.pg-status.is-saved .pg-dot, .pg-status.is-builtin .pg-dot { background: var(--st-border); }
+.pg-status.is-saved .pg-dot { background: var(--st-border); }
 
 /* F023: find and sort */
 .pg-tools { display: flex; flex-wrap: wrap; align-items: end; gap: 12px 16px; margin: 16px 0 8px; }

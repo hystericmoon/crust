@@ -68,15 +68,14 @@ describe("settings screen: what is on it", () => {
   it("has one h1 and every part as an h2, with its fields showing", async () => {
     await setup();
     expect(screen.getAllByRole("heading", { level: 1 }).map((h) => h.textContent)).toEqual(["Settings"]);
-    expect(parts()).toEqual(["Your site", "On Google and in shared links", "Web address", "People", "Templates and files"]);
+    expect(parts()).toEqual(["Your site", "On Google and in shared links", "Web address", "People"]);
     for (const label of ["Site name", "What it’s about", "Language"]) expect(screen.getByLabelText(label)).toBeTruthy();
-    expect(screen.getByRole("link", { name: "See the templates" }).getAttribute("href")).toBe("#/templates");
   });
 
   it("in the desktop app has where it publishes instead of people, and asks no web service for the address", async () => {
     desktop.on = true;
     await setup();
-    expect(parts()).toEqual(["Your site", "On Google and in shared links", "Web address", "Where it publishes", "Templates and files"]);
+    expect(parts()).toEqual(["Your site", "On Google and in shared links", "Web address", "Where it publishes"]);
     expect(screen.getByRole("link", { name: "Open Publish" })).toBeTruthy();
     expect(screen.getByRole("group", { name: "How your site can look on Google" }).textContent).toMatch(/^Your web address/);
     expect(api.publishRuns).not.toHaveBeenCalled();

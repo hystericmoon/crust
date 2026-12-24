@@ -287,7 +287,7 @@ export function readTemplate(fileText: string, blocks: BlockSpecs): TemplateChec
   } catch {
     return fail("This file isn't a Crust template (it couldn't be read).");
   }
-  if (isObject(raw) && raw.format === "crust-theme-pack") return fail("This file is a theme pack (a look), not a whole-site template. Bring it in from Settings → Theme pack.");
+  if (isObject(raw) && raw.format === "crust-theme-pack") return fail("This file is a theme pack (a look), not a whole-site template. Bring it in from Design → Ready-made styles → Theme pack.");
   if (!isObject(raw) || raw.format !== TEMPLATE_FORMAT) return fail("This file isn't a Crust template.");
   if (raw.version !== TEMPLATE_VERSION) return fail("This template was made by a newer Crust. Update Crust, then try again.");
 

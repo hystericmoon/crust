@@ -1,9 +1,9 @@
 /**
  * F096: the left rail has two places (Puck plugins). "This page": the
  * page drawn as boxes (F108) plus "+ Add section" (the Add by picture panel opens in the
- * same place, with a back arrow). "Your site": Pages, Blog, Photos, Shared
- * sections, Page designs and Help, one panel at a time, each with a back arrow
- * that names where you came from. How the site looks is on the Design screen (F144).
+ * same place, with a back arrow). "Your site": Pages, Blog, Photos and
+ * Help, one panel at a time, each with a back arrow that names where you came
+ * from. How the site looks, page designs and shared sections are in Design (F144, F145).
  */
 import { blocksPlugin, createUsePuck, Puck, type Plugin } from "@puckeditor/core";
 import { formatBytes, type MediaItem } from "@crust/blocks";
@@ -18,12 +18,11 @@ import { desktopContent } from "../desktop/content";
 import { SIGN_OUT_URL } from "../sign-out";
 import { HISTORY_BUTTON, HistoryContext, HistoryPlace } from "../history/HistoryPlace";
 import { FrameIcon, type FrameIconName } from "./icons";
-import { placeFromHash } from "./SiteNav";
+import { designScreenHref, placeFromHash } from "./SiteNav";
 import { isInlineEditing } from "../inline-text/store";
 import { InLeftPanel, NextStepsLink } from "../page-first/PageFirst";
 import { PageDrawing } from "../page-drawing/PageDrawing";
 import { SettingsPath } from "../page-drawing/SettingsPath";
-import { PageDesignsPanel, SharedSectionsPanel } from "./site-places";
 import { BackToPublish, PUBLISH_PLACE, PublishPlace, type PublishPlaceProps } from "../publish-sidebar/PublishPlace";
 
 export interface RailOptions {
@@ -236,7 +235,7 @@ export function MediaPanel() {
   );
 }
 
-type SitePlace = "pages" | "blog" | "media" | "shared" | "designs" | "help";
+type SitePlace = "pages" | "blog" | "media" | "help";
 
 const usePuck = createUsePuck();
 
@@ -336,10 +335,8 @@ export function railPlugins({ pages, hrefFor, quickEdit, pagesPanel, hidePages, 
     }, [place]);
     const places: { id: SitePlace; label: string; note: string; icon: FrameIconName; skip?: boolean }[] = [
       { id: "pages", label: "Pages", note: "Add, rename and open pages", icon: "pages", skip: hidePages },
-      { id: "blog", label: "Blog", note: "Posts and how they look", icon: "blog" },
+      { id: "blog", label: "Blog", note: "All your posts", icon: "blog" },
       { id: "media", label: "Photos", note: "Your photos", icon: "media" },
-      { id: "shared", label: "Shared sections", note: "Sections shown on several pages", icon: "layers" },
-      { id: "designs", label: "Page designs", note: "Posts, the blog and “Page not found”", icon: "layout" },
       { id: "help", label: "Help", note: "Shortcuts and next steps", icon: "help" },
     ];
     if (!place) {
@@ -392,19 +389,14 @@ export function railPlugins({ pages, hrefFor, quickEdit, pagesPanel, hidePages, 
     let body: React.ReactNode;
     if (place === "pages") body = pagesPanel ? pagesPanel() : <PagesPanel pages={pages()} hrefFor={hrefFor} />;
     else if (place === "media") body = <MediaPanel />;
-    else if (place === "shared") body = <SharedSectionsPanel from={location.hash && location.hash !== "#" ? location.hash : "#/edit?path=%2F"} />;
-    else if (place === "designs") body = <PageDesignsPanel />;
     else if (place === "blog")
       body = (
         <Panel title="Blog">
           <a className="af-panel-link" href="#/posts">
             All posts
           </a>
-          <a className="af-panel-link" href="#/design?kind=post">
-            Post page design
-          </a>
-          <a className="af-panel-link" href="#/design?kind=blog">
-            Blog page design
+          <a className="af-panel-link" href={designScreenHref("special-pages")}>
+            How posts and the blog look
           </a>
         </Panel>
       );

@@ -3,7 +3,7 @@ import { config, readTemplate, type Page } from "@crust/blocks";
 import { act, cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import type { TemplateLoader } from "../templates/collect";
-import { openSettings } from "../design/harness.test-helper";
+import { openDesign } from "../design/harness.test-helper";
 
 const home: Page = { path: "/", title: "Home", description: "Hi", puck: { root: { props: {} }, content: [{ type: "Heading", props: { id: "h", text: "Studio", level: "h1", align: "left" } }] } };
 
@@ -29,17 +29,17 @@ function setup(pages: Page[] = [home], githubOn = true) {
     return "blob:x";
   }) as typeof URL.createObjectURL;
   URL.revokeObjectURL = vi.fn();
-  openSettings("template", { templateLoader: loader(pages), githubOn });
+  openDesign("save-template", { templateLoader: loader(pages), githubOn });
   return { download, blobs };
 }
 
 /** What the open form says; the save bar has its own message. */
-const message = () => document.querySelector(".se-reveal:not([hidden]) [role=status]")!.textContent;
+const message = () => document.querySelector(".sp-row-body:not([hidden]) [role=status]")!.textContent;
 
-describe("template-file: Settings → Save as template (F045)", () => {
+describe("template-file: Design → Templates → Save as template (F045)", () => {
   it("has a heading, a named field for the name and description, and one button", () => {
     setup();
-    expect(screen.getByRole("heading", { level: 3, name: "Save as template" })).toBeTruthy();
+    expect(screen.getByRole("heading", { level: 3, name: "Save this site as a template" })).toBeTruthy();
     expect((screen.getByLabelText("Template name") as HTMLInputElement).value).toBe("Test");
     expect(screen.getByLabelText(/Description/)).toBeTruthy();
     expect(screen.getByText(/300 characters left/)).toBeTruthy();

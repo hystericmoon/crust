@@ -27,8 +27,8 @@ interface Item {
   divider?: boolean;
 }
 
-/** The places of the editor's "Your site" list. F144: header, footer and styles are on the Design screen. */
-export const SITE_PLACES = ["pages", "blog", "media", "shared", "designs", "help"] as const;
+/** The places of the editor's "Your site" list. F144, F145: what every page shares is on the Design screen. */
+export const SITE_PLACES = ["pages", "blog", "media", "help"] as const;
 export type SitePlaceId = (typeof SITE_PLACES)[number];
 
 /** The editor with "Your site" open on a place. `mode=full` keeps phones in the editor (they get quick edit otherwise). */
@@ -44,17 +44,18 @@ export function placeFromHash(hash: string): SitePlaceId | null {
 }
 
 /** F143: the parts of the Settings screen an address can name (#/settings?group=address). */
-export const SETTINGS_GROUPS = ["address", "people", "template", "theme-pack"] as const;
+export const SETTINGS_GROUPS = ["address", "people"] as const;
 export type SettingsGroup = (typeof SETTINGS_GROUPS)[number];
 const groupOf = (hash: string) => new URLSearchParams(hash.split("?")[1] ?? "").get("group");
 export const settingsGroup = (hash: string): SettingsGroup | undefined => SETTINGS_GROUPS.find((g) => g === groupOf(hash));
 
-/** F144: the five rows of the Design screen. */
-export const DESIGN_PARTS = ["styles", "colours", "fonts", "shapes", "header"] as const;
+/** The rows of the Design screen: five for the look (F144), three for what is used in several places (F145). */
+export const DESIGN_PARTS = ["styles", "colours", "fonts", "shapes", "header", "special-pages", "shared", "templates"] as const;
 export type DesignPart = (typeof DESIGN_PARTS)[number];
 /** What an address can open there: a row, or one group inside a row. */
 const DESIGN_GROUPS = {
   styles: "styles",
+  "theme-pack": "styles",
   colours: "colours",
   "section-styles": "colours",
   fonts: "fonts",
@@ -67,6 +68,10 @@ const DESIGN_GROUPS = {
   header: "header",
   "site-header": "header",
   footer: "header",
+  "special-pages": "special-pages",
+  shared: "shared",
+  templates: "templates",
+  "save-template": "templates",
 } as const satisfies Record<string, DesignPart>;
 export type DesignGroup = keyof typeof DESIGN_GROUPS;
 export const designPartOf = (group: DesignGroup): DesignPart => DESIGN_GROUPS[group];
@@ -83,12 +88,13 @@ export function designScreen(hash: string): { group?: DesignGroup; field?: strin
 }
 
 /** Names the old settings groups and editor places had, where they differ. */
-const OLD_GROUPS: Record<string, DesignGroup> = { presets: "styles", typography: "fonts", shape: "spacing", header: "site-header" };
+const OLD_GROUPS: Record<string, DesignGroup> = { presets: "styles", typography: "fonts", shape: "spacing", header: "site-header", template: "save-template", designs: "special-pages" };
 
 /**
  * An address from before a screen moved, and where it leads now; null for any other address. F117: #/settings?group=x
  * was the old Site settings screen, then the editor's "Your site" list had it all. F143: Settings and People are the
- * Settings screen. F144: header, footer and the look are the Design screen.
+ * Settings screen. F144: header, footer and the look are the Design screen. F145: so are page designs, shared sections,
+ * templates and theme packs.
  */
 export function legacySettingsHash(hash: string): string | null {
   const design = (name: string | null) => {
@@ -99,7 +105,7 @@ export function legacySettingsHash(hash: string): string | null {
     const place = new URLSearchParams(hash.split("?")[1] ?? "").get("place");
     if (place === "settings") return "#/settings";
     if (place === "people") return "#/settings?group=people";
-    return place === "look" || place === "header" || place === "footer" ? design(place) : null;
+    return ["look", "header", "footer", "shared", "designs"].includes(place ?? "") ? design(place) : null;
   }
   if (!hash.startsWith("#/settings")) return null;
   const group = groupOf(hash);
@@ -121,13 +127,9 @@ export function navCurrent(hash: string): NavId | null {
   if (h.startsWith("#/sites")) return null;
   if (h.startsWith("#/posts") || h.startsWith("#/post?")) return "posts";
   if (h.startsWith("#/media")) return "media";
-  if (h.startsWith("#/design?")) {
-    const kind = new URLSearchParams(h.split("?")[1] ?? "").get("kind");
-    if (kind) return kind === "notFound" ? "pages" : "posts";
-  }
-  if (h.startsWith("#/design")) return "design";
+  // F145: page designs, shared sections and templates are part of Design.
+  if (["#/design", "#/section?", "#/templates"].some((d) => h.startsWith(d))) return "design";
   if (h.startsWith("#/settings")) return "settings";
-  // Pages, the page editor, a linked section and Start from a template all live under Pages.
   return "pages";
 }
 

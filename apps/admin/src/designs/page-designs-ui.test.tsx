@@ -9,7 +9,6 @@ import { LocalStore, memoryFolder } from "../../server/local-store";
 import type { Env } from "../../server/api";
 import { filterLayouts, planLayoutInsert } from "../layouts/library";
 import { withSettingsTabs } from "../tabs/tabs";
-import { DesignCard } from "./DesignLinks";
 import { withDesignEditing } from "./DesignEditor";
 import { forgetDesign, getDesignsState, loadDesigns, resetDesignsStore, storeDesign } from "./store";
 
@@ -96,22 +95,6 @@ describe("saving designs (F082)", () => {
     expect(getDesignsState().designs.notFound).toBeUndefined();
     expect(localStorage.getItem("crust:design:notFound")).toBeNull();
   });
-
-  it("the Posts screen says which look each page has, and links to its design", async () => {
-    api.listDesigns.mockResolvedValue({ ok: true, designs: { blog: { kind: "blog", savedAt: "", content: currentDesign("blog") } } });
-    await act(async () => {
-      render(
-        <>
-          <DesignCard kind="blog" text="The list." />
-          <DesignCard kind="post" text="Every post." />
-        </>,
-      );
-    });
-    await waitFor(() => expect(screen.getAllByText(/Now:/)[0]!.textContent).toBe("Now: Your design"));
-    expect(screen.getAllByText(/Now:/)[1]!.textContent).toBe("Now: Built-in look");
-    expect(screen.getByRole("link", { name: "Design the blog page" }).getAttribute("href")).toBe("#/design?kind=blog");
-    expect(screen.getByRole("heading", { name: "Post page design" })).toBeTruthy();
-  });
 });
 
 describe("/api/designs (F082)", () => {
@@ -157,7 +140,7 @@ describe("the design editor on a phone (audit A303)", () => {
     const { container } = render(<DesignEditor kind="post" githubOn={false} config={withSettingsTabs(config)} language="en" />);
     await waitFor(() => expect(container.querySelector(".dz-phone-bar")).not.toBeNull());
     const bar = container.querySelector(".dz-phone-bar") as HTMLElement;
-    expect(bar.querySelector("a")?.getAttribute("href")).toBe("#/posts");
+    expect(bar.querySelector("a")?.getAttribute("href")).toBe("#/design?part=special-pages&field=special-post");
     expect(bar.textContent).toContain("Save design");
     // the desktop copies stay in Puck's header but fold away on a phone
     expect(container.querySelectorAll(".dz-wide-only").length).toBe(2);

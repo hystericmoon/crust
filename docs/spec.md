@@ -253,7 +253,7 @@ and `baseUrl` stay), its photos join `content/media/`, its layouts join
 back my previous site" undoes.
 
 Template files (`<name>.crust`, added with F045) hold a whole site and are
-downloaded from Settings → Save as template, never stored in `content/`:
+downloaded from Design → Templates → Save as template, never stored in `content/`:
 ```json
 { "format": "crust-template", "version": 1, "name": "…", "description": "…", "exportedAt": "…",
   "site": { "name": "…", "language": "en" }, "tokens": { … }, "header": { … }, "footer": { … },

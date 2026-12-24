@@ -6,10 +6,10 @@ entry to docs/archive/progress-history.md.
 
 ## Current
 
-- **2026-12-24, F144: Design, part one** (step 3 of 8 of the admin redesign, `docs/admin-redesign.md`). Colours, fonts, buttons and shapes, ready-made styles
-  and the header, menu and footer stand on one Design page beside a live preview; Layout and Styles left the menu. Esc closes the phone menu on published
-  sites (A-02). **To try:** press Design, open Colours, change Accent and watch the page, then Discard. Click the header in the preview. Look at it on the
-  phone too. **Next:** step 4, Design part two (F145), after he has tried this one. He passed Settings (F143). F139 still needs one save and publish from him.
+- **2026-12-24, F145: Design, part two** (step 4 of 8 of the admin redesign, `docs/admin-redesign.md`). Design has three more rows: Special pages (post, blog
+  and "Page not found"), Shared sections and Templates. Theme packs are inside Ready-made styles. **To try:** press Design, open Special pages and point at
+  each row: the preview shows it. Press Edit, then Back. Open Shared sections and Templates. Look at it on the phone too. **Next:** step 5, the editor is for
+  one page (F146), after he has tried this one. He passed Design, part one (F144). F139 still needs one save and publish from him.
 - **2026-12-22, his answers:** Gather passed, the store is published, app 0.1.3 is out.
 - **2026-12-22, builder audit from a blank site:** 22 findings, all fixed except one design choice. **To try:** delete a section, Undo, reload: it stays. On a phone, open Styles.
 - **2026-12-22, template reviews:** fourteen of fifteen passed. Gather is recoloured in Mint and teal. **To try:** the builder's Templates, "Gather". Guided start: option C chosen.

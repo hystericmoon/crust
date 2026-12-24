@@ -96,7 +96,7 @@ export function ThemePackGroup({ siteName, tokens, chrome, canExport, onPreview,
     const pack = makeThemePack(name, parts, { tokens, chrome: chromeLook(chrome), layouts });
     const file = packFileName(pack.name);
     download(file, `${JSON.stringify(pack, null, 2)}\n`);
-    setExportMessage(`Downloaded ${file}. Open Settings → Theme pack in another Crust site to bring it in.`);
+    setExportMessage(`Downloaded ${file}. Open Design → Ready-made styles → Theme pack in another Crust site to bring it in.`);
   };
 
   const choose = async (file: File | undefined) => {

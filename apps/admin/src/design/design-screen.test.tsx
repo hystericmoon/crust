@@ -1,5 +1,5 @@
 // @vitest-environment happy-dom
-/** F144: the Design screen: five rows, one open at a time, the page beside it, focus, and what a bad value does. */
+/** F144: the Design screen: the rows, one open at a time, the page beside it, focus, and what a bad value does. */
 import { checkContrast, defaultTokens, migrateChrome, sectionStyleIds, type SiteTokens } from "@crust/blocks";
 import { renderPage } from "@crust/render";
 import { cleanup, fireEvent, screen, within } from "@testing-library/react";
@@ -26,15 +26,16 @@ const expanded = (name: RegExp) => screen.getByRole("button", { name }).getAttri
 const frame = () => screen.getByTitle(/^Preview: /, { selector: "iframe" } as never) as HTMLIFrameElement;
 
 describe("design: the list", () => {
-  it("has one h1 and the five rows he chose, each saying what it holds", async () => {
+  it("has one h1 and the rows in two halves, each saying what it holds", async () => {
     openDesign();
     await settle();
     expect(screen.getAllByRole("heading", { level: 1 }).map((h) => h.textContent)).toEqual(["Design"]);
     const rows = within(screen.getByRole("navigation", { name: "Design" })).getAllByRole("link");
-    expect(rows.map((a) => a.querySelector("strong")!.textContent)).toEqual(["Ready-made styles", "Colours", "Fonts", "Buttons and shapes", "Header, menu and footer"]);
-    expect(rows.map((a) => a.getAttribute("href"))).toEqual(["styles", "colours", "fonts", "shapes", "header"].map((p) => `#/design?part=${p}`));
+    expect(rows.map((a) => a.querySelector("strong")!.textContent)).toEqual(["Ready-made styles", "Colours", "Fonts", "Buttons and shapes", "Header, menu and footer", "Special pages", "Shared sections", "Templates"]);
+    expect(rows.map((a) => a.getAttribute("href"))).toEqual(["styles", "colours", "fonts", "shapes", "header", "special-pages", "shared", "templates"].map((p) => `#/design?part=${p}`));
     for (const a of rows) expect(a.querySelector(".ds-row-note")!.textContent!.length).toBeGreaterThan(5);
     expect(saveStatus()).toBe("All changes saved");
+    expect(screen.getAllByRole("heading", { level: 2 }).map((h) => h.textContent)).toEqual(["The look of every page", "Used in several places"]);
     // The site menu decides about focus on arrival.
     expect(document.activeElement).toBe(document.body);
   });

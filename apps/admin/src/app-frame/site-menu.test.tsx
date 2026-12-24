@@ -45,11 +45,16 @@ describe("F100: the site menu on screens", () => {
     expect(legacySettingsHash("#/settings?group=typography")).toBe("#/design?part=fonts");
     expect(legacySettingsHash("#/settings?group=nonsense")).toBe("#/design");
     expect(legacySettingsHash("#/edit?path=%2F&mode=full&place=look")).toBe("#/design");
-    for (const here of ["#/settings", "#/settings?group=address", "#/settings?group=template", "#/settings?group=people"]) expect(legacySettingsHash(here), here).toBeNull();
+    for (const here of ["#/settings", "#/settings?group=address", "#/settings?group=people"]) expect(legacySettingsHash(here), here).toBeNull();
     expect(legacySettingsHash("#/edit?path=%2F&mode=full&place=settings")).toBe("#/settings");
     expect(legacySettingsHash("#/edit?path=%2F&mode=full&place=people")).toBe("#/settings?group=people");
     expect(legacySettingsHash("#/edit?path=%2F&mode=full&place=header")).toBe("#/design?part=site-header");
-    expect(legacySettingsHash("#/edit?path=%2F&mode=full&place=shared")).toBeNull();
+    expect(legacySettingsHash("#/edit?path=%2F&mode=full&place=blog")).toBeNull();
+    // F145: page designs, shared sections, templates and theme packs moved to Design.
+    expect(legacySettingsHash("#/edit?path=%2F&mode=full&place=shared")).toBe("#/design?part=shared");
+    expect(legacySettingsHash("#/edit?path=%2F&mode=full&place=designs")).toBe("#/design?part=special-pages");
+    expect(legacySettingsHash("#/settings?group=template")).toBe("#/design?part=save-template");
+    expect(legacySettingsHash("#/settings?group=theme-pack")).toBe("#/design?part=theme-pack");
     expect(legacySettingsHash("#/posts")).toBeNull();
     expect(parseRoute("#/settings?group=address")).toEqual({ name: "settings", group: "address" });
     expect(parseRoute("#/edit?path=%2F&mode=full&place=people")).toEqual({ name: "settings", group: "people" });
@@ -63,8 +68,8 @@ describe("F100: the site menu on screens", () => {
     expect(parseRoute("#/design?part=toString")).toEqual({ name: "look" });
     expect(parseRoute("#/design?kind=blog")).toEqual({ name: "design", kind: "blog" });
     // mode=full keeps a phone in the editor instead of quick edit.
-    expect(prefersQuickEdit(390, placeHref("shared"))).toBe(false);
-    expect(placeFromHash(placeHref("shared"))).toBe("shared");
+    expect(prefersQuickEdit(390, placeHref("blog"))).toBe(false);
+    expect(placeFromHash(placeHref("blog"))).toBe("blog");
     expect(placeFromHash("#/edit?path=%2F&place=nope")).toBeNull();
   });
 

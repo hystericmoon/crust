@@ -1,10 +1,10 @@
 // @vitest-environment happy-dom
 import { defaultTokens, makeThemePack, migrateChrome, type Page, type Site, type SiteChrome, type SiteTokens } from "@crust/blocks";
-import { act, cleanup, fireEvent, render, screen, within } from "@testing-library/react";
+import { act, cleanup, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import { useState } from "react";
 import { afterEach, beforeAll, describe, expect, it, vi } from "vitest";
 import { readLocalLayouts } from "../layouts/mine";
-import { openSettings, saveStatus } from "../design/harness.test-helper";
+import { openDesign, saveStatus } from "../design/harness.test-helper";
 
 afterEach(() => {
   cleanup();
@@ -13,7 +13,7 @@ afterEach(() => {
 });
 
 function setup() {
-  const settings = openSettings("theme-pack", { pages: [{ path: "/", title: "Home" }] });
+  const settings = openDesign("theme-pack", { pages: [{ path: "/", title: "Home" }] });
   return () => ({ tokens: settings.tokens(), chrome: settings.chrome() });
 }
 
@@ -40,7 +40,7 @@ const goodPack = () =>
     ),
   );
 
-describe("theme pack: Settings", () => {
+describe("theme pack: Design", () => {
   it("downloads this site's look as a .crust file", () => {
     setup();
     const blobs: Blob[] = [];
@@ -80,6 +80,21 @@ describe("theme pack: Settings", () => {
     await act(async () => fireEvent.click(screen.getByRole("button", { name: "Use this theme" })));
     expect(latest().tokens).toBe(defaultTokens);
     expect(readLocalLayouts().map((l) => l.name)).toEqual(["FAQ"]);
+  });
+
+  it("shows the pack in the page beside it, only while it is ticked and not used (F145)", async () => {
+    setup();
+    const html = () => document.querySelector<HTMLIFrameElement>(".st-preview iframe")!.srcdoc;
+    await choose(goodPack());
+    await waitFor(() => expect(html()).toMatch(/#0f766e/i));
+    expect(html()).toContain('class="cr-site-header cr-style-dark');
+    expect(screen.getByText("Theme pack, not used yet")).toBeTruthy();
+    const card = screen.getByRole("region", { name: "Previewing “Forest look”" });
+    act(() => void fireEvent.click(within(card).getByLabelText(/^Style:/)));
+    await waitFor(() => expect(html()).not.toMatch(/#0f766e/i));
+    act(() => void fireEvent.click(screen.getByRole("button", { name: "Cancel" })));
+    await waitFor(() => expect(html()).not.toContain('class="cr-site-header cr-style-dark'));
+    expect(screen.getByText("Preview, not live yet")).toBeTruthy();
   });
 
   it("previews a good pack first, and Cancel leaves everything as it was", async () => {
