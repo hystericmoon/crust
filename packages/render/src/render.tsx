@@ -1,4 +1,4 @@
-import { assertGradientsRead, config, HEADER_V2_CSS, needsHeaderV2Css, ICONS_CSS, needsIconCss, BLOCKS_V3_CSS, needsBlocksV3Css, SHOWPIECES_CSS, needsShowpiecesCss, hasVideoEmbed, VIDEO_EMBED_SCRIPT, INTERACTIVE_CSS, needsInteractiveCss, hasMapEmbed, interactiveTags, motionCss, heroStyle, hasDropdowns, DROPDOWN_SCRIPT, headerRoom, CONTACT_FORM_SCRIPT, hasBackgroundVideo, headerOverStyle, onlyFirstHeaderOver, VIDEO_SCRIPT, type SectionStyleId, fontPreloads, FormsContext, MissingLinkedSection, resolveLinkedSections, type LinkedSectionFile, hasContactForm, MediaContext, mediaFileOf, migrateChrome, variantFile, PageDesignContext, sortPosts, NOT_FOUND_TITLE, type PageDesignData, type PageDesigns, type FormsSetup, SiteFooterView, SiteHeaderView, tokensToCss, type MediaItem, type Page, type Post, type Site } from "@crust/blocks";
+import { assertGradientsRead, config, HEADER_V2_CSS, needsHeaderV2Css, ICONS_CSS, needsIconCss, BLOCKS_V3_CSS, needsBlocksV3Css, SHOWPIECES_CSS, needsShowpiecesCss, hasVideoEmbed, VIDEO_EMBED_SCRIPT, INTERACTIVE_CSS, needsInteractiveCss, hasMapEmbed, interactiveTags, motionCss, heroStyle, headerScript, headerRoom, CONTACT_FORM_SCRIPT, hasBackgroundVideo, headerOverStyle, onlyFirstHeaderOver, VIDEO_SCRIPT, type SectionStyleId, fontPreloads, FormsContext, MissingLinkedSection, resolveLinkedSections, type LinkedSectionFile, hasContactForm, MediaContext, mediaFileOf, migrateChrome, variantFile, PageDesignContext, sortPosts, NOT_FOUND_TITLE, type PageDesignData, type PageDesigns, type FormsSetup, SiteFooterView, SiteHeaderView, tokensToCss, type MediaItem, type Page, type Post, type Site } from "@crust/blocks";
 import type { ComponentData, Data } from "@puckeditor/core";
 import { createContext, useContext, type ReactNode } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
@@ -342,7 +342,8 @@ export function renderDocument(site: Site, doc: DocumentParts, baseCss: string, 
   // F076: a taller header (logo on top, top bar) needs more room above a section it sits on, and below a sticky one.
   const room = headerRoom(header);
   const htmlStyle = room !== 64 ? ` style="--cr-header-room: ${room}px"` : "";
-  const dropdowns = hasDropdowns(header) ? `<script type="module">${DROPDOWN_SCRIPT}</script>\n` : "";
+  const closing = headerScript(header);
+  const menuScript = closing ? `<script type="module">${closing}</script>\n` : "";
   // F075: motion CSS only when the site turns motion on (the builder canvas never gets it).
   const motion = motionCss(site.tokens);
   // F076: the new header and footer CSS only for sites that use them.
@@ -365,7 +366,7 @@ export function renderDocument(site: Site, doc: DocumentParts, baseCss: string, 
 <title>${escapeHtml(title)}</title>
 <meta name="description" content="${escapeHtml(doc.description)}">
 <meta name="generator" content="Crust">
-${shareTags(site, doc, options)}${fontPreloads(site.tokens.fonts).map((href) => `<link rel="preload" href="${escapeHtml(href)}" as="font" type="font/woff2" crossorigin>\n`).join("")}${doc.head ?? ""}${dropdowns}<style>${css.replace(/<\/style/gi, "<\\/style")}</style>
+${shareTags(site, doc, options)}${fontPreloads(site.tokens.fonts).map((href) => `<link rel="preload" href="${escapeHtml(href)}" as="font" type="font/woff2" crossorigin>\n`).join("")}${doc.head ?? ""}${menuScript}<style>${css.replace(/<\/style/gi, "<\\/style")}</style>
 </head>
 <body class="cr-page${over ? " cr-page-header-over" : ""}">
 <a class="cr-skip" href="#content">Skip to content</a>

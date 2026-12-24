@@ -9,6 +9,7 @@ import {
   hasDropdowns,
   headerLayouts,
   layoutOf,
+  MENU_SCRIPT,
   migrateChrome,
   SiteHeaderView,
   validateChrome,
@@ -88,9 +89,10 @@ describe("header v2: dropdowns", () => {
     expect(html).toContain('<summary>Studio</summary><ul class="cr-submenu"><li><a href="/team">Team</a></li>');
   });
 
-  it("the optional script only closes things (Escape, click outside)", () => {
-    expect(DROPDOWN_SCRIPT).toContain('e.key!=="Escape"');
-    expect(DROPDOWN_SCRIPT).not.toMatch(/innerHTML|fetch|open=true/);
+  it("the optional script only closes things (Escape, click outside), and stays under 1 KB", () => {
+    expect(MENU_SCRIPT).toContain('e.key!=="Escape"');
+    expect(MENU_SCRIPT + DROPDOWN_SCRIPT).not.toMatch(/innerHTML|fetch|open=true/);
+    expect((MENU_SCRIPT + DROPDOWN_SCRIPT).length).toBeLessThan(1000);
   });
 
   it("are checked: one level deep, at most 8 links, and a dropdown needs no address of its own", () => {

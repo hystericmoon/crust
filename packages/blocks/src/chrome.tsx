@@ -28,18 +28,28 @@ const same = (href: string, path: string) =>
   href.replace(/\/+$/, "") === path.replace(/\/+$/, "");
 const hasChildren = (l: MenuLink) => !!l.children?.length;
 
-/** F076: whether any menu item opens a dropdown (the page then gets DROPDOWN_SCRIPT). */
+/** F076: whether any menu item opens a dropdown. */
 export const hasDropdowns = (header: Pick<SiteHeader, "menu" | "show">) =>
   header.show && header.menu.some(hasChildren);
 
 /**
- * F076, optional and tiny (only on pages whose header has a dropdown): Escape
- * closes an open dropdown or the phone menu and puts focus back on its
- * button; a click outside closes a dropdown. Everything works without it.
+ * The header's optional, tiny script; everything opens and closes without it.
+ * On every page with a menu: Escape closes the phone menu or an open dropdown
+ * and puts focus back on its button (audit A-02, owner 2026-12-24). Safari
+ * doesn't focus a button that is clicked, so with no focus at all Escape
+ * closes the open phone menu. Only with a dropdown (F076): a click outside
+ * closes it.
  */
+export const MENU_SCRIPT =
+  'document.addEventListener("keydown",e=>{if(e.key!=="Escape")return;const a=document.activeElement,d=!a||a===document.body?document.querySelector(".cr-nav-phone[open]"):a.closest(".cr-site-header details[open]");if(d){d.open=false;d.querySelector("summary").focus()}});';
 export const DROPDOWN_SCRIPT =
-  'document.addEventListener("keydown",e=>{if(e.key!=="Escape")return;const d=document.activeElement&&document.activeElement.closest(".cr-site-header details[open]");if(d){d.open=false;d.querySelector("summary").focus()}});' +
   'document.addEventListener("click",e=>{for(const d of document.querySelectorAll(".cr-dropdown[open]"))if(!d.contains(e.target))d.open=false});';
+
+/** What a page's header needs of the two; empty for a header without a menu. */
+export const headerScript = (header: Pick<SiteHeader, "menu" | "show" | "search">) =>
+  header.show && (header.menu.length || header.search)
+    ? MENU_SCRIPT + (hasDropdowns(header) ? DROPDOWN_SCRIPT : "")
+    : "";
 
 /** F137: names the sample words left in one part (undefined, so no attribute, when none are); publishing stops on it. */
 const samplesLeft = (part: { header: SiteHeader } | { footer: SiteFooter }) =>

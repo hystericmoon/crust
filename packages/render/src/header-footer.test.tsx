@@ -1,6 +1,7 @@
 import { defaultTokens, type Page, type Site } from "@crust/blocks";
 import { describe, expect, it } from "vitest";
 import { renderPage } from "./render";
+import { withoutMenuScript } from "./menu-script.test-helper";
 
 const pages = [
   { path: "/", title: "Welcome" },
@@ -22,7 +23,7 @@ describe("published header", () => {
     expect(html).toContain('<a class="cr-logo" href="/">Haho &amp; Co</a>');
     expect(html).toContain('<a href="/about" aria-current="page">About</a>');
     expect(html).toContain('<a href="/">Home</a>');
-    expect(html).not.toContain("<script");
+    expect(withoutMenuScript(html)).not.toContain("<script");
   });
 
   it("folds the menu into a <details> for phones, so it opens without JavaScript", () => {
