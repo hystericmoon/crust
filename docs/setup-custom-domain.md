@@ -12,7 +12,7 @@ tells you so.
 
 ## 1. Buy the domain
 
-Two ways; both work with Crust.
+Two ways; both work with cRust.
 
 - **Simplest: buy it from Cloudflare.** In **dash.cloudflare.com** →
   **Domain Registration** → **Register Domains**. Cloudflare sells at cost
@@ -54,7 +54,7 @@ see one address. In Cloudflare, open the domain → **Rules** →
 **Redirect Rules** → **Create rule** → template **Redirect from WWW to
 root** → **Deploy**. Free.
 
-## 4. Tell Crust
+## 4. Tell cRust
 
 1. In the admin: **Settings** → **Web address** → **Use your own address**. Type `studio.com`
    (the one you chose; `www.studio.com` works too). **Save**.

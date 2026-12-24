@@ -274,7 +274,7 @@ describe("starting the app (F055)", () => {
     const content = await startDesktop(app.invoke);
     expect(content.folder).toBe("/Users/hosni/Documents/Crust/My site");
     expect(desktopContent()?.site.name).toBe("My site");
-    expect(document.title).toBe("My site · Crust");
+    expect(document.title).toBe("My site · cRust");
     const res = await window.fetch("/api/pages");
     const { pages } = await res.json();
     expect(pages.map((p: { path: string }) => p.path)).toEqual(["/"]);

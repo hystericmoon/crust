@@ -152,7 +152,7 @@ export const styleLooks: StyleLook[] = [
       { id: "cream", name: "Cream", colors: c("#FBF4E4", "#F3E7CC", "#1F2340", "#575A70", "#1F2340", "#FBF4E4") },
       { id: "tomato", name: "Tomato", colors: c("#FFF6EF", "#FBE5D6", "#2B1A14", "#6B5248", "#B8341B", "#FFFFFF") },
       { id: "espresso", name: "Espresso", colors: c("#1B1411", "#271D18", "#F6EDE2", "#BCAA98", "#E9B872", "#1B1411") },
-      { id: "crust", name: "Crust", colors: c("#FBF6EC", "#F2E6CF", "#1F2140", "#5A5466", "#A8431C", "#FFFFFF"), radius: 2 },
+      { id: "crust", name: "cRust", colors: c("#FBF6EC", "#F2E6CF", "#1F2140", "#5A5466", "#A8431C", "#FFFFFF"), radius: 2 },
     ],
   },
   {

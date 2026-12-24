@@ -11,7 +11,7 @@ on:
   workflow_dispatch:
     inputs:
       confirm:
-        description: 'Type "make a new key". A new key means copies of Crust installed with an older key stop getting updates.'
+        description: 'Type "make a new key". A new key means copies of cRust installed with an older key stop getting updates.'
         type: string
         required: true
 
@@ -76,5 +76,5 @@ jobs:
             echo '```'
             echo ""
             echo "4. Keep private-key.txt and password.txt in your password manager, then delete the download."
-            echo "   Lose them and installed copies of Crust can't be updated any more."
+            echo "   Lose them and installed copies of cRust can't be updated any more."
           } >> "$GITHUB_STEP_SUMMARY"

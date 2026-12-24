@@ -246,17 +246,17 @@ export function releaseDate(date: string | null): string | null {
 export function phaseLine(phase: UpdatePhase, current: string): string {
   switch (phase.kind) {
     case "idle":
-      return current ? `You have Crust ${current}.` : "";
+      return current ? `You have cRust ${current}.` : "";
     case "checking":
       return "Checking for updates…";
     case "off":
-      return `You have Crust ${phase.current}. This copy of Crust doesn't update itself (it's a test copy).`;
+      return `You have cRust ${phase.current}. This copy of cRust doesn't update itself (it's a test copy).`;
     case "upToDate":
-      return `Crust ${phase.current} is the newest version.`;
+      return `cRust ${phase.current} is the newest version.`;
     case "downloading":
-      return phase.percent === null ? `Downloading Crust ${phase.version}…` : `Downloading Crust ${phase.version}… ${phase.percent}%`;
+      return phase.percent === null ? `Downloading cRust ${phase.version}…` : `Downloading cRust ${phase.version}… ${phase.percent}%`;
     case "ready":
-      return `Crust ${phase.version} is ready. It's installed the next time Crust opens.`;
+      return `cRust ${phase.version} is ready. It's installed the next time cRust opens.`;
     case "failed":
       return `Couldn't update: ${phase.message}`;
   }

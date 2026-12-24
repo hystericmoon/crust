@@ -199,12 +199,12 @@ export function deliveryEmail(t: TemplateRecord, link: string, env: Env): { subj
     "",
     link,
     "",
-    `The link keeps working. When ${t.name} gets an update, Crust tells you, and this page always has the newest version.`,
+    `The link keeps working. When ${t.name} gets an update, cRust tells you, and this page always has the newest version.`,
     "Please keep the link to yourself: anyone who has it can download the template.",
     "",
-    "To use it: open Crust, choose Pages → Start from a template → Open a file, and pick the file you downloaded.",
+    "To use it: open cRust, choose Pages → Start from a template → Open a file, and pick the file you downloaded.",
     "",
-    `Don't have Crust yet? It's free: ${env.STORE_URL}/download/`,
+    `Don't have cRust yet? It's free: ${env.STORE_URL}/download/`,
   ].join("\n");
   return { subject, text };
 }
@@ -214,7 +214,7 @@ async function sendEmail(to: string, mail: { subject: string; text: string }, en
     const res = await fetchFn("https://api.resend.com/emails", {
       method: "POST",
       headers: { Authorization: `Bearer ${env.RESEND_API_KEY}`, "Content-Type": "application/json" },
-      body: JSON.stringify({ from: env.FROM_EMAIL || "Crust templates <onboarding@resend.dev>", to: [to], subject: mail.subject, text: mail.text }),
+      body: JSON.stringify({ from: env.FROM_EMAIL || "cRust templates <onboarding@resend.dev>", to: [to], subject: mail.subject, text: mail.text }),
     });
     return res.ok;
   } catch {
@@ -338,13 +338,13 @@ export function downloadPage(t: TemplateRecord, token: string, link: LinkRecord,
   return page(
     `${t.name}: your download`,
     `<div class="card">${note}<p class="eyebrow">Your template</p><h1>${escapeHtml(t.name)}</h1>
-<p class="muted">Release ${t.release}. This page always has the newest release, so come back here when Crust says there's an update.</p>
+<p class="muted">Release ${t.release}. This page always has the newest release, so come back here when cRust says there's an update.</p>
 <a class="button" href="/d/${token}/file" download="${escapeHtml(fileName(t))}">Download ${escapeHtml(t.name)}, release ${t.release}</a>
 ${changes}
-<h2>Open it in Crust</h2>
-<ol><li>Open Crust and choose Pages → Start from a template → Open a file.</li><li>Pick the file you downloaded.</li><li>Replace the words and photos with your own, then publish.</li></ol>
+<h2>Open it in cRust</h2>
+<ol><li>Open cRust and choose Pages → Start from a template → Open a file.</li><li>Pick the file you downloaded.</li><li>Replace the words and photos with your own, then publish.</li></ol>
 <p class="muted">Keep this page to yourself: anyone with the link can download the template.</p></div>
-<footer class="muted"><a href="${escapeHtml(store)}/download/">Download Crust (free)</a> · <a href="${escapeHtml(store)}/help/">Help</a></footer>`,
+<footer class="muted"><a href="${escapeHtml(store)}/download/">Download cRust (free)</a> · <a href="${escapeHtml(store)}/help/">Help</a></footer>`,
   );
 }
 

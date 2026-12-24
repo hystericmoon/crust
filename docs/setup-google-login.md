@@ -1,4 +1,4 @@
-# Sign in to Crust with Google
+# Sign in to cRust with Google
 
 For the web editor only. The desktop app has no login. Free; Google should not need a payment card. If a page asks for one, stop
 and tell Claude. The email code keeps working, so you can't lock yourself out.
@@ -8,13 +8,13 @@ and tell Claude. The email code keeps working, so you can't lock yourself out.
 ## 1. Find your team name (Cloudflare)
 
 Open **dash.cloudflare.com → Zero Trust → Settings → Team name and domain**. Write down the team name. Below it is called `TEAM`.
-For Crust it is `snowy-lake-e37d` (checked 2026-12-23).
+For cRust it is `snowy-lake-e37d` (checked 2026-12-23).
 
 ## 2. Make the sign-in key (Google)
 
-1. Open **console.cloud.google.com** and sign in with the Google account you want to use. Create a project called `Crust`.
+1. Open **console.cloud.google.com** and sign in with the Google account you want to use. Create a project called `cRust`.
 2. Go to **APIs & Services → Credentials → Configure consent screen → Get started**.
-   - App name: `Crust`. Support email and contact: your own.
+   - App name: `cRust`. Support email and contact: your own.
    - Audience: **External**.
 3. Choose **Create OAuth client**, type **Web application**, name `Crust admin`.
    - Authorized JavaScript origins: `https://TEAM.cloudflareaccess.com`
@@ -42,7 +42,7 @@ allowed in the Crust admin policy; any other address is refused.
 | `redirect_uri_mismatch` | The redirect address in step 2.3 has a typo or an extra slash at the end |
 | "Access blocked" from Google | Your email isn't a test user yet (step 2.5) |
 | Cloudflare says you don't have access | You picked a Google account with a different email |
-| "Your sign-in has run out" in Crust | Open Crust in a new tab, sign in, go back and press Try again. Nothing is lost |
+| "Your sign-in has run out" in cRust | Open cRust in a new tab, sign in, go back and press Try again. Nothing is lost |
 | No Google button | Google isn't switched on for Crust admin (step 3.3) |
 
 **Clients:** while Google says "Testing", they would need to be test users too. They can use the email code instead.

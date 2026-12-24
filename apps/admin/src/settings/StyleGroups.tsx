@@ -98,7 +98,7 @@ export function TypeOptions(props: Props) {
       <OptionField
         id="type-scale"
         label="Heading sizes"
-        hint="How much bigger each heading level is. Balanced is how Crust looked before."
+        hint="How much bigger each heading level is. Balanced is how cRust looked before."
         value={scale}
         onChange={setScale}
         options={typeScales.map((s) => {

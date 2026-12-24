@@ -64,7 +64,7 @@ describe("theme pack: Design", () => {
     await choose(JSON.stringify({ ...JSON.parse(goodPack()), version: 9 }));
     const alert = screen.getByRole("alert");
     expect(alert.textContent).toContain("Nothing was changed. This file can't be used:");
-    expect(alert.textContent).toContain("newer Crust");
+    expect(alert.textContent).toContain("newer cRust");
     expect(latest().tokens).toBe(defaultTokens);
     expect(screen.queryByRole("button", { name: "Use this theme" })).toBeNull();
   });

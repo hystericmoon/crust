@@ -107,7 +107,7 @@ describe("what's included, counted from the template file", () => {
       "5 pages: Home, Studio, Services, Projects and Contact",
       "A blog with 2 finished posts",
       "Designs for the post page, blog page and “Page not found”",
-      "Fonts: Instrument Serif and Instrument Sans, included with Crust",
+      "Fonts: Instrument Serif and Instrument Sans, included with cRust",
       `${harbour.template.media.length} photos to swap for your own`,
       "1 shared section, edited once for every page",
       "Header, footer and colours set up in Site settings",
@@ -116,7 +116,7 @@ describe("what's included, counted from the template file", () => {
 
   it("says “Font” for a template with one family", () => {
     const signal = templates.find((t) => t.item.id === "signal")!;
-    expect(includedLines(templateFacts(signal.template))).toContain("Font: Schibsted Grotesk, included with Crust");
+    expect(includedLines(templateFacts(signal.template))).toContain("Font: Schibsted Grotesk, included with cRust");
   });
 });
 
@@ -164,7 +164,7 @@ describe("the store's pages", () => {
     const text = JSON.stringify(page);
     expect(text).toContain("What's included");
     expect(text).toContain("5 pages: Home, Studio, Services, Projects and Contact");
-    expect(text).toContain("Free with Crust. Use it for as many sites as you like.");
+    expect(text).toContain("Free with cRust. Use it for as many sites as you like.");
     expect(text).toContain("How to open it");
     for (const path of ["/", "/services", "/work"]) for (const w of ["desktop", "phone"] as const) expect(text).toContain(`/media/${pictureFile("harbour", path, w)}`);
     // The details stay in view beside the pictures (snapshot choice A).
@@ -189,7 +189,7 @@ describe("the store's pages", () => {
   it("is built with the Studio · Paper look and a header that leads to the download", () => {
     const site = JSON.parse(readFileSync(join(ROOT, "store/content/site.json"), "utf8"));
     expect(site.tokens.colors).toMatchObject({ background: "#FFFFFF", text: "#111214" });
-    expect(site.header.cta).toEqual({ label: "Download Crust", href: "/download" });
+    expect(site.header.cta).toEqual({ label: "Download cRust", href: "/download" });
     expect(site.footer.columns[1].links.map((l: { label: string }) => l.label)).toEqual(["Harbour", "Signal", "Corner", "Showcase", "Portfolio", "Clinic", "Launch", "Local trades", "Community", "Writer", "Stay", "Gather", "Academy", "Bistro", "Counsel"]);
     expect(site.baseUrl).toBe(STORE_URL);
   });

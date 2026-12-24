@@ -98,8 +98,8 @@ describe("rich-text: links", () => {
     expect(checkRichText("plain text from an older page")).toEqual([]);
     const bad: RichText = { rich: 1, blocks: [{ type: "p", children: [{ text: "x", href: "javascript:alert(1)" }] }] };
     expect(checkRichText(bad).join(" ")).toMatch(/can't be used: "javascript:alert\(1\)"/);
-    expect(checkRichText({ rich: 2, blocks: [] })).toEqual(["A Text block's text isn't in a format Crust knows."]);
-    expect(checkRichText({ rich: 1, blocks: [{ type: "table" }] })).toEqual(["A Text block has a paragraph Crust can't read."]);
+    expect(checkRichText({ rich: 2, blocks: [] })).toEqual(["A Text block's text isn't in a format cRust knows."]);
+    expect(checkRichText({ rich: 1, blocks: [{ type: "table" }] })).toEqual(["A Text block has a paragraph cRust can't read."]);
     const long: RichText = { rich: 1, blocks: [{ type: "p", children: [{ text: "x".repeat(20_001) }] }] };
     expect(checkRichText(long).join(" ")).toMatch(/too long/);
   });

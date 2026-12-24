@@ -159,7 +159,7 @@ describe("guided start: pages", () => {
   });
 });
 
-it("all answers at once still make a template Crust accepts", () => {
+it("all answers at once still make a template cRust accepts", () => {
   for (const { id } of all) {
     const t = JSON.parse(readFileSync(`templates/${id}.crust`, "utf8")) as Template;
     const out = personalise(t, { name: "N".repeat(80), phone: "+44 20 7946 0123", colour: colourways(t).at(-1)!.id, without: pageChoices(t).optional.slice(0, 2).map((p) => p.path) });

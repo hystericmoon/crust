@@ -100,7 +100,7 @@ export function PublishTab({ checks, githubOn, busy, onPublish, onFix, status }:
           ) : null}
         </div>
       ) : (
-        <p className="ps-note">Publishing isn't switched on in this copy of Crust yet. Your changes are kept in this browser.</p>
+        <p className="ps-note">Publishing isn't switched on in this copy of cRust yet. Your changes are kept in this browser.</p>
       )}
     </div>
   );

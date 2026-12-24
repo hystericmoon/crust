@@ -292,7 +292,7 @@ pub fn browser_link_ok(url: &str) -> bool {
 #[tauri::command]
 fn open_link<R: Runtime>(app: tauri::AppHandle<R>, url: String) -> Result<(), String> {
     if !browser_link_ok(&url) {
-        return Err("Crust only opens secure web addresses (https).".into());
+        return Err("cRust only opens secure web addresses (https).".into());
     }
     app.opener().open_url(url, None::<&str>).map_err(|e| format!("Couldn't open your browser: {e}"))
 }
@@ -471,7 +471,7 @@ pub fn open_sites_or_fallback(home: PathBuf, forced: Option<String>, fallback: P
     match Sites::open(&home, forced.clone()) {
         Ok(sites) => Ok(sites),
         Err(e) => {
-            eprintln!("Crust couldn't use {}: {e}. Using {} instead.", home.display(), fallback.display());
+            eprintln!("cRust couldn't use {}: {e}. Using {} instead.", home.display(), fallback.display());
             Sites::open(fallback, forced)
         }
     }
@@ -574,7 +574,7 @@ pub fn run() {
         })
         .invoke_handler(tauri::generate_handler![site_info, site_read, site_write, site_remove, site_list, site_build, site_preview, site_export, site_export_replace, site_show_export, sites_list, sites_deleted, sites_create, sites_rename, sites_duplicate, sites_delete, sites_restore, sites_open, host_status, host_check_token, host_connect, host_connect_ftp, host_resend_all, host_replace_token, host_disconnect, host_open_token_page, host_open_site, host_publish, update_status, update_check, update_download, update_restart, open_link, self_check_report])
         .build(context)
-        .expect("Crust couldn't start")
+        .expect("cRust couldn't start")
         .run(|app, event| {
             // F061: a downloaded update is installed as Crust quits, so the
             // next time it opens it's the new version.

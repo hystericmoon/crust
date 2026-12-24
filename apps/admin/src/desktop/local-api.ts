@@ -66,7 +66,7 @@ export function localApi(env: Env): (request: Request) => Promise<Response> {
   // Handlers get a fetch that refuses to go online: in the app, content
   // never leaves the computer unless the person publishes (F056+).
   const offline: typeof fetch = async () => {
-    throw new Error("Crust doesn't go online for this.");
+    throw new Error("cRust doesn't go online for this.");
   };
   return async (request) => {
     const { pathname } = new URL(request.url);

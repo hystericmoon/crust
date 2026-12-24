@@ -1195,3 +1195,22 @@ Owner chose 2A (https://claude.ai/artifact/XbbzAiXRsqKyso1Ef8cfYE). Code: `apps/
 - **A deleted page or post isn't brought back by another device.** A save says `existing: true` when this browser has seen the page on the site (`src/on-site.ts`);
   if the file is gone, the server answers 410 in plain words instead of creating it again. Browser drafts remember it as `onSite` (optional, browser only, not the
   page format). Edits on two devices are unchanged: the last save wins.
+
+### Home page redesign (2026-12-24)
+
+- He picked direction B, "the page that remakes itself", and asked for much better visuals ("10x this").
+- **Written by hand in `home/page`**, no longer Crust content: moving backgrounds and a hands-on first screen aren't something Crust blocks can do. He was
+  told before he picked that he can't edit it in Crust. `home/content` is removed (git keeps it); `scripts/build-home.mjs` replaces render and crust-publish.
+- **Six worlds in one WebGL shader** (`worlds.js`, no library): silk, hills, print, embers, sea, orchard, for Portfolio, Stay, Gather, Bistro, Counsel and
+  Community. The colours, fonts and pictures are the templates' own, and the editor pictures are real captures. A slow device gets a softer picture.
+- **Calm behind words:** each world fades to the template's own paper colour where text stands. Lowest measured contrast on the first and last
+  screens is 6.7, in six looks at four widths. Motion pauses with one button and starts still under reduced motion; picking a look stops the automatic change.
+- He said yes to going live on 2026-12-24; the first run was started from the work branch, before the merge. "Publish home" stays started by hand.
+- **Inner pages** (owner, 2026-12-24: "build the inner pages too"): `scripts/home-pages.mjs` writes them at build time from `templates/*.crust`,
+  `store/list.json` and the app's version files, so a new template or version only needs a new "Publish home" run. A template's page wears that template's look;
+  two more backgrounds (ribbed glass, cut paper) take any template's colours. A new template needs a line in `WORLDS` (the build says so).
+  The other pages keep the look picked last on the home page. The old store stays up: the live demos, paid delivery and the app's catalogue use it.
+- **The name is written cRust** (owner, 2026-12-24: "cRust = CMS Rust"), also at the start of a sentence, everywhere people read it: home page, editor,
+  store, emails, published sites, desktop app. Unchanged because something depends on them: code names, addresses, the `.crust` file type, the app's file
+  name (`productName`: updates and installs go by it), the `Documents/Crust` folder (people's sites are in it), the keychain entry, and "Crust admin" in
+  Cloudflare (named there). Code comments change when touched.

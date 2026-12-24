@@ -97,7 +97,7 @@ async function launchFresh(app: ReturnType<typeof fakeApp> = fakeApp()) {
 describe("first run: when it shows", () => {
   const site = (id: string, pages = 0) => ({ id, name: id, pages, edited: null, open: true });
 
-  it("only for a brand new Crust", () => {
+  it("only for a brand new cRust", () => {
     expect(isFirstRun(false, "My site", [site("My site")], [])).toBe(true);
     // The site already has settings, or pages, or there are other sites, or something was deleted.
     expect(isFirstRun(true, "My site", [site("My site")], [])).toBe(false);
@@ -243,7 +243,7 @@ describe("first run: the welcome screen", () => {
   it("asks four questions, one at a time, with focus on each and its number read out", async () => {
     await show([sourceOf("harbour", await starter())]);
     expect(title("What is your website for?")).toBe("Step 1 of 4. We'll show templates that fit.");
-    expect(document.title).toBe("What is your website for? · Crust");
+    expect(document.title).toBe("What is your website for? · cRust");
     const kinds = within(screen.getByRole("group", { name: "What is your website for?" })).getAllByRole("radio") as HTMLInputElement[];
     expect(kinds).toHaveLength(siteKinds.length);
     expect(kinds.every((r) => r.name === kinds[0]!.name)).toBe(true);
@@ -325,7 +325,7 @@ describe("first run: the welcome screen", () => {
   it("starts blank from the first question: only a name, then Enter", async () => {
     const { onDone, app } = await show([sourceOf("harbour", await starter())]);
     next("Start blank");
-    expect(title("What is it called?")).toBe("Crust opens one empty page, ready to fill.");
+    expect(title("What is it called?")).toBe("cRust opens one empty page, ready to fill.");
     const name = screen.getByLabelText("Name") as HTMLInputElement;
     expect(name.value).toBe(BLANK_NAME);
     expect(screen.queryByLabelText("Phone (optional)")).toBeNull();

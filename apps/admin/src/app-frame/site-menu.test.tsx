@@ -35,7 +35,7 @@ describe("F100: the site menu on screens", () => {
     expect(location.hash).toBe("#/design?part=site-header");
     expect(within(screen.getByRole("navigation", { name: "Site" })).getByRole("link", { name: "Design" }).getAttribute("aria-current")).toBe("page");
     expect(screen.getByRole("button", { name: /^Header and menu/ }).getAttribute("aria-expanded")).toBe("true");
-    expect(document.title).toBe("Design · Crust");
+    expect(document.title).toBe("Design · cRust");
   });
 
   it("F144: old style, header and footer addresses open Design; F143: settings and people addresses open the Settings screen", () => {

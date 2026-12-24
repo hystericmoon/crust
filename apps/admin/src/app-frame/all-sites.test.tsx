@@ -20,7 +20,7 @@ describe("all sites: the level-1 menu", () => {
 
   it("has Sites, Templates and Settings in one named landmark, the current one marked", () => {
     render(<AllSitesNav hash="#/sites?view=templates" />);
-    const nav = screen.getByRole("navigation", { name: "Crust" });
+    const nav = screen.getByRole("navigation", { name: "cRust" });
     const links = within(nav).getAllByRole("link");
     expect(links.slice(0, 3).map((l) => l.textContent)).toEqual(["Sites", "Templates", "Settings"]);
     expect(links.filter((l) => l.getAttribute("aria-current") === "page").map((l) => l.textContent)).toEqual(["Templates"]);

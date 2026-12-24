@@ -142,14 +142,14 @@ const linksIn = (v: unknown) => new Set(toRichText(v).blocks.flatMap((b) => (b.t
 function valueProblem(field: ClientField, value: unknown): string | null {
   const name = `${field.group}, ${field.label}`;
   if (field.kind === "rich") {
-    if (!isRichText(value)) return `${name}: these aren't words Crust can keep.`;
+    if (!isRichText(value)) return `${name}: these aren't words cRust can keep.`;
     const problems = checkRichText(value);
     if (problems.length) return `${name}: ${problems[0]}`;
     // Where a link goes is the designer's: words may change around the links that are there, new addresses may not come in.
     const known = linksIn(field.value);
     return [...linksIn(value)].every((href) => known.has(href)) ? null : `${name}: links are looked after by your designer. Ask for one in the note.`;
   }
-  if (typeof value !== "string") return `${name}: these aren't words Crust can keep.`;
+  if (typeof value !== "string") return `${name}: these aren't words cRust can keep.`;
   if (field.kind === "image") return isLibraryPhoto(value) ? null : `${name}: choose a photo from this site's photos.`;
   const max = { textarea: clientLimits.textarea, alt: mediaLimits.alt, cell: clientLimits.tableCell, text: clientLimits.text }[field.kind];
   if (field.kind === "cell" && value !== value.replace(/\s+/g, " ").trim()) return `${name}: this has line breaks or extra spaces.`;

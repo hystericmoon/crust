@@ -96,7 +96,7 @@ export function ThemePackGroup({ siteName, tokens, chrome, canExport, onPreview,
     const pack = makeThemePack(name, parts, { tokens, chrome: chromeLook(chrome), layouts });
     const file = packFileName(pack.name);
     download(file, `${JSON.stringify(pack, null, 2)}\n`);
-    setExportMessage(`Downloaded ${file}. Open Design → Ready-made styles → Theme pack in another Crust site to bring it in.`);
+    setExportMessage(`Downloaded ${file}. Open Design → Ready-made styles → Theme pack in another cRust site to bring it in.`);
   };
 
   const choose = async (file: File | undefined) => {
@@ -168,7 +168,7 @@ export function ThemePackGroup({ siteName, tokens, chrome, canExport, onPreview,
             onChange={(v) => setParts({ ...parts, layouts: v })}
           />
         </fieldset>
-        <p className="st-help">The pack holds what the preview shows, including changes you haven't saved. Only Crust settings and blocks: no code.</p>
+        <p className="st-help">The pack holds what the preview shows, including changes you haven't saved. Only cRust settings and blocks: no code.</p>
         <button type="button" className="st-button st-button-primary" disabled={!parts.tokens && !parts.chrome && !(parts.layouts && saved.length)} onClick={exportPack}>
           Download theme pack
         </button>

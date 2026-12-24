@@ -66,7 +66,7 @@
             current: "0.1.0",
             version: "0.2.0",
             date: "2026-11-02",
-            notes: ["Crust now updates itself: new versions install the next time you open it.", "Publishing to your own host is faster.", "Fixed: photos with long names showed twice in the library."],
+            notes: ["cRust now updates itself: new versions install the next time you open it.", "Publishing to your own host is faster.", "Fixed: photos with long names showed twice in the library."],
           }
         : { state: "upToDate", current: "0.1.0" },
     update_download: () => "0.2.0",

@@ -1,7 +1,7 @@
 {
   "path": "/licence",
   "title": "Licence",
-  "description": "Every template in the Crust store is free to use, for yourself or for clients, on as many sites as you like.",
+  "description": "Every template in the cRust store is free to use, for yourself or for clients, on as many sites as you like.",
   "puck": {
     "root": {
       "props": {}

@@ -185,13 +185,13 @@ describe("catalogue: the gallery", () => {
     const card = within(premium).getByRole("button", { name: /^Olive ?, premium, US\$49\./ });
     expect(card.textContent).toMatch(/Restaurant, 2 pages/);
     expect(card.textContent).toMatch(/US\$49/);
-    expect(screen.getByText(/Bought in the Crust store, which opens in your browser/)).toBeTruthy();
+    expect(screen.getByText(/Bought in the cRust store, which opens in your browser/)).toBeTruthy();
     expect(screen.queryByText(/Examples:/)).toBeNull();
   });
 
   it("says when the premium ones are examples", async () => {
     await gallery(ready(true));
-    expect(screen.getByText(/Examples: the Crust store isn't open yet/)).toBeTruthy();
+    expect(screen.getByText(/Examples: the cRust store isn't open yet/)).toBeTruthy();
   });
 
   it("shows one quiet line offline, and nothing before the store exists", async () => {

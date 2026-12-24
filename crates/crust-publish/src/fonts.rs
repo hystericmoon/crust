@@ -58,7 +58,7 @@ pub fn publish_fonts(site_dir: &Path, read: &dyn Fn(&str) -> Option<Vec<u8>>) ->
     fs::create_dir_all(&out).with_context(|| format!("couldn't make {}", out.display()))?;
     for name in &names {
         let Some(bytes) = read(name) else {
-            bail!("The font file {name} isn't in this copy of Crust. Pick the font again in Site settings → Typography, or update Crust.");
+            bail!("The font file {name} isn't in this copy of cRust. Pick the font again in Site settings → Typography, or update cRust.");
         };
         fs::write(out.join(name), bytes).with_context(|| format!("couldn't write fonts/{name}"))?;
     }
@@ -133,7 +133,7 @@ mod tests {
         let site = temp("missing");
         fs::write(site.join("index.html"), PAGE).unwrap();
         let err = publish_fonts(&site, &|_| None).unwrap_err().to_string();
-        assert!(err.contains("isn't in this copy of Crust"), "{err}");
+        assert!(err.contains("isn't in this copy of cRust"), "{err}");
     }
 
     #[test]

@@ -17,7 +17,7 @@ const home = (t: Template, content: unknown[]): Template => ({ ...t, pages: [{ p
 
 describe("template check: filler text (F083)", () => {
   it("catches the builder's default words and sentences", () => {
-    const found = findFiller([section([block("Heading", { text: "Heading", level: "h2" }), block("Quote", { text: "Crust made our site faster and easier to change.", name: "Alex Rivera" })])]);
+    const found = findFiller([section([block("Heading", { text: "Heading", level: "h2" }), block("Quote", { text: "cRust made our site faster and easier to change.", name: "Alex Rivera" })])]);
     expect(found.length).toBe(3);
   });
   it("lets a sentence that merely contains the word through", () => {

@@ -60,7 +60,7 @@ describe("header and footer: checks", () => {
     expect(validateChrome(withHeader({ menu: nine }))[0]!.message).toBe("Menu: keep it to 8 links.");
   });
 
-  it("refuse button and logo addresses Crust can't use", () => {
+  it("refuse button and logo addresses cRust can't use", () => {
     expect(validateChrome(withHeader({ cta: { label: "Go", href: "javascript:alert(1)" } }))[0]!.path).toBe("header.cta.href");
     expect(validateChrome(withHeader({ logo: { text: "", imageSrc: "javascript:x", imageAlt: "Logo" } }))[0]!.path).toBe("header.logo.imageSrc");
   });

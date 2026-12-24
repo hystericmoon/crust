@@ -62,7 +62,7 @@ async function start(el: HTMLElement) {
       const message = document.createElement("p");
       message.setAttribute("role", "alert");
       message.className = "crust-start-failed";
-      message.textContent = `Crust couldn't open your site folder: ${e instanceof Error ? e.message : String(e)}`;
+      message.textContent = `cRust couldn't open your site folder: ${e instanceof Error ? e.message : String(e)}`;
       el.append(message);
       return;
     }

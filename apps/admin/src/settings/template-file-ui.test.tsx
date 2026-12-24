@@ -46,7 +46,7 @@ describe("template-file: Design → Templates → Save as template (F045)", () =
     expect(screen.queryByText(/sample site that comes with the builder/)).toBeNull();
   });
 
-  it("downloads a file Crust can read back, and says what's in it", async () => {
+  it("downloads a file cRust can read back, and says what's in it", async () => {
     const { blobs } = setup();
     act(() => fireEvent.change(screen.getByLabelText(/Description/), { target: { value: "For studios." } }));
     await act(async () => fireEvent.click(screen.getByRole("button", { name: "Save as template" })));

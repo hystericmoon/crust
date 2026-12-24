@@ -83,7 +83,7 @@ describe("template-file: reading a template (F045)", () => {
     expect(check.template).toEqual(template);
   });
 
-  it("drops fields Crust doesn't know", async () => {
+  it("drops fields cRust doesn't know", async () => {
     const { template } = await made();
     const raw = JSON.parse(JSON.stringify(template));
     raw.script = "alert(1)";
@@ -95,11 +95,11 @@ describe("template-file: reading a template (F045)", () => {
   });
 
   it("explains files that aren't templates", () => {
-    expect(readTemplate("nope", blocks).problems).toEqual(["This file isn't a Crust template (it couldn't be read)."]);
-    expect(readTemplate("{}", blocks).problems).toEqual(["This file isn't a Crust template."]);
+    expect(readTemplate("nope", blocks).problems).toEqual(["This file isn't a cRust template (it couldn't be read)."]);
+    expect(readTemplate("{}", blocks).problems).toEqual(["This file isn't a cRust template."]);
     const pack = makeThemePack("Look", { tokens: true, chrome: false, layouts: false }, { tokens: defaultTokens, chrome: { header: { style: "background", sticky: false }, footer: { style: "surface" } }, layouts: [] });
     expect(readTemplate(JSON.stringify(pack), blocks).problems[0]).toMatch(/theme pack/);
-    expect(readTemplate(JSON.stringify({ format: "crust-template", version: 2 }), blocks).problems).toEqual(["This template was made by a newer Crust. Update Crust, then try again."]);
+    expect(readTemplate(JSON.stringify({ format: "crust-template", version: 2 }), blocks).problems).toEqual(["This template was made by a newer cRust. Update cRust, then try again."]);
   });
 
   it("refuses the whole file, listing every reason", async () => {
@@ -114,9 +114,9 @@ describe("template-file: reading a template (F045)", () => {
     expect(check.template).toBeNull();
     expect(check.problems).toEqual(
       expect.arrayContaining([
-        "Page “Home” has an address Crust can't use.",
-        "Page “Blog” uses /blog, which Crust keeps for the blog or search.",
-        "Page “About” has blocks Crust doesn't know, or damaged ones.",
+        "Page “Home” has an address cRust can't use.",
+        "Page “Blog” uses /blog, which cRust keeps for the blog or search.",
+        "Page “About” has blocks cRust doesn't know, or damaged ones.",
         "The template needs a Home page (address /).",
         "The photo harbour.png is damaged or isn't a JPG, PNG or WebP.",
       ]),
@@ -158,7 +158,7 @@ describe("template-file: reading a template (F045)", () => {
   });
 
   it("refuses files that are too big", () => {
-    expect(readTemplate(" ".repeat(60 * 1024 * 1024 + 1), blocks).problems).toEqual(["This file is too big to be a Crust template."]);
+    expect(readTemplate(" ".repeat(60 * 1024 * 1024 + 1), blocks).problems).toEqual(["This file is too big to be a cRust template."]);
   });
 });
 

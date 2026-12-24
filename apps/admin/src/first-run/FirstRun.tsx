@@ -113,7 +113,7 @@ export function FirstRun({ context, sources: given, onDone = landInBuilder }: Fi
     blank: "What is it called?",
   }[question];
   useEffect(() => {
-    document.title = `${title} · Crust`;
+    document.title = `${title} · cRust`;
     headingRef.current?.focus();
   }, [title, question]);
 
@@ -173,7 +173,7 @@ export function FirstRun({ context, sources: given, onDone = landInBuilder }: Fi
     template: "You can change everything later.",
     name: "We put this on every page for you.",
     look: "Choose a colour, then keep the pages you need.",
-    blank: "Crust opens one empty page, ready to fill.",
+    blank: "cRust opens one empty page, ready to fill.",
   }[question];
 
   const nameField = (
@@ -202,7 +202,7 @@ export function FirstRun({ context, sources: given, onDone = landInBuilder }: Fi
     <div className="st fr sx">
       <main className="fr-main sx-side">
         <form className="fr-form" onSubmit={submit} noValidate aria-busy={working || undefined}>
-          <p className="fr-brand">Welcome to Crust</p>
+          <p className="fr-brand">Welcome to cRust</p>
           {number ? (
             <div className="fr-dots" aria-hidden="true">
               {QUESTIONS.map((q, i) => (

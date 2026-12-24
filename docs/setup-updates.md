@@ -1,6 +1,6 @@
 # Turning on app updates (F061)
 
-The Crust app checks for new versions by itself, downloads them in the
+The cRust app checks for new versions by itself, downloads them in the
 background, and installs them the next time it opens. For that, updates
 must be **signed**: a secret key signs each new version, and every copy of
 the app checks the signature with the key's public half. Nobody without
@@ -8,10 +8,10 @@ the secret key can push an update to people's computers.
 
 The key is free. Making it takes about 10 minutes, no commands, all in
 the browser. Until it's done, test copies of the app work fine; they just
-say "This copy of Crust doesn't update itself".
+say "This copy of cRust doesn't update itself".
 
 **Do this once.** A new key later means copies of Crust installed with the
-old one stop getting updates (people would have to download Crust again).
+old one stop getting updates (people would have to download cRust again).
 
 ## 1. Make the key
 
@@ -44,7 +44,7 @@ value is incomplete.
 
 Put `private-key.txt` and `password.txt` in your password manager (the
 same place you keep other important passwords). If they're lost, installed
-copies of Crust can't be updated any more. Then delete the zip, and on the
+copies of cRust can't be updated any more. Then delete the zip, and on the
 run's page delete the **update-key** artifact (it disappears by itself
 after a day anyway).
 
@@ -60,9 +60,9 @@ When it's green:
 
 - The download page is at **https://crust-downloads.pages.dev** (a free
   Cloudflare Pages site; the first run creates it).
-- Everyone with Crust gets the new version within a day: it downloads in
+- Everyone with cRust gets the new version within a day: it downloads in
   the background, a short note says it's ready, and it installs the next
-  time Crust opens (or straight away with **Restart now**). Sites are
+  time cRust opens (or straight away with **Restart now**). Sites are
   never touched by an update.
 
 If the run stops at "Check the update address", Cloudflare gave the site

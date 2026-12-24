@@ -492,7 +492,7 @@ describe("review-fixes 10: polish", () => {
     expect(src).toContain('`${items.length === 1 ? "1 layout" : `${items.length} layouts`}`');
   });
 
-  it("Puck's field labels look like Crust's (F030)", () => {
+  it("Puck's field labels look like cRust's (F030)", () => {
     const css = readFileSync("apps/admin/src/keyboard/keyboard.css", "utf8");
     expect(css).toContain("--puck-field-label-color-text: var(--app-ink);");
     expect(css).toContain("--puck-field-label-font-weight: 600;");

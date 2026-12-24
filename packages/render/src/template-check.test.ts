@@ -102,7 +102,7 @@ describe("template check: unpacking (F047)", () => {
     expect(files.has("media.json")).toBe(false);
   });
 
-  it("packs the sample site as a template Crust can open", () => {
+  it("packs the sample site as a template cRust can open", () => {
     const read = readTemplate(JSON.stringify(sample), config.components);
     expect(read.problems).toEqual([]);
     expect(read.template?.pages.map((p) => p.path)).toEqual(sample.pages.map((p) => p.path));

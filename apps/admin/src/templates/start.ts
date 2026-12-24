@@ -65,7 +65,7 @@ export function replacePlan(t: Pick<Template, "name" | "site" | "media" | "layou
 
   const notes: string[] = [];
   if (current.drafts) notes.push(`${plural(current.drafts, "draft")} only in this browser ${current.drafts === 1 ? "is" : "are"} set aside and ${current.drafts === 1 ? "comes" : "come"} back with your previous site.`);
-  if (!current.photos && t.media.length) notes.push(`The template's ${plural(t.media.length, "photo")} can't come along: this copy of Crust can't store photos yet. Its pages show empty photo spaces until you choose your own.`);
+  if (!current.photos && t.media.length) notes.push(`The template's ${plural(t.media.length, "photo")} can't come along: this copy of cRust can't store photos yet. Its pages show empty photo spaces until you choose your own.`);
   return { replaced, kept, notes };
 }
 

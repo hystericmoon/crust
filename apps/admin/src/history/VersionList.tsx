@@ -113,7 +113,7 @@ export function VersionList({ history, selected, onPick, after }: { history: Pag
     return (
       <div className="hi-empty">
         <h3>No versions here yet</h3>
-        <p>This page is kept in this browser only. Crust keeps versions once saving is switched on.</p>
+        <p>This page is kept in this browser only. cRust keeps versions once saving is switched on.</p>
       </div>
     );
   }
@@ -131,7 +131,7 @@ export function VersionList({ history, selected, onPick, after }: { history: Pag
     return (
       <div className="hi-empty">
         <h3>No earlier versions yet</h3>
-        <p>Edit this page and Crust keeps a version here each time you work on it.</p>
+        <p>Edit this page and cRust keeps a version here each time you work on it.</p>
       </div>
     );
   }

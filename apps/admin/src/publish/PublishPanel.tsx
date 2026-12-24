@@ -294,7 +294,7 @@ export function PublishPanel({ githubOn, siteUrl, changes = null, titles = new M
         </>
       ) : (
         <p className="st-lede">
-          Publishing isn't set up on this copy of Crust yet. It switches on together with saving, once the person who set up this site finishes
+          Publishing isn't set up on this copy of cRust yet. It switches on together with saving, once the person who set up this site finishes
           the one-time setup. Until then the live site doesn't change.
         </p>
       )}

@@ -1,5 +1,5 @@
 {
-  "name": "Crust",
+  "name": "cRust",
   "baseUrl": "https://crust-store.pages.dev",
   "language": "en",
   "tokens": {
@@ -59,7 +59,7 @@
   "header": {
     "show": true,
     "logo": {
-      "text": "Crust",
+      "text": "cRust",
       "imageSrc": "",
       "imageAlt": ""
     },
@@ -74,7 +74,7 @@
       }
     ],
     "cta": {
-      "label": "Download Crust",
+      "label": "Download cRust",
       "href": "/download"
     },
     "sticky": false,
@@ -83,7 +83,7 @@
   },
   "footer": {
     "show": true,
-    "text": "Crust is a free website builder that publishes plain, fast pages. These templates are made for it.",
+    "text": "cRust is a free website builder that publishes plain, fast pages. These templates are made for it.",
     "columns": [
       {
         "title": "Store",
@@ -93,7 +93,7 @@
             "href": "/templates"
           },
           {
-            "label": "Download Crust",
+            "label": "Download cRust",
             "href": "/download"
           },
           {

@@ -53,7 +53,7 @@ describe("preview deploy workflow (F010)", () => {
   });
 
   it("checks the live preview, writes a summary and comments on the PR", () => {
-    expect(step("Check the preview loads").run).toContain("<title>Crust builder</title>");
+    expect(step("Check the preview loads").run).toContain("<title>cRust builder</title>");
     // Once Cloudflare Access protects the admin, a redirect to its sign-in page counts as deployed.
     expect(step("Check the preview loads").run).toContain(".cloudflareaccess.com");
     expect(step("Write job summary").run).toContain("GITHUB_STEP_SUMMARY");

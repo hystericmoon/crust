@@ -117,7 +117,7 @@ export async function startDesktop(invoke?: Invoke, listen?: Listen): Promise<De
   setDesktopUpdates(updater);
   startUpdates(updater);
   window.fetch = routedFetch(window.fetch.bind(window), localApi({ store, localUser: "you" }), window.location.href);
-  document.title = `${content.site.name} · Crust`;
+  document.title = `${content.site.name} · cRust`;
   return content;
 }
 

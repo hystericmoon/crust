@@ -365,7 +365,7 @@ export function renderDocument(site: Site, doc: DocumentParts, baseCss: string, 
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${escapeHtml(title)}</title>
 <meta name="description" content="${escapeHtml(doc.description)}">
-<meta name="generator" content="Crust">
+<meta name="generator" content="cRust">
 ${shareTags(site, doc, options)}${fontPreloads(site.tokens.fonts).map((href) => `<link rel="preload" href="${escapeHtml(href)}" as="font" type="font/woff2" crossorigin>\n`).join("")}${doc.head ?? ""}${menuScript}<style>${css.replace(/<\/style/gi, "<\\/style")}</style>
 </head>
 <body class="cr-page${over ? " cr-page-header-over" : ""}">

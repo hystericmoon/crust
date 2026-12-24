@@ -27,7 +27,7 @@ function WhatsNew({ version, notes, date, onClose }: { version: string; notes: s
     <Dialog labelledBy={`${id}-h`} onClose={onClose}>
       <div className="pg-form">
         <div className="pg-dialog-body">
-          <h2 id={`${id}-h`}>What's new in Crust {version}</h2>
+          <h2 id={`${id}-h`}>What's new in cRust {version}</h2>
           {when ? <p className="st-help">Released {when}</p> : null}
           {notes.length ? (
             <ul className="up-notes">
@@ -66,7 +66,7 @@ function RestartButton({ updater }: { updater: Updater }) {
       </button>
       {asking ? (
         <p className="st-error up-warning" role="alert">
-          You have unsaved changes to your site in Design or Settings. Save them first, or they'll be lost when Crust restarts.
+          You have unsaved changes to your site in Design or Settings. Save them first, or they'll be lost when cRust restarts.
         </p>
       ) : null}
     </>
@@ -82,9 +82,9 @@ export function UpdateBanner({ updater = desktopUpdates() }: { updater?: Updater
   return (
     <section className="st-card up-banner" aria-labelledby={`${id}-h`}>
       <h2 id={`${id}-h`} className="up-title">
-        Crust {phase.version} is ready
+        cRust {phase.version} is ready
       </h2>
-      <p className="st-help">It's installed the next time Crust opens. Your sites aren't touched.</p>
+      <p className="st-help">It's installed the next time cRust opens. Your sites aren't touched.</p>
       <div className="up-actions">
         <RestartButton updater={updater} />
         <button type="button" className="st-button" onClick={() => setReading(true)}>
@@ -110,13 +110,13 @@ export function AboutCrust({ updater = desktopUpdates() }: { updater?: Updater |
   const bannerShowing = phase.kind === "ready" && !updater.dismissed;
   return (
     <section className="st-card up-about" aria-labelledby="about-crust-h">
-      <h2 id="about-crust-h">Crust</h2>
+      <h2 id="about-crust-h">cRust</h2>
       {/* Announced politely; the screen's own status line stays the one "status". */}
       <p className="up-line" aria-live="polite">
         {bannerShowing ? phaseLine({ kind: "idle" }, updater.current) : phaseLine(phase, updater.current)}
       </p>
       {phase.kind === "downloading" && phase.percent !== null ? (
-        <progress className="up-progress" max={100} value={phase.percent} aria-label={`Downloading Crust ${phase.version}`} />
+        <progress className="up-progress" max={100} value={phase.percent} aria-label={`Downloading cRust ${phase.version}`} />
       ) : null}
       <div className="up-actions">
         {phase.kind === "ready" ? (

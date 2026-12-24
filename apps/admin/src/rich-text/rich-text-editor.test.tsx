@@ -30,7 +30,7 @@ const roundTrip = (value: unknown): RichText => {
   return editor.getEditorState().read($readRichText);
 };
 
-describe("rich-text editor: Lexical and Crust's format (F042)", () => {
+describe("rich-text editor: Lexical and cRust's format (F042)", () => {
   it("comes back exactly as it went in", () => {
     expect(roundTrip(sample)).toEqual(sample);
   });

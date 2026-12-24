@@ -169,7 +169,7 @@ export const HOSTS: Record<TokenHost, { name: string; product: string; domain: s
     maxName: 58,
     // A207: the link opens Cloudflare with the name and the permission already filled in (Rust `token_page`).
     steps: [
-      "Open the Cloudflare token page below and sign in. The name “Crust” and the permission (Account, Cloudflare Pages, Edit) are already chosen.",
+      "Open the Cloudflare token page below and sign in. The name “cRust” and the permission (Account, Cloudflare Pages, Edit) are already chosen.",
       "Choose Continue to summary, then Create Token, and copy the token.",
     ],
     permission: "Account · Cloudflare Pages · Edit",
@@ -182,7 +182,7 @@ export const HOSTS: Record<TokenHost, { name: string; product: string; domain: s
     steps: [
       "Open your Netlify token page and sign in.",
       "Under Personal access tokens choose New access token.",
-      "Describe it as “Crust”, pick how long it lasts, and generate it.",
+      "Describe it as “cRust”, pick how long it lasts, and generate it.",
       "Copy the token.",
     ],
   },

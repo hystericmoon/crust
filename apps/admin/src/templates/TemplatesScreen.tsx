@@ -316,8 +316,8 @@ function PremiumGroup({ state, idPrefix, onOpen }: { state: CatalogueState; idPr
         Premium
       </h2>
       <p className="tp-group-note">
-        {examples ? "Examples: the Crust store isn't open yet, so these show what premium templates will look like here. " : ""}
-        Bought in the Crust store, which opens in your browser. Then open the file with “Open a template file…” above.
+        {examples ? "Examples: the cRust store isn't open yet, so these show what premium templates will look like here. " : ""}
+        Bought in the cRust store, which opens in your browser. Then open the file with “Open a template file…” above.
       </p>
       <ul className="tp-grid" aria-label="Premium templates">
         {templates.map((t) => {
@@ -396,7 +396,7 @@ function PremiumDetail({ template: t, examples, onBack, onOpenFile }: { template
                 </button>
               ))}
             </div>
-            <p className="tp-legend">{examples ? "Example pictures. " : ""}Pictures of the template from the Crust store. Scroll inside to see the whole page.</p>
+            <p className="tp-legend">{examples ? "Example pictures. " : ""}Pictures of the template from the cRust store. Scroll inside to see the whole page.</p>
           </div>
           <div className="tp-pane">
             {picture ? (

@@ -58,7 +58,7 @@ describe("F106 showcase site", () => {
     expect((home.puck.content[0] as Block).props).toMatchObject({ bgKind: "photo", height: "full" });
   });
 
-  it("says it is a demo made with Crust, on every page", () => {
+  it("says it is a demo made with cRust, on every page", () => {
     for (const p of pages) expect(allBlocks(p.puck.content).some((b) => b.type === "LinkedSection" && b.props.section === "made-with-crust"), p.path).toBe(true);
     expect(JSON.stringify(sections)).toContain(CRUST_HOME);
     expect(JSON.parse(files.get("site.json")!).footer.text).toMatch(/made-up company/);

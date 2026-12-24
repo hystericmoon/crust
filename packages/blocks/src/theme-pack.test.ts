@@ -56,9 +56,9 @@ describe("theme pack: import", () => {
   });
 
   it("refuses files that aren't theme packs", () => {
-    expect(read("not json").problems).toEqual(["This file isn't a Crust theme pack (it couldn't be read)."]);
-    expect(read({ hello: 1 }).problems).toEqual(["This file isn't a Crust theme pack."]);
-    expect(read({ ...pack(), version: 2 }).problems[0]).toContain("newer Crust");
+    expect(read("not json").problems).toEqual(["This file isn't a cRust theme pack (it couldn't be read)."]);
+    expect(read({ hello: 1 }).problems).toEqual(["This file isn't a cRust theme pack."]);
+    expect(read({ ...pack(), version: 2 }).problems[0]).toContain("newer cRust");
     expect(read("x".repeat(packLimits.bytes + 1)).problems).toEqual(["This file is too big to be a theme pack."]);
     expect(read({ format: "crust-theme-pack", version: 1, name: "Empty" }).problems).toEqual(["This theme pack is empty."]);
   });
@@ -97,7 +97,7 @@ describe("theme pack: import", () => {
     expect(read(withBlock({ type: "Heading", props: { id: "h", text: "Hi", level: "h2", align: "center" } })).problems).toEqual([]);
   });
 
-  it("keeps only the token fields Crust knows", () => {
+  it("keeps only the token fields cRust knows", () => {
     const extra = { ...pack(), tokens: { ...defaultTokens, css: "body{}", colors: { ...defaultTokens.colors, evil: "#000" } } };
     const back = read(extra).pack!;
     expect(back.tokens).toEqual(defaultTokens);
@@ -105,7 +105,7 @@ describe("theme pack: import", () => {
 
   it("refuses unknown blocks, odd prop names and damaged layouts", () => {
     const withBlock = (b: unknown) => ({ ...pack(), layouts: [{ name: "X", kind: "section", content: [b] }] });
-    expect(read(withBlock({ type: "Script", props: { src: "evil.js" } })).problems).toEqual(["“X” has blocks Crust doesn't know, or damaged ones."]);
+    expect(read(withBlock({ type: "Script", props: { src: "evil.js" } })).problems).toEqual(["“X” has blocks cRust doesn't know, or damaged ones."]);
     expect(read(withBlock({ type: "Text", props: { "on click": "x" } })).pack).toBeNull();
     expect(read(text(withBlock({ type: "Text", props: { text: "hi" } })).replace('"text":"hi"', '"__proto__":{"x":1}')).pack).toBeNull();
     // A block hidden inside a slot is checked too.

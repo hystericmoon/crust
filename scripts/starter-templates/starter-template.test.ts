@@ -162,7 +162,7 @@ describe.each(starters)("starter template $name (F049–F053, rebuilt in F084)",
     expect(template.header.placeholder).toEqual([template.header.topBar!.text, "hello@corner.example", "Corner Workshop"]);
   });
 
-  it("uses only icons Crust has, so no icon is left blank", () => {
+  it("uses only icons cRust has, so no icon is left blank", () => {
     const parts = [...template.pages.map((p) => p.puck.content), ...template.posts.map((p) => p.puck.content), ...template.sections.map((s) => s.content)];
     const known = (name: unknown) => name === "numbers" || name === "" || name === undefined || Object.hasOwn(iconData, String(name));
     for (const content of parts) {

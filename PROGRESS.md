@@ -6,6 +6,7 @@ entry to docs/archive/progress-history.md.
 
 ## Current
 
+- **2026-12-24, new home page live, its inner pages built** (PR #196; online after the next "Publish home") at https://crust-home.pages.dev (`home/page`, `scripts/home-pages.mjs`). **To try:** open Templates, pick one, then Download. **Next:** his notes. The name is cRust in the whole product; ask him before publishing the store or a new desktop version.
 - **2026-12-24, his eight-step list run by Claude first.** All eight pass on a copy of the site (`scripts/e2e/checklist.ts`); two fixes: dark logos in a photo's details in
   dark mode, and a deleted page came back when it was still open on another device. **To try:** the same list on the live editor, ending with one save and publish signed in with Google.
 - **2026-12-24, end-to-end test of the whole admin.** Nine test runs in a real browser: web on a computer and a phone, light and dark, keyboard only, the desktop

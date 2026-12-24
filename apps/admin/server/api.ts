@@ -124,7 +124,7 @@ async function roleOf(user: AccessUser, env: Env, fetchFn: typeof fetch): Promis
       seen = { at: Date.now(), any: (await readFile(cfg, PEOPLE_FILE, fetchFn)) !== null };
       clientsSeen.set(key, seen);
     }
-    return env.PEOPLE_KEY || seen?.any ? fail(503, "Crust can't tell who the owner is: the OWNER_EMAIL setting is missing. Nobody can change the site until it's back.") : user;
+    return env.PEOPLE_KEY || seen?.any ? fail(503, "cRust can't tell who the owner is: the OWNER_EMAIL setting is missing. Nobody can change the site until it's back.") : user;
   }
   if (owners.includes(normalEmail(user.email))) return user;
   const person = (await readPeople(env, cfg, fetchFn)).find((p) => p.email === normalEmail(user.email));
@@ -143,7 +143,7 @@ export async function gate(request: Request, env: Env, fetchFn: typeof fetch, wr
   if (write) {
     // A custom header forces a CORS preflight, which other sites can't pass.
     if (request.headers.get("X-Crust") !== "1" || !request.headers.get("Content-Type")?.startsWith("application/json")) {
-      return fail(400, "This request didn't come from the Crust admin.");
+      return fail(400, "This request didn't come from the cRust admin.");
     }
     const origin = request.headers.get("Origin");
     if (origin && origin !== new URL(request.url).origin) return fail(403, "This request came from another site.");

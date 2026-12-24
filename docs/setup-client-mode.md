@@ -1,4 +1,4 @@
-# Invite clients to Crust
+# Invite clients to cRust
 
 For the web editor only. A client changes words, photos and tables on their page and sends them to you; you put them live.
 Free: Cloudflare lets up to 50 people sign in. If a page asks for a card, stop and tell Claude.
@@ -20,7 +20,7 @@ Do this **before** letting a client's address in at Cloudflare. Until `OWNER_EMA
 
 1. **Settings → People → Invite a person:** name, email address, and the pages they may change.
 2. Open **Zero Trust → Access → Applications → Crust admin → Policies**, and add their address next to yours.
-3. Send them the link yourself (**Copy an invitation**). Crust sends no emails. They sign in with a code by email, or with Google
+3. Send them the link yourself (**Copy an invitation**). cRust sends no emails. They sign in with a code by email, or with Google
    once that is set up.
 
 ## Good to know

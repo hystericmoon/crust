@@ -44,7 +44,7 @@ impl HostKind {
         match self {
             // A207: Cloudflare's template link: the form opens with the name "Crust" and
             // the permission Account · Cloudflare Pages · Edit already chosen.
-            HostKind::Cloudflare => "https://dash.cloudflare.com/profile/api-tokens?permissionGroupKeys=%5B%7B%22key%22%3A%22pages%22%2C%22type%22%3A%22edit%22%7D%5D&accountId=*&zoneId=all&name=Crust",
+            HostKind::Cloudflare => "https://dash.cloudflare.com/profile/api-tokens?permissionGroupKeys=%5B%7B%22key%22%3A%22pages%22%2C%22type%22%3A%22edit%22%7D%5D&accountId=*&zoneId=all&name=cRust",
             HostKind::Netlify => "https://app.netlify.com/user/applications#personal-access-tokens",
             HostKind::Ftp => "",
         }
@@ -200,7 +200,7 @@ impl Keychain for SystemKeychain {
 }
 
 fn keychain_error(e: keyring::Error) -> String {
-    format!("The computer's keychain didn't let Crust use the token: {e}")
+    format!("The computer's keychain didn't let cRust use the token: {e}")
 }
 
 /// Keeps tokens in memory (tests, and the window self-check).

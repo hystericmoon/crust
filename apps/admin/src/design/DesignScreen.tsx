@@ -62,7 +62,7 @@ const PARTS: Record<DesignPart, { label: string; note: string; icon: FrameIconNa
   fonts: { label: "Fonts", note: "Headings and text", icon: "text", lede: "Pick a pair: each card is set in its own fonts. Fonts are published with your site, so visitors' browsers never contact Google.", tunes: ["type"] },
   shapes: { label: "Buttons and shapes", note: "Buttons, cards, links, corners, spacing and motion", icon: "shapes", lede: "Open one to change it on every page.", tunes: ["buttons", "cards", "links", "spacing", "motion"] },
   header: { label: "Header, menu and footer", note: "The top and bottom of every page", icon: "header", lede: "Shown on every page. The menu marks the page a visitor is on.", tunes: [] },
-  "special-pages": { label: "Special pages", note: "Posts, the blog and “Page not found”", icon: "blog", lede: "Crust makes these pages for you. Each has a built-in look until you change it.", tunes: [] },
+  "special-pages": { label: "Special pages", note: "Posts, the blog and “Page not found”", icon: "blog", lede: "cRust makes these pages for you. Each has a built-in look until you change it.", tunes: [] },
   shared: { label: "Shared sections", note: "Edit once, changes everywhere", icon: "layers", lede: "Change one here and every page that uses it follows.", tunes: [] },
   templates: { label: "Templates", note: "Start again from a ready-made site, or save yours", icon: "layout", lede: "A template is a whole site: pages, photos and look.", tunes: [] },
 };
@@ -473,7 +473,7 @@ export function DesignScreen({ group, field, loadPage }: DesignScreenProps) {
         <ul className="sp-list ds-after">
           {opener("theme-pack", "Theme pack (a look as a file)", (
             <HeadingShift.Provider value={1}>
-              <p className="st-lede">Take this site's look to another Crust site, or bring one in, as one .crust file.</p>
+              <p className="st-lede">Take this site's look to another cRust site, or bring one in, as one .crust file.</p>
               <ThemePackGroup
                 siteName={panel.site.name}
                 tokens={draft}
