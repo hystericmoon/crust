@@ -1195,3 +1195,14 @@ Owner chose 2A (https://claude.ai/artifact/XbbzAiXRsqKyso1Ef8cfYE). Code: `apps/
 - **A deleted page or post isn't brought back by another device.** A save says `existing: true` when this browser has seen the page on the site (`src/on-site.ts`);
   if the file is gone, the server answers 410 in plain words instead of creating it again. Browser drafts remember it as `onSite` (optional, browser only, not the
   page format). Edits on two devices are unchanged: the last save wins.
+
+### Home page redesign (2026-12-24)
+
+- He picked direction B, "the page that remakes itself", and asked for much better visuals ("10x this").
+- **Written by hand in `home/page`**, no longer Crust content: moving backgrounds and a hands-on first screen aren't something Crust blocks can do. He was
+  told before he picked that he can't edit it in Crust. `home/content` is removed (git keeps it); `scripts/build-home.mjs` replaces render and crust-publish.
+- **Six worlds in one WebGL shader** (`worlds.js`, no library): silk, hills, print, embers, sea, orchard, for Portfolio, Stay, Gather, Bistro, Counsel and
+  Community. The colours, fonts and pictures are the templates' own, and the editor pictures are real captures. A slow device gets a softer picture.
+- **Calm behind words:** each world fades to the template's own paper colour where text stands. Lowest measured contrast on the first and last
+  screens is 6.7, in six looks at four widths. Motion pauses with one button and starts still under reduced motion; picking a look stops the automatic change.
+- Going live stays a hand-started "Publish home" run, after he has seen the preview.

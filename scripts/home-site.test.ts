@@ -1,121 +1,128 @@
-/**
- * The Crust home page (home/content, built with Crust itself) and the workflow
- * that publishes it to its own free Pages project.
- */
+/** The Crust home page (home/page, written by hand) and the workflow that publishes it. */
 import { spawnSync } from "node:child_process";
-import { existsSync, mkdtempSync, readFileSync, statSync } from "node:fs";
+import { existsSync, mkdtempSync, readdirSync, readFileSync, statSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { parse } from "yaml";
 
-const STORE = "https://crust-store.pages.dev";
+const PAGE = "home/page";
 const DOWNLOADS = "https://crust-downloads.pages.dev";
-const SHOWCASE = "https://crust-showcase.pages.dev";
+const html = readFileSync(`${PAGE}/index.html`, "utf8");
+const css = readFileSync(`${PAGE}/page.css`, "utf8");
+const js = readFileSync(`${PAGE}/page.js`, "utf8");
 
-const site = JSON.parse(readFileSync("home/content/site.json", "utf8"));
-const page = JSON.parse(readFileSync("home/content/pages/index.json", "utf8"));
-const media = JSON.parse(readFileSync("home/content/media.json", "utf8")) as { file: string; alt: string; width: number; height: number; bytes: number }[];
-
-/** Every value of a given key anywhere in the page. */
-const collect = (node: unknown, key: string, out: string[] = []): string[] => {
-  if (Array.isArray(node)) node.forEach((n) => collect(n, key, out));
-  else if (node && typeof node === "object") {
-    for (const [k, v] of Object.entries(node)) {
-      if (k === key && typeof v === "string") out.push(v);
-      else collect(v, key, out);
-    }
-  }
-  return out;
+const luminance = (hex: string) => {
+  const full = hex.length === 4 ? hex.replace(/[0-9a-f]/gi, "$&$&") : hex;
+  const [r, g, b] = [1, 3, 5].map((i) => parseInt(full.slice(i, i + 2), 16) / 255).map((v) => (v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4));
+  return 0.2126 * r! + 0.7152 * g! + 0.0722 * b!;
 };
+const contrast = (a: string, b: string) => {
+  const [x, y] = [luminance(a), luminance(b)];
+  return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05);
+};
+/** The six looks as the page's script lists them. */
+const looks = [...js.matchAll(/\{ id: "(\w+)".*?paper: "(#\w+)", ink: "(#\w+)", main: "(#\w+)", on: "(#\w+)"/g)].map(([, id, paper, ink, main, on]) => ({ id: id!, paper: paper!, ink: ink!, main: main!, on: on! }));
 
-describe("home page: content", () => {
-  it("is the one page, with one h1 and the Download button going to the downloads site", () => {
-    expect(page.path).toBe("/");
-    const h1s = JSON.stringify(page).match(/"level":\s*"h1"/g) ?? [];
-    expect(h1s).toHaveLength(1);
-    expect(site.header.cta).toEqual({ label: "Download Crust", href: DOWNLOADS });
-    expect(collect(page, "href")).toContain(DOWNLOADS);
+describe("home page: words and links", () => {
+  it("has one h1, headings in order, and a Download button to the downloads site", () => {
+    const levels = [...html.matchAll(/<h([1-6])/g)].map((m) => m[1]);
+    expect(levels[0]).toBe("1");
+    expect(levels.slice(1).every((l) => l === "2")).toBe(true);
+    expect(html).toContain(`href="${DOWNLOADS}">Download Crust</a>`);
   });
 
-  it("only links to the store, the downloads site, the showcase site and its own pictures", () => {
-    const links = [...collect(page, "href"), ...collect(page, "linkHref"), ...collect(site, "href")];
+  it("only links to Crust's own sites and to parts of itself", () => {
+    const links = [...html.matchAll(/<a [^>]*href="([^"]+)"/g)].map((m) => m[1]!);
     expect(links.length).toBeGreaterThan(8);
-    for (const href of links) expect(href.startsWith(STORE) || href.startsWith(DOWNLOADS) || href === SHOWCASE, href).toBe(true);
-  });
-
-  it("has every picture it shows, with the text that describes it", () => {
-    const sources = collect(page, "imageSrc").filter(Boolean);
-    expect(sources).toHaveLength(3);
-    for (const src of sources) {
-      expect(existsSync(join("home/content", src)), src).toBe(true);
-      expect(media.find((m) => `/media/${m.file}` === src)?.alt.length, src).toBeGreaterThan(10);
+    for (const href of links) {
+      if (href.startsWith("#")) expect(html, href).toContain(`id="${href.slice(1)}"`);
+      else expect(href).toMatch(/^https:\/\/crust-(store|downloads|showcase)\.pages\.dev(\/|$)/);
     }
-    for (const alt of collect(page, "imageAlt")) expect(alt.length).toBeGreaterThan(10);
   });
 
-  // F116: a link to the Stillwater showcase site, after the templates.
-  it("links to the Stillwater showcase site, after the three templates", () => {
-    expect(collect(page, "href")).toContain(SHOWCASE);
-    const text = JSON.stringify(page);
-    expect(text.indexOf("See a site made with Crust")).toBeGreaterThan(text.indexOf("Three sites to start from"));
-    expect(text.indexOf(SHOWCASE)).toBeGreaterThan(text.indexOf("See a site made with Crust"));
-  });
-
-  // F115: the app is the picture: the Sidebar studio editor under the headline, described for people who can't see it.
-  it("shows the editor itself under the headline, with a description and the size it really has", () => {
-    const shot = "/media/crust-editor-desktop.jpg";
-    expect(collect(page, "src")).toContain(shot);
-    const entry = media.find((m) => `/media/${m.file}` === shot)!;
-    expect(entry.alt).toMatch(/sidebar/i);
-    expect(collect(page, "alt").filter((a) => a === entry.alt)).toHaveLength(1);
-    expect(entry.width).toBe(1920);
-    expect(entry.height).toBe(1200);
-    expect(statSync(join("home/content", shot)).size).toBe(entry.bytes);
-    // The headline comes first: the picture follows the buttons in the first section.
-    const text = JSON.stringify(page);
-    expect(text.indexOf("Build on the page. Own every file.")).toBeLessThan(text.indexOf(shot));
-  });
-
-  it("wears the Sidebar studio look: marine ink, silver, sodium and Schibsted Grotesk", () => {
-    expect(site.tokens.colors.text).toBe("#0D2B3E");
-    expect(site.tokens.colors.background).toBe("#EDF0F2");
-    expect(site.tokens.fonts.heading).toContain("Schibsted Grotesk");
+  it("describes every picture, or hides it as decoration", () => {
+    for (const [tag] of html.matchAll(/<img [^>]*>/g)) expect(tag).toMatch(/ alt="/);
   });
 });
 
-describe("home page: published as a site", () => {
-  it("renders to one page with its words and links", () => {
-    const out = mkdtempSync(join(tmpdir(), "crust-home-"));
-    const run = spawnSync("npx", ["tsx", "packages/render/src/cli.ts", "home/content", out], { encoding: "utf8", env: { ...process.env, BASE_URL: "https://crust-home.pages.dev" } });
+describe("home page: the six looks", () => {
+  it("has a picture of the editor and of the phone for each one", () => {
+    expect(looks).toHaveLength(6);
+    for (const { id } of looks) for (const f of [`editor-${id}`, `editor-${id}-900`, `phone-${id}`]) expect(existsSync(`${PAGE}/img/${f}.webp`), f).toBe(true);
+  });
+
+  it("keeps words and buttons readable in every one (WCAG AA), with the same colours in the styles", () => {
+    looks.forEach((l, n) => {
+      expect(contrast(l.paper, l.ink), l.id).toBeGreaterThan(7);
+      expect(contrast(l.main, l.on), l.id).toBeGreaterThan(4.5);
+      const rule = n === 0 ? css.slice(css.indexOf(":root{")) : css.slice(css.indexOf(`[data-look="${n}"]`));
+      const own = rule.slice(0, rule.indexOf("}"));
+      expect(own).toContain(`--paper:${l.paper};`);
+      expect(own).toContain(`--ink:${l.ink};`);
+      expect(own).toContain(`--main:${l.main};`);
+      expect(contrast(l.paper, /--soft:(#\w+)/.exec(own)![1]!), l.id).toBeGreaterThan(4.5);
+    });
+  });
+});
+
+describe("home page: motion", () => {
+  it("can be paused, and starts still for people who asked for less motion", () => {
+    expect(html).toMatch(/<button[^>]*id="pause"/);
+    expect(js).toContain("let moving = !still.matches");
+    expect(readFileSync(`${PAGE}/worlds.js`, "utf8")).toContain("prefers-reduced-motion: reduce");
+    expect(css).toContain(".still *,");
+  });
+});
+
+describe("home page: files", () => {
+  const out = join(mkdtempSync(join(tmpdir(), "crust-home-")), "site");
+  const run = spawnSync("node", ["scripts/build-home.mjs", out], { encoding: "utf8" });
+
+  it("builds to a folder where every file it asks for exists, at its own version", () => {
     expect(run.status, run.stderr).toBe(0);
-    const html = readFileSync(join(out, "index.html"), "utf8");
-    expect(html).toContain("Build on the page. Own every file.");
-    expect(html).toContain(`href="${DOWNLOADS}"`);
-    expect(html).toContain(`href="${STORE}/templates/corner"`);
-  }, 30_000);
+    const built = readFileSync(join(out, "index.html"), "utf8");
+    expect(built).toMatch(/page\.css\?v=\w{10}"/);
+    expect(built).toMatch(/page\.js\?v=\w{10}"/);
+    expect(readFileSync(join(out, "page.js"), "utf8")).toMatch(/worlds\.js\?v=\w{10}"/);
+    // Not the sample code printed on the page.
+    const asked = [...built.replace(/<pre>[\s\S]*?<\/pre>/g, "").matchAll(/(?:src|href)="((?!https?:|#)[^"?]+)/g), ...css.matchAll(/url\(([^)]+)\)/g)].map((m) => m[1]!);
+    expect(asked.length).toBeGreaterThan(10);
+    for (const f of asked) expect(existsSync(join(out, f)), f).toBe(true);
+    for (const id of js.slice(js.indexOf("const SITES")).split("\n")[0]!.match(/"\w+"/g)!) expect(existsSync(join(out, `img/site-${id.slice(1, -1)}.webp`)), id).toBe(true);
+    expect(existsSync(join(out, "img/share.jpg"))).toBe(true);
+  });
+
+  it("stays light: no picture over 200 KB", () => {
+    for (const f of readdirSync(`${PAGE}/img`)) expect(statSync(`${PAGE}/img/${f}`).size, f).toBeLessThan(200_000);
+  });
+
+  it("only uses fonts Crust already ships, with their licence", () => {
+    for (const f of readdirSync(`${PAGE}/fonts`)) expect(existsSync(`packages/blocks/fonts/${f}`), f).toBe(true);
+    expect(existsSync(`${PAGE}/fonts/LICENSE.txt`)).toBe(true);
+  });
 });
 
 describe("home page: the Publish home workflow", () => {
   const workflow = parse(readFileSync(".github/workflows/publish-home.yml", "utf8"));
-  const steps: { name?: string; run?: string; env?: Record<string, string> }[] = workflow.jobs.publish.steps;
+  const steps: { name?: string; run?: string }[] = workflow.jobs.publish.steps;
 
   it("is started by hand only, and read-only on the repository", () => {
     expect(Object.keys(workflow.on)).toEqual(["workflow_dispatch"]);
     expect(workflow.permissions).toEqual({ contents: "read" });
   });
 
-  it("takes the page's address from the project, runs the accessibility check, then deploys", () => {
-    const names = steps.map((s) => s.name);
-    expect(names.indexOf("Create Pages project if missing")).toBeLessThan(names.indexOf("Render pages"));
-    expect(names.indexOf("Accessibility check (stops the publish on serious issues)")).toBeLessThan(names.indexOf("Deploy to Cloudflare Pages"));
-    expect(steps.find((s) => s.name === "Render pages")?.env?.BASE_URL).toBe("${{ steps.project.outputs.url }}");
+  it("builds, runs the accessibility check, then deploys, as the local script does", () => {
+    const at = (name: string) => steps.findIndex((s) => s.name === name);
+    expect(at("Build the page")).toBeGreaterThan(-1);
+    expect(at("Build the page")).toBeLessThan(at("Accessibility check (stops the publish on serious issues)"));
+    expect(at("Accessibility check (stops the publish on serious issues)")).toBeLessThan(at("Deploy to Cloudflare Pages"));
+    expect(JSON.parse(readFileSync("package.json", "utf8")).scripts["publish:home"]).toBe(steps[at("Build the page")]!.run);
     for (const s of steps) expect(s.run ?? "").not.toMatch(/\$\{\{/);
   });
 
-  it("is the same publish the local script runs", () => {
-    const scripts = JSON.parse(readFileSync("package.json", "utf8")).scripts as Record<string, string>;
-    expect(scripts["publish:home"]).toContain("home/content");
-    expect(scripts["publish:home"]).toContain("crust-publish");
+  it("looks for something only this page has when it checks the live address", () => {
+    expect(steps.find((s) => s.name === "Check the live page")?.run).toContain(`id="world"`);
+    expect(html).toContain('id="world"');
   });
 });

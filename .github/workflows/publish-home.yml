@@ -1,10 +1,10 @@
-# The Crust home page (home/content, built with Crust itself). Runs only when
-# started by hand (Actions → Publish home → Run workflow), so nothing goes
-# live by accident. Renders home/content/ to static HTML, runs crust-publish,
-# the accessibility check, and deploys to the Cloudflare Pages project
-# "crust-home". Uses the same Cloudflare secrets as the site and the store.
-# The templates, help and licence pages live on the store; the Download button
-# goes to the downloads site (crust-downloads).
+# The Crust home page (home/page, written by hand). Runs only when started by
+# hand (Actions → Publish home → Run workflow), so nothing goes live by
+# accident. Copies home/page to dist/home, runs the accessibility check, and
+# deploys to the Cloudflare Pages project "crust-home". Uses the same
+# Cloudflare secrets as the site and the store. The templates, help and
+# licence pages live on the store; the Download button goes to the downloads
+# site (crust-downloads).
 name: Publish home
 
 on:
@@ -37,10 +37,6 @@ jobs:
           node-version: 22
           cache: npm
 
-      - uses: dtolnay/rust-toolchain@stable
-
-      - uses: Swatinem/rust-cache@v2
-
       - name: Install
         run: npm ci
 
@@ -51,8 +47,6 @@ jobs:
             exit 1
           fi
 
-      # The page's own address comes from the project, so a name that is taken
-      # (Cloudflare adds letters to it) still gets the right links and sitemap.
       - name: Create Pages project if missing
         id: project
         run: |
@@ -73,25 +67,8 @@ jobs:
           echo "url=https://$(jq -r '.result.subdomain' project.json)" >> "$GITHUB_OUTPUT"
           rm project.json
 
-      - name: Render pages
-        env:
-          BASE_URL: ${{ steps.project.outputs.url }}
-        run: npx tsx packages/render/src/cli.ts home/content dist/home
-
-      - name: Photo copies from the last publish
-        uses: actions/cache@v4
-        with:
-          path: .crust-cache/photos
-          key: home-photos-v1-${{ hashFiles('home/content/media/**') }}
-          restore-keys: home-photos-v1-
-
-      - name: Check and finish the site (crust-publish)
-        env:
-          HOME_URL: ${{ steps.project.outputs.url }}
-        run: cargo run -q -p crust-publish -- dist/home --base-url "$HOME_URL" --media home/content/media --photo-cache .crust-cache/photos --fonts packages/blocks/fonts
-
-      - name: Build the search index (Pagefind)
-        run: npx pagefind --site dist/home
+      - name: Build the page
+        run: node scripts/build-home.mjs dist/home
 
       - name: Install Chromium for the accessibility check
         run: npx playwright-core install --with-deps chromium
@@ -111,7 +88,7 @@ jobs:
           HOME_URL: ${{ steps.project.outputs.url }}
         run: |
           for attempt in $(seq 1 12); do
-            if curl -fsSL --max-time 10 "$HOME_URL/" | grep -q 'Build on the page. Own every file.'; then
+            if curl -fsSL --max-time 10 "$HOME_URL/" | grep -q 'id="world"'; then
               echo "Home page is live: $HOME_URL"
               exit 0
             fi

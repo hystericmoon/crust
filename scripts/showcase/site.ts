@@ -1,5 +1,5 @@
 /**
- * F106: the showcase site, a hosted demo made with Crust (like home/content), for
+ * F106: the showcase site, a hosted demo made with Crust, for
  * the home page and screenshots. A made-up company, Stillwater, that runs slow
  * walking journeys on quiet coasts and northern lakes. It is the Showcase
  * template (F105) with striking photos: the Matte look, Motion Lively and every
