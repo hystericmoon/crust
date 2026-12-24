@@ -21,7 +21,7 @@ const INERT = "<style>a,button,summary,input,textarea,select{pointer-events:none
  * The shared sections the page and the footer use. One that is still loading, or is gone, draws as nothing:
  * publishing stops on it, but a preview must not go blank over it.
  */
-function sectionsFor({ site }: PreviewSite, page: Page, sections: LinkedSectionFile[]): Map<string, LinkedSectionFile> {
+export function sectionsFor({ site }: PreviewSite, page: Pick<Page, "puck">, sections: LinkedSectionFile[]): Map<string, LinkedSectionFile> {
   const footer = (site.footer as { section?: string } | undefined)?.section;
   const used = [...linkedSectionIds(page.puck), ...(footer ? [footer] : [])];
   return new Map([...used.map((id): [string, LinkedSectionFile] => [id, { id, name: id, savedAt: "", content: [] }]), ...sections.map((s): [string, LinkedSectionFile] => [s.id, s])]);

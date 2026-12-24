@@ -1532,7 +1532,8 @@
       "depends_on": ["F143"],
       "done_check": "npm test -- design && npm run typecheck && npm run check:builder",
       "passes": true,
-      "needs_review": true
+      "needs_review": true,
+      "reviewed": true
     },
     {
       "id": "F145",
@@ -1540,7 +1541,7 @@
       "description": "The post, blog and Page not found designs, shared sections and templates move into Design. Owner chose direction A on https://claude.ai/artifact/QacXLBECMEUHf8jd9hA33e and approved the eight steps on 2026-12-24 (docs/admin-redesign.md).",
       "depends_on": ["F144"],
       "done_check": "npm test -- design && npm run typecheck && npm run check:builder",
-      "passes": false,
+      "passes": true,
       "needs_review": true
     },
     {

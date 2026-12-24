@@ -1,15 +1,17 @@
 /**
- * Where the designs are found (F082, design snapshot decision 3, A): the
- * post and blog page designs on the Posts screen, "Page not found" in the
- * Pages list. Each says whether the site uses its own design or the
- * built-in look.
+ * Where a page design opens (F082), and what the site uses now: its own
+ * design or the built-in look. F145: they are listed on the Design screen
+ * only (they were on Posts and in the Pages list).
  */
-import { designNames, type DesignKind } from "@crust/blocks";
-import { useEffect, useId } from "react";
+import type { DesignKind } from "@crust/blocks";
+import { useEffect } from "react";
 import "./designs.css";
 import { loadDesigns, useDesigns } from "./store";
 
 export const designHref = (kind: DesignKind) => `#/design?kind=${kind}`;
+
+/** The design's row on the Design screen, for the keyboard to come back to. */
+export const designRowId = (kind: DesignKind) => `special-${kind}`;
 
 /** "Your design" or "Built-in look", for a design's status line. */
 export function useDesignStatus(kind: DesignKind): string {
@@ -20,25 +22,4 @@ export function useDesignStatus(kind: DesignKind): string {
   if (status !== "ready") return "";
   if (!designs[kind]) return "Built-in look";
   return unsaved.includes(kind) ? "Your design (kept in this browser)" : "Your design";
-}
-
-/** A card on the Posts screen for one design. */
-export function DesignCard({ kind, text }: { kind: "post" | "blog"; text: string }) {
-  const id = useId();
-  const status = useDesignStatus(kind);
-  const name = designNames[kind];
-  return (
-    <section className="st-card" aria-labelledby={`${id}-h`}>
-      <h2 id={`${id}-h`}>{name} design</h2>
-      <p className="st-lede">{text}</p>
-      <p className="dz-status">
-        Now: <strong>{status || "…"}</strong>
-      </p>
-      <p>
-        <a className="st-button dz-link" href={designHref(kind)}>
-          Design the {name.toLowerCase()}
-        </a>
-      </p>
-    </section>
-  );
 }

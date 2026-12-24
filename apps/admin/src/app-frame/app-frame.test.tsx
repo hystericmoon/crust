@@ -182,11 +182,11 @@ describe("app frame: the top bar", () => {
   it("knows which item a screen belongs to and which menu shape it gets", () => {
     expect(navCurrent("")).toBe("pages");
     expect(navCurrent("#/edit?path=/about")).toBe("pages");
-    expect(navCurrent("#/templates")).toBe("pages");
+    expect(navCurrent("#/templates")).toBe("design");
     expect(navCurrent("#/posts")).toBe("posts");
     expect(navCurrent("#/post?slug=x")).toBe("posts");
-    expect(navCurrent("#/design?kind=blog")).toBe("posts");
-    expect(navCurrent("#/design?kind=notFound")).toBe("pages");
+    expect(navCurrent("#/design?kind=blog")).toBe("design");
+    expect(navCurrent("#/design?kind=notFound")).toBe("design");
     expect(navCurrent("#/design")).toBe("design");
     expect(navCurrent("#/design?part=fonts")).toBe("design");
     expect(navCurrent("#/media")).toBe("media");
@@ -232,7 +232,7 @@ describe("app frame: the left icon bar", () => {
     const Render = plugins.find((p) => p.name === "your-site")!.render!;
     render(<Render />);
     const labels = screen.getAllByRole("button").map((b) => b.querySelector("strong")?.textContent);
-    expect(labels).toEqual(["Pages", "Blog", "Photos", "Shared sections", "Page designs", "Help"]);
+    expect(labels).toEqual(["Pages", "Blog", "Photos", "Help"]);
     fireEvent.click(screen.getByRole("button", { name: /^Pages/ }));
     expect(screen.getByRole("link", { name: /About/ }).getAttribute("href")).toBe("#/edit?path=/about");
     expect(screen.getByRole("link", { name: "Manage pages" }).getAttribute("href")).toBe("#/");

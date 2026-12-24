@@ -1,10 +1,10 @@
 /**
  * F143: Settings, a screen of its own (#/settings): the site's name and language, how it shows on Google, its web
- * address, who may change it, templates and files, and the site from before a template. It was a list of rows and a
+ * address, who may change it, and the site from before a template. It was a list of rows and a
  * dialog inside the page editor. How the site looks is in Design, not here.
  */
 import { useEffect, useId, useRef, useState, type ReactNode } from "react";
-import { displayUrl, seoAdvice, shorten, siteHost, siteSeoLimits, validateTokens } from "@crust/blocks";
+import { displayUrl, seoAdvice, shorten, siteHost, siteSeoLimits } from "@crust/blocks";
 import { publishRuns } from "../api-client";
 import { AppTopBar } from "../app-frame/AppTopBar";
 import type { SettingsGroup } from "../app-frame/SiteNav";
@@ -15,14 +15,10 @@ import { ImageField } from "../media/ImageField";
 import { addressNote, chooseLiveUrl } from "../publish/live-url";
 import { PUBLISH_HREF } from "../publish/shortcut";
 import { SIGN_OUT_URL } from "../sign-out";
-import { useSiteStyle } from "../sections/site-style";
 import { useStylesPanel } from "../styles-panel/context";
 import { SaveBar, useInvalid } from "../styles-panel/useStyleSave";
 import { PreviousSite } from "../templates/TemplateBanner";
-import { HeadingShift } from "./heading";
 import { SITE_ADDRESS_FIELD, SiteAddressGroup } from "./SiteAddress";
-import { TemplateGroup } from "./TemplateGroup";
-import { ThemePackGroup } from "./ThemePack";
 import "../styles-panel/styles-panel.css";
 import "./settings-screen.css";
 
@@ -178,52 +174,7 @@ function WebAddress({ live, startOpen, onValidity }: { live: Live; startOpen: bo
   );
 }
 
-function TemplatesAndFiles({ startOpen, canExport }: { startOpen: "template" | "pack" | null; canExport: boolean }) {
-  const style = useSiteStyle();
-  const panel = useStylesPanel();
-  const [open, setOpen] = useState(startOpen);
-  const toggle = (g: "template" | "pack") => () => setOpen((cur) => (cur === g ? null : g));
-  return (
-    <Part id="template" title="Templates and files">
-      <HeadingShift.Provider value={1}>
-        <div className="se-item">
-          <h3>Start from a template</h3>
-          <p className="st-help">A complete site to make your own. The site you have now is kept.</p>
-          <a className="st-button st-link-button" href="#/templates">See the templates</a>
-        </div>
-        <div className="se-item">
-          <h3>Save as template</h3>
-          <p className="st-help">Use this site as a starting point for new sites.</p>
-          <Reveal label="Make a template" open={open === "template"} onToggle={toggle("template")}>
-            <TemplateGroup site={panel.site} tokens={style.tokens} chrome={panel.chrome} canSave={canExport} loader={panel.templateLoader} connected={panel.githubOn} />
-          </Reveal>
-        </div>
-        <div className="se-item">
-          <h3>Theme pack</h3>
-          <p className="st-help">Take this site's look to another Crust site, or bring one in, as one .crust file.</p>
-          <Reveal label="Use a theme pack" open={open === "pack"} onToggle={toggle("pack")}>
-            <ThemePackGroup
-              siteName={panel.site.name}
-              tokens={style.tokens}
-              chrome={panel.chrome}
-              canExport={canExport}
-              onPreview={() => undefined}
-              onApply={(p) => {
-                if (p.tokens) style.setTokens(p.tokens);
-                if (p.chrome) panel.onChromeChange({ header: { ...panel.chrome.header, ...p.chrome.header }, footer: { ...panel.chrome.footer, ...p.chrome.footer } });
-              }}
-            />
-          </Reveal>
-        </div>
-      </HeadingShift.Provider>
-    </Part>
-  );
-}
-
-const PART_OF: Record<SettingsGroup, string> = { address: "address", people: "people", template: "template", "theme-pack": "template" };
-
 export function SettingsScreen({ group }: { group?: SettingsGroup }) {
-  const style = useSiteStyle();
   const panel = useStylesPanel();
   const { invalid, setValidity } = useInvalid();
   const live = useLive(panel.githubOn);
@@ -231,7 +182,7 @@ export function SettingsScreen({ group }: { group?: SettingsGroup }) {
   // An address that names a part (an old link, "Web address" in Publish) lands on it.
   useEffect(() => {
     if (!group) return;
-    const heading = document.getElementById(`settings-${PART_OF[group]}`);
+    const heading = document.getElementById(`settings-${group}`);
     heading?.scrollIntoView?.({ block: "start" });
     heading?.focus({ preventScroll: true });
   }, [group]);
@@ -253,7 +204,6 @@ export function SettingsScreen({ group }: { group?: SettingsGroup }) {
             <PeoplePanel pages={panel.pages} />
           </Part>
         )}
-        <TemplatesAndFiles startOpen={group === "template" ? "template" : group === "theme-pack" ? "pack" : null} canExport={invalid.size === 0 && validateTokens(style.tokens).length === 0} />
         <PreviousSite githubOn={panel.githubOn} wrap={(children) => <Part id="previous" title="Previous site">{children}</Part>} />
         {/* On a phone the menu is a bar with the five screens only, so what the full menu keeps at its ends is here (F144). */}
         <p className="se-leave">

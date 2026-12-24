@@ -5,6 +5,15 @@ Notes moved out of HANDOVER.md on 2026-11-03 so a new session reads less
 Nothing here is needed to start a feature; look things up when a feature
 touches an older area ("How it fits" notes per feature, newest first).
 
+## Archived 2026-12-24 (F145 finished)
+
+   - **Admin redesign:** he chose A, "clear rooms", and approved the eight steps (2026-12-24): F142 to F149, plan in `docs/admin-redesign.md`,
+     drawn on https://claude.ai/artifact/QacXLBECMEUHf8jd9hA33e. F142 (menu) and F143 (Settings) passed; F144 (Design, part one) is built, with
+     Esc on the phone menu (A-02). **He tries each step before the next starts**; then F145, Design part two. Code: `apps/admin/src/design/`
+     (`DesignScreen.tsx`, `Preview.tsx`; test helper `harness.test-helper.tsx`), `settings/StyleControls.tsx`; addresses in
+     `app-frame/SiteNav.tsx` (`designScreenHref`, `legacySettingsHash`). DECISIONS "F144".
+     For F145: a theme pack lost its page preview in F143; decide where theme packs live.
+
 ## Archived 2026-12-24 (F144 finished)
 
    - **Admin redesign:** he chose A, "clear rooms", and approved the eight steps (2026-12-24): F142 to F149, plan in `docs/admin-redesign.md`,

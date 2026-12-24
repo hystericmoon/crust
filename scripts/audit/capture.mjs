@@ -130,8 +130,8 @@ const SCREENS = [
   { id: "S52", area: 6, title: "Contrast checks", shares: "S49", note: "The checks are inside Colours; not captured separately." },
   { id: "S53", area: 6, title: "Design, Header and menu", ...DESIGN("site-header"), steps: [] },
   { id: "S54", area: 6, title: "Design, Footer", ...DESIGN("footer"), steps: [] },
-  { id: "S55", area: 6, title: "Theme pack (Settings)", hash: "/#/settings?group=theme-pack", wait: ".se", steps: [] },
-  { id: "S56", area: 6, title: "Save as template (Settings)", hash: "/#/settings?group=template", wait: ".se", steps: [] },
+  { id: "S55", area: 6, title: "Design, Theme pack", ...DESIGN("theme-pack"), steps: [] },
+  { id: "S56", area: 6, title: "Design, Save as template", ...DESIGN("save-template"), steps: [] },
   { id: "S57", area: 6, title: "Your own web address (Settings)", hash: "/#/settings?group=address", wait: "#site-address", steps: [] },
   // Turning on another style makes the site's styles unsaved, which shows the Discard and Save bar.
   { id: "S58", area: 6, title: "Discard and Save bar (after a change)", ...DESIGN("styles"), steps: [{ click: '.st-look:has-text("Atelier")' }, { waitFor: 'button:has-text("Discard")' }] },

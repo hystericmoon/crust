@@ -10,7 +10,6 @@
 import { placeholderSummary, type MenuLink, type Page } from "@crust/blocks";
 import { useEffect, useId, useRef, useState, type KeyboardEvent } from "react";
 import type { DeletedPage } from "../api-client";
-import { designHref, useDesignStatus } from "../designs/DesignLinks";
 import { DeleteDialog, focusAfterDialog, RenameDialog, type LinkingPage, type PageAction } from "../pages/PageActions";
 import { FIND_FROM, matchesQuery, pageStatus } from "../pages/list-view";
 import type { PageRow } from "../pages/store";
@@ -550,12 +549,6 @@ export function PagesPanel({
                   ) : null}
                 </ul>
               </section>
-              {/* F082: the page visitors see at an address with no page, designed like the others. */}
-              {query.trim() ? null : (
-                <ul className="pp-list pp-builtin-list">
-                  <NotFoundItem />
-                </ul>
-              )}
             </>
           )}
         </>
@@ -588,21 +581,5 @@ export function PagesPanel({
       ) : null}
       {dialog?.kind === "delete" ? <DeleteDialog row={dialog.row} onDelete={remove} onClose={closeDialog} onDone={() => setDialog(null)} /> : null}
     </div>
-  );
-}
-
-function NotFoundItem() {
-  const status = useDesignStatus("notFound");
-  return (
-    <li className="pp-item pp-builtin">
-      <div className="pp-row">
-        <span className="pp-dot is-builtin" aria-hidden="true" />
-        <span className="pp-name">
-          <a href={designHref("notFound")}>Page not found</a>
-          <small>Shown for addresses with no page</small>
-        </span>
-        <span className="pp-status">{status}</span>
-      </div>
-    </li>
   );
 }

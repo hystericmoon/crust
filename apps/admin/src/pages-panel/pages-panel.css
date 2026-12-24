@@ -39,7 +39,7 @@
 .pp-dot.is-live { background: var(--app-ok); }
 .pp-dot.is-new, .pp-dot.is-edited { border: 2px solid var(--app-warn); }
 .pp-dot.is-unsaved, .pp-dot.is-local { border: 2px solid var(--app-mute); }
-.pp-dot.is-saved, .pp-dot.is-builtin { background: var(--app-line-strong); }
+.pp-dot.is-saved { background: var(--app-line-strong); }
 .pp-menu {
   list-style: none; margin: 0 0 4px 36px; padding: 4px; display: grid; gap: 1px;
   background: var(--app-raised); border: 1px solid var(--app-line-strong); border-radius: 8px;
@@ -52,7 +52,6 @@
 .pp-menu .pp-danger { color: var(--app-danger); }
 .pp-menu [aria-disabled="true"] { opacity: 0.6; cursor: progress; }
 .pp-note, .pp-empty { padding: 6px 10px; font-size: 13px; color: var(--app-mute); }
-.pp-builtin-list { margin-top: 4px; }
 .pp-rail .st-lede, .pp-rail .st-status-inline, .pp-rail .st-error { font-size: 13px; }
 .pp-rail .pg-deleted { margin: 8px 0 0; padding: 0; border: 0; background: transparent; }
 .pp-rail .st-input { background: var(--app-bg); color: var(--app-ink); border: 1px solid var(--app-line-strong); }

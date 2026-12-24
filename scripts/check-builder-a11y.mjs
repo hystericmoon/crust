@@ -103,6 +103,13 @@ const screens = [
   ["Design, spacing", "/#/design?part=spacing", null, null, [], { wait: "#radius" }],
   ["Design, header and menu", "/#/design?part=site-header", null, null, [], { wait: ".ds .st-preview iframe" }],
   ["Design, footer", "/#/design?part=footer", null, null, [], { wait: ".ds .st-preview iframe" }],
+  // F145: special pages, shared sections (none, and two of them), templates and a theme pack.
+  ["Design, special pages", "/#/design?part=special-pages", null, null, [], { wait: ".ds .st-preview iframe" }],
+  ["Design, shared sections", "/#/design?part=shared", null, null, [], { wait: ".ds-items", shared: true }],
+  ["Design, no shared sections", "/#/design?part=shared", null, null, [], { wait: ".ds-empty" }],
+  ["Design, templates", "/#/design?part=templates", null, null, ['.sp-row-h button:has-text("Save this site")'], { wait: ".ds .st-preview iframe" }],
+  ["Design, theme pack", "/#/design?part=theme-pack", null, null, [], { wait: ".ds .st-preview iframe" }],
+  ["phone Design, special pages", "/#/design?part=special-pages", null, null, [], { phone: true, wait: ".ds" }],
   ["phone Design", "/#/design", null, null, [], { phone: true, wait: ".ds" }],
   ["phone Design, colours with the preview", "/#/design?part=colours", null, null, [".st-preview-toggle"], { phone: true, wait: ".ds" }],
   // F073: a Section's Style tab (Layout, Background, Over and under), then Gradient and Photo picked.
@@ -124,13 +131,9 @@ const screens = [
   ["phone sheet, Pages", "/#/edit?path=/", null, null, ['.ps-tab:has-text("Pages")'], { phone: true, wait: ".ps" }],
   ["phone sheet, Peek", "/#/edit?path=/", null, null, ['.ps-size-button[aria-label="Show less"]'], { phone: true, wait: ".ps" }],
   ["phone sheet, Full", "/#/edit?path=/", null, null, ['.ps-size-button[aria-label="Show more"]'], { phone: true, wait: ".ps" }],
-  // F110: the site menu's own panels.
-  ["Your site, Shared sections", "/#/edit?path=/", null, null, ['[class*="NavItem-link"]:has-text("Your site")', '.af-place-link:has(strong:text-is("Shared sections"))', ".pd-path-here"]],
-  ["Your site, Page designs", "/#/edit?path=/", null, null, ['[class*="NavItem-link"]:has-text("Your site")', '.af-place-link:has(strong:text-is("Page designs"))', ".pd-path-here"]],
-  // F143: Settings is a screen: as it opens, the address and a template form open, with something wrong, on the phone.
+  // F143: Settings is a screen: as it opens, the address open, on the phone.
   ["Settings", "/#/settings", null, null, [], { wait: ".se" }],
   ["Settings, web address open", "/#/settings?group=address", null, null, [], { wait: "#site-address" }],
-  ["Settings, template and theme pack", "/#/settings?group=template", null, null, ['button:has-text("Use a theme pack")'], { wait: ".se" }],
   ["phone Settings", "/#/settings", null, null, [], { phone: true, wait: ".se" }],
   // F091: the Pages panel in the left bar, and a page's menu open.
   ["Pages panel", "/#/edit?path=/", null, null, ['[class*="NavItem-link"]:has-text("Your site")', '.af-place-link:has(strong:text-is("Pages"))', '.pp-group-title:has-text("In the menu")']],
@@ -160,7 +163,7 @@ const screens = [
   ["post page design, title selected", "/#/design?kind=post", null, '[data-puck-component^="PostTitle"]', []],
   ["blog page design, starting designs", "/#/design?kind=blog", null, null, ['button:has-text("Layouts")', '.ag-filter-option:has-text("Starting designs")']],
   ["Page not found design", "/#/design?kind=notFound", null, null, []],
-  ["posts screen with designs", "/#/posts", null, null, [], { wait: ".dz-status" }],
+  ["posts screen with designs", "/#/posts", null, null, [], { wait: ".po-design" }],
   // F081: the media library's photo details with the focal point picker.
   ["media library, focal point", "/#/edit?path=/", null, '[data-puck-component^="Card"]', [], { media: true, then: ['button:has-text("Choose photo"):visible', '.mp-photo[data-file="stage.jpg"]'] }],
   // F141: client mode. The client's side: their pages, their page, a photo, sending, the phone; someone not invited.
@@ -228,7 +231,7 @@ let turn = 0;
 try {
   // F085: every screen in the app's light look and in its dark look (the computer's setting, which the app follows).
   for (const scheme of ["light", "dark"])
-  for (const [name, hash, post, select, clicks = [], { app, wait, firstRun, update, media, then = [], phone, samples, history, people } = {}] of screens) {
+  for (const [name, hash, post, select, clicks = [], { app, wait, firstRun, update, media, then = [], phone, samples, history, people, shared } = {}] of screens) {
     const label = `${name} (${scheme})`;
     if (process.env.CHECK_ONLY && !new RegExp(process.env.CHECK_ONLY).test(name)) continue;
     if (turn++ % parts !== part - 1) continue;
@@ -258,6 +261,12 @@ try {
         return r.fulfill({ json: id ? saves.page(id) : saves.list });
       });
     }
+    if (shared)
+      await page.addInitScript(() => {
+        const text = (id, words) => ({ type: "Heading", props: { id, text: words, level: "h2", align: "left" } });
+        const list = [["cta", "Launching this spring?"], ["quotes", "Client quotes"]].map(([id, name]) => ({ id, name, savedAt: "", content: [text(`h-${id}`, name)] }));
+        localStorage.setItem("crust:sections", JSON.stringify(list));
+      });
     if (app) await page.addInitScript(`window.__FAKE_TAURI__ = ${JSON.stringify({ host: app, firstRun, update })};\n${fakeApp}`);
     if (hash.startsWith("/#/edit?path=/") && !app) {
       await page.addInitScript((home) => {

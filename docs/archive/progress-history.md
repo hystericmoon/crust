@@ -3,6 +3,10 @@
 Moved out of PROGRESS.md on 2026-11-03 to keep the start of each session
 short. Older "Current" entries (newest first) and the older log.
 
+- **2026-12-24, F144: Design, part one** (step 3 of 8 of the admin redesign, `docs/admin-redesign.md`). Colours, fonts, buttons and shapes, ready-made styles
+  and the header, menu and footer stand on one Design page beside a live preview; Layout and Styles left the menu. Esc closes the phone menu on published
+  sites (A-02). **To try:** press Design, open Colours, change Accent and watch the page, then Discard. Click the header in the preview. Look at it on the
+  phone too. **Next:** step 4, Design part two (F145), after he has tried this one. He passed Settings (F143). F139 still needs one save and publish from him.
 - **2026-12-24, F143: Settings gets its own page** (step 2 of 8 of the admin redesign, `docs/admin-redesign.md`). Name, what the site is about, language,
   the Google preview, web address, people, templates and the previous site stand on one page; the settings dialog is gone. **To try:** press Settings,
   change "What it's about" and watch the Google preview, then Save. Look at it on the phone too (More, Settings). **Next:** step 3, Design part one

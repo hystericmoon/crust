@@ -1,6 +1,6 @@
 /**
- * F144: Design, how every page of the site looks. Five rows on the left (a ready-made style, colours, fonts, buttons
- * and shapes, header and footer); a row opens in place of the list. Beside it a page with the changes on it, before
+ * F144: Design, how every page of the site looks. Rows on the left (a ready-made style, colours, fonts, buttons and
+ * shapes, header and footer; F145: special pages, shared sections and templates); a row opens in place of the list. Beside it a page with the changes on it, before
  * they are saved. Rows and groups have addresses (app-frame/SiteNav: designScreenHref), so Back works and other
  * screens can lead to a field. The controls are the ones the Styles panel had (F092 to F111).
  */
@@ -15,7 +15,12 @@ import {
   spacingIncreases,
   spacingSteps,
   tokenLimits,
+  designKinds,
+  isDesignKind,
+  validateTokens,
+  designNames,
   type ColorRole,
+  type DesignKind,
   type Page,
   type Site,
   type SpacingStep,
@@ -23,7 +28,7 @@ import {
 import { useEffect, useId, useMemo, useRef, useState, type ReactNode } from "react";
 import { AppTopBar } from "../app-frame/AppTopBar";
 import { FrameIcon, type FrameIconName } from "../app-frame/icons";
-import { DESIGN_PARTS, designPartOf, designScreenHref, type DesignGroup, type DesignPart } from "../app-frame/SiteNav";
+import { designPartOf, designScreenHref, type DesignGroup, type DesignPart } from "../app-frame/SiteNav";
 import { SectionStyleEditor, StyleSwatch } from "../sections/controls";
 import { useSiteStyle } from "../sections/site-style";
 import { chromeProblems, FooterOptions, HeaderOptions } from "../settings/ChromeGroups";
@@ -35,7 +40,15 @@ import { useStylesPanel } from "../styles-panel/context";
 import { SaveBar, useInvalid } from "../styles-panel/useStyleSave";
 import { UndoMessage, UndoRedoButtons, installUndoKeys } from "../undo/OneUndo";
 import { useTimeline } from "../undo/timeline";
+import { designHref } from "../designs/DesignLinks";
+import { loadDesigns, useDesigns } from "../designs/store";
+import { useLinkedSections } from "../linked/store";
+import { HeadingShift } from "../settings/heading";
+import { TemplateGroup } from "../settings/TemplateGroup";
+import { ThemePackGroup, type PackPreview } from "../settings/ThemePack";
+import { drawDesign, drawPage, drawSection, usePreviewPosts, type Draw } from "./drawings";
 import { Preview } from "./Preview";
+import { SharedSections, sharedEditHref, SpecialPages } from "./reused";
 import { specimenPage } from "./specimen";
 import "../settings/settings.css";
 import "../styles-panel/styles-panel.css";
@@ -49,7 +62,15 @@ const PARTS: Record<DesignPart, { label: string; note: string; icon: FrameIconNa
   fonts: { label: "Fonts", note: "Headings and text", icon: "text", lede: "Pick a pair: each card is set in its own fonts. Fonts are published with your site, so visitors' browsers never contact Google.", tunes: ["type"] },
   shapes: { label: "Buttons and shapes", note: "Buttons, cards, links, corners, spacing and motion", icon: "shapes", lede: "Open one to change it on every page.", tunes: ["buttons", "cards", "links", "spacing", "motion"] },
   header: { label: "Header, menu and footer", note: "The top and bottom of every page", icon: "header", lede: "Shown on every page. The menu marks the page a visitor is on.", tunes: [] },
+  "special-pages": { label: "Special pages", note: "Posts, the blog and “Page not found”", icon: "blog", lede: "Crust makes these pages for you. Each has a built-in look until you change it.", tunes: [] },
+  shared: { label: "Shared sections", note: "Edit once, changes everywhere", icon: "layers", lede: "Change one here and every page that uses it follows.", tunes: [] },
+  templates: { label: "Templates", note: "Start again from a ready-made site, or save yours", icon: "layout", lede: "A template is a whole site: pages, photos and look.", tunes: [] },
 };
+/** The list in two: what restyles every page, and what is used in several places. */
+const SHELVES: { title: string; parts: DesignPart[] }[] = [
+  { title: "The look of every page", parts: ["styles", "colours", "fonts", "shapes", "header"] },
+  { title: "Used in several places", parts: ["special-pages", "shared", "templates"] },
+];
 /** The groups that open and close inside a row; colours and fonts show at once. */
 const GROUPS: Partial<Record<Tune, { label: string; group: DesignGroup }>> = {
   "section-styles": { label: "Section styles", group: "section-styles" },
@@ -61,6 +82,10 @@ const GROUPS: Partial<Record<Tune, { label: string; group: DesignGroup }>> = {
 };
 const groupId = (group: DesignGroup) => `design-${group}`;
 const EVERY_ELEMENT = "*";
+/** What the preview shows besides pages (their paths start with a slash). */
+const SPECIAL = "special:";
+const SHARED = "shared:";
+const after = (prefix: string, shown: string) => (shown.startsWith(prefix) ? shown.slice(prefix.length) : null);
 
 /** A dot for a value that differs from what is saved. Said as "changed" by screen readers; the colour is not the only cue. */
 function ChangedDot() {
@@ -159,6 +184,12 @@ export function DesignScreen({ group, field, loadPage }: DesignScreenProps) {
     setTimeout(() => document.getElementById(focusId)?.focus(), 0);
   };
 
+  // F145: a theme pack that was opened but not used yet is shown in the preview only.
+  const [pack, setPack] = useState<PackPreview | null>(null);
+  const linked = useLinkedSections();
+  // Coming back from a shared section's editor, its line is there once the sections have loaded.
+  const waiting = part === "shared" && !!field && linked.sections === null;
+
   // Where the keyboard goes when the address changes: the named field, the group's button, the row's heading, or back on
   // the row you came from (WCAG 2.4.3). Not on the first draw of the plain screen, where the site menu decides.
   const [asked, setAsked] = useState(0);
@@ -175,11 +206,11 @@ export function DesignScreen({ group, field, loadPage }: DesignScreenProps) {
         (field ? (document.getElementById(field) ?? document.querySelector<HTMLElement>(`[data-chrome-field="${CSS.escape(field)}"]`)) : null) ??
         (group && group !== part ? document.getElementById(groupId(group)) : null) ??
         document.getElementById(part ? `${uid}-part` : `${uid}-row-${was?.part ?? ""}`);
-      el?.scrollIntoView?.({ block: field ? "center" : "nearest" });
+      el?.scrollIntoView?.({ block: field ? "center" : group && group !== part ? "start" : "nearest" });
       el?.focus({ preventScroll: true });
     }, 0);
     return () => clearTimeout(timer);
-  }, [group, field, part, uid, asked]);
+  }, [group, field, part, uid, asked, waiting]);
 
   // The page beside the controls: Home first, any other page, or a sheet with every element.
   const [shown, setShown] = useState("/");
@@ -188,6 +219,7 @@ export function DesignScreen({ group, field, loadPage }: DesignScreenProps) {
   load.current = loadPage;
   useEffect(() => {
     if (shown === EVERY_ELEMENT) return setPage(specimenPage());
+    if (!shown.startsWith("/")) return;
     let current = true;
     void load.current(shown).catch(() => null).then((p) => {
       if (!current) return;
@@ -198,9 +230,46 @@ export function DesignScreen({ group, field, loadPage }: DesignScreenProps) {
     return () => void (current = false);
   }, [shown]);
   const siteKey = JSON.stringify({ name: panel.site.name, language: panel.site.language, baseUrl: panel.address, header: panel.chrome.header, footer: panel.chrome.footer });
-  const site = useMemo(() => ({ ...(JSON.parse(siteKey) as Omit<Site, "tokens">), tokens: draft }), [siteKey, draft]);
+  const site = useMemo(() => {
+    const own = JSON.parse(siteKey) as Omit<Site, "tokens">;
+    const look = pack?.chrome;
+    const chrome = look ? { header: { ...panel.chrome.header, ...look.header }, footer: { ...panel.chrome.footer, ...look.footer } } : {};
+    return { ...own, ...chrome, tokens: pack?.tokens ?? draft } as Site;
+  }, [siteKey, draft, pack]); // eslint-disable-line react-hooks/exhaustive-deps -- the header and footer are in siteKey
   const pages = panel.pages.some((p) => p.path === "/") ? panel.pages : [{ path: "/", title: "Home" }, ...panel.pages];
-  const pageName = shown === EVERY_ELEMENT ? "Every element" : pages.find((p) => p.path === shown)?.title || shown;
+
+  // F145: a special page or a shared section in the preview while its row is open; the page you had comes back after.
+  const special = after(SPECIAL, shown);
+  const kind: DesignKind | null = isDesignKind(special) ? special : null;
+  const section = linked.sections?.find((s) => s.id === after(SHARED, shown)) ?? null;
+  const lastPage = useRef("/");
+  if (kind === null && after(SHARED, shown) === null) lastPage.current = shown;
+  const firstSection = linked.sections?.[0]?.id;
+  useEffect(() => {
+    setShown((now) => {
+      if (part === "special-pages") return now.startsWith(SPECIAL) ? now : `${SPECIAL}post`;
+      if (part === "shared") return now.startsWith(SHARED) ? now : firstSection ? `${SHARED}${firstSection}` : lastPage.current;
+      return now.startsWith(SHARED) || now.startsWith(SPECIAL) ? lastPage.current : now;
+    });
+  }, [part, firstSection]);
+  const { designs, status: designsStatus } = useDesigns();
+  useEffect(() => {
+    if (kind) void loadDesigns();
+  }, [kind]);
+  const posts = usePreviewPosts(panel.githubOn, kind !== null);
+  const draw = useMemo<Draw | null>(() => {
+    if (kind) return posts && designsStatus === "ready" ? drawDesign(kind, designs, posts) : null;
+    if (section) return drawSection(section);
+    return page ? drawPage(page) : null;
+  }, [kind, posts, designs, designsStatus, section, page]);
+  const pageName = kind ? designNames[kind] : section ? section.name : shown === EVERY_ELEMENT ? "Every element" : pages.find((p) => p.path === shown)?.title || shown;
+  const edit = kind
+    ? { href: designHref(kind), label: "Edit this design" }
+    : section
+      ? { href: sharedEditHref(section.id), label: "Edit this section" }
+      : shown === EVERY_ELEMENT
+        ? null
+        : { href: `#/edit?path=${encodeURIComponent(shown)}`, label: "Edit this page" };
 
   const body = (id: Tune): ReactNode => {
     switch (id) {
@@ -328,6 +397,14 @@ export function DesignScreen({ group, field, loadPage }: DesignScreenProps) {
       </Disclosure>
     );
   };
+  /** A group with controls of its own, without the dot and Reset of the style groups. */
+  const opener = (g: DesignGroup, label: string, children: ReactNode) => (
+    <Disclosure id={groupId(g)} label={label} open={openGroup === g} onToggle={() => setOpenGroup((o) => (o === g ? null : g))}>
+      {children}
+    </Disclosure>
+  );
+  /** A file never carries a value the site itself couldn't save. */
+  const canExport = invalid.size === 0 && validateTokens(draft).length === 0;
   const partChanged = (p: DesignPart) =>
     p === "header" ? panel.chromeDirty : PARTS[p].tunes.some((t) => groupChanged(draft, saved, t));
 
@@ -339,25 +416,29 @@ export function DesignScreen({ group, field, loadPage }: DesignScreenProps) {
 
   const list = (
     <nav aria-label="Design" className="ds-list">
-      <p className="ds-lede">Changes here show on every page.</p>
-      <ul>
-        {DESIGN_PARTS.map((p) => (
-          <li key={p}>
-            <a id={`${uid}-row-${p}`} className="ds-row" href={designScreenHref(p)}>
-              <FrameIcon name={PARTS[p].icon} size={20} />
-              <span className="ds-row-words">
-                <strong>
-                  {PARTS[p].label}
-                  {partChanged(p) ? <ChangedDot /> : null}
-                </strong>
-                <span className="ds-row-note">{PARTS[p].note}</span>
-                {fixes(p) ? <span className="ds-row-fails">{fixes(p)}</span> : null}
-              </span>
-              <FrameIcon name="next" size={16} />
-            </a>
-          </li>
-        ))}
-      </ul>
+      {SHELVES.map((shelf, i) => (
+        <div key={shelf.title} className="ds-group">
+          <h2 className="ds-shelf" id={`${uid}-shelf-${i}`}>{shelf.title}</h2>
+          <ul aria-labelledby={`${uid}-shelf-${i}`}>
+            {shelf.parts.map((p) => (
+              <li key={p}>
+                <a id={`${uid}-row-${p}`} className="ds-row" href={designScreenHref(p)}>
+                  <FrameIcon name={PARTS[p].icon} size={20} />
+                  <span className="ds-row-words">
+                    <strong>
+                      {PARTS[p].label}
+                      {partChanged(p) ? <ChangedDot /> : null}
+                    </strong>
+                    <span className="ds-row-note">{PARTS[p].note}</span>
+                    {fixes(p) ? <span className="ds-row-fails">{fixes(p)}</span> : null}
+                  </span>
+                  <FrameIcon name="next" size={16} />
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      ))}
     </nav>
   );
 
@@ -388,16 +469,50 @@ export function DesignScreen({ group, field, loadPage }: DesignScreenProps) {
           }}
         />
       ) : null}
+      {part === "styles" ? (
+        <ul className="sp-list ds-after">
+          {opener("theme-pack", "Theme pack (a look as a file)", (
+            <HeadingShift.Provider value={1}>
+              <p className="st-lede">Take this site's look to another Crust site, or bring one in, as one .crust file.</p>
+              <ThemePackGroup
+                siteName={panel.site.name}
+                tokens={draft}
+                chrome={panel.chrome}
+                canExport={canExport}
+                onPreview={setPack}
+                onApply={(p) => {
+                  if (p.tokens) onChange(p.tokens);
+                  if (p.chrome) panel.onChromeChange({ header: { ...panel.chrome.header, ...p.chrome.header }, footer: { ...panel.chrome.footer, ...p.chrome.footer } });
+                }}
+              />
+            </HeadingShift.Provider>
+          ))}
+        </ul>
+      ) : null}
+      {part === "special-pages" ? <SpecialPages shown={kind} onShow={(k) => setShown(`${SPECIAL}${k}`)} /> : null}
+      {part === "shared" ? <SharedSections shown={section?.id ?? null} onShow={(s) => setShown(`${SHARED}${s}`)} /> : null}
+      {part === "templates" ? (
+        <>
+          <div className="ds-block">
+            <h3>Start from a template</h3>
+            <p className="st-help">Look through the templates first; nothing changes until you confirm. The site you have now is kept, and you can bring it back in <a href="#/settings">Settings</a>.</p>
+            <a className="st-button st-button-primary st-link-button" href="#/templates">See the templates</a>
+          </div>
+          <ul className="sp-list ds-after">
+            {opener("save-template", "Save this site as a template", (
+              <HeadingShift.Provider value={1}>
+                <TemplateGroup site={panel.site} tokens={draft} chrome={panel.chrome} canSave={canExport} loader={panel.templateLoader} connected={panel.githubOn} />
+              </HeadingShift.Provider>
+            ))}
+          </ul>
+        </>
+      ) : null}
       {lead ? <div className="ds-lead">{body(lead)}</div> : null}
       {rest.length ? <ul className="sp-list">{rest.map(disclosure)}</ul> : null}
       {part === "header" ? (
         <ul className="sp-list">
-          <Disclosure id={groupId("site-header")} label="Header and menu" open={openGroup === "site-header"} onToggle={() => setOpenGroup((o) => (o === "site-header" ? null : "site-header"))}>
-            <HeaderOptions chrome={panel.chrome} onChange={panel.onChromeChange} tokens={draft} pages={panel.pages} />
-          </Disclosure>
-          <Disclosure id={groupId("footer")} label="Footer" open={openGroup === "footer"} onToggle={() => setOpenGroup((o) => (o === "footer" ? null : "footer"))}>
-            <FooterOptions chrome={panel.chrome} onChange={panel.onChromeChange} tokens={draft} pages={panel.pages} />
-          </Disclosure>
+          {opener("site-header", "Header and menu", <HeaderOptions chrome={panel.chrome} onChange={panel.onChromeChange} tokens={draft} pages={panel.pages} />)}
+          {opener("footer", "Footer", <FooterOptions chrome={panel.chrome} onChange={panel.onChromeChange} tokens={draft} pages={panel.pages} />)}
         </ul>
       ) : null}
     </section>
@@ -412,11 +527,11 @@ export function DesignScreen({ group, field, loadPage }: DesignScreenProps) {
           <SaveBar invalid={invalid} />
         </div>
         <div className="ds-aside">
-          {page ? (
+          {draw ? (
             <Preview
               site={site}
-              page={page}
-              note="Preview, not live yet"
+              draw={draw}
+              note={pack ? "Theme pack, not used yet" : "Preview, not live yet"}
               title={`Preview: ${pageName}`}
               tools={
                 <div className="ds-tools">
@@ -426,13 +541,25 @@ export function DesignScreen({ group, field, loadPage }: DesignScreenProps) {
                       <option key={p.path} value={p.path}>{p.title || p.path}</option>
                     ))}
                     <option value={EVERY_ELEMENT}>Every element</option>
+                    {part === "special-pages" || kind ? (
+                      <optgroup label="Special pages">
+                        {designKinds.map((k) => (
+                          <option key={k} value={`${SPECIAL}${k}`}>{designNames[k]}</option>
+                        ))}
+                      </optgroup>
+                    ) : null}
+                    {(part === "shared" || section) && linked.sections?.length ? (
+                      <optgroup label="Shared sections">
+                        {linked.sections.map((s) => (
+                          <option key={s.id} value={`${SHARED}${s.id}`}>{s.name}</option>
+                        ))}
+                      </optgroup>
+                    ) : null}
                   </select>
-                  {shown === EVERY_ELEMENT ? null : (
-                    <a className="st-button st-link-button ds-edit" href={`#/edit?path=${encodeURIComponent(shown)}`}>Edit this page</a>
-                  )}
+                  {edit ? <a className="st-button st-link-button ds-edit" href={edit.href}>{edit.label}</a> : null}
                 </div>
               }
-              onPick={(role, el) => {
+              onPick={kind || section ? undefined : (role, el) => {
                 const g = groupForElement(el);
                 const to = g ? designScreenHref(g) : designScreenHref("colours", `color-${role}`);
                 // Already there, but perhaps closed again: the address doesn't change, so go there by hand.
@@ -441,7 +568,7 @@ export function DesignScreen({ group, field, loadPage }: DesignScreenProps) {
               }}
             />
           ) : (
-            <p className="ds-loading" role="status">{page === null ? "That page can't be shown. Pick another." : "Loading the preview…"}</p>
+            <p className="ds-loading" role="status">{!kind && page === null ? "That page can't be shown. Pick another." : "Loading the preview…"}</p>
           )}
         </div>
       </main>

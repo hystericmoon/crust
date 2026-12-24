@@ -1,5 +1,5 @@
 /**
- * Site settings → Save as template (F045): the whole site as one .crust
+ * Design → Templates → Save as template (F045): the whole site as one .crust
  * file. The file is read back with the template reader before it's
  * offered, so what downloads always opens again.
  */

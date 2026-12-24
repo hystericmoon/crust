@@ -1,11 +1,8 @@
 // @vitest-environment happy-dom
 /** F110: the site menu. Your site is one list; each place opens in the sidebar under a path with a way back. */
-import { readFileSync } from "node:fs";
 import { cleanup, fireEvent, render, screen, within } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { LinkedSectionsProvider } from "../linked/store";
 import { railPlugins } from "./rail";
-import { PageDesignsPanel, SharedSectionsPanel } from "./site-places";
 
 vi.stubGlobal("fetch", async () => new Response("{}", { status: 404 }));
 
@@ -26,19 +23,19 @@ describe("F110 Your site", () => {
     site();
     const rows = screen.getAllByRole("button");
     expect(rows.map((b) => b.querySelector("strong")?.textContent)).toEqual([
-      "Pages", "Blog", "Photos", "Shared sections", "Page designs", "Help",
+      "Pages", "Blog", "Photos", "Help",
     ]);
     for (const row of rows) expect(row.querySelector("small")?.textContent?.length).toBeGreaterThan(5);
   });
 
   it("opens a place under a path (Your site › the place) whose first step goes back", () => {
     site();
-    open("Page designs");
+    open("Photos");
     const path = screen.getByRole("navigation", { name: "Path" });
-    expect(within(path).getByText("Page designs").getAttribute("aria-current")).toBe("location");
+    expect(within(path).getByText("Photos").getAttribute("aria-current")).toBe("location");
     fireEvent.click(within(path).getByRole("button", { name: "Back to Your site" }));
     expect(screen.queryByRole("navigation", { name: "Path" })).toBeNull();
-    expect(screen.getByRole("button", { name: /^Shared sections/ })).toBeTruthy();
+    expect(screen.getByRole("button", { name: /^Help/ })).toBeTruthy();
   });
 
   it("keeps keyboard focus: on the place's heading when it opens, on the row you came from when you go back", () => {
@@ -53,42 +50,6 @@ describe("F110 Your site", () => {
   it("the post editor still has no Pages place", () => {
     site({ hidePages: true });
     expect(screen.queryByRole("button", { name: /^Pages/ })).toBeNull();
-    expect(screen.getByRole("button", { name: /^Page designs/ })).toBeTruthy();
-  });
-});
-
-describe("F110 Shared sections and Page designs", () => {
-  it("lists the shared sections, each opening its own editor and saying where it is used", () => {
-    localStorage.setItem("crust:sections", JSON.stringify([{ id: "cta", name: "Call to action", content: [] }]));
-    render(
-      <LinkedSectionsProvider githubOn={false}>
-        <SharedSectionsPanel from="#/edit?path=/" />
-      </LinkedSectionsProvider>,
-    );
-    const link = screen.getByRole("link", { name: /Call to action/ });
-    expect(link.getAttribute("href")).toBe("#/section?id=cta&from=%23%2Fedit%3Fpath%3D%2F");
-    expect(link.textContent).toMatch(/On \d+ pages?/);
-  });
-
-  it("says when there are none, and how to make one", () => {
-    render(
-      <LinkedSectionsProvider githubOn={false}>
-        <SharedSectionsPanel from="#/" />
-      </LinkedSectionsProvider>,
-    );
-    expect(screen.getByText(/No shared sections yet in this browser/)).toBeTruthy();
-    expect(screen.getByText(/Make linked/)).toBeTruthy();
-  });
-
-  it("links the three page designs", () => {
-    render(<PageDesignsPanel />);
-    expect(screen.getAllByRole("link").map((a) => a.getAttribute("href"))).toEqual([
-      "#/design?kind=post", "#/design?kind=blog", "#/design?kind=notFound",
-    ]);
-  });
-
-  it("is in the builder's accessibility scan", () => {
-    const scan = readFileSync("scripts/check-builder-a11y.mjs", "utf8");
-    for (const place of ["Shared sections", "Page designs"]) expect(scan).toContain(`strong:text-is("${place}")`);
+    expect(screen.getByRole("button", { name: /^Blog/ })).toBeTruthy();
   });
 });

@@ -6,7 +6,7 @@
 import { formatPostDate, isValidDate, isValidSlug, newPost, postLimits, postPath, slugFor, today, type BlogSettings } from "@crust/blocks";
 import { useEffect, useId, useRef, useState, type FormEvent } from "react";
 import { deletePost, saveBlog, savePost } from "../api-client";
-import { DesignCard } from "../designs/DesignLinks";
+import { designScreenHref } from "../app-frame/SiteNav";
 import { loadPostRows, removeLocalPost, saveLocalPost, type PostRow } from "./store";
 import { AppTopBar } from "../app-frame/AppTopBar";
 
@@ -173,9 +173,10 @@ export function PostList({ siteName, githubOn, language }: { siteName: string; g
         </section>
 
         {blog ? <BlogSettingsForm blog={blog} githubOn={githubOn} onSaved={setBlog} /> : null}
-        {/* F082: how the blog page and every post look, designed in the builder. */}
-        <DesignCard kind="blog" text="How the list of posts at /blog/ looks: its title, intro and the posts as cards, a list or with the newest large." />
-        <DesignCard kind="post" text="How every post looks around its own blocks: where the title, date and cover go, and anything you add above or below." />
+        {/* F145: how they look is in Design, with the rest of the site's look. */}
+        <p className="po-design">
+          How posts and the blog page look is in <a href={designScreenHref("special-pages")}>Design, Special pages</a>.
+        </p>
       </main>
     </div>
   );

@@ -1,8 +1,5 @@
 /* F082: page designs. */
-.dz-status { margin: 0 0 12px; font-size: 0.9375rem; color: var(--app-mute); }
 .dz-confirm { display: inline-flex; gap: 6px; align-items: center; }
-.pg-builtin th, .pg-builtin td { border-top: 2px solid var(--app-line); }
-.dz-link { display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; text-decoration: none; }
 
 /* Audit A303: Back and Save design stay visible on a phone (Puck folds its own buttons behind a chevron below 638 px). */
 .dz-phone-bar { display: none; }

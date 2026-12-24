@@ -1,8 +1,8 @@
-import type { ColorRole, Page, Site } from "@crust/blocks";
+import type { ColorRole, Site } from "@crust/blocks";
 import { useDeferredValue, useEffect, useMemo, useRef, useState, type MouseEvent, type ReactNode } from "react";
 import { roleForElement } from "../settings/pick";
 import { useLinkedSections } from "../linked/store";
-import { previewHtml } from "../phone-sheet/PagePreview";
+import type { Draw } from "./drawings";
 
 const widths = [
   { id: "desktop", label: "Desktop", width: 1280, screen: 800 },
@@ -24,7 +24,7 @@ const screenHeights = (screen: number) =>
  */
 export interface PreviewProps {
   site: Site;
-  page: Page;
+  draw: Draw;
   /** What it says above the page, and the frame's name for screen readers. */
   note: string;
   title: string;
@@ -36,7 +36,7 @@ export interface PreviewProps {
 
 const narrow = () => typeof matchMedia === "function" && matchMedia("(max-width: 899px)").matches;
 
-export function Preview({ site, page, note, title, tools, onPick }: PreviewProps) {
+export function Preview({ site, draw, note, title, tools, onPick }: PreviewProps) {
   // Narrow screens: it can be folded to its bar, and on a phone it starts that way.
   const [open, setOpen] = useState(() => !(typeof matchMedia === "function" && matchMedia("(max-width: 599px)").matches));
   const deferredSite = useDeferredValue(site);
@@ -51,11 +51,10 @@ export function Preview({ site, page, note, title, tools, onPick }: PreviewProps
   // F076: linked sections, for a footer built from blocks (and pages that show one).
   const { sections } = useLinkedSections();
   const html = useMemo(() => {
-    const { tokens, ...rest } = deferredSite;
     // A section that is gone or still loading draws as nothing; only settings that can't be drawn give no page.
-    const drawn = previewHtml({ site: rest, tokens }, page, sections ?? [], undefined, false);
+    const drawn = draw(deferredSite, sections ?? []);
     return drawn ? drawn.replace("</head>", `${screenHeights(screen)}</head>`) : null;
-  }, [deferredSite, page, sections, screen]);
+  }, [deferredSite, draw, sections, screen]);
 
   useEffect(() => {
     const pane = paneRef.current;

@@ -15,6 +15,8 @@ import { saveFailed, saveMessage } from "../save-messages";
 import { LayoutsButton } from "../layouts/LayoutGallery";
 import { MyLayoutsProvider } from "../layouts/mine";
 import { PlaceholderChecklist } from "../placeholders/Checklist";
+import { designScreenHref } from "../app-frame/SiteNav";
+import { designRowId } from "./DesignLinks";
 import { loadPost, loadPostRows } from "../posts/store";
 import { SaveStatus, useSaveStatus } from "../save-status";
 import { DesignKindContext } from "./context";
@@ -23,8 +25,8 @@ import { ThemeToggle } from "../app-theme/ThemeToggle";
 
 export { DesignKindContext };
 
-/** Where Back goes, and what it's called. */
-const backFor = (kind: DesignKind) => (kind === "notFound" ? { href: "#/", label: "Pages" } : { href: "#/posts", label: "Posts" });
+/** Where Back goes, and what it's called: the row of this design on the Design screen (F145). */
+const backFor = (kind: DesignKind) => ({ href: designScreenHref("special-pages", designRowId(kind)), label: "Design" });
 
 /** Blocks that are whole sections themselves can't go inside a section or column. */
 const NOT_IN_SLOTS = ["PostContent", "PostHero"];

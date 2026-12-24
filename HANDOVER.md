@@ -13,9 +13,9 @@ message the owner asked for every time). Content JSON: `crust-content-format`.
 The message after every `/clear` stays the same: "Read HANDOVER.md on
 branch <branch> and continue".
 
-Last updated: 2026-12-24 (F144, the Design page, is built; F139 waits for a save and publish check); branch `ccr-d50f7e80-weuq18`.
+Last updated: 2026-12-24 (F145, Design part two, is built; F139 waits for a save and publish check); branch `ccr-d50f7e80-weuq18`.
 
-## Now: he tries F144, then F145; F139 and the client mode settings are still open
+## Now: he tries F145, then F146; F139 and the client mode settings are still open
 
 1. **F139** Google sign-in: **his setup is done** (all 4 steps, 2026-12-23); the live sign-in page shows Google and the email code.
    - Built: "Your sign-in has run out" replaces the wrong "check your connection" (DECISIONS "F139"). `passes` is still false.
@@ -25,15 +25,14 @@ Last updated: 2026-12-24 (F144, the Design page, is built; F139 waits for a save
      already; every address he signs in with has to be in `OWNER_EMAIL` (item 2). Never write his addresses in this public repository.
    - After F139: guide him one step at a time through docs/setup-client-mode.md (item 2), waiting for his "ok" after each.
    - **Admin redesign:** he chose A, "clear rooms", and approved the eight steps (2026-12-24): F142 to F149, plan in `docs/admin-redesign.md`,
-     drawn on https://claude.ai/artifact/QacXLBECMEUHf8jd9hA33e. F142 (menu) and F143 (Settings) passed; F144 (Design, part one) is built, with
-     Esc on the phone menu (A-02). **He tries each step before the next starts**; then F145, Design part two. Code: `apps/admin/src/design/`
-     (`DesignScreen.tsx`, `Preview.tsx`; test helper `harness.test-helper.tsx`), `settings/StyleControls.tsx`; addresses in
-     `app-frame/SiteNav.tsx` (`designScreenHref`, `legacySettingsHash`). DECISIONS "F144".
-     For F145: a theme pack lost its page preview in F143; decide where theme packs live.
+     drawn on https://claude.ai/artifact/QacXLBECMEUHf8jd9hA33e. F142, F143 and F144 passed; F145 (Design, part two) is built. **He tries each
+     step before the next starts**; then F146, the editor is for one page. Code: `apps/admin/src/design/` (`DesignScreen.tsx`, `reused.tsx` the
+     special pages and shared sections, `drawings.ts` what the preview draws), addresses in `app-frame/SiteNav.tsx`. DECISIONS "F145".
+     For F146: check what is still only in the editor's Your site list (`app-frame/rail.tsx`) before that tab goes.
 2. **F141 client mode** is built (DECISIONS "F141"). It switches on with two settings only he can make (docs/setup-client-mode.md). When he
    says "done": the editor has to be deployed once more (any merge to main does it), then check that he still gets the builder and that
    People shows him as owner. Code: `apps/admin/src/client/`, `server/people.ts`, `server/client.ts`.
-3. **Waiting for his review:** F136 guided start, F137 sample words, F138 one Undo, F140 version history, F141 client mode, F144 Design (DECISIONS by id).
+3. **Waiting for his review:** F136 guided start, F137 sample words, F138 one Undo, F140 version history, F141 client mode, F145 Design part two (DECISIONS by id).
 4. **Desktop app:** 0.1.3 is out. F136, F137, F138 and F140 come with the next version: ask him before releasing it.
 - **The live store:** ask him before publishing again.
 - **F130 audit, still open:** D-16, BC-12, BC-13 (DECISIONS "F130 second pass" and "F130, Bistro and Counsel").
