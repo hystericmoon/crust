@@ -1159,3 +1159,18 @@ Owner chose 2A (https://claude.ai/artifact/XbbzAiXRsqKyso1Ef8cfYE). Code: `apps/
 - **Sample content is pointed out above the list,** with a button to the first page that has it.
 - **New page stays in the top bar,** beside Publish, where Settings and Design have their buttons too. Publish is the only filled button.
 - **Posts look the same as Pages.** Delete moved into the row's "···" menu and still asks first.
+
+## F149 Photos (2026-12-24)
+
+- **Details beside the grid.** Pressing a photo opens its details on the right and puts the keyboard there; Close or Esc goes back to the same photo. In a
+  window under 960 px the details take the grid's place, with "All photos" to go back, so they are never below a long list.
+- **"What does it show?" instead of "Alt text".** It asks for what is needed, and one line says why. The photos without a description are counted at the top,
+  "Describe them" opens the first with the cursor in the field, and "Next without a description" goes through the rest.
+- **Going to another photo saves what you typed.** Leaving the screen with something unsaved warns first. An emptied description is never saved.
+- **Where it's used** is a list of links, to the page, post, shared section, design or setting itself.
+- **Delete asks first; no Undo.** A used photo can't be deleted at all, as before, so a mistake can't break a page. Undo would mean uploading it again.
+- **What stays in view** (the focal point) can now be set here too, folded away because few photos need it.
+- **Plain buttons instead of one group with arrow keys** (which "Choose an image" keeps): there you pick one of many, here each photo opens something.
+- **Not built: Replace,** drawn on the canvas but not in the approved step. **Proposal:** replace a photo everywhere it is used, in one go.
+- **Proposal:** use "What does it show?" in "Choose an image" and the image fields as well, where it still says "Alt text".
+- **One PR with F148** (#192), an exception to one PR per feature: he asked to save everything for a clear while F148's CI was still running.

@@ -1574,7 +1574,7 @@
       "description": "Details beside the grid, missing descriptions pointed out, where a photo is used, and a confirmation or Undo for Delete. Owner chose direction A on https://claude.ai/artifact/QacXLBECMEUHf8jd9hA33e and approved the eight steps on 2026-12-24 (docs/admin-redesign.md).",
       "depends_on": ["F148"],
       "done_check": "npm test -- media && npm run typecheck && npm run check:builder",
-      "passes": false,
+      "passes": true,
       "needs_review": true
     }
   ]

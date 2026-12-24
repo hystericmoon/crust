@@ -6,10 +6,9 @@ entry to docs/archive/progress-history.md.
 
 ## Current
 
-- **2026-12-24, F148: the Pages and Posts lists** (step 7 of 8 of the admin redesign, `docs/admin-redesign.md`). Small pictures of each page, groups by
-  the site's menu, move up and move down buttons, labels only for exceptions. **He hasn't tested F142 to F147 yet** and wants to try everything once at the
-  end, so those reviews are open again. **Next:** F149 Photos, then an end-to-end test of the whole admin by Claude, then one list for him to try.
-  F139 still needs one save and publish from him.
+- **2026-12-24, F149: Photos** (step 8 of 8 of the admin redesign, `docs/admin-redesign.md`). Details beside the grid, photos without a description pointed
+  out, links to where a photo is used, Delete asks first. All eight steps are built; **none is tested by him yet.** **Next:** an end-to-end test of the
+  whole admin by Claude, fixes, then one list for him to try. F139 still needs one save and publish from him.
 - **2026-12-22, his answers:** Gather passed, the store is published, app 0.1.3 is out.
 - **2026-12-22, builder audit from a blank site:** 22 findings, all fixed except one design choice. **To try:** delete a section, Undo, reload: it stays. On a phone, open Styles.
 - **2026-12-22, template reviews:** fourteen of fifteen passed. Gather is recoloured in Mint and teal. **To try:** the builder's Templates, "Gather". Guided start: option C chosen.

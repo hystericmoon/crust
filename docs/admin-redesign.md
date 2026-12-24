@@ -1,8 +1,8 @@
 # Admin redesign: "Clear rooms"
 
 The owner chose direction A on 2026-12-24. Drawings: https://claude.ai/artifact/QacXLBECMEUHf8jd9hA33e (the plan is the top row).
-**Status: he approved the eight steps on 2026-12-24. They are F142 to F149 in `features.json`. Steps 1 to 7 (F142 to F148) are built. He tries
-all eight at the end, after an end-to-end test by Claude.**
+**Status: he approved the eight steps on 2026-12-24. They are F142 to F149 in `features.json`. All eight are built. He tries
+them at the end, after an end-to-end test by Claude.**
 
 The idea: one menu with five places (Pages, Posts, Photos, Design, Settings), each thing in one of them. The editor is for one page
 only. Publish is always at the top right.
@@ -22,7 +22,7 @@ One PR per step, in this order. Every step goes live by itself, so the admin has
    have moved by then (steps 2 to 4; Pages, Blog, Photos and Help are in the menu).
 6. **Publish in one place** (built): top right on every screen, opens the list of changes. Replaces the panel on Pages and the editor's Publish tab.
 7. **Pages and Posts lists** (built): thumbnails, "In your site's menu" with move up and down, labels only for exceptions.
-8. **Photos:** details beside the grid, missing descriptions pointed out, where a photo is used, a confirmation or Undo for Delete.
+8. **Photos** (built): details beside the grid, missing descriptions pointed out, where a photo is used, a confirmation or Undo for Delete.
 
 Rules for all steps: old addresses keep working (`placeHref`, `legacySettingsHash`); the content JSON does not change; check the desktop app's
 all-sites menu, client mode and quick edit on a phone each time; WCAG 2.2 AA.
