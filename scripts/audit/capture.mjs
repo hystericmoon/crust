@@ -36,6 +36,8 @@ const EDIT_EMPTY = { hash: "/#/edit?path=/", seed: "empty", builder: true };
 const FIRST_RUN = { hash: "/", app: { host: "none", firstRun: true }, wait: ".fr-form" };
 const PHOTO_PICK = [{ canvas: CARD }, { click: 'button:has-text("Choose photo"):visible' }, { waitFor: "dialog[open]" }];
 const MEDIA = { media: true };
+const STYLES = { hash: "/#/edit?path=%2F&mode=full&place=look", builder: true, wait: ".sp-head" };
+const STYLE_ROW = (name) => `.sp-row-h button:has-text("${name}")`;
 // A post opened from a browser draft (offline, as scripts/check-builder-a11y.mjs does); seeded with screen.post.
 const SAMPLE_POST = {
   slug: "audit-post",
@@ -120,20 +122,20 @@ const SCREENS = [
   { id: "S45", area: 5, title: "Media panel in the rail", hash: "/#/edit?path=/", builder: true, ...MEDIA, steps: [{ click: RAIL_YOUR_SITE }, { click: '.af-place-link:has(strong:text-is("Photos"))' }] },
   { id: "S46", area: 5, title: "Image shrink and optimise on upload", notReached: "Runs when a file is uploaded; the capture cannot pick a file." },
 
-  // Area 6: Look and Site settings. The nav buttons are the group names (settings/SiteSettings.tsx).
-  { id: "S47", area: 6, title: "Site settings screen", hash: "/#/settings", wait: ".st-nav", steps: [] },
-  { id: "S48", area: 6, title: "Styles panel in the builder rail", hash: "/#/edit?path=/", builder: true, steps: [{ click: RAIL_YOUR_SITE }, { click: '.af-place-link:has(strong:text-is("Look"))' }, { waitFor: ".sp-head" }] },
-  { id: "S49", area: 6, title: "Style groups nav (Colours open)", hash: "/#/settings", wait: ".st-nav", steps: [{ click: '.st-nav-item:has-text("Colours")' }, { waitFor: "#colours-h" }] },
-  { id: "S50", area: 6, title: "Typography (font pairs)", hash: "/#/settings", wait: ".st-nav", steps: [{ click: '.st-nav-item:has-text("Typography")' }, { waitFor: ".st-fontpair" }] },
-  { id: "S51", area: 6, title: "Spacing group (Shape & layout not captured separately)", hash: "/#/settings", wait: ".st-nav", steps: [{ click: '.st-nav-item:has-text("Spacing")' }, { waitFor: "#spacing-h" }] },
-  { id: "S52", area: 6, title: "Contrast checks (Colours group)", hash: "/#/settings", wait: ".st-nav", steps: [{ click: '.st-nav-item:has-text("Colours")' }, { waitFor: "#contrast-h" }] },
-  { id: "S53", area: 6, title: "Header and menu group", hash: "/#/settings", wait: ".st-nav", steps: [{ click: '.st-nav-item:has-text("Header & menu")' }, { waitFor: "#header-h" }] },
-  { id: "S54", area: 6, title: "Footer group", hash: "/#/settings", wait: ".st-nav", steps: [{ click: '.st-nav-item:has-text("Footer")' }, { waitFor: "#footer-h" }] },
-  { id: "S55", area: 6, title: "Theme pack group", hash: "/#/settings", wait: ".st-nav", steps: [{ click: '.st-nav-item:has-text("Theme pack")' }, { waitFor: "#theme-pack-h" }] },
-  { id: "S56", area: 6, title: "Save as template group", hash: "/#/settings", wait: ".st-nav", steps: [{ click: '.st-nav-item:text-is("Template")' }, { waitFor: "#template-h" }] },
-  { id: "S57", area: 6, title: "Site address group", hash: "/#/settings", wait: ".st-nav", steps: [{ click: '.st-nav-item:has-text("Site address")' }, { waitFor: "#address-h" }] },
-  // Picking a look makes Site settings unsaved, which shows the Discard and Save bar.
-  { id: "S58", area: 6, title: "Discard and Save bar (after a change)", hash: "/#/settings", wait: ".st-nav", steps: [{ click: '.st-look:has-text("Atelier")' }, { waitFor: 'button:has-text("Discard")' }] },
+  // Area 6: Styles, header and footer (the editor's "Your site" list) and the Settings page (F143).
+  { id: "S47", area: 6, title: "Settings page", hash: "/#/settings", wait: ".se", steps: [] },
+  { id: "S48", area: 6, title: "Styles panel in the builder rail", hash: "/#/edit?path=/", builder: true, steps: [{ click: RAIL_YOUR_SITE }, { click: '.af-place-link:has(strong:text-is("Styles"))' }, { waitFor: ".sp-head" }] },
+  { id: "S49", area: 6, title: "Styles, Colours open (with the contrast checks)", ...STYLES, steps: [{ click: STYLE_ROW("Colours") }] },
+  { id: "S50", area: 6, title: "Styles, Type open (font pairs)", ...STYLES, steps: [{ click: STYLE_ROW("Type") }] },
+  { id: "S51", area: 6, title: "Styles, Spacing and shape open", ...STYLES, steps: [{ click: STYLE_ROW("Spacing and shape") }] },
+  { id: "S52", area: 6, title: "Contrast checks", shares: "S49", note: "The checks are inside the open Colours row; not captured separately." },
+  { id: "S53", area: 6, title: "Header and menu", hash: "/#/edit?path=%2F&mode=full&place=header", builder: true, steps: [] },
+  { id: "S54", area: 6, title: "Footer", hash: "/#/edit?path=%2F&mode=full&place=footer", builder: true, steps: [] },
+  { id: "S55", area: 6, title: "Theme pack (Settings)", hash: "/#/settings?group=theme-pack", wait: ".se", steps: [] },
+  { id: "S56", area: 6, title: "Save as template (Settings)", hash: "/#/settings?group=template", wait: ".se", steps: [] },
+  { id: "S57", area: 6, title: "Your own web address (Settings)", hash: "/#/settings?group=address", wait: "#site-address", steps: [] },
+  // Turning on another style makes the site's styles unsaved, which shows the Discard and Save bar.
+  { id: "S58", area: 6, title: "Discard and Save bar (after a change)", ...STYLES, steps: [{ click: '.st-look:has-text("Atelier")' }, { waitFor: 'button:has-text("Discard")' }] },
 
   // Area 7: Publish and hosting. Publish is never pressed: pages are reached by route and clicks never touch Publish.
   { id: "S59", area: 7, title: "Page list with Publish panel (web)", hash: "/#/?focus=publish", steps: [] },
@@ -146,7 +148,7 @@ const SCREENS = [
   { id: "S66", area: 7, title: "Your site is live (result)", notReached: "Shown after a successful publish; the capture never publishes." },
   { id: "S67", area: 7, title: "Desktop publish: keep it on this computer", hash: "/#/", app: { host: "none" }, wait: ".hp-host", steps: [] },
     { id: "S68", area: 7, title: "Blocked publish: Not ready to publish yet", notReached: "Not in the offline page list capture (S59); it shows only when pages hold sample text in a publish state, which needs Publish." },
-  { id: "S69", area: 7, title: "Custom domain guide (Site address)", hash: "/#/settings", wait: ".st-nav", steps: [{ click: '.st-nav-item:has-text("Site address")' }, { waitFor: 'a:has-text("Open the custom domain guide")' }] },
+  { id: "S69", area: 7, title: "Custom domain guide (Web address)", hash: "/#/settings?group=address", wait: "#site-address", steps: [{ waitFor: 'a:has-text("Open the custom domain guide")' }] },
   { id: "S70", area: 7, title: "Contact form setup", notReached: "The setup screen was not found in admin code (inventory note); the block's fields are edited in the page editor, see S14 and S25." },
 
   // Area 8: Quick edit (phone). mode=quick opens it at any width; the phone variant is the one the inventory means.
