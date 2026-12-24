@@ -3,8 +3,7 @@
 import { cleanup, fireEvent, render, screen, within } from "@testing-library/react";
 import { afterEach, describe, expect, it } from "vitest";
 import { App, parseRoute } from "../App";
-import { prefersQuickEdit } from "../quick/quick";
-import { NAV_ITEMS, legacySettingsHash, placeFromHash, placeHref } from "./SiteNav";
+import { NAV_ITEMS, legacySettingsHash } from "./SiteNav";
 import { setAppFrame } from "./AppTopBar";
 
 afterEach(() => {
@@ -49,7 +48,9 @@ describe("F100: the site menu on screens", () => {
     expect(legacySettingsHash("#/edit?path=%2F&mode=full&place=settings")).toBe("#/settings");
     expect(legacySettingsHash("#/edit?path=%2F&mode=full&place=people")).toBe("#/settings?group=people");
     expect(legacySettingsHash("#/edit?path=%2F&mode=full&place=header")).toBe("#/design?part=site-header");
-    expect(legacySettingsHash("#/edit?path=%2F&mode=full&place=blog")).toBeNull();
+    expect(legacySettingsHash("#/edit?path=%2F&mode=full&place=blog")).toBe("#/posts");
+    expect(legacySettingsHash("#/edit?path=%2F&mode=full&place=media")).toBe("#/media");
+    for (const id of ["pages", "help"]) expect(legacySettingsHash(`#/edit?path=%2F&mode=full&place=${id}`), id).toBe("#/");
     // F145: page designs, shared sections, templates and theme packs moved to Design.
     expect(legacySettingsHash("#/edit?path=%2F&mode=full&place=shared")).toBe("#/design?part=shared");
     expect(legacySettingsHash("#/edit?path=%2F&mode=full&place=designs")).toBe("#/design?part=special-pages");
@@ -67,10 +68,6 @@ describe("F100: the site menu on screens", () => {
     expect(parseRoute("#/design?part=footer&field=footer.text")).toEqual({ name: "look", group: "footer", field: "footer.text" });
     expect(parseRoute("#/design?part=toString")).toEqual({ name: "look" });
     expect(parseRoute("#/design?kind=blog")).toEqual({ name: "design", kind: "blog" });
-    // mode=full keeps a phone in the editor instead of quick edit.
-    expect(prefersQuickEdit(390, placeHref("blog"))).toBe(false);
-    expect(placeFromHash(placeHref("blog"))).toBe("blog");
-    expect(placeFromHash("#/edit?path=%2F&place=nope")).toBeNull();
   });
 
   it("F143: Settings is a screen of its own, and an old address of the editor's settings leads there", async () => {

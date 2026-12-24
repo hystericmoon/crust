@@ -27,15 +27,6 @@ describe("tidy-up: Sign out (F040)", () => {
     expect(SIGN_OUT_URL).toBe("/cdn-cgi/access/logout");
   });
 
-  // F100: in the left menu beside the builder.
-  it("is in the page builder's top bar", async () => {
-    location.hash = "#/edit?path=/";
-    render(<App />);
-    await screen.findByRole("button", { name: "Undo" }, { timeout: 5000 });
-    const link = await screen.findByRole("link", { name: "Sign out" });
-    expect(link.getAttribute("href")).toBe(SIGN_OUT_URL);
-  });
-
   // F069 moved it after New page, past a divider, so a slip doesn't sign out.
   // F100: at the foot of the left menu, away from New page.
   it("is on the Pages screen, in the left menu, away from New page", async () => {

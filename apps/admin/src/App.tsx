@@ -22,7 +22,6 @@ import { MediaScreen } from "./media/MediaScreen";
 import { MyLayoutsProvider } from "./layouts/mine";
 import { PageList, editHref } from "./pages/PageList";
 import { usePagesData } from "./pages-panel/usePagesData";
-import { PagesMenuContext, PagesRail } from "./pages-panel/PagesRail";
 import {
   bundledPages,
   fromPuckData,
@@ -63,7 +62,7 @@ import { PlaceholderChecklist, PlaceholderWatcher } from "./placeholders/Checkli
 import { withSectionEditing } from "./sections/editing";
 import { withSettingsTabs } from "./tabs/tabs";
 import { SiteStyleContext, type SiteStyle } from "./sections/site-style";
-import { designScreen, legacySettingsHash, placeFromHash, settingsGroup, type DesignGroup, type SettingsGroup } from "./app-frame/SiteNav";
+import { designScreen, legacySettingsHash, settingsGroup, type DesignGroup, type SettingsGroup } from "./app-frame/SiteNav";
 import { bundledLoader, githubLoader } from "./templates/collect";
 import { currentSiteNow } from "./templates/current";
 import { TemplateBanner } from "./templates/TemplateBanner";
@@ -79,6 +78,7 @@ import { withMediaFields } from "./media/fields";
 import { MediaPicker } from "./media/MediaPicker";
 import { setAppFrame, useAppFrame } from "./app-frame/AppTopBar";
 import { EditorBar, EditorFrameContext, PageSwitcher } from "./app-frame/EditorBar";
+import { BackLink } from "./app-frame/came-from";
 import { railPlugins } from "./app-frame/rail";
 import { StylesPanelContext } from "./styles-panel/context";
 import { DesignScreen } from "./design/DesignScreen";
@@ -141,7 +141,7 @@ import { saveFailed, saveMessage } from "./save-messages";
 
 export type Route =
   | { name: "pages"; focus?: "publish" }
-  | { name: "edit"; path: string; place?: string }
+  | { name: "edit"; path: string }
   // F035: the Posts screen and one post in the builder.
   | { name: "posts" }
   | { name: "post"; slug: string }
@@ -186,10 +186,8 @@ export function parseRoute(hash: string): Route {
   if (hash.startsWith("#/design")) return { name: "look", ...designScreen(hash) };
   if (hash.startsWith("#/edit")) {
     const path = new URLSearchParams(hash.split("?")[1] ?? "").get("path");
-    if (path) return { name: "edit", path, place: placeFromHash(hash) ?? undefined };
+    if (path) return { name: "edit", path };
   }
-  // F087: page first: with no address, the site opens on its Home page in the editor.
-  if (hash === "" || hash === "#") return { name: "edit", path: "/" };
   // F024: the Publish shortcut lands on the page list with focus on Publish.
   if (new URLSearchParams(hash.split("?")[1] ?? "").get("focus") === "publish") return { name: "pages", focus: "publish" };
   return { name: "pages" };
@@ -593,11 +591,9 @@ function AppScreens() {
     return (
       <SiteStyleContext.Provider value={siteStyle}>
         <SiteChromeContext.Provider value={{ chrome: shownChrome, siteName: site.name, path: route.path }}>
-          <PagesMenuContext.Provider value={{ menu: panelMenu, onMenuChange: saveMenu, githubOn, currentPath: route.path }}>
             <StylesPanelContext.Provider value={stylesPanelState(githubOn)}>
-              <Builder key={`${route.path}|${route.place ?? ""}`} path={route.path} githubOn={githubOn} onSaved={onSaved} pages={pageOptions} preview={preview} />
+              <Builder key={route.path} path={route.path} githubOn={githubOn} onSaved={onSaved} pages={pageOptions} preview={preview} />
             </StylesPanelContext.Provider>
-          </PagesMenuContext.Provider>
           <MediaPicker />
         </SiteChromeContext.Provider>
       </SiteStyleContext.Provider>
@@ -805,11 +801,8 @@ function Builder({ path, githubOn, onSaved, pages, preview }: { preview: Preview
     },
     noun: "page",
   });
-  // Not rebuilt when the pages' names change (F140): that would close whatever is open in the sidebar, such as History.
-  const pagesNow = useRef(pages);
-  pagesNow.current = pages;
   const plugins = useMemo(
-    () => railPlugins({ pages: () => pagesNow.current, hrefFor: editHref, quickEdit: `#/edit?path=${encodeURIComponent(path)}&mode=quick`, pagesPanel: () => <PagesRail />, publish: { panel: () => <BuilderPublish githubOn={githubOn} />, siteDescription: loadSavedDetails(detailsOf(site)).seo.description ?? "", path, onAdded: onSaved } }),
+    () => railPlugins({ publish: { panel: () => <BuilderPublish githubOn={githubOn} />, siteDescription: loadSavedDetails(detailsOf(site)).seo.description ?? "", path, onAdded: onSaved } }),
     [path, githubOn, onSaved],
   );
 
@@ -836,17 +829,18 @@ function Builder({ path, githubOn, onSaved, pages, preview }: { preview: Preview
         <EditorFrameContext.Provider
           value={{ where: (
             <>
+              <BackLink />
               <PageSwitcher current={path} pages={pages} hrefFor={editHref} />
               <SettingsButton />
             </>
-          ), heading: `Editing ${page.title || path}`, devices: viewports, publishHere: true, phase: githubOn ? autosave.phase : autosave.phase === "saved" ? "local" : autosave.phase }}
+          ), heading: `Editing ${page.title || path}`, devices: viewports, publishHere: true, quickEdit: `#/edit?path=${encodeURIComponent(path)}&mode=quick`, phase: githubOn ? autosave.phase : autosave.phase === "saved" ? "local" : autosave.phase }}
         >
           <Puck
             key={version}
             config={pageEditorConfig}
             data={toPuckData(page)}
             viewports={viewports}
-            ui={{ rightSideBarVisible: false, plugin: { current: placeFromHash(location.hash) ? "your-site" : "this-page" }, previewMode: new URLSearchParams(location.hash.split("?")[1] ?? "").get("view") === "1" ? "interactive" : "edit" }}
+            ui={{ rightSideBarVisible: false, plugin: { current: "this-page" }, previewMode: new URLSearchParams(location.hash.split("?")[1] ?? "").get("view") === "1" ? "interactive" : "edit" }}
             headerTitle={page.title || path}
             plugins={plugins}
             overrides={{
@@ -927,7 +921,7 @@ function PostBuilder({ slug, githubOn, onSaved }: { slug: string; githubOn: bool
     },
     noun: "post",
   });
-  const plugins = useMemo(() => railPlugins({ pages: () => [], hrefFor: editHref, hidePages: true }), []);
+  const plugins = useMemo(() => railPlugins(), []);
 
   if (post === undefined) return <Loading />;
   if (post === null) {
@@ -952,10 +946,8 @@ function PostBuilder({ slug, githubOn, onSaved }: { slug: string; githubOn: bool
           value={{
             where: (
               <>
-              <a className="af-crumb" href="#/posts">
-                <span className="af-switch-label">Post</span>
-                {post.title || "Untitled post"}
-              </a>
+              <BackLink />
+              <span className="af-editing">{post.title || "Untitled post"}</span>
               <SettingsButton />
               </>
             ),

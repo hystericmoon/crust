@@ -13,5 +13,5 @@
   .dz-phone-bar .crust-header-link, .dz-phone-bar .crust-save { min-height: 44px; display: inline-flex; align-items: center; padding: 0 16px; }
   .dz-phone-bar .crust-header-link { text-decoration: none; color: var(--app-ink); border: 1px solid var(--app-line); border-radius: 6px; }
   .dz-phone-bar .crust-save { flex: 1; justify-content: center; }
-  .Puck [class*="_PuckLayout_"] { height: calc(100dvh - 61px); }
+  body:has(.dz-phone-bar) .Puck [class*="_PuckLayout_"] { height: calc(100dvh - 61px); }
 }

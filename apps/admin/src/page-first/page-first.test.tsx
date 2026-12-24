@@ -41,15 +41,13 @@ afterEach(() => {
 });
 
 describe("page first: opening a site", () => {
-  it("lands on the Home page in the editor", () => {
-    expect(parseRoute("")).toEqual({ name: "edit", path: "/" });
-    expect(parseRoute("#")).toEqual({ name: "edit", path: "/" });
-    expect(parseRoute(HOME_HREF)).toEqual({ name: "edit", path: "/" });
-    // The pages list keeps its own address.
-    expect(parseRoute("#/")).toEqual({ name: "pages" });
+  it("F146: lands on the pages of the site", () => {
+    expect(parseRoute("")).toEqual({ name: "pages" });
+    expect(parseRoute("#")).toEqual({ name: "pages" });
+    expect(parseRoute(HOME_HREF)).toEqual({ name: "pages" });
   });
 
-  it("opening a site in the desktop app goes to its Home page, not the pages list", () => {
+  it("opening a site in the desktop app goes to its pages", () => {
     const reload = vi.spyOn(window.location, "reload").mockImplementation(() => {});
     reloadBuilder();
     expect(location.hash).toBe(HOME_HREF);
@@ -185,13 +183,7 @@ describe("page first: the right panel", () => {
     expect(panelMode()).toBe(null);
 
     // Help → "Next steps for a new site".
-    fireEvent.click(screen.getByRole("button", { name: "Your site" }));
-    const place = await waitFor(() => {
-      const el = document.querySelector<HTMLElement>('section[aria-label="Your site"]');
-      if (!el) throw new Error("Your site is not open yet");
-      return el;
-    });
-    fireEvent.click(await within(place).findByRole("button", { name: /^Help/ }));
+    fireEvent.click(screen.getByRole("button", { name: "Help" }));
     fireEvent.click(await screen.findByText("Next steps for a new site", { selector: "button" }));
     expect(await screen.findByRole("heading", { name: "Next steps" })).toBeTruthy();
     await act(async () => {});
@@ -242,7 +234,7 @@ describe("page first: a section's settings in the left panel (F099)", () => {
 
 describe("page first: blocks live in the Add panel", () => {
   it("the first icon on the left is This page, holding the outline, Add section and the block list", () => {
-    const [add] = railPlugins({ pages: () => [], hrefFor: (p) => p });
+    const [add] = railPlugins();
     expect(add?.label).toBe("This page");
   });
 
@@ -253,14 +245,14 @@ describe("page first: blocks live in the Add panel", () => {
   });
 });
 
-describe("SI-6 (audit 2026-12): a place on a phone", () => {
-  it.each([["&place=blog", true], ["", false]])("the panel is open with %j: %s", async (place, open) => {
+describe("SI-6 (audit 2026-12): the editor on a phone", () => {
+  it("opens on the page, with the side panel closed", async () => {
     vi.stubGlobal("matchMedia", () => ({ matches: false, addEventListener() {}, removeEventListener() {}, addListener() {}, removeListener() {} }));
-    location.hash = `#/edit?path=%2F&mode=full${place}`;
+    location.hash = "#/edit?path=%2F&mode=full";
     render(<App />);
     await waitFor(() => expect(document.querySelector("[class*=PuckLayout]")).toBeTruthy(), { timeout: 5000 });
     await act(() => new Promise((r) => setTimeout(r, 100)));
-    expect(!!document.querySelector("[class*=leftSideBarVisible]")).toBe(open);
+    expect(document.querySelector("[class*=leftSideBarVisible]")).toBeNull();
     vi.unstubAllGlobals();
     vi.stubGlobal("fetch", async () => new Response("{}", { status: 404 }));
   });

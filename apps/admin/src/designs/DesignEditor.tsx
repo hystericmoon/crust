@@ -15,6 +15,7 @@ import { saveFailed, saveMessage } from "../save-messages";
 import { LayoutsButton } from "../layouts/LayoutGallery";
 import { MyLayoutsProvider } from "../layouts/mine";
 import { PlaceholderChecklist } from "../placeholders/Checklist";
+import { BackLink } from "../app-frame/came-from";
 import { designScreenHref } from "../app-frame/SiteNav";
 import { designRowId } from "./DesignLinks";
 import { loadPost, loadPostRows } from "../posts/store";
@@ -151,6 +152,19 @@ export function DesignEditor({ kind, githubOn, config, overrides, language }: Pr
     void loadDesigns();
   }, []);
 
+  // One component for as long as the design is open: a new one each time would drop the focus from its buttons.
+  const header = useMemo(
+    () =>
+      function DesignHeader({ children }: { children: ReactNode }) {
+        return (
+          <div className="af-editor-head">
+            <BackLink to={backFor(kind)} className="dz-wide-only" />
+            {children}
+          </div>
+        );
+      },
+    [kind],
+  );
   const tidyCanvas = useMemo(() => withTidyPictures(overrides?.iframe), [overrides?.iframe]);
   const name = designNames[kind];
   const saved = designs.designs[kind];
@@ -214,13 +228,11 @@ export function DesignEditor({ kind, githubOn, config, overrides, language }: Pr
                 return Outer ? <Outer>{inner}</Outer> : inner;
               },
               iframe: tidyCanvas,
+              header,
               headerActions: () => (
                 <>
                   <h1 className="af-sr">Design editor: {name}</h1>
                   <span className="ls-editing">{kind === "notFound" ? "Shown for addresses with no page" : kind === "post" ? "Every post looks like this" : "The list of posts at /blog/"}</span>
-                  <a className="crust-header-link dz-wide-only" href={back.href}>
-                    <span aria-hidden="true">&larr; </span>Back to {back.label}
-                  </a>
                   <LayoutsButton />
                   <PlaceholderChecklist />
                   {saved ? (

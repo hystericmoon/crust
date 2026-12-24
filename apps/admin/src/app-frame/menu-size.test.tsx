@@ -76,25 +76,23 @@ describe("F142: wide or folded", () => {
     expect(names(screen.getByRole("navigation", { name: "Site" }))).toContain("Photos");
   });
 
-  it("is the same menu on the list screens and in the editor, wide or folded", async () => {
+  it("F146: steps aside in the editor and comes back as it was, wide or folded", async () => {
     windowIs(1440);
     location.hash = "#/posts";
     render(<App />);
-    const nav = await screen.findByRole("navigation", { name: "Site" });
-    const before = [shell().className, nav.className, names(nav)];
-    act(() => {
-      location.hash = "#/edit?path=/";
-      window.dispatchEvent(new HashChangeEvent("hashchange"));
-    });
+    const go = (hash: string) =>
+      act(() => {
+        location.hash = hash;
+        window.dispatchEvent(new HashChangeEvent("hashchange"));
+      });
+    fireEvent.click(within(await screen.findByRole("navigation", { name: "Site" })).getByRole("button", { name: "Collapse menu" }));
+    go("#/edit?path=/");
     await screen.findByRole("button", { name: "Undo" }, { timeout: 5000 });
-    const inEditor = screen.getByRole("navigation", { name: "Site" });
-    expect([shell().className, inEditor.className, names(inEditor)]).toEqual(before);
-    fireEvent.click(within(inEditor).getByRole("button", { name: "Collapse menu" }));
-    act(() => {
-      location.hash = "#/posts";
-      window.dispatchEvent(new HashChangeEvent("hashchange"));
-    });
-    await waitFor(() => expect(within(screen.getByRole("navigation", { name: "Site" })).getByRole("link", { name: "Posts" }).getAttribute("aria-current")).toBe("page"));
+    expect(screen.queryByRole("navigation", { name: "Site" })).toBeNull();
+    expect(shell().classList.contains("sn-shell-alone")).toBe(true);
+    go("#/posts");
+    const nav = await screen.findByRole("navigation", { name: "Site" });
+    await waitFor(() => expect(within(nav).getByRole("link", { name: "Posts" }).getAttribute("aria-current")).toBe("page"));
     expect(shell().classList.contains("sn-shell-folded")).toBe(true);
   });
 
@@ -158,6 +156,6 @@ describe("F142: around the menu", () => {
 
   it("is in the builder's accessibility scan, wide and folded", () => {
     const scan = readFileSync("scripts/check-builder-a11y.mjs", "utf8");
-    for (const name of ["menu folded, a name showing", "menu wide in the editor", "menu Help"]) expect(scan).toContain(name);
+    for (const name of ["menu folded, a name showing", "menu wide again", "menu Help"]) expect(scan).toContain(name);
   });
 });

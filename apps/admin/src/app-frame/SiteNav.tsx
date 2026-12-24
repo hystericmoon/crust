@@ -2,7 +2,7 @@
  * F100: the left menu inside a site (level 2 of the two-level menu,
  * DECISIONS 2026-11-25). "← All sites" (desktop app only), then Pages, Posts,
  * Photos, and Design, Settings; Help and Sign out at the foot.
- * F142: one shape on every screen, the editor included. It is wide or folded to
+ * F142: one shape on every screen but the editors (F146: they are for one page, with Back). It is wide or folded to
  * icons only when the person presses the button at its top (menu-size.ts).
  * One nav landmark named "Site". On a phone: a bottom bar with the same five
  * (F144; All sites and Sign out are at the end of the Settings screen there).
@@ -25,22 +25,6 @@ interface Item {
   icon: FrameIconName;
   /** A line above it: what follows is about the whole site, not its content. */
   divider?: boolean;
-}
-
-/** The places of the editor's "Your site" list. F144, F145: what every page shares is on the Design screen. */
-export const SITE_PLACES = ["pages", "blog", "media", "help"] as const;
-export type SitePlaceId = (typeof SITE_PLACES)[number];
-
-/** The editor with "Your site" open on a place. `mode=full` keeps phones in the editor (they get quick edit otherwise). */
-export function placeHref(place: SitePlaceId, path = "/"): string {
-  return `#/edit?path=${encodeURIComponent(path)}&mode=full&place=${place}`;
-}
-
-/** The place named in an editor address, or null. */
-export function placeFromHash(hash: string): SitePlaceId | null {
-  if (!hash.startsWith("#/edit")) return null;
-  const p = new URLSearchParams(hash.split("?")[1] ?? "").get("place");
-  return SITE_PLACES.find((x) => x === p) ?? null;
 }
 
 /** F143: the parts of the Settings screen an address can name (#/settings?group=address). */
@@ -94,7 +78,7 @@ const OLD_GROUPS: Record<string, DesignGroup> = { presets: "styles", typography:
  * An address from before a screen moved, and where it leads now; null for any other address. F117: #/settings?group=x
  * was the old Site settings screen, then the editor's "Your site" list had it all. F143: Settings and People are the
  * Settings screen. F144: header, footer and the look are the Design screen. F145: so are page designs, shared sections,
- * templates and theme packs.
+ * templates and theme packs. F146: the list is gone, and the menu has what was left in it.
  */
 export function legacySettingsHash(hash: string): string | null {
   const design = (name: string | null) => {
@@ -105,6 +89,9 @@ export function legacySettingsHash(hash: string): string | null {
     const place = new URLSearchParams(hash.split("?")[1] ?? "").get("place");
     if (place === "settings") return "#/settings";
     if (place === "people") return "#/settings?group=people";
+    if (place === "blog") return "#/posts";
+    if (place === "media") return "#/media";
+    if (place === "pages" || place === "help") return "#/";
     return ["look", "header", "footer", "shared", "designs"].includes(place ?? "") ? design(place) : null;
   }
   if (!hash.startsWith("#/settings")) return null;
@@ -159,6 +146,9 @@ export function useHash(): string {
 
 /** Set when the menu was used, so the new screen's heading gets focus (a level change is announced). */
 let focusHeadingNext = false;
+export function focusHeadingAfter(yes = true) {
+  focusHeadingNext = yes;
+}
 export function takeFocusHeading(): boolean {
   const v = focusHeadingNext;
   focusHeadingNext = false;

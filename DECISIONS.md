@@ -1103,3 +1103,20 @@ Owner chose 2A (https://claude.ai/artifact/XbbzAiXRsqKyso1Ef8cfYE). Code: `apps/
   to load for a row. The pictures are on the screen behind the button.
 - **On a computer the top bar of Design stays in view** while the list scrolls, so Undo and Publish stay in reach.
 - **Proposal (not built):** rename and delete a shared section from its row. The code to do it exists, but no screen offers it.
+
+## F146 The editor is for one page (2026-12-24)
+
+- **He passed Design, part two (F145)** in chat on 2026-12-24.
+- **No site menu in the four editors** (page, post, page design, shared section). While you edit one thing, a menu of other places mostly invites leaving it
+  by accident, and it took room from the page. Client mode is unchanged.
+- **Back names the room you came from** and returns there; in Design and Settings to the same row. It is kept for the browser tab, so switching pages or
+  reloading doesn't change it. With nothing remembered, a page goes to Pages and a post to Posts. Only screens of this app are accepted
+  (`app-frame/came-from.tsx`). The room's heading gets the keyboard focus.
+- **Crust opens on Pages**, as in the approved drawing, where it was the home page in the editor (F087). The same goes for opening a site in the desktop
+  app. The guided start still ends in the editor, with Next steps.
+- **Help moved to a "?" button in the toolbar:** keyboard shortcuts, next steps for a new site, quick edit. First tried at the foot of This page, where it
+  ended up under the toolbar at the end of a long list.
+- **Only on the Pages screen now:** New page, page settings from the list, order and menu. Sign out is in the menu and at the end of Settings.
+- **"To replace" has its own row above the toolbar** on a computer, since beside Help it squeezed the device buttons under 24 px (WCAG 2.5.8).
+- **Fixed on the way:** in the page design and shared section editors the top bar was squeezed into the sidebar (since F107), so Save was cut off.
+- **Old addresses:** `place=blog` leads to Posts, `place=media` to Photos, `place=pages` and `place=help` to Pages.

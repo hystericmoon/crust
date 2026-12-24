@@ -3,10 +3,11 @@
  * the section on the canvas. Saving updates every page that shows it, and
  * the button says so. Back returns to where you came from.
  */
+import { BackLink, placeName } from "../app-frame/came-from";
 import { useLeaveGuard } from "../leave-guard";
 import { migrateRichTextBlocks, type Components } from "@crust/blocks";
 import { Puck, useGetPuck, type Config, type Data, type Overrides } from "@puckeditor/core";
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { MyLayoutsProvider } from "../layouts/mine";
 import { SectionEditorContext, useLinkedSections } from "./store";
 import { PlaceholderChecklist } from "../placeholders/Checklist";
@@ -40,6 +41,20 @@ export function SectionEditor({ id, back, githubOn, config, overrides }: Props) 
   const status = useSaveStatus();
   const dirty = useRef(false);
   const warnAgain = useLeaveGuard(dirty, status.show);
+
+  // One component for as long as the section is open: a new one each time would drop the focus from its buttons.
+  const header = useMemo(
+    () =>
+      function SectionHeader({ children }: { children: ReactNode }) {
+        return (
+          <div className="af-editor-head">
+            <BackLink to={{ href: back, label: placeName(back) }} />
+            {children}
+          </div>
+        );
+      },
+    [back],
+  );
 
   // The section's own config: no page title or description to edit here.
   const sectionConfig = useMemo(() => (config ? { ...config, root: { ...config.root, fields: {} } } : undefined), [config]);
@@ -88,12 +103,10 @@ export function SectionEditor({ id, back, githubOn, config, overrides }: Props) 
           headerTitle={`Linked section “${section.name}”`}
           overrides={{
             ...overrides,
+            header,
             headerActions: () => (
               <>
                 <span className="ls-editing">Editing a linked section · {where}</span>
-                <a className="crust-header-link" href={back}>
-                  Back
-                </a>
                 <PlaceholderChecklist />
                 <ThemeToggle />
                 <SaveButton label={used.length > 1 ? `Save for all ${used.length} pages` : "Save linked section"} onSave={save} />

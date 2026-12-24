@@ -105,10 +105,10 @@ export interface SitesApi {
   open(id: string): Promise<void>;
 }
 
-/** F087: opening a site lands on its Home page in the editor. */
-export const HOME_HREF = "#/edit?path=%2F";
+/** F146: opening a site lands on its pages, with the menu beside them (F087 opened Home in the editor). */
+export const HOME_HREF = "#/";
 
-/** Starts the builder again on the open site's Home page (F087: page first). */
+/** Starts the builder again on the open site's pages. */
 export function reloadBuilder() {
   window.location.hash = HOME_HREF;
   window.location.reload();

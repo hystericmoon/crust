@@ -98,7 +98,7 @@ describe("pages: where pages come from", () => {
 
 describe("pages: routes", () => {
   it("parses the admin's addresses", () => {
-    expect(parseRoute("")).toEqual({ name: "edit", path: "/" });
+    expect(parseRoute("")).toEqual({ name: "pages" });
     expect(parseRoute("#/")).toEqual({ name: "pages" });
     // F143: Settings is a screen; F117: F144: an address of the look leads to Design.
     expect(parseRoute("#/settings")).toEqual({ name: "settings", group: undefined });

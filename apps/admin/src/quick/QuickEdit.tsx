@@ -12,6 +12,7 @@ import { ImageField } from "../media/ImageField";
 import { fromPuckData, saveLocalDraft, toPuckData } from "../pages/store";
 import { RichTextEditor } from "../rich-text/RichTextEditor";
 import { applyQuickEdit, quickGroups, type QuickField } from "./quick";
+import { BackLink } from "../app-frame/came-from";
 import { FrameIcon } from "../app-frame/icons";
 import { ThemeToggle } from "../app-theme/ThemeToggle";
 import { PagePreview, type PreviewSite } from "../phone-sheet/PagePreview";
@@ -308,9 +309,7 @@ export function QuickEdit({ page: initial, githubOn, saveMessage, pages, preview
   return (
     <div className="qe">
       <header className="qe-bar">
-        <a className="qe-back" href="#/">
-          <span aria-hidden="true">← </span>Pages
-        </a>
+        <BackLink />
         <h1 className="af-sr">Quick edit</h1>
         <p className="qe-name" aria-hidden="true">
           {page.title || initial.path}

@@ -167,17 +167,9 @@ describe("pages-panel: the panel", () => {
     expect((screen.getByRole("button", { name: /^Reorder Home/ }) as HTMLButtonElement).disabled).toBe(true);
   });
 
-  it("puts a page's settings behind its menu: a link to the page with settings open, or the panel itself for the current page", () => {
-    const onOpenSettings = vi.fn();
-    show({ currentPath: "/about", onOpenSettings });
-    const contact = opened("Contact");
-    expect(within(contact).getByRole("link", { name: "Page settings" }).getAttribute("href")).toBe(settingsHref("/contact"));
-    {
-      const menu = opened("About");
-      act(() => within(menu).getByRole("button", { name: "Page settings" }).click());
-    }
-    expect(onOpenSettings).toHaveBeenCalledWith(expect.objectContaining({ path: "/about" }));
-    expect(screen.getByRole("link", { name: "About" }).getAttribute("aria-current")).toBe("page");
+  it("puts a page's settings behind its menu: a link to the page with settings open", () => {
+    show();
+    expect(within(opened("Contact")).getByRole("link", { name: "Page settings" }).getAttribute("href")).toBe(settingsHref("/contact"));
   });
 
   it("offers Duplicate and announces it", async () => {
@@ -202,17 +194,6 @@ describe("pages-panel: the panel", () => {
     show({ rows: [row("/x", "<img src=x onerror=alert(1)>")], menu: [] });
     expect(document.querySelector(".pp-name img")).toBeNull();
     expect(screen.getByText("<img src=x onerror=alert(1)>")).toBeTruthy();
-  });
-
-  it("has its own New page in the editor's panel", () => {
-    const onCreate = vi.fn();
-    show({ variant: "rail", onCreate });
-    const toggle = screen.getByRole("button", { name: "New page" });
-    act(() => toggle.click());
-    expect(toggle.getAttribute("aria-expanded")).toBe("true");
-    fireEvent.change(screen.getByLabelText("Title"), { target: { value: "Gallery" } });
-    act(() => screen.getByRole("button", { name: "Create and open" }).click());
-    expect(onCreate).toHaveBeenCalledWith(expect.objectContaining({ path: "/gallery", title: "Gallery" }));
   });
 
   it("uses only the app's colour tokens", () => {

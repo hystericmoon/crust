@@ -26,7 +26,6 @@ const VIEWPORTS = {
 const SCHEMES = ["light", "dark"];
 const AXE_TAGS = ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa", "best-practice"];
 const INTERACTIVE = "button, a[href], input, select, textarea, [role=button], [tabindex]";
-const RAIL_YOUR_SITE = '[class*="NavItem-link"]:has-text("Your site")';
 const RAIL_THIS_PAGE = '[class*="NavItem-link"]:has-text("This page")';
 const SECTION = '[data-puck-component^="Section"]';
 const CARD = '[data-puck-component^="Card"]';
@@ -61,7 +60,7 @@ const SCREENS = [
   { id: "S15", area: 3, title: "There's no page at this path", hash: "/#/edit?path=/no-such-page", steps: [] },
   { id: "S16", area: 3, title: "Editor top bar", shares: "S14", note: "Top bar is in every S14 capture." },
   { id: "S17", area: 3, title: "Left rail", shares: "S14", note: "Rail is in every S14 capture." },
-  { id: "S18", area: 3, title: "Pages panel", ...EDIT_HOME, steps: [{ click: RAIL_YOUR_SITE }, { click: '.af-place-link:has(strong:text-is("Pages"))' }] },
+  { id: "S18", area: 3, title: "Pages screen, a page's menu open", hash: "/#/", steps: [{ click: 'button[aria-label^="More for"]' }] },
   { id: "S19", area: 3, title: "Section selected (section toolbar)", ...EDIT_HOME, steps: [{ canvas: SECTION }] },
   // Section focused on the canvas, then the move shortcut from the Keyboard shortcuts list (Alt + ↓).
   { id: "S20", area: 3, title: "Keyboard move of a focused section", ...EDIT_HOME, steps: [{ canvas: SECTION }, { key: "Alt+ArrowDown" }] },
@@ -79,8 +78,8 @@ const SCREENS = [
       { waitFor: '.lg-foot-note:has-text("It replaces the whole design")' },
     ],
   },
-  // Your site > Help > Keyboard shortcuts.
-  { id: "S24", area: 3, title: "Keyboard shortcuts dialog", ...EDIT_HOME, steps: [{ click: RAIL_YOUR_SITE }, { click: '.af-place-link:has(strong:text-is("Help"))' }, { click: 'button.af-panel-link:has-text("Keyboard shortcuts")' }, { waitFor: "dialog[open]" }] },
+  // The toolbar's Help > Keyboard shortcuts.
+  { id: "S24", area: 3, title: "Keyboard shortcuts dialog", ...EDIT_HOME, steps: [{ click: ".af-help > button" }, { click: 'button.af-panel-link:has-text("Keyboard shortcuts")' }, { waitFor: "dialog[open]" }] },
   { id: "S25", area: 3, title: "Section settings, Style tab", ...EDIT_HOME, steps: [{ canvas: SECTION }, { click: '.tb-tab:has-text("Style"):visible' }] },
   { id: "S26", area: 3, title: "Section visual fields and placeholders checklist", notReached: "The checklist sits in the publish panel, which needs Publish; this capture never presses Publish." },
   // The top bar's "Settings panel" toggle opens the page settings (labelled "Page settings").
@@ -118,10 +117,10 @@ const SCREENS = [
   { id: "S42", area: 5, title: "Media library picker (search, grid, upload)", shares: "S30", note: "The library is the dialog S30 opens: search, grid and upload are all in it." },
   { id: "S43", area: 5, title: "Delete photo confirm", hash: "/#/edit?path=/", seed: "home", builder: true, ...MEDIA, steps: [...PHOTO_PICK, { click: '.mp-photo[data-file="door.jpg"]' }, { click: ".mp-delete .mp-link" }, { waitFor: '[role="group"][aria-label="Delete this photo?"]' }] },
   { id: "S44", area: 5, title: "Web address for an image", hash: "/#/edit?path=/", seed: "home", builder: true, steps: [{ canvas: CARD }, { click: 'summary:has-text("Use a web address instead")' }] },
-  { id: "S45", area: 5, title: "Media panel in the rail", hash: "/#/edit?path=/", builder: true, ...MEDIA, steps: [{ click: RAIL_YOUR_SITE }, { click: '.af-place-link:has(strong:text-is("Photos"))' }] },
+  { id: "S45", area: 5, title: "Photos screen", hash: "/#/media", ...MEDIA, steps: [] },
   { id: "S46", area: 5, title: "Image shrink and optimise on upload", notReached: "Runs when a file is uploaded; the capture cannot pick a file." },
 
-  // Area 6: Styles, header and footer (the editor's "Your site" list) and the Settings page (F143).
+  // Area 6: Design (F144) and the Settings page (F143).
   { id: "S47", area: 6, title: "Settings page", hash: "/#/settings", wait: ".se", steps: [] },
   { id: "S48", area: 6, title: "Design", ...DESIGN(), steps: [] },
   { id: "S49", area: 6, title: "Design, Colours (with the contrast checks)", ...DESIGN("colours"), steps: [] },

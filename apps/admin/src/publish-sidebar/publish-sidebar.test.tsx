@@ -106,10 +106,9 @@ describe("the checks", () => {
 });
 
 describe("Publish in the sidebar", () => {
-  it("is the sidebar's third tab only where it is given (the page builder, not the post editor)", () => {
-    const opts = { pages: () => [], hrefFor: (p: string) => p };
-    expect(railPlugins({ ...opts, publish: { panel: () => null } }).map((p) => p.label)).toEqual(["This page", "Your site", "Publish"]);
-    expect(railPlugins(opts).map((p) => p.label)).toEqual(["This page", "Your site"]);
+  it("is the sidebar's second tab only where it is given (the page builder, not the post editor)", () => {
+    expect(railPlugins({ publish: { panel: () => null } }).map((p) => p.label)).toEqual(["This page", "Publish"]);
+    expect(railPlugins().map((p) => p.label)).toEqual(["This page"]);
   });
 
   it("opens from the Publish button: the sidebar comes back from full-size preview, nothing stays selected", async () => {

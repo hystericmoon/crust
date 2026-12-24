@@ -11,7 +11,6 @@ import { createContext, useContext, useEffect, useId, useMemo, useRef, type Reac
 import { FrameIcon } from "../app-frame/icons";
 import { useEveryPage } from "../placeholders/every-page";
 import { focusBlock, select } from "../keyboard/KeyboardEditing";
-import { placeFromHash } from "../app-frame/SiteNav";
 import {
   fitWidth,
   isDesktopWidth,
@@ -73,14 +72,6 @@ export function PageFirstWatcher() {
     setPanelMode(/[?&]settings=1\b/.test(location.hash) ? "page" : site && startNextSteps(site).show ? "next" : null);
     return () => setPanelMode(null);
   }, [site]);
-
-  // Layout, Styles and Settings open the editor on their place. On a phone Puck closes the panel as it starts, right
-  // after this effect, so the panel opens again once that is done.
-  useEffect(() => {
-    if (!placeFromHash(location.hash) || window.matchMedia?.("(min-width: 638px)").matches) return;
-    const timer = setTimeout(() => getPuck().dispatch({ type: "setUi", ui: { leftSideBarVisible: true }, recordHistory: false }), 0);
-    return () => clearTimeout(timer);
-  }, [getPuck]);
 
   // Picking something shows its settings; page settings make way for it.
   useEffect(() => {
@@ -164,8 +155,8 @@ export function usePanelToggle(): { shown: boolean; toggle: () => void } {
   };
 }
 
-/** Help panel: brings Next steps back after Skip. */
-export function NextStepsLink() {
+/** In Help: brings Next steps back after Skip. */
+export function NextStepsLink({ onOpen }: { onOpen?: () => void }) {
   const { site } = useContext(PageFirstContext);
   const getPuck = useGetPuck();
   return (
@@ -173,6 +164,7 @@ export function NextStepsLink() {
       type="button"
       className="af-panel-link"
       onClick={() => {
+        onOpen?.();
         showNextSteps(site);
         getPuck().dispatch({ type: "setUi", ui: { itemSelector: null }, recordHistory: false });
         setPanelMode("next");

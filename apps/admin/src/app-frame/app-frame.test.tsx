@@ -32,7 +32,7 @@ describe("app frame: the top bar is not clipped", () => {
 });
 
 describe("app frame: rail shows only our places", () => {
-  it("hides Puck's own Blocks and Outline (items 1 and 2) and its mobile-only Fields, keeping This page, Your site and Publish", () => {
+  it("hides Puck's own Blocks and Outline (items 1 and 2) and its mobile-only Fields, keeping This page and Publish", () => {
     const css = readFileSync("apps/admin/src/app-frame/app-frame.css", "utf8");
     expect(css).toMatch(/li\[class\*="NavItem"\]:nth-child\(-n \+ 2\),\s*nav\[class\*="Nav"\] > ul > li\[class\*="NavItem--mobileOnly"\]\s*\{\s*display:\s*none/);
   });
@@ -198,9 +198,8 @@ describe("app frame: the top bar", () => {
     expect(navCurrent("#/edit?path=%2F&mode=full&place=header")).toBe("design");
     expect(navCurrent("#/edit?path=%2F&mode=full&place=look")).toBe("design");
     expect(navCurrent("#/edit?path=%2F&mode=full&place=settings")).toBe("settings");
-    expect(navCurrent("#/edit?path=%2F&mode=full&place=blog")).toBe("pages");
+    expect(navCurrent("#/edit?path=%2F&mode=full&place=blog")).toBe("posts"); // F146
     expect(navCurrent("#/sites")).toBeNull();
-    expect(navMode("#/edit?path=/")).toBe("list"); // F142: the editor has the same menu
     expect(navMode("#/posts")).toBe("list");
     expect(navMode("#/sites")).toBe("list"); // web: no level 1
     expect(navMode("#/sites", true)).toBe("all");
@@ -221,31 +220,8 @@ describe("app frame: the top bar", () => {
 });
 
 describe("app frame: the left icon bar", () => {
-  it("offers two places: This page and Your site", () => {
-    const plugins = railPlugins({ pages: () => [], hrefFor: (p) => p });
-    expect(plugins.map((p) => p.label)).toEqual(["This page", "Your site"]);
-    expect(plugins.map((p) => p.name)).toEqual(["this-page", "your-site"]);
-  });
-
-  it("Your site lists its places, opens one at a time, and the back arrow names where you came from", () => {
-    const plugins = railPlugins({ pages: () => [{ path: "/", title: "Home" }, { path: "/about", title: "About" }], hrefFor: (p) => `#/edit?path=${p}` });
-    const Render = plugins.find((p) => p.name === "your-site")!.render!;
-    render(<Render />);
-    const labels = screen.getAllByRole("button").map((b) => b.querySelector("strong")?.textContent);
-    expect(labels).toEqual(["Pages", "Blog", "Photos", "Help"]);
-    fireEvent.click(screen.getByRole("button", { name: /^Pages/ }));
-    expect(screen.getByRole("link", { name: /About/ }).getAttribute("href")).toBe("#/edit?path=/about");
-    expect(screen.getByRole("link", { name: "Manage pages" }).getAttribute("href")).toBe("#/");
-    expect(screen.queryByRole("button", { name: /^Blog/ })).toBeNull();
-    fireEvent.click(screen.getByRole("button", { name: "Back to Your site" }));
-    expect(screen.getByRole("button", { name: /^Blog/ })).toBeTruthy();
-  });
-
-  it("the post editor has no Pages place", () => {
-    const plugins = railPlugins({ pages: () => [], hrefFor: (p) => p, hidePages: true });
-    const Render = plugins.find((p) => p.name === "your-site")!.render!;
-    render(<Render />);
-    expect(screen.queryByRole("button", { name: /^Pages/ })).toBeNull();
+  it("F146: holds only what is about this page", () => {
+    expect(railPlugins().map((p) => [p.name, p.label])).toEqual([["this-page", "This page"]]);
   });
 });
 
@@ -255,7 +231,9 @@ describe("app frame: the builder", () => {
     render(<App />);
     const undo = await screen.findByRole("button", { name: "Undo" }, { timeout: 5000 });
     const bar = undo.closest<HTMLElement>('[aria-label="Site and publishing"]')!;
-    expect(screen.getByRole("navigation", { name: "Site" })).toBeTruthy();
+    // F146: the editor is for one page: Back instead of the site menu.
+    expect(screen.queryByRole("navigation", { name: "Site" })).toBeNull();
+    expect(within(bar).getByRole("link", { name: "Back to Pages" })).toBeTruthy();
     expect(within(bar).getByRole("combobox", { name: "Page" })).toBeTruthy();
     expect(within(bar).getByRole("button", { name: "Redo" })).toBeTruthy();
     expect(within(bar).getByRole("button", { name: "Preview" }).getAttribute("aria-pressed")).toBe("false");
