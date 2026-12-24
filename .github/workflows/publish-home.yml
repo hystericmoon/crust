@@ -80,7 +80,8 @@ jobs:
         run: npx playwright-core install --with-deps chromium
 
       - name: Accessibility check (stops the publish on serious issues)
-        run: node scripts/check-a11y.mjs dist/home
+        # The home page changes template by itself: hold it still and check all six looks.
+        run: node scripts/check-a11y.mjs dist/home --still "--also=/?look=1,/?look=2,/?look=3,/?look=4,/?look=5"
 
       - name: Deploy to Cloudflare Pages
         run: |

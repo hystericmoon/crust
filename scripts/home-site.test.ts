@@ -154,6 +154,9 @@ describe("home page: the Publish home workflow", () => {
     expect(at("Build the page")).toBeLessThan(at("Accessibility check (stops the publish on serious issues)"));
     expect(at("Accessibility check (stops the publish on serious issues)")).toBeLessThan(at("Deploy to Cloudflare Pages"));
     expect(JSON.parse(readFileSync("package.json", "utf8")).scripts["publish:home"]).toBe(steps[at("Build the page")]!.run);
+    const check = steps[at("Accessibility check (stops the publish on serious issues)")]!.run!;
+    expect(check).toContain("--still");
+    for (let n = 1; n < looks.length; n++) expect(check).toContain(`/?look=${n}`);
     for (const s of steps) expect(s.run ?? "").not.toMatch(/\$\{\{/);
   });
 
