@@ -17,9 +17,15 @@ export function pageStatus(row: PageRow, githubOn: boolean, liveKnown: boolean):
   if (!row.inRepo) return { key: "local", label: "Only in this browser" };
   if (!githubOn) return row.localChanges ? { key: "local", label: "Only in this browser" } : { key: "builtin", label: "Built into the app" };
   if (row.localChanges) return { key: "unsaved", label: "Changes not saved" };
-  if (row.unpublished === "new") return { key: "new", label: "Saved, not live yet" };
+  if (row.unpublished === "new") return { key: "new", label: "Not live yet" };
   if (row.unpublished === "edited") return { key: "edited", label: "Edits not live yet" };
   return liveKnown ? { key: "live", label: "Live" } : { key: "saved", label: "Saved" };
+}
+
+/** F148: only what is out of the ordinary gets a label; a page that is live, or simply saved, has none. */
+export function exceptionOf(row: PageRow, githubOn: boolean, liveKnown: boolean): PageStatus | null {
+  const status = pageStatus(row, githubOn, liveKnown);
+  return status.key === "live" || status.key === "saved" || status.key === "builtin" ? null : status;
 }
 
 export type SortKey = "recent" | "address";

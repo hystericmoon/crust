@@ -66,6 +66,7 @@ import { SiteStyleContext, type SiteStyle } from "./sections/site-style";
 import { designScreen, legacySettingsHash, settingsGroup, type DesignGroup, type SettingsGroup } from "./app-frame/SiteNav";
 import { bundledLoader, githubLoader } from "./templates/collect";
 import { currentSiteNow } from "./templates/current";
+import { ThumbsProvider } from "./thumbs/Thumb";
 import { TemplateBanner } from "./templates/TemplateBanner";
 import { TemplatesScreen } from "./templates/TemplatesScreen";
 import { loadSavedTokens, sameTokens, saveTokens } from "./tokens-store";
@@ -527,9 +528,16 @@ function AppScreens({ githubOn, round }: { githubOn: boolean | null; round: numb
     return <TemplatesScreen siteName={site.name} githubOn={githubOn} currentSite={() => currentSiteNow(githubOn, site.language)} startedFrom={site.template} />;
   }
 
+  // The site as it looks now, for drawing pages outside the canvas.
+  const preview: PreviewSite = { site: { name: site.name, baseUrl: addressDraft, language: savedDetails.language, header: shownChrome.header, footer: shownChrome.footer }, tokens: draft };
+
   if (route.name === "posts") {
     if (githubOn === null) return <Loading />;
-    return <PostList siteName={site.name} githubOn={githubOn} language={site.language} />;
+    return (
+      <ThumbsProvider preview={preview} githubOn={githubOn}>
+        <PostList siteName={site.name} githubOn={githubOn} language={site.language} />
+      </ThumbsProvider>
+    );
   }
 
   if (route.name === "post") {
@@ -589,7 +597,6 @@ function AppScreens({ githubOn, round }: { githubOn: boolean | null; round: numb
 
   if (route.name === "edit") {
     if (githubOn === null) return <Loading />;
-    const preview: PreviewSite = { site: { name: site.name, baseUrl: addressDraft, language: savedDetails.language, header: shownChrome.header, footer: shownChrome.footer }, tokens: draft };
     // F038: on a phone, pages open in quick edit (words and photos only).
     if (prefersQuickEdit(window.innerWidth, location.hash)) {
       return (
@@ -618,7 +625,12 @@ function AppScreens({ githubOn, round }: { githubOn: boolean | null; round: numb
     );
   }
 
-  return <Pages githubOn={githubOn} round={round} menu={panelMenu} onMenuChange={saveMenu} />;
+  // Around the list from the start: a wrapper added later would build the whole screen a second time.
+  return (
+    <ThumbsProvider preview={preview} githubOn={githubOn}>
+      <Pages githubOn={githubOn} round={round} menu={panelMenu} onMenuChange={saveMenu} />
+    </ThumbsProvider>
+  );
 }
 
 function Loading() {
@@ -654,7 +666,7 @@ function Pages({ githubOn, round, menu, onMenuChange }: { githubOn: boolean | nu
         error
           ? "Showing the pages in this browser for now."
           : githubOn
-          ? "Each page shows where its latest version is: only in this browser, saved, or live."
+          ? ""
           : "Saving isn't switched on yet, so this lists the pages built into the app plus drafts kept in this browser. Renaming and deleting those pages switches on with it."
       }
       githubOn={githubOn === true}

@@ -3,6 +3,15 @@
 Moved out of PROGRESS.md on 2026-11-03 to keep the start of each session
 short. Older "Current" entries (newest first) and the older log.
 
+- **2026-12-24, F148: the Pages and Posts lists** (step 7 of 8 of the admin redesign, `docs/admin-redesign.md`). Small pictures of each page, groups by
+  the site's menu, move up and move down buttons, labels only for exceptions. **He hasn't tested F142 to F147 yet** and wants to try everything once at the
+  end, so those reviews are open again. **Next:** F149 Photos, then an end-to-end test of the whole admin by Claude, then one list for him to try.
+  F139 still needs one save and publish from him.
+- **2026-12-24, F147: Publish in one place** (step 6 of 8 of the admin redesign, `docs/admin-redesign.md`). Publish is at the top right on every screen and
+  opens one panel with the list of changes; the card on Pages and the editor's Publish tab are gone. The editor's bar runs across the whole top.
+  **To try:** press Publish on Pages, Posts, Design and in the editor; press Fix on a check, then Back to Publish; publish, close the panel and go on
+  working. Try it on the phone too. **Next:** step 7, the Pages and Posts lists (F148), after he has tried this one. He passed the editor for one page
+  (F146). F139 still needs one save and publish from him.
 - **2026-12-24, F146: the editor is for one page** (step 5 of 8 of the admin redesign, `docs/admin-redesign.md`). The menu and the "Your site" tab are gone
   from the editor; Back, at the top left, returns to where you came from. Crust opens on Pages. **To try:** open a page from Pages, a post from Posts and a
   special page from Design, and press Back each time. Press "?" in the toolbar for Help. Try it on the phone too. **Next:** step 6, Publish in one place

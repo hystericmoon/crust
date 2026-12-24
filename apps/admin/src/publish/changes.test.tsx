@@ -53,7 +53,7 @@ describe("changes: marking pages", () => {
     );
     const item = (path: string) => Array.from(document.querySelectorAll(".pp-item[data-item]")).find((i) => i.getAttribute("data-item") === path)!;
     expect(item("/about").textContent).toContain("Edits not live yet");
-    expect(item("/contact").textContent).toContain("Saved, not live yet");
+    expect(item("/contact").textContent).toContain("Not live yet");
   });
 });
 

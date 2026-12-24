@@ -112,3 +112,12 @@ export const hrefAt = (menu: MenuLink[], at: MenuPath) => itemAt(menu, at)?.href
 export function positionOf(entries: MenuEntry[], at: MenuPath): number {
   return entries.findIndex((e) => sameAt(e.at, at)) + 1;
 }
+
+/** The menu's links that are not pages in the list (the blog, another website), by the words visitors see. */
+export function otherLinks(menu: MenuLink[], paths: string[]): string[] {
+  const pages = new Set(paths);
+  return menu
+    .flatMap((l) => [l, ...(l.children ?? [])])
+    .filter((l) => l.href && l.href !== "#" && !pages.has(l.href))
+    .map((l) => l.label || l.href);
+}

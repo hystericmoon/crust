@@ -142,6 +142,16 @@ const screens = [
   ["phone Settings", "/#/settings", null, null, [], { phone: true, wait: ".se" }],
   // F091, F146: a page's menu open, on the Pages screen.
   ["Pages, page menu", "/#/", null, null, ['button[aria-label^="More for"]', '.pp-menu'], { wait: ".pp-item" }],
+  // F148: the lists on a phone, and a post's menu with the question before deleting.
+  ["phone Pages, page menu", "/#/", null, null, ['button[aria-label^="More for"]', ".pp-menu"], { phone: true, wait: ".pp-item .th iframe" }],
+  ["Posts, deleting one", "/#/posts", null, null, ['button[aria-label^="More for"]', ".pp-menu .pp-danger"], { wait: ".pp-item .th iframe" }],
+  ["phone Posts", "/#/posts", null, null, [], { phone: true, wait: ".pp-item .th iframe" }],
+  // F149: Photos: a photo's details beside the grid, the question before deleting, and the details alone on a phone.
+  ["Photos", "/#/media", null, null, [], { media: true, wait: ".ph-card" }],
+  ["Photos, details", "/#/media", null, null, ['.ph-card[data-file="stage.jpg"]', ".ph-focus summary"], { media: true, wait: ".ph-card" }],
+  ["Photos, deleting one", "/#/media", null, null, ['.ph-card[data-file="door.jpg"]', "#ph-delete"], { media: true, wait: ".ph-card" }],
+  ["phone Photos", "/#/media", null, null, [], { media: true, phone: true, wait: ".ph-card" }],
+  ["phone Photos, details", "/#/media", null, null, ['.ph-card[data-file="door.jpg"]'], { media: true, phone: true, wait: ".ph-card" }],
   // F098: the one full-screen gallery: opened from This page, a layout chosen, the Hero topic, and the Mine tab.
   ["layout gallery", "/#/edit?path=/", null, null, ['.af-add-section', "dialog[open]"]],
   ["layout gallery, Hero chosen", "/#/edit?path=/", null, null, ['.af-add-section', '.ag-filter-option:has-text("Hero")', ".lg-card-button"]],
@@ -251,7 +261,7 @@ try {
         { file: "stage.jpg", alt: "The band on stage", width: 1920, height: 1200, bytes: 400000, uploadedAt: "2026-11-02T10:00:00Z", focus: { x: 18, y: 45 } },
         { file: "door.jpg", alt: "", width: 1920, height: 1280, bytes: 300000, uploadedAt: "2026-11-01T10:00:00Z" },
       ];
-      await page.route("**/api/media", (r) => r.fulfill({ json: { ok: true, items, usage: {} } }));
+      await page.route("**/api/media", (r) => r.fulfill({ json: { ok: true, items, usage: { "stage.jpg": [{ path: "/", title: "Home" }, { path: "/blog/first/", title: "First post" }] } } }));
       await page.route("**/media/*.jpg", async (r) =>
         r.fulfill({ contentType: "image/jpeg", body: await readFile(new URL(`./starter-templates/photos/${r.request().url().includes("stage") ? "signal/cinema-curtain" : "corner/tool-wall"}.jpg`, import.meta.url)) }),
       );

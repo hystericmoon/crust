@@ -27,7 +27,7 @@ describe("save-draft: page list", () => {
     expect(screen.queryByRole("button", { name: /Save/ })).toBeNull();
   });
 
-  it("saves, then announces it and moves focus to the list heading", async () => {
+  it("saves, then announces it and moves focus to the screen's heading", async () => {
     const onSaveDraft = vi.fn(async () => null);
     render(<PageList siteName="Demo" rows={rows} sourceNote="" githubOn onCreate={() => {}} onSaveDraft={onSaveDraft} />);
     openMenu("Home");
@@ -35,7 +35,7 @@ describe("save-draft: page list", () => {
     await tick();
     expect(onSaveDraft).toHaveBeenCalledWith(expect.objectContaining({ path: "/" }));
     expect(screen.getByText("Saved “Home”. Visitors see it after you publish.")).toBeTruthy();
-    expect(document.activeElement).toBe(screen.getByRole("heading", { name: "Pages" }));
+    expect(document.activeElement).toBe(screen.getByRole("heading", { level: 1 }));
   });
 
   it("shows the reason when saving fails", async () => {

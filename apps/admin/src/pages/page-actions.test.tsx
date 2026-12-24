@@ -100,7 +100,7 @@ describe("page-actions: page list", () => {
     expect(screen.queryByRole("dialog")).toBeNull();
     expect(screen.getByText(/Changed the address of “About” to \/about-us\. Once you publish, \/about sends visitors there\./)).toBeTruthy();
     await tick();
-    expect(document.activeElement).toBe(screen.getByRole("heading", { name: "Pages" }));
+    expect(document.activeElement).toBe(screen.getByRole("heading", { level: 1 }));
   });
 
   it("keeps the dialog open with the reason when a rename fails", async () => {

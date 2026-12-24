@@ -1,11 +1,11 @@
 // @vitest-environment happy-dom
-/** F091: the Pages panel: groups from the header menu, reordering by keys, menu and drag, the status in words. */
+/** F091: the Pages panel: groups from the header menu, reordering by buttons and drag, labels only for exceptions. */
 import type { MenuLink } from "@crust/blocks";
 import { act, cleanup, createEvent, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import { readFileSync } from "node:fs";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import type { PageRow } from "../pages/store";
-import { addPage, groupPages, moveBefore, moveStep, takeOut } from "./model";
+import { addPage, groupPages, moveBefore, moveStep, otherLinks, takeOut } from "./model";
 import { PagesPanel } from "./PagesPanel";
 import { parseRoute } from "../App";
 import { settingsHref } from "./format";
@@ -68,39 +68,65 @@ describe("pages-panel: the panel", () => {
     return onMenuChange;
   };
   const group = (name: string) => screen.getByRole("region", { name });
-  const names = (name: string) => within(group(name)).getAllByRole("link").map((a) => a.textContent);
+  const names = (name: string) => [...group(name).querySelectorAll(".pp-name a")].map((a) => a.textContent);
   const opened = (title: string) => {
     act(() => screen.getByRole("button", { name: `More for ${title}` }).click());
     return screen.getByRole("list", { name: title });
   };
 
-  it("shows the two groups", () => {
+  const move = (title: string, way: "up" | "down") => screen.getByRole("button", { name: `Move ${title} ${way} in the menu` });
+  const hrefs = (call: unknown[]) => (call[0] as MenuLink[]).map((l) => l.href);
+
+  it("shows Home, the menu and the rest in three groups", () => {
     show();
-    expect(names("In the menu")).toEqual(["Home", "About", "Contact"]);
+    expect(screen.getAllByRole("heading", { level: 2 }).map((h) => h.textContent)).toEqual(["First page visitors see", "In your site’s menu", "Not in the menu"]);
+    expect(names("First page visitors see")).toEqual(["Home"]);
+    expect(names("In your site’s menu")).toEqual(["About", "Contact"]);
     expect(names("Not in the menu")).toEqual(["Thank you"]);
   });
 
-  it("says each status in words next to its dot", () => {
-    show();
-    const item = (path: string) => document.querySelector(`[data-item="${path}"]`)!;
-    expect(item("/").querySelector(".pp-status")!.textContent).toBe("Live");
-    expect(item("/thanks").querySelector(".pp-status")!.textContent).toBe("Only in this browser");
-    expect(document.querySelector(".pp-dot")!.getAttribute("aria-hidden")).toBe("true");
+  it("leaves out Not in the menu when every page is in it", () => {
+    show({ rows: rows.slice(0, 3) });
+    expect(screen.queryByRole("region", { name: "Not in the menu" })).toBeNull();
   });
 
-  it("moves a page with the arrow keys on its grip, and says so", () => {
-    const onMenuChange = show();
-    const grip = screen.getByRole("button", { name: /^Reorder Contact\. Number 3 of 3 in the menu/ });
-    fireEvent.keyDown(grip, { key: "ArrowUp" });
-    expect(onMenuChange).toHaveBeenCalledTimes(1);
-    expect(onMenuChange.mock.calls[0]![0].map((l: MenuLink) => l.href)).toEqual(["/", "https://example.com", "/contact", "/about"]);
-    expect(screen.getByText(/Moved Contact up\. Position 2 of 3 in the menu\./)).toBeTruthy();
+  it("says that Home is in the menu too, and names the menu's links that are not pages", () => {
+    show();
+    expect(group("First page visitors see").textContent).toContain("also in your site’s menu");
+    expect(screen.getByText(/Also in the menu: Shop\./)).toBeTruthy();
+    expect(otherLinks([{ label: "More", href: "#", children: [link("/blog", "Notes"), link("/about")] }], ["/about"])).toEqual(["Notes"]);
+  });
+
+  it("labels only exceptions", () => {
+    show();
+    const item = (path: string) => document.querySelector(`[data-item="${path}"]`)!;
+    expect(item("/").querySelector(".pp-tag")).toBeNull();
+    expect(item("/thanks").querySelector(".pp-tag")!.textContent).toBe("Only in this browser");
+  });
+
+  it("points out the pages with sample content left, and leads to the first", () => {
+    show({ rows: [rows[0]!, row("/about", "About", { placeholders: 3 }), row("/contact", "Contact", { placeholders: 1 })] });
+    expect(screen.getByText("About and 1 more page still have sample text or photos.")).toBeTruthy();
+    expect(screen.getByRole("link", { name: /^Show me/ }).getAttribute("href")).toBe("#/edit?path=%2Fabout");
+    expect(document.querySelector('[data-item="/about"] .pp-tag')!.textContent).toBe("3 things to replace");
+  });
+
+  it("moves a page with its buttons, past links that are not listed, says so, and keeps focus on the button", () => {
+    const onMenuChange = vi.fn();
+    const props = { rows, onMenuChange, githubOn: true, liveKnown: true };
+    const { rerender } = render(<PagesPanel {...props} menu={menu} />);
+    fireEvent.click(move("Contact", "up"));
+    expect(hrefs(onMenuChange.mock.calls[0]!)).toEqual(["/", "https://example.com", "/contact", "/about"]);
+    expect(screen.getByText(/Moved Contact up\. Position 1 of 2 in the list\./)).toBeTruthy();
+    rerender(<PagesPanel {...props} menu={onMenuChange.mock.calls[0]![0]} />);
+    expect(names("In your site’s menu")).toEqual(["Contact", "About"]);
+    expect(document.activeElement).toBe(move("Contact", "up"));
   });
 
   it("says so when a menu change can't be saved to the site, and Try again saves it again", async () => {
     const onMenuChange = vi.fn().mockResolvedValueOnce("The menu change wasn't saved to your site: offline.").mockResolvedValueOnce(null);
     render(<PagesPanel rows={rows} menu={menu} onMenuChange={onMenuChange} githubOn liveKnown />);
-    fireEvent.keyDown(screen.getByRole("button", { name: /^Reorder Contact\. Number 3 of 3 in the menu/ }), { key: "ArrowUp" });
+    fireEvent.click(move("Contact", "up"));
     expect((await screen.findByRole("alert")).textContent).toContain("wasn't saved to your site");
     fireEvent.click(screen.getByRole("button", { name: "Try again" }));
     await waitFor(() => expect(screen.queryByRole("alert")).toBeNull());
@@ -110,28 +136,24 @@ describe("pages-panel: the panel", () => {
 
   it("says when a page is already at the end instead of doing nothing", () => {
     const onMenuChange = show();
-    fireEvent.keyDown(screen.getByRole("button", { name: /^Reorder Home/ }), { key: "ArrowUp" });
+    expect(move("About", "up").getAttribute("aria-disabled")).toBe("true");
+    fireEvent.click(move("About", "up"));
     expect(onMenuChange).not.toHaveBeenCalled();
-    expect(screen.getByText("Home is already first in the menu.")).toBeTruthy();
+    expect(screen.getByText("About is already first in the list.")).toBeTruthy();
   });
 
-  it("has Move up, Move down, Add to menu and Take out of menu in each page's menu", () => {
+  it("has Add to menu and Take out of menu in each page's menu", () => {
     const onMenuChange = show();
-    {
-      const menu = opened("About");
-      act(() => within(menu).getByRole("button", { name: "Move down" }).click());
-    }
-    expect(onMenuChange.mock.calls[0]![0].map((l: MenuLink) => l.href)).toEqual(["/", "https://example.com", "/contact", "/about"]);
     {
       const menu = opened("Contact");
       act(() => within(menu).getByRole("button", { name: "Take out of menu" }).click());
     }
-    expect(onMenuChange.mock.calls[1]![0].map((l: MenuLink) => l.href)).toEqual(["/", "https://example.com", "/about"]);
+    expect(hrefs(onMenuChange.mock.calls[0]!)).toEqual(["/", "https://example.com", "/about"]);
     {
       const menu = opened("Thank you");
       act(() => within(menu).getByRole("button", { name: "Add to menu" }).click());
     }
-    expect(onMenuChange.mock.calls[2]![0].at(-1)).toEqual({ label: "Thank you", href: "/thanks" });
+    expect(onMenuChange.mock.calls[1]![0].at(-1)).toEqual({ label: "Thank you", href: "/thanks" });
   });
 
   it("says why a page can't be added when the menu is full", () => {
@@ -153,9 +175,9 @@ describe("pages-panel: the panel", () => {
       fireEvent.dragOver(to);
       fireEvent.drop(to);
     };
-    dragOnto("/contact", item("/"));
-    expect(onMenuChange.mock.calls[0]![0].map((l: MenuLink) => l.href)).toEqual(["/contact", "/", "https://example.com", "/about"]);
-    dragOnto("/thanks", group("In the menu").querySelector(".pp-list")!);
+    dragOnto("/contact", item("/about"));
+    expect(onMenuChange.mock.calls[0]![0].map((l: MenuLink) => l.href)).toEqual(["/", "https://example.com", "/contact", "/about"]);
+    dragOnto("/thanks", group("In your site’s menu").querySelector(".pp-list")!);
     expect(onMenuChange.mock.calls[1]![0].at(-1).href).toBe("/thanks");
     dragOnto("/about", group("Not in the menu").querySelector(".pp-list")!);
     expect(onMenuChange.mock.calls[2]![0].map((l: MenuLink) => l.href)).toEqual(["/", "https://example.com", "/contact"]);
@@ -164,7 +186,7 @@ describe("pages-panel: the panel", () => {
   it("keeps drag out of a panel that can't save the menu", () => {
     show({ onMenuChange: undefined });
     expect(document.querySelector(".pp-row[draggable='true']")).toBeNull();
-    expect((screen.getByRole("button", { name: /^Reorder Home/ }) as HTMLButtonElement).disabled).toBe(true);
+    expect(screen.queryByRole("button", { name: /^Move / })).toBeNull();
   });
 
   it("puts a page's settings behind its menu: a link to the page with settings open", () => {

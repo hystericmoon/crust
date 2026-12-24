@@ -1,5 +1,5 @@
 /* F095: "Magic touch" (owner chose B on 2026-11-24, design: https://claude.ai/artifact/3SHVDpiz7maCa6JKafr2kP).
-   Softer corners, a hairline highlight on primary buttons, cards with a tinted footer, status pills, a glow that
+   Softer corners, a hairline highlight on primary buttons, cards with a tinted footer, a glow that
    plays once when a row is selected, a faint spotlight on cards, and one coloured edge: the Publish button.
    Colours are the F085 tokens only (the guard test fails on raw colours). Motion plays once and stops, and is
    off under "reduce motion" (WCAG 2.2.2, 2.3.3). Every rule starts with :root so import order never matters. */
@@ -46,13 +46,6 @@
   background: radial-gradient(170px circle at var(--mx, 50%) var(--my, 50%), var(--app-acc-soft), transparent 70%);
 }
 :root :is(.lg-card, .tp-card):hover::before { opacity: 1; }
-
-:root .pp-row { position: relative; border-radius: var(--app-r-field); }
-
-/* Status as a pill. The words say the status; the colour only backs them up. */
-:root .pp-status { padding: 2px 9px; border-radius: 12px; background: var(--app-hover); color: var(--app-mute); font-weight: 500; }
-:root .pp-status.is-live { background: var(--app-ok-soft); color: var(--app-ok); }
-:root .pp-status:is(.is-new, .is-edited) { background: var(--app-warn-soft); color: var(--app-warn); }
 
 /* Focus: the 3px ring stays; fields also get a soft halo. */
 :root :is(.st-input, .af-addsec-search input, .pp-find input):focus-visible { box-shadow: 0 0 0 6px var(--app-acc-soft); }

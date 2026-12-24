@@ -66,21 +66,32 @@ describe("Posts screen (F035)", () => {
     expect(checkNewPost({ title: "A", slug: "A B", date: "" }, []).date).toBe("Pick a date.");
   });
 
-  it("A110: the Delete button uses the same danger colour as on the Sites list", async () => {
+  it("A110: Delete, in the row's menu, uses the app's one danger colour", async () => {
     api.listPosts.mockResolvedValue({ ok: true, posts: [summary("old", "Old one", "2026-01-02")], blog: { title: "Blog", intro: "" } });
     render(<PostList siteName="Haho" githubOn language="en" />);
-    const btn = await waitFor(() => screen.getByRole("button", { name: "Delete Old one" }));
-    expect(btn.className).toContain("po-ask");
-    const css = readFileSync("apps/admin/src/posts/posts.css", "utf8");
-    expect(css).toMatch(/\.po-ask \{ color: var\(--st-danger\); border-color: var\(--st-danger\); \}/);
+    fireEvent.click(await screen.findByRole("button", { name: "More for Old one" }));
+    expect(screen.getByRole("button", { name: "Delete" }).className).toContain("pp-danger");
+    expect(readFileSync("apps/admin/src/pages-panel/pages-panel.css", "utf8")).toMatch(/\.pp-danger \{ color: var\(--app-danger\); \}/);
+  });
+
+  it("closes the menu with Escape, and labels only what is out of the ordinary (F148)", async () => {
+    api.listPosts.mockResolvedValue({ ok: true, posts: [summary("old", "Old one", "2026-01-02")], blog: { title: "Blog", intro: "" } });
+    saveLocalPost(newPost("Draft", "draft", "2026-10-30"), false);
+    render(<PostList siteName="Haho" githubOn language="en" />);
+    const more = await screen.findByRole("button", { name: "More for Old one" });
+    expect([...document.querySelectorAll(".pp-tag")].map((t) => t.textContent)).toEqual(["Only in this browser"]);
+    fireEvent.click(more);
+    fireEvent.keyDown(screen.getByRole("list", { name: "Old one" }), { key: "Escape" });
+    expect(screen.queryByRole("list", { name: "Old one" })).toBeNull();
+    await waitFor(() => expect(document.activeElement).toBe(more));
   });
 
   it("deletes a post after asking", async () => {
     api.listPosts.mockResolvedValue({ ok: true, posts: [summary("old", "Old one", "2026-01-02")], blog: { title: "Blog", intro: "" } });
     api.deletePost.mockResolvedValue({ ok: true });
     render(<PostList siteName="Haho" githubOn language="en" />);
-    await waitFor(() => expect(screen.getByRole("button", { name: "Delete Old one" })).toBeTruthy());
-    act(() => fireEvent.click(screen.getByRole("button", { name: "Delete Old one" })));
+    fireEvent.click(await screen.findByRole("button", { name: "More for Old one" }));
+    fireEvent.click(screen.getByRole("button", { name: "Delete" }));
     api.listPosts.mockResolvedValue({ ok: true, posts: [], blog: { title: "Blog", intro: "" } });
     await act(async () => fireEvent.click(screen.getByRole("button", { name: "Delete post" })));
     expect(api.deletePost).toHaveBeenCalledWith("old");

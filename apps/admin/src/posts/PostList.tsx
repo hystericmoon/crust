@@ -3,11 +3,13 @@
  * the blog list page's title and intro. Posts are edited in the builder
  * like pages and go live with the next Publish.
  */
-import { formatPostDate, isValidDate, isValidSlug, newPost, postLimits, postPath, slugFor, today, type BlogSettings } from "@crust/blocks";
+import { defaultBlog, formatPostDate, isValidDate, isValidSlug, newPost, postLimits, postPath, slugFor, today, type BlogSettings } from "@crust/blocks";
 import { useEffect, useId, useRef, useState, type FormEvent } from "react";
 import { deletePost, saveBlog, savePost } from "../api-client";
 import { designScreenHref } from "../app-frame/SiteNav";
 import { loadPostRows, removeLocalPost, saveLocalPost, type PostRow } from "./store";
+import { FrameIcon } from "../app-frame/icons";
+import { PostThumb } from "../thumbs/Thumb";
 import { AppTopBar } from "../app-frame/AppTopBar";
 
 export const postEditHref = (slug: string) => `#/post?slug=${encodeURIComponent(slug)}`;
@@ -37,6 +39,7 @@ export function PostList({ siteName, githubOn, language }: { siteName: string; g
   const [message, setMessage] = useState("");
   const [creating, setCreating] = useState(false);
   const [confirming, setConfirming] = useState<string | null>(null);
+  const [open, setOpen] = useState<string | null>(null);
   const [version, setVersion] = useState(0);
   const newRef = useRef<HTMLButtonElement>(null);
   const headingRef = useRef<HTMLHeadingElement>(null);
@@ -48,6 +51,17 @@ export function PostList({ siteName, githubOn, language }: { siteName: string; g
       setError(r.error ?? "");
     });
   }, [githubOn, version]);
+
+  // A menu closes on a click elsewhere.
+  useEffect(() => {
+    if (open === null) return;
+    const away = (e: MouseEvent) => {
+      if (!(e.target instanceof Node) || !document.getElementById(`post-${open}`)?.contains(e.target)) setOpen(null);
+    };
+    document.addEventListener("mousedown", away);
+    return () => document.removeEventListener("mousedown", away);
+  }, [open]);
+  const focusLater = (id: string) => requestAnimationFrame(() => document.getElementById(id)?.focus());
 
   const create = async (input: { title: string; slug: string; date: string }): Promise<string | null> => {
     const post = newPost(input.title, input.slug, input.date);
@@ -81,12 +95,13 @@ export function PostList({ siteName, githubOn, language }: { siteName: string; g
       <AppTopBar
         siteName={siteName}
         where={
-          <h1 className="af-title">
+          <h1 className="af-title" ref={headingRef} tabIndex={-1}>
             <span className="pg-sr">{siteName}: </span>Posts
           </h1>
         }
         tools={
           <button ref={newRef} type="button" className="st-button" aria-expanded={creating} aria-controls="new-post" onClick={() => setCreating((c) => !c)}>
+            <FrameIcon name="add" />
             New post
           </button>
         }
@@ -103,13 +118,7 @@ export function PostList({ siteName, githubOn, language }: { siteName: string; g
           />
         ) : null}
 
-        <section className="st-card" aria-labelledby="posts-h">
-          <h2 id="posts-h" ref={headingRef} tabIndex={-1}>
-            Posts
-          </h2>
-          <p className="st-lede po-lede">
-            News, notes or portfolio pieces, newest first, listed at /blog/ with an RSS feed. They go live when you publish.
-          </p>
+        <div className="pp">
           {error ? (
             <p className="st-error" role="alert">
               {error}
@@ -119,63 +128,100 @@ export function PostList({ siteName, githubOn, language }: { siteName: string; g
             {message}
           </p>
           {rows === null ? (
-            <p>Loading…</p>
+            <p role="status">Loading posts…</p>
           ) : rows.length === 0 ? (
             <p className="po-empty">No posts yet. Press “New post” to write the first one; the blog appears on your site once it has a post.</p>
           ) : (
-            <ul className="po-list">
-              {rows.map((row) => (
-                <li key={row.slug} className="po-row">
-                  <div className="po-main">
-                    <a className="po-title" href={postEditHref(row.slug)}>
-                      {row.title || "Untitled post"}
-                    </a>
-                    <span className="po-meta">
-                      <time dateTime={row.date}>{formatPostDate(row.date, language)}</time> · {postPath(row.slug)}/
-                      {row.localChanges ? " · Draft in this browser" : ""}
-                    </span>
-                  </div>
-                  {confirming === row.slug ? (
-                    <div className="po-confirm" role="group" aria-label={`Delete “${row.title}”?`}>
-                      <span>Delete this post?</span>
-                      <button type="button" id={`delete-${row.slug}`} className="st-button pg-small po-danger" onClick={() => void remove(row)}>
-                        Delete post
-                      </button>
+            <ul className="pp-list" aria-label="Posts, newest first">
+              {rows.map((row) => {
+                const name = row.title || "Untitled post";
+                const isOpen = open === row.slug;
+                return (
+                  <li key={row.slug} id={`post-${row.slug}`} className="pp-item">
+                    <div className="pp-row">
+                      <PostThumb row={row} blog={blog ?? defaultBlog} />
+                      <span className="pp-name">
+                        <a href={postEditHref(row.slug)}>{name}</a>
+                        <small>
+                          <time dateTime={row.date}>{formatPostDate(row.date, language)}</time>
+                        </small>
+                      </span>
+                      {row.localChanges ? (
+                        <span className="pp-tags">
+                          <span className="pp-tag is-local">{row.inRepo && githubOn ? "Changes not saved" : "Only in this browser"}</span>
+                        </span>
+                      ) : null}
+                      <a className="st-button pp-edit" href={postEditHref(row.slug)} aria-label={`Edit ${name}`}>
+                        Edit
+                      </a>
                       <button
                         type="button"
-                        className="st-button pg-small"
-                        onClick={() => {
-                          setConfirming(null);
-                          requestAnimationFrame(() => document.getElementById(`ask-${row.slug}`)?.focus());
-                        }}
+                        id={`more-${row.slug}`}
+                        className="pp-more"
+                        aria-label={`More for ${name}`}
+                        aria-expanded={isOpen}
+                        aria-controls={isOpen ? `menu-${row.slug}` : undefined}
+                        onClick={() => setOpen(isOpen ? null : row.slug)}
                       >
-                        Keep it
+                        <FrameIcon name="more" size={20} />
                       </button>
                     </div>
-                  ) : (
-                    <button
-                      type="button"
-                      id={`ask-${row.slug}`}
-                      className="st-button pg-small po-ask"
-                      onClick={() => {
-                        setConfirming(row.slug);
-                        requestAnimationFrame(() => document.getElementById(`delete-${row.slug}`)?.focus());
-                      }}
-                    >
-                      Delete<span className="pg-sr"> {row.title}</span>
-                    </button>
-                  )}
-                </li>
-              ))}
+                    {isOpen ? (
+                      <ul
+                        id={`menu-${row.slug}`}
+                        className="pp-menu"
+                        aria-label={name}
+                        onKeyDown={(e) => {
+                          if (e.key !== "Escape") return;
+                          setOpen(null);
+                          focusLater(`more-${row.slug}`);
+                        }}
+                      >
+                        <li>
+                          <button
+                            type="button"
+                            className="pp-danger"
+                            onClick={() => {
+                              setOpen(null);
+                              setConfirming(row.slug);
+                              focusLater(`delete-${row.slug}`);
+                            }}
+                          >
+                            Delete
+                          </button>
+                        </li>
+                      </ul>
+                    ) : null}
+                    {confirming === row.slug ? (
+                      <div className="po-confirm" role="group" aria-label={`Delete “${name}”?`}>
+                        <span>Delete this post?</span>
+                        <button type="button" id={`delete-${row.slug}`} className="st-button pg-small po-danger" onClick={() => void remove(row)}>
+                          Delete post
+                        </button>
+                        <button
+                          type="button"
+                          className="st-button pg-small"
+                          onClick={() => {
+                            setConfirming(null);
+                            focusLater(`more-${row.slug}`);
+                          }}
+                        >
+                          Keep it
+                        </button>
+                      </div>
+                    ) : null}
+                  </li>
+                );
+              })}
             </ul>
           )}
-        </section>
+          {/* F145: how they look is in Design, with the rest of the site's look. */}
+          <p className="po-design">
+            Want to change how all posts look? <a href={designScreenHref("special-pages")}>Open it in Design</a>
+          </p>
+        </div>
 
         {blog ? <BlogSettingsForm blog={blog} githubOn={githubOn} onSaved={setBlog} /> : null}
-        {/* F145: how they look is in Design, with the rest of the site's look. */}
-        <p className="po-design">
-          How posts and the blog page look is in <a href={designScreenHref("special-pages")}>Design, Special pages</a>.
-        </p>
       </main>
     </div>
   );
@@ -305,7 +351,7 @@ function BlogSettingsForm({ blog, githubOn, onSaved }: { blog: BlogSettings; git
   return (
     <section className="st-card" aria-labelledby={`${id}-h`}>
       <h2 id={`${id}-h`}>Blog page</h2>
-      <p className="st-lede">The list of posts at /blog/. Add it to your menu in Design.</p>
+      <p className="st-lede">The list of all posts, at /blog/, with an RSS feed. Add it to your menu in Design.</p>
       <form className="po-form" onSubmit={(e) => void save(e)} noValidate>
         <div className="pg-field">
           <label className="st-field-label" htmlFor={`${id}-title`}>

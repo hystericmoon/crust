@@ -1,23 +1,25 @@
 /**
- * F091 Pages panel (direction A of https://claude.ai/artifact/Py2BWv56W8cCrUw7FVYmy2):
- * every page in two groups, "In the menu" (in menu order) and "Not in the
- * menu". Reorder by dragging a row, or with the Up and Down arrow keys on its
- * grip, or with Move up / Move down in its menu. The dot is always paired with
- * words. Each page's menu holds its settings (title, search and sharing),
- * address, duplicate and delete. It is the list on the Pages screen (F146: the
- * editor no longer has its own copy).
+ * The list on the Pages screen (F091, redrawn in F148 as on https://claude.ai/artifact/QacXLBECMEUHf8jd9hA33e):
+ * Home, then "In your site's menu" in menu order, then "Not in the menu". Each row: a small picture of the page, its
+ * name and address, a label only when something is out of the ordinary, Move up and Move down (menu pages; a row can
+ * be dragged too), Edit, and a menu with settings, address, duplicate and delete.
  */
 import { placeholderSummary, type MenuLink } from "@crust/blocks";
-import { useEffect, useId, useRef, useState, type KeyboardEvent } from "react";
+import { useEffect, useId, useRef, useState, type ReactNode, type RefObject } from "react";
 import type { DeletedPage } from "../api-client";
+import { FrameIcon } from "../app-frame/icons";
+import { designScreenHref } from "../app-frame/SiteNav";
 import { DeleteDialog, focusAfterDialog, RenameDialog, type LinkingPage, type PageAction } from "../pages/PageActions";
-import { FIND_FROM, matchesQuery, pageStatus } from "../pages/list-view";
+import { exceptionOf, FIND_FROM, matchesQuery } from "../pages/list-view";
 import type { PageRow } from "../pages/store";
+import { PageThumb } from "../thumbs/Thumb";
 import { breakablePath, editHref, relinkedNote, settingsHref } from "./format";
-import { addPage, atKey, groupPages, moveBefore, moveStep, positionOf, sameAt, takeOut, type MenuEntry, type MenuPath } from "./model";
+import { addPage, atKey, groupPages, moveBefore, moveStep, otherLinks, positionOf, sameAt, takeOut, type MenuEntry, type MenuPath } from "./model";
 import { RecentlyDeleted } from "./RecentlyDeleted";
 
 export interface PagesPanelProps {
+  /** The screen's heading: focus goes there after a page is changed or gone. */
+  headingRef?: RefObject<HTMLElement | null>;
   /** null while loading. */
   rows: PageRow[] | null;
   /** The header menu; the pages it links to are "In the menu". */
@@ -41,6 +43,7 @@ export interface PagesPanelProps {
 type Drag = { kind: "in"; at: MenuPath } | { kind: "out"; row: PageRow };
 
 export function PagesPanel({
+  headingRef,
   rows,
   menu,
   onMenuChange,
@@ -66,10 +69,9 @@ export function PagesPanel({
   const [dialog, setDialog] = useState<{ kind: "rename" | "delete"; row: PageRow } | null>(null);
   const [busy, setBusy] = useState<string | null>(null);
   const [over, setOver] = useState<string | null>(null);
-  const headingRef = useRef<HTMLHeadingElement>(null);
   const rootRef = useRef<HTMLDivElement>(null);
   const drag = useRef<Drag | null>(null);
-  const focusGrip = useRef<string | null>(null);
+  const focusMove = useRef<{ path: string; by: -1 | 1 } | null>(null);
 
   const find = (attr: string, value: string) =>
     Array.from(rootRef.current?.querySelectorAll<HTMLElement>(`[${attr}]`) ?? []).find((el) => el.getAttribute(attr) === value) ?? null;
@@ -91,21 +93,29 @@ export function PagesPanel({
     return () => document.removeEventListener("mousedown", away);
   }, [open]);
 
-  // After a move, the grip that was used keeps focus.
+  // After a move, the button that was pressed keeps focus, wherever its row went.
   useEffect(() => {
-    if (!focusGrip.current) return;
-    const key = focusGrip.current;
-    focusGrip.current = null;
-    find("data-grip", key)?.focus();
+    if (!focusMove.current) return;
+    const { path, by } = focusMove.current;
+    focusMove.current = null;
+    find("data-move", `${by} ${path}`)?.focus();
   });
 
   const all = rows ?? [];
-  const isPage = (href: string) => all.some((r) => r.path === href);
-  const full = groupPages(all, menu);
+  // Home has a group of its own, so the other pages move past it, as they do past links that are not pages.
+  const isListed = (href: string) => href !== "/" && all.some((r) => r.path === href);
+  const listed = (m: MenuLink[], from = all) => groupPages(from.filter((r) => r.path !== "/"), m);
+  const full = listed(menu);
+  const homeInMenu = groupPages(all, menu).inMenu.find((e) => e.row.path === "/");
   const showTools = all.length >= FIND_FROM;
   const shown = showTools && query.trim() ? all.filter((r) => matchesQuery(r, query)) : all;
-  const groups = groupPages(shown, menu);
+  const finding = showTools && !!query.trim();
+  const groups = listed(menu, shown);
+  const home = shown.find((r) => r.path === "/");
+  const elsewhere = otherLinks(menu, all.map((r) => r.path));
   const canMenu = !!onMenuChange;
+  // While finding, a move would jump over pages that are not shown.
+  const canMove = canMenu && !finding;
   const canChange = (row: PageRow) => row.path !== "/" && (githubOn || !row.inRepo) && !!onRename && !!onDelete;
   const canSave = (row: PageRow) => githubOn && row.localChanges && !!onSaveDraft;
 
@@ -116,29 +126,25 @@ export function PagesPanel({
     const failed = await onMenuChange!(next);
     if (typeof failed === "string") setMenuFailure({ message: failed, menu: next });
   };
-  const commit = (next: MenuLink[] | null, said: string, grip?: string) => {
+  const commit = (next: MenuLink[] | null, said: string, used?: { path: string; by: -1 | 1 }) => {
     if (!next) return false;
     void saveMenu(next);
     setMoved(said);
-    if (grip) focusGrip.current = grip;
+    if (used) focusMove.current = used;
     return true;
   };
-  const gripKeyFor = (menuNext: MenuLink[], row: PageRow) => {
-    const e = groupPages(all, menuNext).inMenu.find((x) => x.row.path === row.path);
-    return e ? atKey(e.at) : undefined;
-  };
   const placeSaid = (menuNext: MenuLink[], row: PageRow) => {
-    const g = groupPages(all, menuNext).inMenu;
-    return `Position ${positionOf(g, g.find((x) => x.row.path === row.path)?.at ?? [0])} of ${g.length} in the menu.`;
+    const g = listed(menuNext).inMenu;
+    return `Position ${positionOf(g, g.find((x) => x.row.path === row.path)?.at ?? [0])} of ${g.length} in the list.`;
   };
 
   const step = (entry: MenuEntry, by: -1 | 1) => {
-    const next = moveStep(menu, entry.at, by, isPage);
+    const next = moveStep(menu, entry.at, by, isListed);
     if (!next) {
-      setMoved(`${entry.row.title} is already ${by < 0 ? "first" : "last"} in the menu.`);
+      setMoved(`${entry.row.title} is already ${by < 0 ? "first" : "last"} in ${entry.under ? `“${entry.under}”` : "the list"}.`);
       return;
     }
-    commit(next, `Moved ${entry.row.title} ${by < 0 ? "up" : "down"}. ${placeSaid(next, entry.row)}`, gripKeyFor(next, entry.row));
+    commit(next, `Moved ${entry.row.title} ${by < 0 ? "up" : "down"}. ${placeSaid(next, entry.row)}`, { path: entry.row.path, by });
   };
   const add = (row: PageRow, before: MenuPath | null = null) => {
     const next = addPage(menu, row, before);
@@ -146,19 +152,15 @@ export function PagesPanel({
       setMoved(`The menu is full. Take a page out first to add ${row.title}.`);
       return;
     }
-    commit(next, `Added ${row.title} to the menu. ${placeSaid(next, row)}`, gripKeyFor(next, row));
+    commit(next, `Added ${row.title} to the menu.${row.path === "/" ? "" : ` ${placeSaid(next, row)}`}`);
+    focusAfterDialog(moreRef(row));
   };
   const out = (entry: MenuEntry) => {
     commit(takeOut(menu, entry.at), `Took ${entry.row.title} out of the menu.`);
+    focusAfterDialog(moreRef(entry.row));
   };
 
-  const gripKey = (entry: MenuEntry, e: KeyboardEvent) => {
-    if (e.key !== "ArrowUp" && e.key !== "ArrowDown") return;
-    e.preventDefault();
-    step(entry, e.key === "ArrowUp" ? -1 : 1);
-  };
-
-  // --- drag and drop (the keyboard has the grip's arrows and the menu) ---
+  // --- drag and drop (the keyboard has Move up, Move down, and Add to menu and Take out of menu in each row's menu) ---
   const startDrag = (d: Drag) => (e: React.DragEvent) => {
     drag.current = d;
     e.dataTransfer?.setData("text/plain", d.kind === "in" ? atKey(d.at) : d.row.path);
@@ -169,7 +171,7 @@ export function PagesPanel({
     setOver(null);
   };
   const allow = (key: string) => (e: React.DragEvent) => {
-    if (!drag.current || !canMenu) return;
+    if (!drag.current || !canMove) return;
     e.preventDefault();
     setOver(key);
   };
@@ -178,18 +180,18 @@ export function PagesPanel({
     e.stopPropagation();
     const d = drag.current;
     endDrag();
-    if (!d || !canMenu) return;
+    if (!d || !canMove) return;
     if (d.kind === "in") {
       const next = moveBefore(menu, d.at, before);
       const row = full.inMenu.find((x) => sameAt(x.at, d.at))?.row;
-      if (next && row) commit(next, `Moved ${row.title}. ${placeSaid(next, row)}`, gripKeyFor(next, row));
+      if (next && row) commit(next, `Moved ${row.title}. ${placeSaid(next, row)}`);
     } else add(d.row, before);
   };
   const dropOut = (e: React.DragEvent) => {
     e.preventDefault();
     const d = drag.current;
     endDrag();
-    if (!d || !canMenu || d.kind !== "in") return;
+    if (!d || !canMove || d.kind !== "in") return;
     const entry = full.inMenu.find((x) => sameAt(x.at, d.at));
     if (entry) out(entry);
   };
@@ -199,7 +201,7 @@ export function PagesPanel({
     action.then((failed) => {
       if (!failed) {
         setDone(typeof message === "string" ? message : message());
-        focusAfterDialog(() => headingRef.current);
+        focusAfterDialog(() => headingRef?.current ?? null);
       }
       return failed;
     });
@@ -236,64 +238,81 @@ export function PagesPanel({
   const moreRef = (row: PageRow) => () => find("data-more", row.path);
 
   const renderRow = (row: PageRow, entry?: MenuEntry) => {
-    const status = pageStatus(row, githubOn, liveKnown);
-    const key = entry ? `in-${atKey(entry.at)}` : `out-${row.path}`;
+    const status = exceptionOf(row, githubOn, liveKnown);
+    const isHome = row.path === "/";
+    const name = row.title || row.path;
+    const key = entry && !isHome ? `in-${atKey(entry.at)}` : `out-${row.path}`;
     const menuId = `${id}-m-${row.path}`;
     const isOpen = open === row.path;
-    const top = entry && entry.at.length === 1;
+    const top = !isHome && entry?.at.length === 1;
     const choose = (fn: () => void) => () => {
       setOpen(null);
       fn();
     };
+    const move = (by: -1 | 1): ReactNode => (
+      <button
+        type="button"
+        className="pp-move"
+        data-move={`${by} ${row.path}`}
+        aria-label={`Move ${name} ${by < 0 ? "up" : "down"} in the menu`}
+        // It stays focusable at the end of the list, so the keyboard keeps its place.
+        aria-disabled={moveStep(menu, entry!.at, by, isListed) === null || undefined}
+        onClick={() => step(entry!, by)}
+      >
+        <FrameIcon name={by < 0 ? "up" : "down"} size={20} />
+      </button>
+    );
     return (
       <li
-        key={key}
+        key={row.path}
         className={`pp-item${over === key ? " is-over" : ""}`}
         data-item={row.path}
         onDragOver={top ? allow(key) : undefined}
         onDragLeave={() => setOver((o) => (o === key ? null : o))}
-        onDrop={top ? dropOnMenu(entry.at) : undefined}
+        onDrop={top ? dropOnMenu(entry!.at) : undefined}
       >
         <div
           className="pp-row"
-          draggable={canMenu && !!(top || !entry)}
-          onDragStart={canMenu ? startDrag(entry ? { kind: "in", at: entry.at } : { kind: "out", row }) : undefined}
+          draggable={canMove && !isHome && (top || !entry)}
+          onDragStart={canMove && !isHome ? startDrag(entry ? { kind: "in", at: entry.at } : { kind: "out", row }) : undefined}
           onDragEnd={endDrag}
         >
-          {entry ? (
-            <button
-              type="button"
-              className="pp-grip"
-              data-grip={atKey(entry.at)}
-              disabled={!canMenu}
-              aria-label={`Reorder ${row.title}. Number ${positionOf(full.inMenu, entry.at)} of ${full.inMenu.length} in the menu. Press the up or down arrow key to move it.`}
-              onKeyDown={(e) => gripKey(entry, e)}
-            >
-              <svg width="12" height="16" viewBox="0 0 12 16" aria-hidden="true" focusable="false">
-                <path d="M3 3h.01M9 3h.01M3 8h.01M9 8h.01M3 13h.01M9 13h.01" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" />
-              </svg>
-            </button>
-          ) : null}
-          <span className={`pp-dot is-${status.key}`} aria-hidden="true" />
+          <PageThumb row={row} />
           <span className="pp-name">
-            <a href={editHref(row.path)}>{row.title || row.path}</a>
+            <a href={editHref(row.path)} draggable={false}>
+              {name}
+            </a>
             <small>
               {breakablePath(row.path)}
               {entry?.under ? ` · in the “${entry.under}” dropdown` : ""}
+              {isHome && entry ? " · also in your site’s menu" : ""}
             </small>
-            {row.placeholders ? <span className="pp-replace">{placeholderSummary(row.placeholders)}</span> : null}
           </span>
-          <span className={`pp-status is-${status.key}`}>{status.label}</span>
+          {row.placeholders || status ? (
+            <span className="pp-tags">
+              {row.placeholders ? <span className="pp-tag is-sample">{placeholderSummary(row.placeholders)}</span> : null}
+              {status ? <span className={`pp-tag is-${status.key}`}>{status.label}</span> : null}
+            </span>
+          ) : null}
+          {entry && !isHome && canMove ? (
+            <span className="pp-moves">
+              {move(-1)}
+              {move(1)}
+            </span>
+          ) : null}
+          <a className="st-button pp-edit" href={editHref(row.path)} aria-label={`Edit ${name}`} draggable={false}>
+            Edit
+          </a>
           <button
             type="button"
             className="pp-more"
             data-more={row.path}
-            aria-label={`More for ${row.title}`}
+            aria-label={`More for ${name}`}
             aria-expanded={isOpen}
             aria-controls={isOpen ? menuId : undefined}
             onClick={() => setOpen(isOpen ? null : row.path)}
           >
-            <span aria-hidden="true">⋯</span>
+            <FrameIcon name="more" size={20} />
           </button>
         </div>
         {isOpen ? (
@@ -312,20 +331,6 @@ export function PagesPanel({
             <li>
               <a href={settingsHref(row.path)}>Page settings</a>
             </li>
-            {entry ? (
-              <>
-                <li>
-                  <button type="button" onClick={choose(() => step(entry, -1))}>
-                    Move up
-                  </button>
-                </li>
-                <li>
-                  <button type="button" onClick={choose(() => step(entry, 1))}>
-                    Move down
-                  </button>
-                </li>
-              </>
-            ) : null}
             {canMenu ? (
               <li>
                 {entry ? (
@@ -395,11 +400,6 @@ export function PagesPanel({
 
   return (
     <div ref={rootRef} className="pp">
-      <div className="pp-head">
-        <h2 id={`${id}-h`} ref={headingRef} tabIndex={-1}>
-          Pages
-        </h2>
-      </div>
       {sourceNote ? <p className="st-lede pp-lede">{sourceNote}</p> : null}
       {loadError ? (
         <div className="pg-load-error">
@@ -459,6 +459,7 @@ export function PagesPanel({
               </p>
             </div>
           ) : null}
+          {finding ? null : <SampleBanner rows={all.filter((r) => r.placeholders)} />}
           {shown.length === 0 ? (
             <div className="pg-no-match">
               <p>No pages match “{query.trim()}”.</p>
@@ -468,38 +469,50 @@ export function PagesPanel({
             </div>
           ) : (
             <>
-              <section aria-labelledby={`${id}-in`} className="pp-group">
-                <h3 id={`${id}-in`} className="pp-group-title">
-                  In the menu
-                </h3>
-                <ul
-                  className={`pp-list${over === "in-end" ? " is-over" : ""}`}
-                  onDragOver={allow("in-end")}
-                  onDragLeave={() => setOver((o) => (o === "in-end" ? null : o))}
-                  onDrop={dropOnMenu(null)}
-                >
-                  {groups.inMenu.map((e) => renderRow(e.row, e))}
-                  {groups.inMenu.length === 0 ? (
-                    <li className="pp-empty">{query.trim() ? "None of these." : "No pages in the menu yet. Drag one here, or use “Add to menu” in its menu."}</li>
+              {home ? (
+                <section aria-labelledby={`${id}-home`} className="pp-group">
+                  <h2 id={`${id}-home`} className="pp-group-title">
+                    First page visitors see
+                  </h2>
+                  <ul className="pp-list">{renderRow(home, homeInMenu)}</ul>
+                </section>
+              ) : null}
+              {groups.inMenu.length || !finding ? (
+                <section aria-labelledby={`${id}-in`} className="pp-group">
+                  <h2 id={`${id}-in`} className="pp-group-title">
+                    In your site’s menu
+                  </h2>
+                  <ul
+                    className={`pp-list${over === "in-end" ? " is-over" : ""}`}
+                    onDragOver={allow("in-end")}
+                    onDragLeave={() => setOver((o) => (o === "in-end" ? null : o))}
+                    onDrop={dropOnMenu(null)}
+                  >
+                    {groups.inMenu.map((e) => renderRow(e.row, e))}
+                    {groups.inMenu.length === 0 ? <li className="pp-empty">No other pages in the menu yet. Open a page’s “⋯” and choose “Add to menu”.</li> : null}
+                  </ul>
+                  {elsewhere.length && !finding ? (
+                    <p className="pp-also">
+                      Also in the menu: {elsewhere.join(", ")}. <a href={designScreenHref("site-header")}>Change the whole menu in Design</a>
+                    </p>
                   ) : null}
-                </ul>
-              </section>
-              <section aria-labelledby={`${id}-out`} className="pp-group">
-                <h3 id={`${id}-out`} className="pp-group-title">
-                  Not in the menu
-                </h3>
-                <ul
-                  className={`pp-list${over === "out" ? " is-over" : ""}`}
-                  onDragOver={allow("out")}
-                  onDragLeave={() => setOver((o) => (o === "out" ? null : o))}
-                  onDrop={dropOut}
-                >
-                  {groups.notInMenu.map((r) => renderRow(r))}
-                  {groups.notInMenu.length === 0 ? (
-                    <li className="pp-empty">{query.trim() ? "None of these." : "Every page is in the menu."}</li>
-                  ) : null}
-                </ul>
-              </section>
+                </section>
+              ) : null}
+              {groups.notInMenu.length ? (
+                <section aria-labelledby={`${id}-out`} className="pp-group">
+                  <h2 id={`${id}-out`} className="pp-group-title">
+                    Not in the menu
+                  </h2>
+                  <ul
+                    className={`pp-list${over === "out" ? " is-over" : ""}`}
+                    onDragOver={allow("out")}
+                    onDragLeave={() => setOver((o) => (o === "out" ? null : o))}
+                    onDrop={dropOut}
+                  >
+                    {groups.notInMenu.map((r) => renderRow(r))}
+                  </ul>
+                </section>
+              ) : null}
             </>
           )}
         </>
@@ -531,6 +544,27 @@ export function PagesPanel({
         />
       ) : null}
       {dialog?.kind === "delete" ? <DeleteDialog row={dialog.row} onDelete={remove} onClose={closeDialog} onDone={() => setDialog(null)} /> : null}
+    </div>
+  );
+}
+
+/** A template's sample words or photos are left: which page, why it matters, and the way there. */
+function SampleBanner({ rows }: { rows: PageRow[] }) {
+  const first = rows[0];
+  if (!first) return null;
+  const more = rows.length - 1;
+  return (
+    <div className="pp-sample">
+      <p>
+        <strong>
+          {first.title || first.path}
+          {more ? ` and ${more} more ${more === 1 ? "page" : "pages"} still have` : " still has"} sample text or photos.
+        </strong>{" "}
+        Replace them before visitors see them.
+      </p>
+      <a className="st-button" href={editHref(first.path)}>
+        Show me<span className="pg-sr">: edit {first.title || first.path}</span>
+      </a>
     </div>
   );
 }
