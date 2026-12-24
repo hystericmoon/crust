@@ -1,46 +1,20 @@
 // @vitest-environment happy-dom
-import { bundledStack, defaultTokens, findBundledFont, fontPairs, pairFonts, type Page, type Site, type SiteTokens } from "@crust/blocks";
+import { bundledStack, defaultTokens, findBundledFont, fontPairs, pairFonts, type SiteTokens } from "@crust/blocks";
 import { act, cleanup, fireEvent, render, screen, within } from "@testing-library/react";
-import { useState } from "react";
-import { afterEach, beforeAll, describe, expect, it } from "vitest";
-import { fontWeightNote, SiteSettings } from "./SiteSettings";
+import { afterEach, describe, expect, it } from "vitest";
+import { openDesign } from "../design/harness.test-helper";
+import { fontWeightNote } from "./StyleControls";
 
-const site: Site = { name: "Test", baseUrl: "https://t.dev", language: "en", tokens: defaultTokens };
-const page: Page = {
-  path: "/",
-  title: "Home",
-  description: "d",
-  puck: { root: { props: {} }, content: [{ type: "Heading", props: { id: "h", text: "Hello", level: "h1", align: "left" } }] },
-};
-
-beforeAll(() => {
-  globalThis.ResizeObserver ??= class {
-    observe() {}
-    unobserve() {}
-    disconnect() {}
-  } as unknown as typeof ResizeObserver;
-});
 afterEach(() => {
   cleanup();
   localStorage.clear();
   document.querySelectorAll("style[data-crust-font-previews]").forEach((s) => s.remove());
 });
 
-let latest: SiteTokens = defaultTokens;
+let design: ReturnType<typeof openDesign>;
 function setup(initial: SiteTokens = defaultTokens) {
-  latest = initial;
-  function Harness() {
-    const [draft, setDraft] = useState(initial);
-    return (
-      <SiteSettings site={site} page={page} saved={initial} draft={draft}
-        onChange={(t) => { latest = t; setDraft(t); }} onSave={async () => "Saved."} onDiscard={() => setDraft(initial)} />
-    );
-  }
-  render(<Harness />);
-  act(() => {
-    fireEvent.click(screen.getByRole("button", { name: "Typography" }));
-  });
-  return within(document.getElementById("typography")!);
+  design = openDesign("fonts", { tokens: initial });
+  return within(screen.getByRole("region", { name: "Fonts" }));
 }
 const select = (label: string) => screen.getByLabelText(label, { selector: "select" }) as HTMLSelectElement;
 
@@ -65,7 +39,7 @@ describe("fonts picker (F070, direction A)", () => {
     act(() => {
       fireEvent.click(card.getByRole("button", { name: "Luxury Bodoni Moda and Hanken Grotesk" }));
     });
-    expect(latest.fonts).toEqual(pairFonts(fontPairs.find((p) => p.id === "luxury")!));
+    expect(design.tokens().fonts).toEqual(pairFonts(fontPairs.find((p) => p.id === "luxury")!));
     expect(card.getByRole("button", { name: /^Luxury/ }).getAttribute("aria-pressed")).toBe("true");
     expect(card.getByText(/^Adds about \d+ KB, downloaded once per visitor/)).toBeTruthy();
     expect(select("Heading font").value).toBe("font:bodoni-moda");
@@ -76,7 +50,7 @@ describe("fonts picker (F070, direction A)", () => {
     act(() => {
       fireEvent.change(select("Body font"), { target: { value: "font:dm-sans" } });
     });
-    expect(latest.fonts.body).toBe(bundledStack(findBundledFont("dm-sans")!));
+    expect(design.tokens().fonts.body).toBe(bundledStack(findBundledFont("dm-sans")!));
     expect(card.queryAllByRole("button", { pressed: true })).toHaveLength(0);
     expect(card.getByText("DM Sans, published with your site (sans serif).")).toBeTruthy();
     act(() => {

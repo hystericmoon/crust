@@ -5,7 +5,7 @@ import { useState } from "react";
 import { afterEach, beforeAll, describe, expect, it, vi } from "vitest";
 import { CHROME_KEY, loadSavedChrome, saveChrome, siteToSave } from "../chrome-store";
 import { LinkListEditor } from "./ChromeGroups";
-import { SiteSettings } from "./SiteSettings";
+import { openDesign, saveNow, saveStatus } from "../design/harness.test-helper";
 
 const pages = [
   { path: "/", title: "Welcome" },
@@ -15,14 +15,6 @@ const pages = [
 const site: Site = { name: "Haho", baseUrl: "https://t.dev", language: "en", tokens: defaultTokens };
 const page: Page = { path: "/", title: "Home", description: "d", puck: { root: { props: {} }, content: [] } };
 
-beforeAll(() => {
-  globalThis.ResizeObserver ??= class {
-    observe() {}
-    unobserve() {}
-    disconnect() {}
-  } as unknown as typeof ResizeObserver;
-  globalThis.requestAnimationFrame ??= ((cb: FrameRequestCallback) => setTimeout(() => cb(0), 0)) as unknown as typeof requestAnimationFrame;
-});
 afterEach(() => {
   cleanup();
   localStorage.clear();
@@ -81,74 +73,42 @@ describe("header menu editor (keyboard alternative to dragging)", () => {
   });
 });
 
-function settings() {
-  const chrome0 = migrateChrome(site, pages);
-  const onSave = vi.fn(async (_t: SiteTokens) => "Saved.");
-  let latest: SiteChrome = chrome0;
-  function Harness() {
-    const [draft, setDraft] = useState(defaultTokens);
-    const [chrome, setChrome] = useState(chrome0);
-    latest = chrome;
-    return (
-      <SiteSettings
-        site={site}
-        page={page}
-        saved={defaultTokens}
-        draft={draft}
-        onChange={setDraft}
-        onSave={onSave}
-        onDiscard={() => setChrome(chrome0)}
-        chrome={chrome}
-        onChromeChange={setChrome}
-        chromeDirty={JSON.stringify(chrome) !== JSON.stringify(chrome0)}
-        pages={pages}
-      />
-    );
-  }
-  render(<Harness />);
-  return { onSave, chrome: () => latest };
-}
-const openGroup = (name: string) =>
-  act(() => fireEvent.click(within(screen.getByRole("navigation", { name: "Style groups" })).getByRole("button", { name: new RegExp(`^${name}`) })));
-
-describe("Site settings: Header & menu and Footer", () => {
+describe("Design: Header and menu, and Footer", () => {
   it("edits the header, counts as unsaved, and saves", async () => {
-    const { onSave, chrome } = settings();
-    openGroup("Header & menu");
-    expect(screen.getByRole("heading", { level: 2, name: "Header & menu" })).toBeTruthy();
+    const { onSave, chrome } = openDesign("site-header", { pages });
+    expect(screen.getByRole("heading", { level: 3, name: "Header and menu" })).toBeTruthy();
     act(() => fireEvent.click(screen.getByLabelText("Keep the header at the top while scrolling")));
     expect(chrome().header.sticky).toBe(true);
-    expect(screen.getByText("Unsaved changes")).toBeTruthy();
+    expect(saveStatus()).toBe("Unsaved changes");
     // The style tiles are a named radio group, not "Section style".
     act(() => fireEvent.click(within(screen.getByRole("radiogroup", { name: "Header style" })).getByRole("radio", { name: /Dark/ })));
     expect(chrome().header.style).toBe("dark");
-    await act(async () => fireEvent.click(screen.getByRole("button", { name: "Save" })));
+    await saveNow();
     expect(onSave).toHaveBeenCalled();
   });
 
-  it("won't save a logo image without a description, and marks the group to fix", async () => {
-    const { onSave } = settings();
-    openGroup("Header & menu");
+  it("won't save a logo image without a description, and marks the row to fix", async () => {
+    const { onSave, go } = openDesign("site-header", { pages });
     act(() => fireEvent.change(screen.getByLabelText("Web address for logo image (optional)"), { target: { value: "/logo.svg" } }));
-    expect(within(screen.getByRole("navigation", { name: "Style groups" })).getByRole("button", { name: /^Header & menu \(fix\)/ })).toBeTruthy();
-    await act(async () => fireEvent.click(screen.getByRole("button", { name: "Save" })));
+    await saveNow();
     expect(onSave).not.toHaveBeenCalled();
-    expect(document.querySelector(".st-status")!.textContent).toContain("the logo image needs a description");
+    expect(saveStatus()).toContain("the logo image needs a description");
+    await go();
+    expect(screen.getByRole("link", { name: /^Header, menu and footer/ }).textContent).toContain("Something needs fixing");
+    await go("site-header");
     act(() => fireEvent.change(screen.getByLabelText("Logo description"), { target: { value: "Haho" } }));
-    await act(async () => fireEvent.click(screen.getByRole("button", { name: "Save" })));
+    await saveNow();
     expect(onSave).toHaveBeenCalled();
   });
 
   it("switches on the header's Search link (F039)", () => {
-    const { chrome } = settings();
-    openGroup("Header & menu");
+    const { chrome } = openDesign("site-header", { pages });
     act(() => fireEvent.click(screen.getByLabelText("Show a Search link (site search)")));
     expect(chrome().header.search).toBe(true);
   });
 
   it("adds a footer column and edits the copyright line", () => {
-    const { chrome } = settings();
-    openGroup("Footer");
+    const { chrome } = openDesign("footer", { pages });
     act(() => fireEvent.click(screen.getByRole("button", { name: "Add a column of links" })));
     act(() => fireEvent.change(screen.getByLabelText("Column title"), { target: { value: "Studio" } }));
     act(() => fireEvent.change(screen.getByLabelText("Copyright line"), { target: { value: "© {year} Haho Studio" } }));

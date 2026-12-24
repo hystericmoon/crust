@@ -242,7 +242,7 @@ export function MenuEditor({
               aria-label={
                 index === 0
                   ? undefined
-                  : `Put ${label} under ${name(menu[index - 1]!, "the item above")}`
+                  : `Put under above: ${label}, under ${name(menu[index - 1]!, "the item above")}`
               }
               onClick={() => {
                 const parent = menu[index - 1]!;

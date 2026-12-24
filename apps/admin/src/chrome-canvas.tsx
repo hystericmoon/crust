@@ -28,7 +28,7 @@ function Chrome({ part, over }: { part: "header" | "footer"; over?: SectionStyle
     );
   if (!(part === "header" ? ctx.chrome.header.show : ctx.chrome.footer.show)) return null;
   return (
-    <div className={over ? "cc-chrome is-over" : "cc-chrome"} data-part={part === "header" ? "Site header · edit in Layout" : blocks ? `Site footer · linked section “${blocks.name}”` : "Site footer · edit in Layout"}>
+    <div className={over ? "cc-chrome is-over" : "cc-chrome"} data-part={part === "header" ? "Site header · edit in Design" : blocks ? `Site footer · linked section “${blocks.name}”` : "Site footer · edit in Design"}>
       <div inert aria-hidden="true">
         {view}
       </div>

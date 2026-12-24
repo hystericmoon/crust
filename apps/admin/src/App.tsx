@@ -58,13 +58,12 @@ import "./interactive/interactive.css";
 import { withInteractiveFields } from "./interactive/fields";
 import { withResponsiveEditing } from "./responsive/fields";
 import { withPlaceholderEditing } from "./placeholders/fields";
-import { placeHref } from "./app-frame/SiteNav";
 import { announce } from "./keyboard/KeyboardEditing";
 import { PlaceholderChecklist, PlaceholderWatcher } from "./placeholders/Checklist";
 import { withSectionEditing } from "./sections/editing";
 import { withSettingsTabs } from "./tabs/tabs";
 import { SiteStyleContext, type SiteStyle } from "./sections/site-style";
-import { legacySettingsHash, placeFromHash, settingsGroup, type SettingsGroup } from "./app-frame/SiteNav";
+import { designScreen, legacySettingsHash, placeFromHash, settingsGroup, type DesignGroup, type SettingsGroup } from "./app-frame/SiteNav";
 import { bundledLoader, githubLoader } from "./templates/collect";
 import { currentSiteNow } from "./templates/current";
 import { TemplateBanner } from "./templates/TemplateBanner";
@@ -82,8 +81,8 @@ import { setAppFrame, useAppFrame } from "./app-frame/AppTopBar";
 import { EditorBar, EditorFrameContext, PageSwitcher } from "./app-frame/EditorBar";
 import { railPlugins } from "./app-frame/rail";
 import { StylesPanelContext } from "./styles-panel/context";
-import { ChromePanel, StylesPanel } from "./styles-panel/StylesPanel";
-import { SpecimenOverlay } from "./styles-panel/Specimen";
+import { DesignScreen } from "./design/DesignScreen";
+import { wordsHref } from "./placeholders/every-page";
 import { SettingsScreen } from "./settings/SettingsScreen";
 import "./page-first/page-first.css";
 import { PageFirstContext, PageFirstWatcher, SettingsButton, SettingsPanel, withSettingsLabel } from "./page-first/PageFirst";
@@ -156,6 +155,8 @@ export type Route =
   | { name: "sites" }
   /** F100: Media, from the site menu. */
   | { name: "media" }
+  /** F144: the Design screen, on a row or group, with the keyboard in a field. */
+  | { name: "look"; group?: DesignGroup; field?: string }
   /** F143: the Settings screen; `group` is the part an address names. */
   | { name: "settings"; group?: SettingsGroup };
 
@@ -182,6 +183,7 @@ export function parseRoute(hash: string): Route {
     const kind = new URLSearchParams(hash.split("?")[1] ?? "").get("kind");
     if (isDesignKind(kind)) return { name: "design", kind };
   }
+  if (hash.startsWith("#/design")) return { name: "look", ...designScreen(hash) };
   if (hash.startsWith("#/edit")) {
     const path = new URLSearchParams(hash.split("?")[1] ?? "").get("path");
     if (path) return { name: "edit", path, place: placeFromHash(hash) ?? undefined };
@@ -291,6 +293,8 @@ function AppScreens() {
         ? "Photos · Crust"
         : route.name === "settings"
           ? "Settings · Crust"
+        : route.name === "look"
+          ? "Design · Crust"
         : route.name === "edit"
           ? `Editing ${route.path} · Crust`
           : route.name === "posts"
@@ -336,7 +340,7 @@ function AppScreens() {
     }
     return saveMessage(result, local, "Site settings");
   };
-  const pageOptions = usePageOptions(githubOn, route.name === "edit" || route.name === "pages" || route.name === "settings");
+  const pageOptions = usePageOptions(githubOn, route.name === "edit" || route.name === "pages" || route.name === "settings" || route.name === "look");
   // F091: the pages panel's "In the menu" is the header menu. A site whose header was never edited gets its menu
   // from its pages at publish time, so until then every page counts as in the menu.
   const menuIsAutomatic = site.header === undefined && sameChrome(savedChrome, defaultChrome);
@@ -402,7 +406,7 @@ function AppScreens() {
     window.addEventListener(PAGES_EVENT, on);
     return () => window.removeEventListener(PAGES_EVENT, on);
   }, []);
-  // F092: what the Styles panel and the Site settings sheet need beside the colours and type.
+  // F092: what the Design and Settings screens need beside the colours and type.
   const stylesPanelState = (githubOn: boolean) => ({
     site: { name: savedDetails.name, language: savedDetails.language },
     details: detailsDraft,
@@ -442,7 +446,7 @@ function AppScreens() {
       setDraft(saved);
     },
   };
-  // F110 review: the Styles, Header and Footer panels keep a draft until Save. Warn before the tab closes or reloads
+  // F110 review: the Design and Settings screens keep a draft until Save. Warn before the tab closes or reloads
   // with it unsaved, as the full Site settings screen does.
   const siteDraftUnsaved =
     !sameTokens(saved, draft) || !sameChrome(savedChrome, chromeDraft) || savedAddress !== addressDraft || !sameDetails(savedDetails, detailsDraft);
@@ -489,6 +493,19 @@ function AppScreens() {
     );
   }
 
+  if (route.name === "look") {
+    if (githubOn === null) return <Loading />;
+    return (
+      <SiteStyleContext.Provider value={siteStyle}>
+        <StylesPanelContext.Provider value={stylesPanelState(githubOn)}>
+          <LinkedSectionsProvider githubOn={githubOn}>
+            <DesignScreen group={route.group} field={route.field} loadPage={(path) => loadPage(path, githubOn).then((found) => found && found.value)} />
+          </LinkedSectionsProvider>
+        </StylesPanelContext.Provider>
+        <MediaPicker />
+      </SiteStyleContext.Provider>
+    );
+  }
   if (route.name === "templates") {
     if (githubOn === null) return <Loading />;
     return <TemplatesScreen siteName={site.name} githubOn={githubOn} currentSite={() => currentSiteNow(githubOn, site.language)} startedFrom={site.template} />;
@@ -582,8 +599,6 @@ function AppScreens() {
             </StylesPanelContext.Provider>
           </PagesMenuContext.Provider>
           <MediaPicker />
-          {/* F111: the specimen over the canvas while "Show every element" is on. */}
-          <SpecimenOverlay site={{ name: site.name, baseUrl: addressDraft, language: savedDetails.language, header: chromeDraft.header, footer: chromeDraft.footer }} tokens={draft} />
         </SiteChromeContext.Provider>
       </SiteStyleContext.Provider>
     );
@@ -668,7 +683,7 @@ function Pages({ githubOn, focusPublish = false, menu, onMenuChange }: { githubO
 /** F137: a template's sample words left in the saved header and footer, for Publish. */
 function samplesOnEveryPage() {
   const left = findChromePlaceholders(loadSavedChrome(migrateChrome(site, bundledPages())));
-  return left.length ? { href: placeHref(left[0]!.part), count: left.length } : undefined;
+  return left.length ? { href: wordsHref(left[0]!.part, left[0]!.path), count: left.length } : undefined;
 }
 
 /** F112: Publish in the builder's sidebar: the pages screen's own panel (where it goes, what changed, the button). */
@@ -794,7 +809,7 @@ function Builder({ path, githubOn, onSaved, pages, preview }: { preview: Preview
   const pagesNow = useRef(pages);
   pagesNow.current = pages;
   const plugins = useMemo(
-    () => railPlugins({ pages: () => pagesNow.current, hrefFor: editHref, quickEdit: `#/edit?path=${encodeURIComponent(path)}&mode=quick`, pagesPanel: () => <PagesRail />, stylesPanel: () => <StylesPanel />, chromePanel: (part) => <ChromePanel part={part} />, publish: { panel: () => <BuilderPublish githubOn={githubOn} />, siteDescription: loadSavedDetails(detailsOf(site)).seo.description ?? "", path, onAdded: onSaved } }),
+    () => railPlugins({ pages: () => pagesNow.current, hrefFor: editHref, quickEdit: `#/edit?path=${encodeURIComponent(path)}&mode=quick`, pagesPanel: () => <PagesRail />, publish: { panel: () => <BuilderPublish githubOn={githubOn} />, siteDescription: loadSavedDetails(detailsOf(site)).seo.description ?? "", path, onAdded: onSaved } }),
     [path, githubOn, onSaved],
   );
 

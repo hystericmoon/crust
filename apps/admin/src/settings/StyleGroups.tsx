@@ -248,7 +248,7 @@ export function ButtonOptions(props: Props) {
         className="st-btn-pic"
         style={{
           borderRadius: radius[shape],
-          background: look === "solid" ? c.primary : look === "soft" ? `color-mix(in srgb, ${c.primary} 14%, ${c.background})` : "transparent",
+          background: look === "solid" ? c.primary : look === "soft" ? `color-mix(in srgb, ${c.primary} 14%, ${c.background})` : c.background,
           color: look === "solid" ? c.onPrimary : look === "soft" ? c.primary : c.text,
           borderColor: look === "solid" ? c.primary : look === "soft" ? "transparent" : c.text,
         }}
@@ -262,7 +262,7 @@ export function ButtonOptions(props: Props) {
       <OptionField
         id="button-shape"
         label="Button shape"
-        hint="Rounded follows the corner radius in Shape & layout."
+        hint="Rounded follows the corner radius under Spacing and corners."
         value={shape}
         onChange={setShape}
         options={buttonShapes.map((s) => ({

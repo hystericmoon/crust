@@ -14,7 +14,7 @@ const shortcuts: [string, string][] = [
   ["Alt + Shift + ← / →", "Move the block to the previous or next column"],
   ["Enter", "In the block list: add that block after the selected one (or at the end of the last section)"],
   ["Layouts", "Top-bar button: add a designed section or a whole page after the selected section (or at the end)"],
-  ["Ctrl or ⌘ + Z", "Undo the last change, on the page or in Styles, Header and Footer (add Shift to redo)"],
+  ["Ctrl or ⌘ + Z", "Undo the last change, on the page or in Design (add Shift to redo)"],
   ["Escape", "Deselect"],
   ["?", "Show these shortcuts"],
 ];

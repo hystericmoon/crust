@@ -9,7 +9,7 @@ import { createContext, useContext } from "react";
 
 export interface SiteStyle {
   tokens: SiteTokens;
-  /** F111: what is saved, for the changed dots and Reset in the Styles panel (absent: nothing is marked). */
+  /** F111: what is saved, for the changed dots and Reset on the Design screen (absent: nothing is marked). */
   saved?: SiteTokens;
   setTokens: (tokens: SiteTokens) => void;
   /** True when the draft differs from what's saved. */

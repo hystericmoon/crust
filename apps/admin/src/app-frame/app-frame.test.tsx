@@ -148,12 +148,12 @@ describe("app frame: the top bar", () => {
     expect(go).toHaveBeenCalled();
   });
 
-  it("the left menu: one nav named Site with the six items, the current one marked", () => {
+  it("the left menu: one nav named Site with the five items, the current one marked", () => {
     setAppFrame({ desktop: false });
     render(<SiteNav hash="#/posts" />);
     const nav = screen.getByRole("navigation", { name: "Site" });
     const names = within(nav).getAllByRole("link").map((l) => l.textContent);
-    expect(names).toEqual(["Pages", "Posts", "Photos", "Layout", "Styles", "Settings", "Sign out"]);
+    expect(names).toEqual(["Pages", "Posts", "Photos", "Design", "Settings", "Sign out"]);
     expect(within(nav).getAllByRole("link", { current: "page" }).map((l) => l.textContent)).toEqual(["Posts"]);
     expect(within(nav).queryByText("Menus")).toBeNull();
     expect(within(nav).queryByText("Modules")).toBeNull();
@@ -169,15 +169,14 @@ describe("app frame: the top bar", () => {
     expect(screen.getByRole("link", { name: "All sites", hidden: false }).getAttribute("href")).toBe("#/sites");
   });
 
-  it("the phone's More button opens Photos, Settings and All sites, and Escape closes it", () => {
+  it("F144: the phone's bar has the same five, with nothing behind a More button", () => {
     setAppFrame({ desktop: true });
     render(<SiteNav hash="#/" />);
-    const more = screen.getByRole("button", { name: "More" });
-    expect(more.getAttribute("aria-expanded")).toBe("false");
-    fireEvent.click(more);
-    expect(more.getAttribute("aria-expanded")).toBe("true");
-    fireEvent.keyDown(more, { key: "Escape" });
-    expect(more.getAttribute("aria-expanded")).toBe("false");
+    expect(screen.queryByRole("button", { name: "More" })).toBeNull();
+    expect([...document.querySelectorAll(".sn-item")].map((li) => li.textContent)).toEqual(["Pages", "Posts", "Photos", "Design", "Settings"]);
+    // What the phone hides (All sites, Sign out) is at the end of Settings there.
+    const css = readFileSync("apps/admin/src/settings/settings-screen.css", "utf8");
+    expect(css).toMatch(/\.se-leave \{ display: none; \}[\s\S]*@media \(max-width: 700px\) \{\s*\.se-leave \{ display: block/);
   });
 
   it("knows which item a screen belongs to and which menu shape it gets", () => {
@@ -187,14 +186,17 @@ describe("app frame: the top bar", () => {
     expect(navCurrent("#/posts")).toBe("posts");
     expect(navCurrent("#/post?slug=x")).toBe("posts");
     expect(navCurrent("#/design?kind=blog")).toBe("posts");
+    expect(navCurrent("#/design?kind=notFound")).toBe("pages");
+    expect(navCurrent("#/design")).toBe("design");
+    expect(navCurrent("#/design?part=fonts")).toBe("design");
     expect(navCurrent("#/media")).toBe("media");
-    expect(navCurrent("#/settings?group=header")).toBe("layout");
-    expect(navCurrent("#/settings?group=footer")).toBe("layout");
-    expect(navCurrent("#/settings?group=colours")).toBe("styles");
+    expect(navCurrent("#/settings?group=header")).toBe("design");
+    expect(navCurrent("#/settings?group=footer")).toBe("design");
+    expect(navCurrent("#/settings?group=colours")).toBe("design");
     expect(navCurrent("#/settings")).toBe("settings");
     expect(navCurrent("#/settings?group=address")).toBe("settings");
-    expect(navCurrent("#/edit?path=%2F&mode=full&place=header")).toBe("layout");
-    expect(navCurrent("#/edit?path=%2F&mode=full&place=look")).toBe("styles");
+    expect(navCurrent("#/edit?path=%2F&mode=full&place=header")).toBe("design");
+    expect(navCurrent("#/edit?path=%2F&mode=full&place=look")).toBe("design");
     expect(navCurrent("#/edit?path=%2F&mode=full&place=settings")).toBe("settings");
     expect(navCurrent("#/edit?path=%2F&mode=full&place=blog")).toBe("pages");
     expect(navCurrent("#/sites")).toBeNull();
@@ -230,7 +232,7 @@ describe("app frame: the left icon bar", () => {
     const Render = plugins.find((p) => p.name === "your-site")!.render!;
     render(<Render />);
     const labels = screen.getAllByRole("button").map((b) => b.querySelector("strong")?.textContent);
-    expect(labels).toEqual(["Pages", "Blog", "Photos", "Header and menu", "Footer", "Shared sections", "Page designs", "Styles", "Help"]);
+    expect(labels).toEqual(["Pages", "Blog", "Photos", "Shared sections", "Page designs", "Help"]);
     fireEvent.click(screen.getByRole("button", { name: /^Pages/ }));
     expect(screen.getByRole("link", { name: /About/ }).getAttribute("href")).toBe("#/edit?path=/about");
     expect(screen.getByRole("link", { name: "Manage pages" }).getAttribute("href")).toBe("#/");

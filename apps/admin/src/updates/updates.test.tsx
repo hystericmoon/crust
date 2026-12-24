@@ -262,7 +262,7 @@ describe("updates: the screens", () => {
     try {
       render(<UpdateBanner updater={updater} />);
       fireEvent.click(screen.getByRole("button", { name: "Restart now" }));
-      expect(screen.getByRole("alert").textContent).toMatch(/unsaved changes in Site settings/);
+      expect(screen.getByRole("alert").textContent).toMatch(/unsaved changes to your site/);
       expect(calls).not.toContain("restart");
       fireEvent.click(screen.getByRole("button", { name: "Restart anyway" }));
       await flush();

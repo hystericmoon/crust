@@ -1,9 +1,9 @@
 /**
  * F096: the left rail has two places (Puck plugins). "This page": the
  * page drawn as boxes (F108) plus "+ Add section" (the Add by picture panel opens in the
- * same place, with a back arrow). "Your site": Pages, Blog, Media, Look,
- * Site settings and Help, one panel at a time, each with a back arrow
- * that names where you came from.
+ * same place, with a back arrow). "Your site": Pages, Blog, Photos, Shared
+ * sections, Page designs and Help, one panel at a time, each with a back arrow
+ * that names where you came from. How the site looks is on the Design screen (F144).
  */
 import { blocksPlugin, createUsePuck, Puck, type Plugin } from "@puckeditor/core";
 import { formatBytes, type MediaItem } from "@crust/blocks";
@@ -18,8 +18,7 @@ import { desktopContent } from "../desktop/content";
 import { SIGN_OUT_URL } from "../sign-out";
 import { HISTORY_BUTTON, HistoryContext, HistoryPlace } from "../history/HistoryPlace";
 import { FrameIcon, type FrameIconName } from "./icons";
-import { clearWantedPlace, OPEN_PLACE_EVENT, wantedPlace } from "./open-place";
-import { placeFromHash, placeHref } from "./SiteNav";
+import { placeFromHash } from "./SiteNav";
 import { isInlineEditing } from "../inline-text/store";
 import { InLeftPanel, NextStepsLink } from "../page-first/PageFirst";
 import { PageDrawing } from "../page-drawing/PageDrawing";
@@ -35,12 +34,8 @@ export interface RailOptions {
   quickEdit?: string;
   /** F091: the full Pages panel (replaces the plain list). */
   pagesPanel?: () => React.ReactElement;
-  /** F092: the full Styles panel, and the button that opens the Site settings sheet (replace the plain links). */
-  stylesPanel?: () => React.ReactElement;
   /** The post editor has no Pages panel (a post is not a page). */
   hidePages?: boolean;
-  /** F110: the Header and menu, and Footer, panels (they need the styles context). */
-  chromePanel?: (part: "header" | "footer") => React.ReactElement;
   /** F112: Publish in the sidebar (a third tab): the app's publish panel, and the site's default summary for search. */
   publish?: PublishPlaceProps;
 }
@@ -241,11 +236,11 @@ export function MediaPanel() {
   );
 }
 
-type SitePlace = "pages" | "blog" | "media" | "header" | "footer" | "shared" | "designs" | "look" | "help";
+type SitePlace = "pages" | "blog" | "media" | "shared" | "designs" | "help";
 
 const usePuck = createUsePuck();
 
-export function railPlugins({ pages, hrefFor, quickEdit, pagesPanel, stylesPanel, hidePages, chromePanel, publish }: RailOptions): Plugin[] {
+export function railPlugins({ pages, hrefFor, quickEdit, pagesPanel, hidePages, publish }: RailOptions): Plugin[] {
   const blocks = blocksPlugin();
   /** F099: a picked block's settings, in plain fields, in the sidebar. F109: under the path (page › its sections › it). */
   function SectionSettings() {
@@ -318,15 +313,8 @@ export function railPlugins({ pages, hrefFor, quickEdit, pagesPanel, stylesPanel
   }
 
   function YourSite() {
-    // F117: Layout and Styles in the site menu open the editor with this list already on their place.
-    const [place, setPlace] = useState<SitePlace | null>(() => (wantedPlace() as SitePlace | null) ?? (typeof location === "undefined" ? null : (placeFromHash(location.hash) as SitePlace | null)));
-    // F137: another part of the builder can open a place ("Change" in the To replace list).
-    useEffect(() => {
-      clearWantedPlace();
-      const on = (e: Event) => setPlace((e as CustomEvent<SitePlace>).detail);
-      window.addEventListener(OPEN_PLACE_EVENT, on);
-      return () => window.removeEventListener(OPEN_PLACE_EVENT, on);
-    }, []);
+    // F117: an address can open the editor with this list already on a place.
+    const [place, setPlace] = useState<SitePlace | null>(() => (typeof location === "undefined" ? null : placeFromHash(location.hash)));
     // F110 review: keep keyboard focus when a place opens (its heading) or closes (the row you came from). WCAG 2.4.3.
     const box = useRef<HTMLElement | null>(null);
     const left = useRef<SitePlace | null>(null);
@@ -350,11 +338,8 @@ export function railPlugins({ pages, hrefFor, quickEdit, pagesPanel, stylesPanel
       { id: "pages", label: "Pages", note: "Add, rename and open pages", icon: "pages", skip: hidePages },
       { id: "blog", label: "Blog", note: "Posts and how they look", icon: "blog" },
       { id: "media", label: "Photos", note: "Your photos", icon: "media" },
-      { id: "header", label: "Header and menu", note: "The top of every page", icon: "header" },
-      { id: "footer", label: "Footer", note: "The bottom of every page", icon: "footer" },
       { id: "shared", label: "Shared sections", note: "Sections shown on several pages", icon: "layers" },
       { id: "designs", label: "Page designs", note: "Posts, the blog and “Page not found”", icon: "layout" },
-      { id: "look", label: "Styles", note: "Colours, fonts, buttons and spacing", icon: "brush" },
       { id: "help", label: "Help", note: "Shortcuts and next steps", icon: "help" },
     ];
     if (!place) {
@@ -407,30 +392,8 @@ export function railPlugins({ pages, hrefFor, quickEdit, pagesPanel, stylesPanel
     let body: React.ReactNode;
     if (place === "pages") body = pagesPanel ? pagesPanel() : <PagesPanel pages={pages()} hrefFor={hrefFor} />;
     else if (place === "media") body = <MediaPanel />;
-    else if (place === "header" || place === "footer")
-      body = chromePanel ? (
-        chromePanel(place)
-      ) : (
-        <Panel title={place === "header" ? "Header and menu" : "Footer"}>
-          <a className="af-panel-link" href={`#/settings?group=${place}`}>
-            Open {place === "header" ? "header and menu" : "footer"} settings
-          </a>
-        </Panel>
-      );
     else if (place === "shared") body = <SharedSectionsPanel from={location.hash && location.hash !== "#" ? location.hash : "#/edit?path=%2F"} />;
     else if (place === "designs") body = <PageDesignsPanel />;
-    else if (place === "look")
-      body = stylesPanel ? (
-        stylesPanel()
-      ) : (
-        <Panel title="Styles">
-          <p className="af-panel-note">Colours, fonts, buttons, spacing and the header and footer, for the whole site.</p>
-          <a className="af-panel-link" href={placeHref("look")}>
-            Open styles
-          </a>
-          <p className="af-panel-note">To style one section, select it on the page.</p>
-        </Panel>
-      );
     else if (place === "blog")
       body = (
         <Panel title="Blog">

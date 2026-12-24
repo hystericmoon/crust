@@ -29,40 +29,42 @@ describe("F100: the site menu on screens", () => {
     expect(within(screen.getByRole("navigation", { name: "Site" })).getByRole("link", { name: "Photos" }).getAttribute("aria-current")).toBe("page");
   });
 
-  it("F117: the old settings address leads into the editor's Your site list, with no second list of groups", async () => {
+  it("F144: an old address of the header's settings leads to the Design screen, on its group", async () => {
     location.hash = "#/settings?group=header";
     render(<App />);
-    await screen.findByRole("button", { name: "Undo" }, { timeout: 5000 });
-    expect(location.hash).toBe("#/edit?path=%2F&mode=full&place=header");
-    const nav = screen.getByRole("navigation", { name: "Site" });
-    expect(within(nav).getByRole("link", { name: "Layout" }).getAttribute("aria-current")).toBe("page");
-    // One list: no "Style groups" nav, no Typography / Site address group buttons, the sidebar shows the Header place.
-    expect(screen.queryByRole("navigation", { name: "Style groups" })).toBeNull();
-    expect(screen.queryByRole("button", { name: "Typography" })).toBeNull();
-    expect(screen.getByRole("navigation", { name: "Path" })).toBeTruthy();
-    expect(screen.getByRole("button", { name: "Back to Your site" })).toBeTruthy();
+    expect(await screen.findByRole("heading", { level: 1, name: "Design" }, { timeout: 5000 })).toBeTruthy();
+    expect(location.hash).toBe("#/design?part=site-header");
+    expect(within(screen.getByRole("navigation", { name: "Site" })).getByRole("link", { name: "Design" }).getAttribute("aria-current")).toBe("page");
+    expect(screen.getByRole("button", { name: /^Header and menu/ }).getAttribute("aria-expanded")).toBe("true");
+    expect(document.title).toBe("Design · Crust");
   });
 
-  it("F117: an old style address opens Styles, and F143: settings and people addresses open the Settings screen", () => {
-    expect(legacySettingsHash("#/settings?group=colours")).toBe("#/edit?path=%2F&mode=full&place=look");
-    expect(legacySettingsHash("#/settings?group=footer")).toBe("#/edit?path=%2F&mode=full&place=footer");
+  it("F144: old style, header and footer addresses open Design; F143: settings and people addresses open the Settings screen", () => {
+    expect(legacySettingsHash("#/settings?group=colours")).toBe("#/design?part=colours");
+    expect(legacySettingsHash("#/settings?group=footer")).toBe("#/design?part=footer");
+    expect(legacySettingsHash("#/settings?group=typography")).toBe("#/design?part=fonts");
+    expect(legacySettingsHash("#/settings?group=nonsense")).toBe("#/design");
+    expect(legacySettingsHash("#/edit?path=%2F&mode=full&place=look")).toBe("#/design");
     for (const here of ["#/settings", "#/settings?group=address", "#/settings?group=template", "#/settings?group=people"]) expect(legacySettingsHash(here), here).toBeNull();
     expect(legacySettingsHash("#/edit?path=%2F&mode=full&place=settings")).toBe("#/settings");
     expect(legacySettingsHash("#/edit?path=%2F&mode=full&place=people")).toBe("#/settings?group=people");
-    expect(legacySettingsHash("#/edit?path=%2F&mode=full&place=header")).toBeNull();
+    expect(legacySettingsHash("#/edit?path=%2F&mode=full&place=header")).toBe("#/design?part=site-header");
+    expect(legacySettingsHash("#/edit?path=%2F&mode=full&place=shared")).toBeNull();
     expect(legacySettingsHash("#/posts")).toBeNull();
     expect(parseRoute("#/settings?group=address")).toEqual({ name: "settings", group: "address" });
     expect(parseRoute("#/edit?path=%2F&mode=full&place=people")).toEqual({ name: "settings", group: "people" });
   });
 
-  it("F117: Layout and Styles in the menu are links into the editor's list (phone bar too); F143: Settings is a screen", () => {
+  it("F144: Design and Settings in the menu are screens; a page design keeps its own address", () => {
     const hrefs: Record<string, string> = Object.fromEntries(NAV_ITEMS.map((i) => [i.label, i.href]));
-    expect(hrefs["Layout"]!).toBe("#/edit?path=%2F&mode=full&place=header");
-    expect(hrefs["Styles"]!).toBe("#/edit?path=%2F&mode=full&place=look");
-    expect(hrefs["Settings"]!).toBe("#/settings");
+    expect(hrefs).toMatchObject({ Design: "#/design", Settings: "#/settings" });
+    expect(parseRoute("#/design")).toEqual({ name: "look" });
+    expect(parseRoute("#/design?part=footer&field=footer.text")).toEqual({ name: "look", group: "footer", field: "footer.text" });
+    expect(parseRoute("#/design?part=toString")).toEqual({ name: "look" });
+    expect(parseRoute("#/design?kind=blog")).toEqual({ name: "design", kind: "blog" });
     // mode=full keeps a phone in the editor instead of quick edit.
-    expect(prefersQuickEdit(390, hrefs["Styles"]!)).toBe(false);
-    expect(placeFromHash(hrefs["Styles"]!)).toBe("look");
+    expect(prefersQuickEdit(390, placeHref("shared"))).toBe(false);
+    expect(placeFromHash(placeHref("shared"))).toBe("shared");
     expect(placeFromHash("#/edit?path=%2F&place=nope")).toBeNull();
   });
 

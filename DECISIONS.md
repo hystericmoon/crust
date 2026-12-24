@@ -1066,3 +1066,24 @@ Owner chose 2A (https://claude.ai/artifact/XbbzAiXRsqKyso1Ef8cfYE). Code: `apps/
   and the Settings page; all twelve were reached on desktop in light. F144 will move the Styles ones again.
 - **A-02 (Esc closes the phone menu) needs the owner.** The script for it would be on every page with a menu, against milestone 8's "no JavaScript on pages
   that don't use an interactive block". Not built; the options are drawn for him.
+
+## A-02 Esc closes the phone menu (2026-12-24, owner's pick)
+
+- **He allowed one exception to milestone 8's "no JavaScript on pages that don't use an interactive block":** a script under 1 KB on every page with a
+  phone menu. Esc closes the menu and puts focus back on the Menu button. Without JavaScript the menu works as before, only without Esc.
+- It reaches a site the next time that site is published.
+
+## F144 Design, part one (2026-12-24)
+
+- **He passed Settings (F143)** in chat on 2026-12-24, and picked **five rows** for the Design list: Ready-made styles, Colours, Fonts, Buttons and shapes,
+  Header, menu and footer (drawn on https://claude.ai/artifact/Wv1jJsijACYe7C6BwsH8Mw).
+- **A list first, then one part at a time**, with the page beside it. Section styles sit under Colours; spacing, corners and motion under Buttons and shapes.
+- **Clicking the preview opens the part that sets what was clicked.** It is a shortcut: every part is also in the list, so nothing needs a mouse.
+- **Addresses:** `#/design?part=…&field=…`. The old Styles, Layout and settings addresses lead to the matching part (`legacySettingsHash`).
+- **One draft, as before:** Save here and in Settings save the same things, and the one Undo covers both.
+- **In the preview a "full screen" section has a fixed height** (800, 1024 or 812 px by device), because the frame is as tall as the whole page.
+- **A shared section that is missing or still loading draws as nothing** in the preview, like the phone's own preview, so the page never goes blank.
+- **Phone:** the bar shows all five items, so More is gone. Sign out (All sites in the desktop app) is at the foot of Settings there. The preview starts folded.
+- **Two accessibility fixes on the way:** "Put under above" in the menu editor now has a name that starts with its visible words (WCAG 2.5.3), and the
+  Outline sample button is drawn on the site's own page colour, so it can be read on dark sites.
+- **Lost since F143, on purpose not rebuilt:** a theme pack no longer previews on a page before it is brought in. F145 decides where theme packs live.

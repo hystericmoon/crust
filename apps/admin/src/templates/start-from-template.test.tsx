@@ -1,5 +1,5 @@
 // @vitest-environment happy-dom
-import { config, defaultTokens, linkedBlock, makeTemplate, migrateChrome, readTemplate, type Template, type TemplateSource } from "@crust/blocks";
+import { config, defaultTokens, MENU_SCRIPT, linkedBlock, makeTemplate, migrateChrome, readTemplate, type Template, type TemplateSource } from "@crust/blocks";
 import { act, cleanup, fireEvent, render, screen, within } from "@testing-library/react";
 import { afterEach, beforeAll, describe, expect, it, vi } from "vitest";
 import { bundledPages, contentPages, saveLocalDraft } from "../pages/store";
@@ -98,7 +98,8 @@ describe("the preview (F048)", () => {
     expect(html).not.toContain('"/media/harbour.png"');
     expect(html).toContain("data-crust-placeholder");
     expect(html).toContain("[data-crust-placeholder]:not(.cr-site-header,.cr-site-footer){outline:2px dashed");
-    expect(html).not.toMatch(/<script(?![^>]*application\/ld\+json)/);
+    // The one script allowed is the header's own: Escape closes the phone menu (A-02).
+    expect(html.replace(`<script type="module">${MENU_SCRIPT}</script>`, "")).not.toMatch(/<script(?![^>]*application\/ld\+json)/);
   });
 
   it("renders a post, and nothing for a page that isn't there", async () => {

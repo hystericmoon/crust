@@ -59,7 +59,7 @@
     "Keep the no-script rule and accept it; the Menu button still toggles."
    ],
    "recommended": 0,
-   "status": "open"
+   "status": "fixed"
   },
   {
    "id": "A-03",

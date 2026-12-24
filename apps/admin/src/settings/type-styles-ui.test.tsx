@@ -1,47 +1,25 @@
 // @vitest-environment happy-dom
-import { defaultTokens, type Page, type Site, type SiteTokens } from "@crust/blocks";
+import { defaultTokens, type SiteTokens } from "@crust/blocks";
 import { act, cleanup, fireEvent, render, screen, within } from "@testing-library/react";
-import { useState } from "react";
-import { afterEach, beforeAll, describe, expect, it } from "vitest";
-import { SiteSettings } from "./SiteSettings";
+import { afterEach, describe, expect, it } from "vitest";
+import { openDesign } from "../design/harness.test-helper";
 
-const site: Site = { name: "Test", baseUrl: "https://t.dev", language: "en", tokens: defaultTokens };
-const page: Page = { path: "/", title: "Home", description: "d", puck: { root: { props: {} }, content: [] } };
-
-beforeAll(() => {
-  globalThis.ResizeObserver ??= class {
-    observe() {}
-    unobserve() {}
-    disconnect() {}
-  } as unknown as typeof ResizeObserver;
-});
 afterEach(() => {
   cleanup();
   localStorage.clear();
 });
 
-let latest: SiteTokens = defaultTokens;
+let design: ReturnType<typeof openDesign>;
 function setup(initial: SiteTokens = defaultTokens) {
-  latest = initial;
-  function Harness() {
-    const [draft, setDraft] = useState(initial);
-    return (
-      <SiteSettings site={site} page={page} saved={initial} draft={draft}
-        onChange={(t) => { latest = t; setDraft(t); }} onSave={async () => "Saved."} onDiscard={() => setDraft(initial)} />
-    );
-  }
-  render(<Harness />);
-  act(() => {
-    fireEvent.click(screen.getByRole("button", { name: "Typography" }));
-  });
-  return within(document.getElementById("typography")!);
+  design = openDesign("fonts", { tokens: initial });
+  return within(screen.getByRole("region", { name: "Fonts" }));
 }
 const pick = (card: ReturnType<typeof setup>, group: string, option: string) =>
   act(() => {
     fireEvent.click(within(card.getByRole("radiogroup", { name: group })).getByRole("radio", { name: option }));
   });
 
-describe("type-styles in Site settings (F071)", () => {
+describe("type-styles in Design (F071)", () => {
   it("offers Light to Heavy and the new tighter spacings for headings", () => {
     const card = setup();
     const names = (group: string) => within(card.getByRole("radiogroup", { name: group })).getAllByRole("radio").map((r) => r.getAttribute("aria-label") ?? r.textContent);
@@ -55,13 +33,13 @@ describe("type-styles in Site settings (F071)", () => {
     expect(checked("Display heading weight").textContent).toContain("Semibold");
     pick(card, "Display heading weight", "Light");
     pick(card, "Display heading letter spacing", "Tightest");
-    expect(latest.style).toMatchObject({ headingWeight: 600, displayWeight: 300, displayTracking: "tightest" });
+    expect(design.tokens().style).toMatchObject({ headingWeight: 600, displayWeight: 300, displayTracking: "tightest" });
   });
 
   it("picks how small labels look", () => {
     const card = setup();
     pick(card, "Small labels", "Chip");
-    expect(latest.style?.labelStyle).toBe("chip");
+    expect(design.tokens().style?.labelStyle).toBe("chip");
     expect(card.getByText(/Mono and Chip use Geist Mono/)).toBeTruthy();
   });
 });

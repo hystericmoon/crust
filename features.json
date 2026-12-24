@@ -1522,7 +1522,8 @@
       "depends_on": ["F142"],
       "done_check": "npm test -- settings && npm run typecheck && npm run check:builder",
       "passes": true,
-      "needs_review": true
+      "needs_review": true,
+      "reviewed": true
     },
     {
       "id": "F144",
@@ -1530,7 +1531,7 @@
       "description": "A Design screen for colours, fonts, buttons and shapes, header, menu and footer, with a live preview. Layout and Styles leave the menu, which has five items; the phone bar shows all five without More. Every group of today's Site settings keeps a home. Owner chose direction A on https://claude.ai/artifact/QacXLBECMEUHf8jd9hA33e and approved the eight steps on 2026-12-24 (docs/admin-redesign.md).",
       "depends_on": ["F143"],
       "done_check": "npm test -- design && npm run typecheck && npm run check:builder",
-      "passes": false,
+      "passes": true,
       "needs_review": true
     },
     {

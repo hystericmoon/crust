@@ -321,7 +321,7 @@ export function minifyCss(css: string): string {
 function footerHtml(site: Site, footer: ReturnType<typeof migrateChrome>["footer"], path: string, year: number, options: RenderOptions): string {
   if (footer.show && footer.kind === "blocks" && options.linkedSections) {
     const section = options.linkedSections.get(footer.section ?? "");
-    if (!section) throw new Error(`The footer uses the linked section "${footer.section ?? ""}", which doesn't exist. Pick another in Styles → Footer, or go back to Simple.`);
+    if (!section) throw new Error(`The footer uses the linked section "${footer.section ?? ""}", which doesn't exist. Pick another in Design → Header, menu and footer, or go back to Simple.`);
     const body = renderBody({ root: { props: {} }, content: section.content } as Page["puck"], options.media, formsFor(options, path));
     const copyright = footer.copyright.replace(/\{year\}/g, String(year)).replace(/\{name\}/g, () => site.name).trim();
     const end = copyright ? `<div class="cr-footer-end cr-style-${footer.style}"><div class="cr-container"><p class="cr-footer-copy">${escapeHtml(copyright)}</p></div></div>` : "";

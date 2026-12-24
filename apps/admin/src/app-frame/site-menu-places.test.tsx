@@ -26,16 +26,16 @@ describe("F110 Your site", () => {
     site();
     const rows = screen.getAllByRole("button");
     expect(rows.map((b) => b.querySelector("strong")?.textContent)).toEqual([
-      "Pages", "Blog", "Photos", "Header and menu", "Footer", "Shared sections", "Page designs", "Styles", "Help",
+      "Pages", "Blog", "Photos", "Shared sections", "Page designs", "Help",
     ]);
     for (const row of rows) expect(row.querySelector("small")?.textContent?.length).toBeGreaterThan(5);
   });
 
   it("opens a place under a path (Your site › the place) whose first step goes back", () => {
     site();
-    open("Footer");
+    open("Page designs");
     const path = screen.getByRole("navigation", { name: "Path" });
-    expect(within(path).getByText("Footer").getAttribute("aria-current")).toBe("location");
+    expect(within(path).getByText("Page designs").getAttribute("aria-current")).toBe("location");
     fireEvent.click(within(path).getByRole("button", { name: "Back to Your site" }));
     expect(screen.queryByRole("navigation", { name: "Path" })).toBeNull();
     expect(screen.getByRole("button", { name: /^Shared sections/ })).toBeTruthy();
@@ -48,23 +48,6 @@ describe("F110 Your site", () => {
     expect(document.activeElement?.tagName).toBe("H2");
     fireEvent.click(screen.getByRole("button", { name: "Back to Your site" }));
     expect(document.activeElement?.getAttribute("data-place")).toBe("blog");
-  });
-
-  it("says Styles, not Look, in the post editor's fallback panel", () => {
-    site({ hidePages: true });
-    open("Styles");
-    expect(screen.getByRole("heading", { name: "Styles" })).toBeTruthy();
-    expect(screen.queryByRole("heading", { name: "Look" })).toBeNull();
-  });
-
-  it("draws Header and menu and Footer with the builder's own panel, and links to Site settings without it", () => {
-    site({ chromePanel: (part) => <p>CHROME {part}</p> });
-    open("Header and menu");
-    expect(screen.getByText("CHROME header")).toBeTruthy();
-    cleanup();
-    site();
-    open("Footer");
-    expect(screen.getByRole("link", { name: "Open footer settings" }).getAttribute("href")).toBe("#/settings?group=footer");
   });
 
   it("the post editor still has no Pages place", () => {
@@ -106,6 +89,6 @@ describe("F110 Shared sections and Page designs", () => {
 
   it("is in the builder's accessibility scan", () => {
     const scan = readFileSync("scripts/check-builder-a11y.mjs", "utf8");
-    for (const place of ["Header and menu", "Shared sections", "Page designs"]) expect(scan).toContain(`strong:text-is("${place}")`);
+    for (const place of ["Shared sections", "Page designs"]) expect(scan).toContain(`strong:text-is("${place}")`);
   });
 });

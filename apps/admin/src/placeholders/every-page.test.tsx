@@ -2,7 +2,6 @@
 import { defaultFooter, defaultHeader, defaultTokens, defaultTopBar, findChromePlaceholders, markChromeSamples, type SiteChrome } from "@crust/blocks";
 import { act, cleanup, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { OPEN_PLACE_EVENT } from "../app-frame/open-place";
 import { pageChecks } from "../publish-sidebar/checks";
 import { FooterOptions, HeaderOptions } from "../settings/ChromeGroups";
 import { StylesPanelContext, type StylesPanelState } from "../styles-panel/context";
@@ -58,17 +57,14 @@ describe("placeholders: on every page (F137)", () => {
     expect(screen.queryByRole("region", { name: "On this page" })).toBeNull();
   });
 
-  it("Change opens the panel and puts the keyboard in the field", async () => {
-    const opened = vi.fn();
-    window.addEventListener(OPEN_PLACE_EVENT, opened);
-    const c = chrome();
-    render(at(c, <><PlaceholderChecklist />{settings(c)}</>));
+  it("Change leads to the words' field on the Design screen", () => {
+    render(at(chrome(), <PlaceholderChecklist />));
     fireEvent.click(screen.getByRole("button", { name: "To replace 5" }));
     fireEvent.click(screen.getByRole("button", { name: "Change the top bar email, hello@corner.example" }));
-    expect((opened.mock.calls[0]![0] as CustomEvent).detail).toBe("header");
-    expect(dispatch).toHaveBeenCalledWith(expect.objectContaining({ ui: expect.objectContaining({ plugin: { current: "your-site" }, leftSideBarVisible: true }) }));
-    await waitFor(() => expect(document.activeElement).toBe(screen.getByLabelText("Phone or email (optional)")));
-    window.removeEventListener(OPEN_PLACE_EVENT, opened);
+    expect(location.hash).toBe("#/design?part=site-header&field=header.topBar.contact");
+    fireEvent.click(screen.getByRole("button", { name: "Change the footer text, Bakery at Mill Lane" }));
+    expect(location.hash).toBe("#/design?part=footer&field=footer.text");
+    location.hash = "";
   });
 
   it("has a field in the settings for everything it can list", () => {

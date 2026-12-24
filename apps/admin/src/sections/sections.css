@@ -102,8 +102,7 @@
 .sx-pop.is-global { border: 2px solid var(--app-warn); }
 .sx-toolbar button:focus-visible, .sx-pop button:focus-visible, .sx-pop input:focus-visible { outline: 3px solid var(--app-pri-fg); outline-offset: 1px; box-shadow: 0 0 0 5px var(--app-acc); }
 
-/* Site settings */
-.sx-settings { display: grid; grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr)); gap: 12px; }
+/* Design, Colours: one box per section style */
 .sx-settings-style { display: flex; flex-direction: column; gap: 10px; padding: 12px; border: 1px solid var(--app-line); border-radius: 10px; }
 .sx-settings-name { display: flex; flex-direction: column; gap: 6px; margin: 0; font-size: 1rem; }
 

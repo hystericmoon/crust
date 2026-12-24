@@ -1,7 +1,7 @@
 /**
  * F143: Settings, a screen of its own (#/settings): the site's name and language, how it shows on Google, its web
  * address, who may change it, templates and files, and the site from before a template. It was a list of rows and a
- * dialog inside the page editor. How the site looks is in Styles and Layout, not here.
+ * dialog inside the page editor. How the site looks is in Design, not here.
  */
 import { useEffect, useId, useRef, useState, type ReactNode } from "react";
 import { displayUrl, seoAdvice, shorten, siteHost, siteSeoLimits, validateTokens } from "@crust/blocks";
@@ -14,6 +14,7 @@ import { desktopContent } from "../desktop/content";
 import { ImageField } from "../media/ImageField";
 import { addressNote, chooseLiveUrl } from "../publish/live-url";
 import { PUBLISH_HREF } from "../publish/shortcut";
+import { SIGN_OUT_URL } from "../sign-out";
 import { useSiteStyle } from "../sections/site-style";
 import { useStylesPanel } from "../styles-panel/context";
 import { SaveBar, useInvalid } from "../styles-panel/useStyleSave";
@@ -254,6 +255,14 @@ export function SettingsScreen({ group }: { group?: SettingsGroup }) {
         )}
         <TemplatesAndFiles startOpen={group === "template" ? "template" : group === "theme-pack" ? "pack" : null} canExport={invalid.size === 0 && validateTokens(style.tokens).length === 0} />
         <PreviousSite githubOn={panel.githubOn} wrap={(children) => <Part id="previous" title="Previous site">{children}</Part>} />
+        {/* On a phone the menu is a bar with the five screens only, so what the full menu keeps at its ends is here (F144). */}
+        <p className="se-leave">
+          {desktop ? (
+            <a className="st-button st-link-button" href="#/sites">All sites</a>
+          ) : (
+            <a className="st-button st-link-button" href={SIGN_OUT_URL}>Sign out</a>
+          )}
+        </p>
         <SaveBar invalid={invalid} />
       </main>
     </div>

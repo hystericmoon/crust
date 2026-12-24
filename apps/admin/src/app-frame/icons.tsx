@@ -20,6 +20,8 @@ const paths = {
   sliders: "M4 7h9M17 7h3M15 5v4M4 17h3M11 17h9M9 15v4",
   layers: "M12 3l9 5-9 5-9-5 9-5zM3 13l9 5 9-5",
   pages: "M14 3H6v18h12V7l-4-4zM14 3v4h4",
+  text: "M5 7V5h14v2M12 5v14M9 19h6",
+  shapes: "M3 5h11v7H3zM17 10a4 4 0 11-3.5 6",
   brush: "M18 3l-9 9 3 3 9-9-3-3zM9 12c-3 0-4 2-4 4s-1 3-2 3c2 2 8 2 9-4",
   media: "M3 4h18v16H3zM21 16l-5-5-9 9M9 8a2 2 0 100 4 2 2 0 000-4z",
   blog: "M5 4h14v16H5zM9 8h6M9 12h6M9 16h4",

@@ -305,7 +305,7 @@ function BlogSettingsForm({ blog, githubOn, onSaved }: { blog: BlogSettings; git
   return (
     <section className="st-card" aria-labelledby={`${id}-h`}>
       <h2 id={`${id}-h`}>Blog page</h2>
-      <p className="st-lede">The list of posts at /blog/. Add it to your menu in Layout.</p>
+      <p className="st-lede">The list of posts at /blog/. Add it to your menu in Design.</p>
       <form className="po-form" onSubmit={(e) => void save(e)} noValidate>
         <div className="pg-field">
           <label className="st-field-label" htmlFor={`${id}-title`}>

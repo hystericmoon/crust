@@ -1,0 +1,56 @@
+/* F144: the Design screen: the list or one row on the left, the page beside it. Below 900px the page is a strip on top. App tokens only. */
+.ds { display: grid; grid-template-columns: minmax(340px, 420px) minmax(0, 1fr); align-items: start; }
+.ds-controls { box-sizing: border-box; display: flex; flex-direction: column; min-width: 0; min-height: calc(100dvh - 52px); border-right: 1px solid var(--app-line); background: var(--app-bg); }
+.ds-list, .ds-part { flex: 1; min-width: 0; padding: 24px 20px 32px; }
+.ds-list ul { list-style: none; margin: 16px 0 0; padding: 0; display: grid; gap: 4px; }
+.ds-lede { margin: 0; padding: 0 12px; color: var(--app-mute); font-size: 0.9375rem; }
+.ds-row { display: flex; align-items: center; gap: 14px; min-height: 64px; box-sizing: border-box; padding: 12px; border-radius: 10px; color: var(--app-ink); text-decoration: none; }
+.ds-row > svg { flex: none; color: var(--app-mute); }
+.ds-row:hover { background: var(--app-hover); }
+.ds-row-words { flex: 1; min-width: 0; display: grid; gap: 2px; }
+.ds-row-words strong { display: inline-flex; align-items: center; gap: 8px; font-size: 1rem; font-weight: 600; }
+.ds-row-note { color: var(--app-mute); font-size: 0.875rem; line-height: 1.4; }
+.ds-row-fails { color: var(--app-danger); font-size: 0.875rem; font-weight: 600; }
+.ds-back { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; margin-left: -4px; padding: 0 10px 0 4px; border-radius: 8px; color: var(--app-acc); font-weight: 600; text-decoration: none; }
+.ds-back:hover { text-decoration: underline; }
+.ds-part-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 8px; }
+.ds-part-head h2 { margin: 0; font-size: 1.25rem; font-weight: 600; line-height: 1.3; }
+.ds-part .st-lede { margin: 6px 0 0; }
+.ds-part > .sp-status:not(:empty) { margin-top: 10px; }
+.ds-part > .sp-status + * { margin-top: 20px; }
+.ds-lead { display: grid; gap: 16px; }
+.ds-lead + .sp-list { margin-top: 20px; }
+.ds-part .st-card { padding: 16px; margin: 0; }
+.ds-controls .sp-save { z-index: 3; padding: 12px 20px; background: var(--app-bg); }
+.ds-aside { position: sticky; top: 52px; min-width: 0; padding: 20px; }
+.ds .st-preview-pane { max-height: calc(100dvh - 190px); }
+.ds .st-preview-pane:focus-visible { outline: 3px solid var(--app-acc); outline-offset: -3px; }
+.ds-tools { display: flex; align-items: center; gap: 8px; min-width: 0; }
+.ds-page { width: auto; max-width: 14rem; min-width: 0; }
+.ds-tools .st-button { white-space: nowrap; }
+.ds-loading { margin: 0; padding: 40px 16px; text-align: center; color: var(--app-mute); }
+/* The save bar and the top bar never cover what has focus (WCAG 2.4.11). */
+html:has(.ds) { scroll-padding: 88px 0 96px; }
+
+@media (max-width: 899px) {
+  .ds { display: flex; flex-direction: column; align-items: stretch; min-height: calc(100dvh - 52px); }
+  .ds-controls { border-right: 0; min-height: 0; flex: 1; }
+  .ds-aside { order: -1; top: 0; z-index: 4; padding: 0; }
+  .ds .st-preview { border-width: 0 0 1px; border-radius: 0; }
+  .ds .st-preview-bar { flex-wrap: wrap; }
+  .ds .st-preview-pane { max-height: 34vh; }
+  .ds .is-collapsed .st-preview-pane { display: none; }
+  .ds .is-collapsed .st-preview-bar { border-bottom: 0; }
+  .ds-list, .ds-part { padding: 20px 16px 24px; }
+  html:has(.ds) { scroll-padding-top: calc(34vh + 130px); }
+}
+/* On a phone: the bar holds the page and Show or Hide only, and the save bar sits right above the menu. */
+@media (max-width: 700px) {
+  .ds { min-height: calc(100dvh - 148px); }
+  .ds-tools { flex: 1; }
+  .ds-edit { display: none; }
+  .ds-page { flex: 1; max-width: none; }
+  .ds .st-segmented { display: none; }
+  .ds-controls .sp-save { bottom: 57px; padding: 10px 16px; }
+  html:has(.ds) { scroll-padding-bottom: 180px; }
+}

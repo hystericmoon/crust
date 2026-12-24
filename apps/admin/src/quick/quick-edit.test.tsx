@@ -134,12 +134,12 @@ describe("Quick edit screen (F038)", () => {
     expect(screen.getByRole("status").textContent).toContain("GitHub is down.");
   });
 
-  it("F137: sample words in the header are in the checks, and Fix opens them in the full builder", () => {
+  it("F137: sample words in the header are in the checks, and Fix opens them on the Design screen", () => {
     const chrome = markChromeSamples({ header: defaultHeader("Corner", []), footer: defaultFooter });
     render(<QuickEdit page={page} githubOn saveMessage={saveMessage} preview={{ site: { name: "Corner", baseUrl: "", ...chrome } as never, tokens: defaultTokens }} />);
     fireEvent.click(screen.getByRole("tab", { name: /Publish/ }));
     fireEvent.click(screen.getByRole("button", { name: "Fix: header name, Corner" }));
-    expect(location.hash).toBe("#/edit?path=%2F&mode=full&place=header");
+    expect(location.hash).toBe("#/design?part=site-header&field=header.logo.text");
     location.hash = "";
   });
 

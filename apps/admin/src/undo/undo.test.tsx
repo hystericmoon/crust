@@ -195,12 +195,12 @@ describe("undo: the keys", () => {
 });
 
 // Each opens the whole editor, which takes over 5 seconds on a slow machine (as in page-drawing.test.tsx).
-describe("undo: in the builder", { timeout: 20_000 }, () => {
+describe("undo: on the Design screen and in the builder", { timeout: 20_000 }, () => {
   const primary = () => document.getElementById("color-primary") as HTMLInputElement;
   const openStyles = async () => {
-    location.hash = "#/edit?path=%2F&mode=full&place=look";
+    location.hash = "#/design?part=colours";
     render(<App />);
-    fireEvent.click(await screen.findByRole("button", { name: /^Colours/ }, { timeout: 8000 }));
+    await screen.findByRole("heading", { level: 2, name: "Colours" }, { timeout: 8000 });
   };
 
   it("undoes a colour from the top bar, says so, keeps the focus, and Redo in the message brings it back", async () => {
@@ -229,11 +229,17 @@ describe("undo: in the builder", { timeout: 20_000 }, () => {
   });
 
   it("gives the canvas the styles again when they return to an earlier value (Puck skips a copy it has seen)", async () => {
-    await openStyles();
+    location.hash = "#/edit?path=%2F&mode=full";
+    render(<App />);
+    await screen.findByRole("button", { name: "Undo" }, { timeout: 8000 });
     const now = () => document.querySelector("style[data-crust-tokens]")!;
     const first = now().outerHTML;
     const css = now().textContent;
+    await act(async () => void (location.hash = "#/design?part=colours"));
+    await screen.findByRole("heading", { level: 2, name: "Colours" }, { timeout: 8000 });
     fireEvent.change(primary(), { target: { value: "#112233" } });
+    await act(async () => void (location.hash = "#/edit?path=%2F&mode=full"));
+    await waitFor(() => expect(now()).toBeTruthy(), { timeout: 8000 });
     expect(now().textContent).not.toBe(css);
     fireEvent.click(screen.getByRole("button", { name: "Undo" }));
     expect(now().textContent).toBe(css);
