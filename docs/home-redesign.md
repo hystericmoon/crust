@@ -1,12 +1,13 @@
 # Home page redesign: draft plan (2026-12-24)
 
-Nothing is built or chosen. Delete this file once the page is live.
+Nothing is built on the live page or chosen. Delete this file once the page is live.
 
 **What he asked:** https://crust-home.pages.dev is "very ugly" beside his Adwam and Haho Learn pages. "Super modern, full of visualization,
 full of background animation, like animated gradient." Not necessarily 3D. "Plan first, show me pictures."
 
-**Next step:** draw the three directions below as one page (artifact) with running first screens, desktop and phone, today's page beside them,
-the recommendation marked, and the plan for the rest of the page. Then a short chat summary and wait for his pick.
+**Drawn, waiting for his pick:** https://claude.ai/artifact/T9aELUyCQqn9VnAWhEfbRC (2026-12-24). Three running first screens; B also has the rest of the page. The page's files
+(`a.html`, `b.html`, `c.html`, `sky.js` for the gradient, `base.css`) are the draft to build from: read them with the artifact tools. The editor in them is
+redrawn, so use real editor pictures in the final page.
 
 **References:** "Adwam 3D" https://claude.ai/artifact/UYrkfx8f74VHEwYEevA9RR and "Haho Learn clay world" https://claude.ai/artifact/6D3K9nT3f23eVoDe2XX7Pi.
 Both work because the product itself is the hero and the visitor can touch it.
