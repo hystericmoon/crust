@@ -61,8 +61,8 @@ describe("F107 full-size preview", () => {
 });
 
 describe("F107 sidebar layout", () => {
-  it("puts the header, the two place tabs and the panel in one left column beside the site", () => {
-    expect(studio).toMatch(/grid-template-areas:\s*"header editor right"\s*"sidenav editor right"\s*"left editor right"/);
+  it("puts one bar across the top, with Publish at its end, over this page and the site (F147)", () => {
+    expect(studio).toMatch(/grid-template-areas:\s*"header header header"\s*"sidenav editor right"\s*"left editor right"/);
     expect(studio).toMatch(/--st-side:\s*380px/);
     expect(studio).toMatch(/grid-template-columns:\s*var\(--st-side\) minmax\(0, 1fr\) 0/);
   });
@@ -71,9 +71,9 @@ describe("F107 sidebar layout", () => {
     expect(studio).toMatch(/rightSideBarVisible_"\][^{]*\{\s*grid-template-columns:\s*var\(--st-side\) minmax\(0, 1fr\) var\(--puck-sidebar-right-width\)/);
   });
 
-  it("moves the device switch and undo/redo to a bar along the sidebar's foot, and reserves room for it", () => {
-    expect(studio).toMatch(/\.af-top > \.af-tools \{[^}]*position:\s*absolute;[^}]*bottom:\s*0/);
-    expect(studio).toMatch(/_Sidebar--left_"\] \{[^}]*padding-bottom:\s*var\(--st-bar\)/);
+  it("floats the tools over the site's corner only in full-size preview", () => {
+    expect(studio).toMatch(/:root\[data-studio-full\] \.Puck \.af-top > \.af-tools \{[^}]*position:\s*absolute;[^}]*bottom:\s*16px/);
+    expect(studio).not.toMatch(/\n  \.Puck \.af-top > \.af-tools \{/);
   });
 
   it("folds the sidebar to nothing in full-size preview but keeps the tool bar floating", () => {
@@ -81,13 +81,8 @@ describe("F107 sidebar layout", () => {
     expect(studio).toMatch(/:root\[data-studio-full\] \.Puck \.af-top > :not\(\.af-tools\)/);
   });
 
-  it("marks the open place tab with the sodium outline tone (3:1 against the panel)", () => {
-    expect(studio).toMatch(/_NavItem--active_"\] > \[class\*="_NavItem-link_"\] \{[^}]*border-bottom-color:\s*var\(--app-sun-line\)/);
-  });
-
-  it("keeps tab and tool targets at least 44px tall", () => {
-    expect(studio).toMatch(/_NavItem-link_"\] \{[^}]*min-height:\s*44px/);
-    expect(studio).toMatch(/--st-bar:\s*60px/);
+  it("shows no tab strip: This page is the only place left in the sidebar (F147)", () => {
+    expect(studio).toMatch(/\.Puck \[class\*="_PuckLayout-nav_"\] \{ display: none; \}/);
   });
 });
 

@@ -4,7 +4,7 @@
  * the save status. Puck's own viewport buttons on the canvas are hidden
  * (app-frame.css); the zoom stays there.
  */
-import { createUsePuck, useGetPuck, type Viewport } from "@puckeditor/core";
+import { createUsePuck, type Viewport } from "@puckeditor/core";
 import { createContext, useContext, type ReactNode } from "react";
 import { PlaceholderChecklist } from "../placeholders/Checklist";
 import { usePanelToggle } from "../page-first/PageFirst";
@@ -15,7 +15,7 @@ import { FrameIcon, type FrameIconName } from "./icons";
 import { useStudioFull } from "./studio";
 import type { SavePhase } from "./autosave";
 import { UndoRedoButtons } from "../undo/OneUndo";
-import { openPublish } from "../publish-sidebar/PublishPlace";
+import { PublishThisPage, type PublishPage } from "../publish/PageChecks";
 
 const usePuck = createUsePuck();
 
@@ -27,8 +27,8 @@ export interface EditorFrame {
   heading?: string;
   /** The widths the device toggle offers (the builder's viewports). */
   devices?: Viewport[];
-  /** F112: Publish opens in the sidebar (the page builder) instead of the pages screen. */
-  publishHere?: boolean;
+  /** F147: the page whose checks Publish shows (the page editor). */
+  publishPage?: PublishPage;
   /** F146: this page in quick edit, for Help; a post has none. */
   quickEdit?: string;
 }
@@ -125,9 +125,9 @@ function PreviewButton() {
 }
 
 export function EditorBar() {
-  const { where, phase, heading, publishHere, quickEdit } = useContext(EditorFrameContext);
-  const getPuck = useGetPuck();
+  const { where, phase, heading, publishPage, quickEdit } = useContext(EditorFrameContext);
   return (
+    <>
     <AppTopBar
       landmark={false}
       heading={heading ?? "Page builder"}
@@ -145,8 +145,9 @@ export function EditorBar() {
       }
       phase={phase}
       beforePublish={<PreviewButton />}
-      onPublish={publishHere ? () => openPublish(getPuck) : undefined}
     />
+    {publishPage ? <PublishThisPage {...publishPage} /> : null}
+    </>
   );
 }
 

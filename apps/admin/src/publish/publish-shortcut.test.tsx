@@ -1,8 +1,8 @@
 // @vitest-environment happy-dom
-import { act, cleanup, render, renderHook, screen } from "@testing-library/react";
+import { act, cleanup, renderHook } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { parseRoute } from "../App";
-import { PUBLISH_HREF, PublishShortcut, usePendingCount } from "./shortcut";
+import { usePendingCount } from "./shortcut";
 
 afterEach(() => {
   cleanup();
@@ -11,19 +11,9 @@ afterEach(() => {
 });
 
 describe("publish-shortcut", () => {
-  it("lands on the page list with focus on Publish", () => {
-    expect(PUBLISH_HREF).toBe("#/?focus=publish");
-    expect(parseRoute(PUBLISH_HREF)).toEqual({ name: "pages", focus: "publish" });
+  it("keeps the old address of Publish working", () => {
+    expect(parseRoute("#/?focus=publish")).toEqual({ name: "pages", focus: "publish" });
     expect(parseRoute("#/")).toEqual({ name: "pages" });
-  });
-
-  it("shows the waiting count, spelled out for screen readers", () => {
-    render(<PublishShortcut count={3} className="x" />);
-    const link = screen.getByRole("link", { name: /^Publish\s*,\s*3 changes waiting$/ });
-    expect(link.getAttribute("href")).toBe("#/?focus=publish");
-    cleanup();
-    render(<PublishShortcut count={null} className="x" />);
-    expect(screen.getByRole("link", { name: "Publish" })).toBeTruthy();
   });
 
   it("counts waiting changes plus browser drafts", async () => {

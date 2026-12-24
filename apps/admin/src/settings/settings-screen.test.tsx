@@ -76,7 +76,7 @@ describe("settings screen: what is on it", () => {
     desktop.on = true;
     await setup();
     expect(parts()).toEqual(["Your site", "On Google and in shared links", "Web address", "Where it publishes"]);
-    expect(screen.getByRole("link", { name: "Open Publish" })).toBeTruthy();
+    expect(screen.getByRole("button", { name: "Open Publish" })).toBeTruthy();
     expect(screen.getByRole("group", { name: "How your site can look on Google" }).textContent).toMatch(/^Your web address/);
     expect(api.publishRuns).not.toHaveBeenCalled();
   });

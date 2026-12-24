@@ -3,6 +3,10 @@
 Moved out of PROGRESS.md on 2026-11-03 to keep the start of each session
 short. Older "Current" entries (newest first) and the older log.
 
+- **2026-12-24, F146: the editor is for one page** (step 5 of 8 of the admin redesign, `docs/admin-redesign.md`). The menu and the "Your site" tab are gone
+  from the editor; Back, at the top left, returns to where you came from. Crust opens on Pages. **To try:** open a page from Pages, a post from Posts and a
+  special page from Design, and press Back each time. Press "?" in the toolbar for Help. Try it on the phone too. **Next:** step 6, Publish in one place
+  (F147), after he has tried this one. He passed Design, part two (F145). F139 still needs one save and publish from him.
 - **2026-12-24, F144: Design, part one** (step 3 of 8 of the admin redesign, `docs/admin-redesign.md`). Colours, fonts, buttons and shapes, ready-made styles
   and the header, menu and footer stand on one Design page beside a live preview; Layout and Styles left the menu. Esc closes the phone menu on published
   sites (A-02). **To try:** press Design, open Colours, change Accent and watch the page, then Discard. Click the header in the preview. Look at it on the

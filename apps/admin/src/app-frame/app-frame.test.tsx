@@ -4,7 +4,7 @@ import { readFileSync } from "node:fs";
 import { act, cleanup, fireEvent, render, screen, within } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { App } from "../App";
-import { AppTopBar, PublishButton, setAppFrame } from "./AppTopBar";
+import { AppTopBar, setAppFrame } from "./AppTopBar";
 import { SiteNav, navCurrent, navMode } from "./SiteNav";
 import { autosaveDelay, BROWSER_DELAY, createAutosaver, DESKTOP_DELAY, useAutosave, type SavePhase } from "./autosave";
 import { statusText, statusTone } from "./status";
@@ -32,7 +32,7 @@ describe("app frame: the top bar is not clipped", () => {
 });
 
 describe("app frame: rail shows only our places", () => {
-  it("hides Puck's own Blocks and Outline (items 1 and 2) and its mobile-only Fields, keeping This page and Publish", () => {
+  it("hides Puck's own Blocks and Outline (items 1 and 2) and its mobile-only Fields, keeping This page", () => {
     const css = readFileSync("apps/admin/src/app-frame/app-frame.css", "utf8");
     expect(css).toMatch(/li\[class\*="NavItem"\]:nth-child\(-n \+ 2\),\s*nav\[class\*="Nav"\] > ul > li\[class\*="NavItem--mobileOnly"\]\s*\{\s*display:\s*none/);
   });
@@ -135,17 +135,10 @@ describe("app frame: the top bar", () => {
     render(<AppTopBar where={<h1>Pages</h1>} tools={<button type="button">New page</button>} />);
     const bar = screen.getByRole("banner");
     expect(within(bar).queryByRole("button", { name: /site menu/ })).toBeNull();
-    const publish = within(bar).getByRole("link", { name: /^Publish.*3 changes waiting$/ });
-    expect(publish.getAttribute("href")).toBe("#/?focus=publish");
+    const publish = within(bar).getByRole("button", { name: /^Publish.*3 changes waiting$/ });
+    expect(publish.getAttribute("aria-haspopup")).toBe("dialog");
     expect(bar.querySelectorAll(".af-publish")).toHaveLength(1);
     expect(within(bar).getByText("3 changes not live")).toBeTruthy();
-  });
-
-  it("Publish can be a button that goes to the Publish panel on the same screen", () => {
-    const go = vi.fn();
-    render(<PublishButton onClick={go} />);
-    fireEvent.click(screen.getByRole("button", { name: "Publish" }));
-    expect(go).toHaveBeenCalled();
   });
 
   it("the left menu: one nav named Site with the five items, the current one marked", () => {
@@ -237,7 +230,6 @@ describe("app frame: the builder", () => {
     expect(within(bar).getByRole("combobox", { name: "Page" })).toBeTruthy();
     expect(within(bar).getByRole("button", { name: "Redo" })).toBeTruthy();
     expect(within(bar).getByRole("button", { name: "Preview" }).getAttribute("aria-pressed")).toBe("false");
-    // F112: in the builder, Publish opens in the sidebar (a button), instead of linking to the pages screen.
     expect(within(bar).getByRole("button", { name: /^Publish/ })).toBeTruthy();
     const widths = within(within(bar).getByRole("group", { name: "Page width" })).getAllByRole("button");
     expect(widths.map((b) => b.getAttribute("aria-label"))).toEqual(["Desktop width", "Tablet width", "Phone width"]);

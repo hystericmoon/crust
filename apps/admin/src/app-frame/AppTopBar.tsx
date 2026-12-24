@@ -5,7 +5,7 @@
  * place and always the one primary button.
  */
 import { useSyncExternalStore, type ReactNode } from "react";
-import { PUBLISH_HREF } from "../publish/shortcut";
+import { openPublish, usePublishPlace } from "../publish/place";
 import { ThemeToggle } from "../app-theme/ThemeToggle";
 import { sentWords, usePeople } from "../client/people-store";
 import { statusText, statusTone } from "./status";
@@ -52,15 +52,16 @@ export function FrameStatus({ phase, pending }: { phase: SavePhase | null; pendi
   );
 }
 
-/** Publish: the one primary button, with the number of changes waiting. */
-export function PublishButton({ onClick }: { onClick?: () => void }) {
+/** Publish: the one primary button, with the number of changes waiting. F147: it opens the same panel on every screen. */
+export function PublishButton() {
   const { pending } = useAppFrame();
+  const { busy } = usePublishPlace();
   // F141: what clients sent has its own words, so it isn't mistaken for a change that only needs publishing.
   const sent = usePeople().requests.length;
-  const label = (
-    <>
-      Publish
-      {pending ? (
+  return (
+    <button type="button" className="af-publish af-hero" aria-haspopup="dialog" onClick={() => openPublish()}>
+      {busy ? "Publishing…" : "Publish"}
+      {pending && !busy ? (
         <>
           <span className="af-count" aria-hidden="true">
             {pending}
@@ -76,20 +77,7 @@ export function PublishButton({ onClick }: { onClick?: () => void }) {
           <span className="pg-sr">, {sentWords(sent)}</span>
         </>
       ) : null}
-    </>
-  );
-  // On the pages screen the Publish panel is right there: go to it instead of reloading.
-  if (onClick) {
-    return (
-      <button type="button" className="af-publish af-hero" onClick={onClick}>
-        {label}
-      </button>
-    );
-  }
-  return (
-    <a className="af-publish af-hero" href={PUBLISH_HREF}>
-      {label}
-    </a>
+    </button>
   );
 }
 
@@ -108,14 +96,11 @@ export interface AppTopBarProps {
   phase?: SavePhase | null;
   /** Just before Publish (Preview in the builder). */
   beforePublish?: ReactNode;
-  onPublish?: () => void;
-  /** No Publish button (a screen that has its own, like Site settings' Save). */
-  publish?: boolean;
   /** A007: false when a parent (Puck's header) already is the page's banner; ours is then a named group. */
   landmark?: boolean;
 }
 
-export function AppTopBar({ siteName, allSites, where, heading, tools, phase = null, beforePublish, onPublish, publish = true, landmark = true }: AppTopBarProps) {
+export function AppTopBar({ siteName, allSites, where, heading, tools, phase = null, beforePublish, landmark = true }: AppTopBarProps) {
   const Bar = landmark ? "header" : "div";
   return (
     <Bar className="af-top" {...(landmark ? {} : { role: "group", "aria-label": "Site and publishing" })}>
@@ -125,7 +110,7 @@ export function AppTopBar({ siteName, allSites, where, heading, tools, phase = n
       {tools ? <div className="af-tools">{tools}</div> : null}
       <FrameStatus phase={phase} />
       {beforePublish}
-      {publish ? <PublishButton onClick={onPublish} /> : null}
+      <PublishButton />
       <ThemeToggle className="af-theme" />
     </Bar>
   );

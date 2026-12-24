@@ -35,8 +35,9 @@ import {
   toPuckData,
 } from "./pages/store";
 import { loadPeople, usePeople } from "./client/people-store";
-import { SentToYou } from "./client/SentToYou";
 import { PublishPanel } from "./publish/PublishPanel";
+import { PublishDialog, type PublishWatch } from "./publish/PublishDialog";
+import { openPublish, setPublishPlace } from "./publish/place";
 import { DesktopPublishPanel } from "./publish/DesktopPublishPanel";
 import { desktopHosts } from "./publish/hosts";
 import { desktopPublisher } from "./desktop/local-publish";
@@ -188,7 +189,7 @@ export function parseRoute(hash: string): Route {
     const path = new URLSearchParams(hash.split("?")[1] ?? "").get("path");
     if (path) return { name: "edit", path };
   }
-  // F024: the Publish shortcut lands on the page list with focus on Publish.
+  // F024, F147: the page list, with Publish open.
   if (new URLSearchParams(hash.split("?")[1] ?? "").get("focus") === "publish") return { name: "pages", focus: "publish" };
   return { name: "pages" };
 }
@@ -252,16 +253,26 @@ function usePageOptions(githubOn: boolean | null, active: boolean) {
   return useMemo(() => pages.map((p) => ({ path: p.path, title: p.title })), [pages]);
 }
 
-/** F100: every screen sits beside the site menu. */
+/** F100: every screen sits beside the site menu. F147: Publish is one panel over whichever screen it is. */
 export function App() {
+  const [githubOn, setGithubOn] = useState<boolean | null>(null);
+  useEffect(() => {
+    void getStatus().then((s) => setGithubOn(s.ok && s.configured));
+  }, []);
+  // Goes up when Publish changed what is saved or live: the Pages list and the count on the button load again.
+  const [round, setRound] = useState(0);
+  const onChanged = useCallback(() => setRound((n) => n + 1), []);
   return (
-    <SiteShell>
-      <AppScreens />
-    </SiteShell>
+    <>
+      <SiteShell>
+        <AppScreens githubOn={githubOn} round={round} />
+      </SiteShell>
+      <PublishDialog onAdded={onChanged} panel={(watch) => (githubOn === null ? <Loading /> : <WhatGoesLive githubOn={githubOn} watch={watch} onChanged={onChanged} />)} />
+    </>
   );
 }
 
-function AppScreens() {
+function AppScreens({ githubOn, round }: { githubOn: boolean | null; round: number }) {
   const route = useRoute();
   const [saved, setSaved] = useState<SiteTokens>(() => loadSavedTokens(site.tokens));
   const [draft, setDraft] = useState<SiteTokens>(saved);
@@ -276,14 +287,12 @@ function AppScreens() {
   // F094: the site's name, language and search defaults, saved with the rest of Site settings.
   const [savedDetails, setSavedDetails] = useState(() => loadSavedDetails(detailsOf(site)));
   const [detailsDraft, setDetailsDraft] = useState(savedDetails);
-  const [githubOn, setGithubOn] = useState<boolean | null>(null);
+  // F086: counted again after each save, so the top bar's "3 changes not live" keeps up.
+  const [saves, setSaves] = useState(0);
+  const onSaved = useCallback(() => setSaves((n) => n + 1), []);
   // The builder shows unsaved token edits too, so switching screens loses nothing.
   // F076: the builder always has the header and footer v2 CSS (published pages only when used).
   useTokenStyles(useMemo(() => `${tokensToCss(draft)}\n${HEADER_V2_CSS}\n${ICONS_CSS}\n${BLOCKS_V3_CSS}\n${INTERACTIVE_CSS}\n${SHOWPIECES_CSS}`, [draft]));
-
-  useEffect(() => {
-    void getStatus().then((s) => setGithubOn(s.ok && s.configured));
-  }, []);
 
   useEffect(() => {
     document.title =
@@ -335,6 +344,7 @@ function AppScreens() {
       setSavedChrome(chrome);
       setSavedAddress(address);
       setSavedDetails(details);
+      onSaved();
     }
     return saveMessage(result, local, "Site settings");
   };
@@ -365,6 +375,7 @@ function AppScreens() {
     saveChrome(next);
     // Like the rest of Site settings: kept in this browser at once, then saved when that is on.
     const res = await saveContent({ kind: "site", site: siteToSave(site, saved, next, defaultChrome, savedAddress, savedDetails) });
+    if (res.ok) onSaved();
     return githubOn && !res.ok ? `${what} wasn't saved to your site: ${res.error} It is kept in this browser.` : null;
   };
   // F138: styles, header, footer and menu join the page's own edits in one Undo.
@@ -400,10 +411,13 @@ function AppScreens() {
     }
   };
   useEffect(() => {
-    const on = (e: Event) => onPagesChange.current((e as CustomEvent<PagesChange>).detail);
+    const on = (e: Event) => {
+      onPagesChange.current((e as CustomEvent<PagesChange>).detail);
+      onSaved();
+    };
     window.addEventListener(PAGES_EVENT, on);
     return () => window.removeEventListener(PAGES_EVENT, on);
-  }, []);
+  }, [onSaved]);
   // F092: what the Design and Settings screens need beside the colours and type.
   const stylesPanelState = (githubOn: boolean) => ({
     site: { name: savedDetails.name, language: savedDetails.language },
@@ -449,22 +463,26 @@ function AppScreens() {
   const siteDraftUnsaved =
     !sameTokens(saved, draft) || !sameChrome(savedChrome, chromeDraft) || savedAddress !== addressDraft || !sameDetails(savedDetails, detailsDraft);
   useEffect(() => {
+    setPublishPlace({ unsavedSite: siteDraftUnsaved });
     if (!siteDraftUnsaved) return;
     const warn = (e: BeforeUnloadEvent) => e.preventDefault();
     window.addEventListener("beforeunload", warn);
     return () => window.removeEventListener("beforeunload", warn);
   }, [siteDraftUnsaved]);
 
-  // F024: shown in the builder and Site settings top bars; counted again on each screen change.
-  // F086: and after each save, so the top bar's "3 changes not live" keeps up.
-  const [saves, setSaves] = useState(0);
-  const onSaved = useCallback(() => setSaves((n) => n + 1), []);
   // F141: what clients sent shows as a count on Publish, on every screen.
   useEffect(() => {
     if (githubOn && !desktopContent()) void loadPeople();
   }, [githubOn]);
-  const pendingCount = usePendingCount(githubOn, `${route.name}:${saves}`);
+  const pendingCount = usePendingCount(githubOn, `${route.name}:${saves}:${round}`);
   useEffect(() => setAppFrame({ siteName: site.name, desktop: desktopContent() !== null, pending: pendingCount }), [pendingCount]);
+
+  // F147: the old address of Publish (a link in an email, a bookmark) opens the panel over Pages.
+  useEffect(() => {
+    if (route.name !== "pages" || route.focus !== "publish") return;
+    history.replaceState(null, "", "#/");
+    openPublish();
+  }, [route]);
 
   if (route.name === "sites") {
     const invoke = sitesInvoke();
@@ -600,7 +618,7 @@ function AppScreens() {
     );
   }
 
-  return <Pages githubOn={githubOn} focusPublish={route.name === "pages" && route.focus === "publish"} menu={panelMenu} onMenuChange={saveMenu} />;
+  return <Pages githubOn={githubOn} round={round} menu={panelMenu} onMenuChange={saveMenu} />;
 }
 
 function Loading() {
@@ -611,16 +629,16 @@ function Loading() {
   );
 }
 
-function Pages({ githubOn, focusPublish = false, menu, onMenuChange }: { githubOn: boolean | null; focusPublish?: boolean; menu: MenuLink[]; onMenuChange: (menu: MenuLink[]) => Promise<string | null> }) {
-  const { rows: markedRows, plainRows: rows, error, changes, deleted, reload, rename, restore, saveDraft, saveAllDrafts, drafts, findLinks, remove, duplicate } = usePagesData(githubOn);
+function Pages({ githubOn, round, menu, onMenuChange }: { githubOn: boolean | null; round: number; menu: MenuLink[]; onMenuChange: (menu: MenuLink[]) => Promise<string | null> }) {
+  const { rows: markedRows, plainRows: rows, error, changes, deleted, reload, rename, restore, saveDraft, findLinks, remove, duplicate } = usePagesData(githubOn);
 
-  // F024: arriving from the Publish shortcut, focus goes to the Publish panel once the list is there.
+  // Publish saved, added or put something live.
+  const seen = useRef(round);
   useEffect(() => {
-    if (!focusPublish || rows === null) return;
-    const heading = document.getElementById("publish-h");
-    heading?.focus();
-    heading?.scrollIntoView({ block: "start" });
-  }, [focusPublish, rows === null]);
+    if (seen.current !== round) reload();
+    seen.current = round;
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [round]);
 
   return (
     <PageList
@@ -652,27 +670,7 @@ function Pages({ githubOn, focusPublish = false, menu, onMenuChange }: { githubO
         location.hash = editHref(page.path);
       }}
       notice={<TemplateBanner githubOn={githubOn} />}
-    >
-      {desktopPublisher() ? (
-        // F056: in the desktop app the site is built on the computer.
-        <DesktopPublishPanel publisher={desktopPublisher()!} siteUrl={loadSavedAddress(site.baseUrl)} hosts={desktopHosts()} />
-      ) : (
-      <>
-      {githubOn ? <SentToYou onAdded={reload} /> : null}
-      <PublishPanel
-        githubOn={githubOn === true}
-        siteUrl={loadSavedAddress(site.baseUrl)}
-        changes={changes}
-        titles={new Map((rows ?? []).map((r) => [r.path, r.title]))}
-        drafts={drafts.map((r) => ({ path: r.path, title: r.title }))}
-        everyPage={samplesOnEveryPage()}
-        placeholders={(rows ?? []).filter((r) => r.placeholders).map((r) => ({ path: r.path, title: r.title, count: r.placeholders! }))}
-        onSaveDrafts={saveAllDrafts}
-        onFinished={reload}
-      />
-      </>
-      )}
-    </PageList>
+    />
   );
 }
 
@@ -682,19 +680,25 @@ function samplesOnEveryPage() {
   return left.length ? { href: wordsHref(left[0]!.part, left[0]!.path), count: left.length } : undefined;
 }
 
-/** F112: Publish in the builder's sidebar: the pages screen's own panel (where it goes, what changed, the button). */
-function BuilderPublish({ githubOn }: { githubOn: boolean }) {
+/** What Publish holds on every screen: where the site goes, what changed, and the button. */
+function WhatGoesLive({ githubOn, watch, onChanged }: { githubOn: boolean; watch: PublishWatch; onChanged: () => void }) {
+  const desktop = desktopPublisher();
+  if (desktop) return <DesktopPublishPanel publisher={desktop} siteUrl={loadSavedAddress(site.baseUrl)} hosts={desktopHosts()} onBusy={watch.onBusy} onEnded={watch.onEnded} />;
+  return <WebPublish githubOn={githubOn} watch={watch} onChanged={onChanged} />;
+}
+
+function WebPublish({ githubOn, watch, onChanged }: { githubOn: boolean; watch: PublishWatch; onChanged: () => void }) {
   const { plainRows: rows, changes, drafts, saveAllDrafts, reload } = usePagesData(githubOn);
-  // F141: adding or sending back what a client sent changes what is waiting.
+  // Read again when the panel is opened again, and when a save or a client's change alters what is waiting (F141).
   const sent = usePeople().requests.length;
   const { pending } = useAppFrame();
-  const waiting = `${sent} ${pending}`;
+  const waiting = `${watch.opened} ${sent} ${pending}`;
   const counted = useRef(waiting);
   useEffect(() => {
     if (counted.current !== waiting) reload();
     counted.current = waiting;
-  }, [waiting, reload]);
-  if (desktopPublisher()) return <DesktopPublishPanel publisher={desktopPublisher()!} siteUrl={loadSavedAddress(site.baseUrl)} hosts={desktopHosts()} title="Where it goes" level={3} />;
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [waiting]);
   return (
     <PublishPanel
       githubOn={githubOn}
@@ -704,10 +708,17 @@ function BuilderPublish({ githubOn }: { githubOn: boolean }) {
       drafts={drafts.map((r) => ({ path: r.path, title: r.title }))}
       everyPage={samplesOnEveryPage()}
       placeholders={(rows ?? []).filter((r) => r.placeholders).map((r) => ({ path: r.path, title: r.title, count: r.placeholders! }))}
-      onSaveDrafts={saveAllDrafts}
-      onFinished={reload}
-      title="Where it goes and what changed"
-      level={3}
+      onSaveDrafts={async () => {
+        const failed = await saveAllDrafts();
+        onChanged();
+        return failed;
+      }}
+      onFinished={(ok) => {
+        reload();
+        onChanged();
+        watch.onEnded(ok);
+      }}
+      onBusy={watch.onBusy}
     />
   );
 }
@@ -801,10 +812,7 @@ function Builder({ path, githubOn, onSaved, pages, preview }: { preview: Preview
     },
     noun: "page",
   });
-  const plugins = useMemo(
-    () => railPlugins({ publish: { panel: () => <BuilderPublish githubOn={githubOn} />, siteDescription: loadSavedDetails(detailsOf(site)).seo.description ?? "", path, onAdded: onSaved } }),
-    [path, githubOn, onSaved],
-  );
+  const plugins = useMemo(() => railPlugins(), []);
 
   if (page === undefined) return <Loading />;
   if (page === null) {
@@ -833,7 +841,7 @@ function Builder({ path, githubOn, onSaved, pages, preview }: { preview: Preview
               <PageSwitcher current={path} pages={pages} hrefFor={editHref} />
               <SettingsButton />
             </>
-          ), heading: `Editing ${page.title || path}`, devices: viewports, publishHere: true, quickEdit: `#/edit?path=${encodeURIComponent(path)}&mode=quick`, phase: githubOn ? autosave.phase : autosave.phase === "saved" ? "local" : autosave.phase }}
+          ), heading: `Editing ${page.title || path}`, devices: viewports, publishPage: { path, siteDescription: loadSavedDetails(detailsOf(site)).seo.description ?? "" }, quickEdit: `#/edit?path=${encodeURIComponent(path)}&mode=quick`, phase: githubOn ? autosave.phase : autosave.phase === "saved" ? "local" : autosave.phase }}
         >
           <Puck
             key={version}

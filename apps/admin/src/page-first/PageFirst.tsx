@@ -4,6 +4,8 @@
  * pick. With nothing picked there's no panel, unless you asked for the
  * page's settings or a new site's "Next steps" list is open.
  */
+import { BackToPublish } from "../publish/PageChecks";
+import { PAGE_SETTINGS } from "../publish/place";
 import { isStarterDescription } from "../desktop/desktop";
 import { findPlaceholders, type Placeholder } from "@crust/blocks";
 import { createUsePuck, useGetPuck, type Config } from "@puckeditor/core";
@@ -359,5 +361,13 @@ export function SettingsPanel({ children }: { children: ReactNode }) {
   const mode = usePanelMode();
   const inLeft = useContext(InLeftPanel);
   if (!inLeft && mode === "next") return <NextSteps />;
+  // F147: the page's settings, opened by Publish's Fix.
+  if (!inLeft && mode === "page")
+    return (
+      <>
+        <BackToPublish id={PAGE_SETTINGS} />
+        {children}
+      </>
+    );
   return <>{children}</>;
 }

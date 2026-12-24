@@ -38,8 +38,6 @@ export interface PageListProps {
   onSaveDraft?: (row: PageRow) => PageAction;
   /** True once we know what the last publish contained, so a page can be called "Live" (F021). */
   liveKnown?: boolean;
-  /** Shown above the list (the Publish panel). */
-  children?: ReactNode;
   /** Shown first: after starting from a template (F048). */
   notice?: ReactNode;
   /** F091: the header menu and a way to save it; the pages it links to are "In the menu". */
@@ -51,7 +49,7 @@ export interface PageListProps {
   allSites?: boolean;
 }
 
-export function PageList({ allSites = false, siteName, rows, sourceNote, loadError, onRetry, onCreate, githubOn = false, onRename, onDelete, findLinks, deleted, onRestore, onSaveDraft, onDuplicate, liveKnown = false, children, notice, menu = [], onMenuChange }: PageListProps) {
+export function PageList({ allSites = false, siteName, rows, sourceNote, loadError, onRetry, onCreate, githubOn = false, onRename, onDelete, findLinks, deleted, onRestore, onSaveDraft, onDuplicate, liveKnown = false, notice, menu = [], onMenuChange }: PageListProps) {
   const [creating, setCreating] = useState(false);
   const newPageRef = useRef<HTMLButtonElement>(null);
   return (
@@ -77,11 +75,6 @@ export function PageList({ allSites = false, siteName, rows, sourceNote, loadErr
             New page
           </button>
         }
-        onPublish={() => {
-          const heading = document.getElementById("publish-h");
-          heading?.focus();
-          heading?.scrollIntoView({ block: "start" });
-        }}
       />
 
       <main className="pg">
@@ -96,8 +89,6 @@ export function PageList({ allSites = false, siteName, rows, sourceNote, loadErr
         />
         {notice}
         <UpdateBanner />
-        {/* What's live and the Publish button come first: it's the screen's main question and action, also on a phone. */}
-        {children}
 
         {/* F091: the Pages panel replaces the table; the editor's left bar shows the same panel. */}
         <section className="st-card">

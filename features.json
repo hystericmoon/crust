@@ -1552,7 +1552,8 @@
       "depends_on": ["F145"],
       "done_check": "npm test -- app-frame && npm run typecheck && npm run check:builder",
       "passes": true,
-      "needs_review": true
+      "needs_review": true,
+      "reviewed": true
     },
     {
       "id": "F147",
@@ -1560,7 +1561,7 @@
       "description": "Publish is top right on every screen and opens the list of changes. It replaces the panel on Pages and the editor's Publish tab. Owner chose direction A on https://claude.ai/artifact/QacXLBECMEUHf8jd9hA33e and approved the eight steps on 2026-12-24 (docs/admin-redesign.md).",
       "depends_on": ["F146"],
       "done_check": "npm test -- publish && npm run typecheck && npm run check:builder",
-      "passes": false,
+      "passes": true,
       "needs_review": true
     },
     {

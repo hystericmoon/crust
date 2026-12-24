@@ -2,7 +2,7 @@
 import { defaultFooter, defaultHeader, defaultTokens, defaultTopBar, findChromePlaceholders, markChromeSamples, type SiteChrome } from "@crust/blocks";
 import { act, cleanup, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { pageChecks } from "../publish-sidebar/checks";
+import { pageChecks } from "../publish/checks";
 import { FooterOptions, HeaderOptions } from "../settings/ChromeGroups";
 import { StylesPanelContext, type StylesPanelState } from "../styles-panel/context";
 import { PlaceholderChecklist } from "./Checklist";

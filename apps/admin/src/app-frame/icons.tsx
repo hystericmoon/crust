@@ -10,6 +10,7 @@ const paths = {
   undo: "M9 14L4 9l5-5M4 9h11a5 5 0 010 10h-3",
   redo: "M15 14l5-5-5-5M20 9H9a5 5 0 000 10h3",
   add: "M12 5v14M5 12h14",
+  close: "M6 6l12 12M18 6L6 18",
   publish: "M12 15V4M7 9l5-5 5 5M4 15v5h16v-5",
   panel: "M3 4h18v16H3zM15 4v16",
   sidebar: "M3 4h18v16H3zM9 4v16",

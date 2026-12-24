@@ -9,8 +9,9 @@ const sites = readFileSync("apps/admin/src/sites/SitesScreen.tsx", "utf8");
 
 describe("audit-desktop: small polish (F056-F060)", () => {
   it("F056: the Publish heading gets no full-width focus box", () => {
-    expect(pages).toMatch(/#publish-h:focus \{ outline: none; \}/);
-    expect(pages).toMatch(/#publish-h:focus-visible \{[^}]*box-shadow: inset/);
+    const css = readFileSync("apps/admin/src/publish/publish-place.css", "utf8");
+    expect(css).toMatch(/\.pb-head h2:focus \{ outline: none; \}/);
+    expect(css).toMatch(/\.pb-head h2:focus-visible \{[^}]*box-shadow: inset/);
   });
   it("F058: Change or disconnect is a 44px button; step pills are plain labels", () => {
     expect(host).toContain('className="st-button pg-small hp-link"');

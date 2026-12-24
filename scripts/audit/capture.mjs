@@ -26,7 +26,6 @@ const VIEWPORTS = {
 const SCHEMES = ["light", "dark"];
 const AXE_TAGS = ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa", "best-practice"];
 const INTERACTIVE = "button, a[href], input, select, textarea, [role=button], [tabindex]";
-const RAIL_THIS_PAGE = '[class*="NavItem-link"]:has-text("This page")';
 const SECTION = '[data-puck-component^="Section"]';
 const CARD = '[data-puck-component^="Card"]';
 const TEXT = '[data-puck-component^="Text"]';
@@ -64,9 +63,9 @@ const SCREENS = [
   { id: "S19", area: 3, title: "Section selected (section toolbar)", ...EDIT_HOME, steps: [{ canvas: SECTION }] },
   // Section focused on the canvas, then the move shortcut from the Keyboard shortcuts list (Alt + ↓).
   { id: "S20", area: 3, title: "Keyboard move of a focused section", ...EDIT_HOME, steps: [{ canvas: SECTION }, { key: "Alt+ArrowDown" }] },
-  { id: "S21", area: 3, title: "Add-section gallery", ...EDIT_HOME, steps: [{ click: RAIL_THIS_PAGE }, { click: ".af-add-section" }, { waitFor: "dialog[open]" }] },
+  { id: "S21", area: 3, title: "Add-section gallery", ...EDIT_HOME, steps: [{ click: ".af-add-section" }, { waitFor: "dialog[open]" }] },
   // Empty page (seeded as an empty browser draft, as Blank does): the gallery's Insert list offers "On this empty page".
-  { id: "S22", area: 3, title: "Add-section gallery on an empty page", ...EDIT_EMPTY, steps: [{ click: RAIL_THIS_PAGE }, { click: ".af-add-section" }, { waitFor: "dialog[open]" }] },
+  { id: "S22", area: 3, title: "Add-section gallery on an empty page", ...EDIT_EMPTY, steps: [{ click: ".af-add-section" }, { waitFor: "dialog[open]" }] },
   // The whole-design note only shows for a starting design (design editor, kind=blog), not for the page editor.
   {
     id: "S23", area: 3, title: "Replace whole design note (starting design)",
@@ -136,7 +135,7 @@ const SCREENS = [
   { id: "S58", area: 6, title: "Discard and Save bar (after a change)", ...DESIGN("styles"), steps: [{ click: '.st-look:has-text("Atelier")' }, { waitFor: 'button:has-text("Discard")' }] },
 
   // Area 7: Publish and hosting. Publish is never pressed: pages are reached by route and clicks never touch Publish.
-  { id: "S59", area: 7, title: "Page list with Publish panel (web)", hash: "/#/?focus=publish", steps: [] },
+  { id: "S59", area: 7, title: "Publish panel over the page list (web)", hash: "/#/?focus=publish", steps: [] },
     { id: "S60", area: 7, title: "Publish panel: live link and changes list", notReached: "The live-link line and changes list are not in the offline page list capture (S59); they show only in a publish state, which needs Publish." },
     { id: "S61", area: 7, title: "Where this site is published (host chooser)", notReached: "The host chooser (Where should this site live?) opens from the Publish button, which is never pressed. The capture of the card would show the Cloudflare connect dialog instead, so it is not used." },
   { id: "S62", area: 7, title: "Checking where this site is published", notReached: "A short loading state that clears on its own; not captured as a screen of its own." },
@@ -144,7 +143,7 @@ const SCREENS = [
   { id: "S64", area: 7, title: "Type the password again (host confirm)", notReached: "Needs a saved host that asks for its password again; the fake desktop host (scripts/fake-tauri.js) has no such state." },
   { id: "S65", area: 7, title: "Upload progress", notReached: "Shown during a publish; the capture never publishes." },
   { id: "S66", area: 7, title: "Your site is live (result)", notReached: "Shown after a successful publish; the capture never publishes." },
-  { id: "S67", area: 7, title: "Desktop publish: keep it on this computer", hash: "/#/", app: { host: "none" }, wait: ".hp-host", steps: [] },
+  { id: "S67", area: 7, title: "Desktop publish: keep it on this computer", hash: "/#/?focus=publish", app: { host: "none" }, wait: ".hp-host", steps: [] },
     { id: "S68", area: 7, title: "Blocked publish: Not ready to publish yet", notReached: "Not in the offline page list capture (S59); it shows only when pages hold sample text in a publish state, which needs Publish." },
   { id: "S69", area: 7, title: "Custom domain guide (Web address)", hash: "/#/settings?group=address", wait: "#site-address", steps: [{ waitFor: 'a:has-text("Open the custom domain guide")' }] },
   { id: "S70", area: 7, title: "Contact form setup", notReached: "The setup screen was not found in admin code (inventory note); the block's fields are edited in the page editor, see S14 and S25." },
@@ -157,11 +156,11 @@ const SCREENS = [
   // Area 9: Designs, layouts and linked sections.
   { id: "S74", area: 9, title: "Design editor: post design (blog and not-found designs not captured)", hash: "/#/design?kind=post", builder: true, steps: [] },
   { id: "S75", area: 9, title: "Use the built-in look? confirm", notReached: "The reset button shows only once a page design is saved (crust:design:<kind> in browser storage); the capture does not seed one." },
-  { id: "S76", area: 9, title: "My layouts (gallery tab)", hash: "/#/edit?path=/", builder: true, steps: [{ click: RAIL_THIS_PAGE }, { click: ".af-add-section" }, { waitFor: "dialog[open]" }, { click: '.lg-kind-option:has-text("Mine")' }] },
-  { id: "S77", area: 9, title: "Linked sections list (gallery)", hash: "/#/edit?path=/", builder: true, steps: [{ click: RAIL_THIS_PAGE }, { click: ".af-add-section" }, { waitFor: "dialog[open]" }, { pick: ['.lg-dialog select:has(option[value="linked"])', "linked"] }] },
+  { id: "S76", area: 9, title: "My layouts (gallery tab)", hash: "/#/edit?path=/", builder: true, steps: [{ click: ".af-add-section" }, { waitFor: "dialog[open]" }, { click: '.lg-kind-option:has-text("Mine")' }] },
+  { id: "S77", area: 9, title: "Linked sections list (gallery)", hash: "/#/edit?path=/", builder: true, steps: [{ click: ".af-add-section" }, { waitFor: "dialog[open]" }, { pick: ['.lg-dialog select:has(option[value="linked"])', "linked"] }] },
   { id: "S78", area: 9, title: "Linked section editor (no such section)", hash: "/#/section?id=hero-band&from=%23%2Fedit%3Fpath%3D%2F", steps: [] },
   { id: "S79", area: 9, title: "Save as layout dialog", notReached: "The Save as layout button in the section toolbar never became clickable after selecting a section in this capture (not resolved; the S19 selection works)." },
-  { id: "S80", area: 9, title: "Plain layouts sub-list", hash: "/#/edit?path=/", builder: true, steps: [{ click: RAIL_THIS_PAGE }, { click: ".af-add-section" }, { waitFor: "dialog[open]" }, { waitFor: ".lg-side-note" }] },
+  { id: "S80", area: 9, title: "Plain layouts sub-list", hash: "/#/edit?path=/", builder: true, steps: [{ click: ".af-add-section" }, { waitFor: "dialog[open]" }, { waitFor: ".lg-side-note" }] },
 
   // Area 10: Desktop app updates. The fake desktop host offers Crust 0.2.0 when asked (scripts/fake-tauri.js).
   { id: "S81", area: 10, title: "Update banner", hash: "/#/sites", app: { host: "none", update: "available" }, wait: "#sites-h", steps: [{ click: 'button:has-text("Check for updates")' }, { waitFor: ".up-banner" }] },

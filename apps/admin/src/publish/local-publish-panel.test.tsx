@@ -45,7 +45,7 @@ describe("plain words", () => {
 describe("the app's Publish card", () => {
   it("offers export and preview, and says publishing to a host comes later", () => {
     render(<DesktopPublishPanel publisher={publisher()} siteUrl="https://harbour.example" />);
-    expect(screen.getByRole("heading", { name: "Publish" })).toBeTruthy();
+    expect(screen.getByRole("heading", { name: "Where it goes" })).toBeTruthy();
     expect(screen.getByRole("button", { name: "Export site folder" }).className).toContain("st-button-primary");
     expect(screen.getByRole("button", { name: "Preview in browser (opens your web browser)" })).toBeTruthy();
     expect(screen.getByText(/comes in a later update/)).toBeTruthy();

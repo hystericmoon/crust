@@ -72,14 +72,14 @@ const screens = [
   ["template gallery", "/#/templates", null, null],
   ["template preview", "/#/templates", null, null, [".tp-card[id]"]],
   ["template confirm question", "/#/templates", null, null, [".tp-card[id]", 'button:has-text("Use this template")', "dialog[open]"]],
-  ["app Publish card, no host yet", "/#/", null, null, [], { app: "none", wait: ".hp-host" }],
-  ["app connect dialog, token step", "/#/", null, null, [".hp-host", "dialog[open]"], { app: "none", wait: ".hp-host" }],
-  ["app Publish card, connected", "/#/", null, null, [], { app: "connected", wait: ".hp-where" }],
-  ["app change or disconnect", "/#/", null, null, ['button:has-text("Change or disconnect")', "dialog[open]"], { app: "connected", wait: ".hp-where" }],
-  ["app FTP connect dialog", "/#/", null, null, ['button:has-text("Your own web host")', "dialog[open]"], { app: "none", wait: ".hp-host" }],
-  ["app FTP dialog, plain FTP warning", "/#/", null, null, ['button:has-text("Your own web host")', 'label:has-text("FTP (not encrypted)")', "dialog[open]"], { app: "none", wait: ".hp-host" }],
-  ["app Publish card, plain FTP", "/#/", null, null, [], { app: "ftp-plain", wait: ".hp-plain" }],
-  ["app change or disconnect, SFTP", "/#/", null, null, ['button:has-text("Change or disconnect")', "dialog[open]"], { app: "ftp", wait: ".hp-where" }],
+  ["app Publish card, no host yet", "/#/", null, null, ["button.af-publish"], { app: "none", wait: "button.af-publish" }],
+  ["app connect dialog, token step", "/#/", null, null, ["button.af-publish", ".hp-host", "dialog[open]"], { app: "none", wait: "button.af-publish" }],
+  ["app Publish card, connected", "/#/", null, null, ["button.af-publish"], { app: "connected", wait: "button.af-publish" }],
+  ["app change or disconnect", "/#/", null, null, ["button.af-publish", 'button:has-text("Change or disconnect")', "dialog[open]"], { app: "connected", wait: "button.af-publish" }],
+  ["app FTP connect dialog", "/#/", null, null, ["button.af-publish", 'button:has-text("Your own web host")', "dialog[open]"], { app: "none", wait: "button.af-publish" }],
+  ["app FTP dialog, plain FTP warning", "/#/", null, null, ["button.af-publish", 'button:has-text("Your own web host")', 'label:has-text("FTP (not encrypted)")', "dialog[open]"], { app: "none", wait: "button.af-publish" }],
+  ["app Publish card, plain FTP", "/#/", null, null, ["button.af-publish"], { app: "ftp-plain", wait: "button.af-publish" }],
+  ["app change or disconnect, SFTP", "/#/", null, null, ["button.af-publish", 'button:has-text("Change or disconnect")', "dialog[open]"], { app: "ftp", wait: "button.af-publish" }],
   // F136: a brand new Crust opens on the guided start; one entry per question.
   ...[
     ["1, what it is for", []],
@@ -126,9 +126,9 @@ const screens = [
   // F138: a style picked and taken back: the message with Redo.
   ["Undo message", "/#/design?part=styles", null, null, ['.st-look[aria-pressed="false"]', "#af-undo", ".un-text:has-text('Undid')"], { wait: ".ds" }],
   // F140: History: then and now over the canvas, a sitting opened to its saves, one page on show, the first save (nothing before it), and the phone.
-  ["History", "/#/edit?path=/", null, null, ['[class*="NavItem-link"]:has-text("This page")', "#hi-open-history", ".hi-line"], { history: 3 }],
-  ["History, saves opened", "/#/edit?path=/", null, null, ['[class*="NavItem-link"]:has-text("This page")', "#hi-open-history", ".hi-open", ".hi-saves .hi-version", '.hi-seg button:has-text("Then")'], { history: 3 }],
-  ["History, nothing yet", "/#/edit?path=/", null, null, ['[class*="NavItem-link"]:has-text("This page")', "#hi-open-history"], { history: 1 }],
+  ["History", "/#/edit?path=/", null, null, ["#hi-open-history", ".hi-line"], { history: 3 }],
+  ["History, saves opened", "/#/edit?path=/", null, null, ["#hi-open-history", ".hi-open", ".hi-saves .hi-version", '.hi-seg button:has-text("Then")'], { history: 3 }],
+  ["History, nothing yet", "/#/edit?path=/", null, null, ["#hi-open-history"], { history: 1 }],
   ["phone History", "/#/edit?path=/", null, null, [".hi-phone-open", ".hi-line"], { phone: true, wait: ".ps", history: 3 }],
   // F114: the phone's bottom sheet: Edit (half), Publish, Pages, folded to Peek, and Full.
   ["phone sheet, Edit", "/#/edit?path=/", null, null, [], { phone: true, wait: ".ps" }],
@@ -143,13 +143,18 @@ const screens = [
   // F091, F146: a page's menu open, on the Pages screen.
   ["Pages, page menu", "/#/", null, null, ['button[aria-label^="More for"]', '.pp-menu'], { wait: ".pp-item" }],
   // F098: the one full-screen gallery: opened from This page, a layout chosen, the Hero topic, and the Mine tab.
-  ["layout gallery", "/#/edit?path=/", null, null, ['[class*="NavItem-link"]:has-text("This page")', '.af-add-section', "dialog[open]"]],
-  ["layout gallery, Hero chosen", "/#/edit?path=/", null, null, ['[class*="NavItem-link"]:has-text("This page")', '.af-add-section', '.ag-filter-option:has-text("Hero")', ".lg-card-button"]],
-  ["layout gallery, whole pages", "/#/edit?path=/", null, null, ['[class*="NavItem-link"]:has-text("This page")', '.af-add-section', '.ag-filter-option:has-text("Whole pages")']],
-  // F112: the gallery with a section selected first ("Put it: After …" is offered), and Publish in the sidebar.
+  ["layout gallery", "/#/edit?path=/", null, null, ['.af-add-section', "dialog[open]"]],
+  ["layout gallery, Hero chosen", "/#/edit?path=/", null, null, ['.af-add-section', '.ag-filter-option:has-text("Hero")', ".lg-card-button"]],
+  ["layout gallery, whole pages", "/#/edit?path=/", null, null, ['.af-add-section', '.ag-filter-option:has-text("Whole pages")']],
+  // F112: the gallery with a section selected first ("Put it: After …" is offered).
   ["layout gallery, after a section", "/#/edit?path=/", null, '[data-puck-component^="Section"]', [], { then: ['.pd-path-page:visible', '.af-add-section:visible'] }],
-  ["Publish in the sidebar", "/#/edit?path=/", null, null, ["button.af-publish", ".pb-summary"]],
-  ["layout gallery, Mine", "/#/edit?path=/", null, null, ['[class*="NavItem-link"]:has-text("This page")', '.af-add-section', '.lg-kind-option:has-text("Mine")']],
+  // F147: Publish is one panel, on every screen; in the page editor with this page's checks.
+  ["Publish in the editor", "/#/edit?path=/", null, null, ["button.af-publish", ".pb-passed summary"]],
+  ["Publish, back from a Fix", "/#/edit?path=/", null, null, ["button.af-publish", ".pb-fix"], { samples: true }],
+  ["Publish on Pages", "/#/", null, null, ["button.af-publish"], { wait: "button.af-publish" }],
+  ["Publish on Design", "/#/design", null, null, ["button.af-publish"], { wait: "button.af-publish" }],
+  ["Publish on a phone", "/#/", null, null, ["button.af-publish"], { phone: true, wait: "button.af-publish" }],
+  ["layout gallery, Mine", "/#/edit?path=/", null, null, ['.af-add-section', '.lg-kind-option:has-text("Mine")']],
   // F078: the Table's cells, the Video's notes, Pricing's Style tab, an Icon list switched to Numbers.
   ["Table cells", "/#/post?slug=check-blocks", blocksPost, '[data-puck-component^="Table"]'],
   ["Video notes", "/#/post?slug=check-blocks", blocksPost, '[data-puck-component^="Video"]'],
@@ -179,9 +184,9 @@ const screens = [
   ["client, on the phone", "/#/my-page?path=%2F", null, null, [], { people: "client", wait: ".ps", phone: true }],
   ["client, not invited", "/", null, null, [], { people: "stranger", wait: "h1" }],
   // The owner's side: what was sent, looking at it, sending it back; People, the invitation form, and the one-time setup.
-  ["Sent to you, pages screen", "/#/", null, null, [], { people: "owner", wait: ".cm-sent" }],
-  ["Sent to you, looking at it", "/#/", null, null, [".cm-request button"], { people: "owner", wait: ".cm-sent" }],
-  ["Sent to you, sending back", "/#/", null, null, [".cm-request button", 'button:has-text("Send back…")'], { people: "owner", wait: ".cm-sent" }],
+  ["Sent to you, in Publish", "/#/", null, null, ["button.af-publish"], { people: "owner", wait: "button.af-publish" }],
+  ["Sent to you, looking at it", "/#/", null, null, ["button.af-publish", ".cm-request button"], { people: "owner", wait: "button.af-publish" }],
+  ["Sent to you, sending back", "/#/", null, null, ["button.af-publish", ".cm-request button", 'button:has-text("Send back…")'], { people: "owner", wait: "button.af-publish" }],
   ["Sent to you, on the phone", "/#/edit?path=/", null, null, [".qe-publish"], { people: "owner", wait: ".qe-publish", phone: true }],
   ["People", "/#/settings?group=people", null, null, [".cm-getin summary"], { people: "owner", wait: ".cm-person" }],
   ["People, inviting", "/#/settings?group=people", null, null, [".cm-invite", '.cm-form button[type="submit"]'], { people: "owner", wait: ".cm-person" }],

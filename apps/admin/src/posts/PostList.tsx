@@ -108,8 +108,7 @@ export function PostList({ siteName, githubOn, language }: { siteName: string; g
             Posts
           </h2>
           <p className="st-lede po-lede">
-            News, notes or portfolio pieces, newest first, listed at /blog/ with an RSS feed. They go live when you{" "}
-            <a href="#/?focus=publish">publish</a>.
+            News, notes or portfolio pieces, newest first, listed at /blog/ with an RSS feed. They go live when you publish.
           </p>
           {error ? (
             <p className="st-error" role="alert">

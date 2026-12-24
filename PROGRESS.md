@@ -6,10 +6,11 @@ entry to docs/archive/progress-history.md.
 
 ## Current
 
-- **2026-12-24, F146: the editor is for one page** (step 5 of 8 of the admin redesign, `docs/admin-redesign.md`). The menu and the "Your site" tab are gone
-  from the editor; Back, at the top left, returns to where you came from. Crust opens on Pages. **To try:** open a page from Pages, a post from Posts and a
-  special page from Design, and press Back each time. Press "?" in the toolbar for Help. Try it on the phone too. **Next:** step 6, Publish in one place
-  (F147), after he has tried this one. He passed Design, part two (F145). F139 still needs one save and publish from him.
+- **2026-12-24, F147: Publish in one place** (step 6 of 8 of the admin redesign, `docs/admin-redesign.md`). Publish is at the top right on every screen and
+  opens one panel with the list of changes; the card on Pages and the editor's Publish tab are gone. The editor's bar runs across the whole top.
+  **To try:** press Publish on Pages, Posts, Design and in the editor; press Fix on a check, then Back to Publish; publish, close the panel and go on
+  working. Try it on the phone too. **Next:** step 7, the Pages and Posts lists (F148), after he has tried this one. He passed the editor for one page
+  (F146). F139 still needs one save and publish from him.
 - **2026-12-22, his answers:** Gather passed, the store is published, app 0.1.3 is out.
 - **2026-12-22, builder audit from a blank site:** 22 findings, all fixed except one design choice. **To try:** delete a section, Undo, reload: it stays. On a phone, open Styles.
 - **2026-12-22, template reviews:** fourteen of fifteen passed. Gather is recoloured in Mint and teal. **To try:** the builder's Templates, "Gather". Guided start: option C chosen.

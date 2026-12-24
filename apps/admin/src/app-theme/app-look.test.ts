@@ -50,9 +50,9 @@ describe("F095 look", () => {
     expect(reduce).toMatch(/transition: none/);
   });
 
-  it("marks both Publish buttons with af-hero", () => {
+  it("marks the Publish button with af-hero", () => {
     const bar = read("../app-frame/AppTopBar.tsx");
-    expect(bar.match(/className="af-publish af-hero"/g)?.length).toBe(2);
+    expect(bar.match(/className="af-publish af-hero"/g)?.length).toBe(1);
   });
 });
 
