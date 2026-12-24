@@ -1,6 +1,7 @@
 import { defaultTokens, findSectionLayout, type Page, type Site } from "@crust/blocks";
 import { describe, expect, it } from "vitest";
 import { renderPage } from "./render";
+import { withoutMenuScript } from "./menu-script.test-helper";
 
 const site = (motion?: string): Site => ({
   name: "Fieldnote",
@@ -23,7 +24,7 @@ describe("F103 published", () => {
     expect(html).toContain(".cr-reveal-tall");
     expect(html).toContain('class="cr-words cr-words-giant cr-words-left"');
     expect(html).toContain("cr-hero-ease");
-    expect(html).not.toContain("<script");
+    expect(withoutMenuScript(html)).not.toContain("<script");
   });
 
   it("with Motion off the same page is still: no scroll effects at all", () => {

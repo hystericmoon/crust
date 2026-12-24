@@ -253,8 +253,8 @@ describe("page first: blocks live in the Add panel", () => {
   });
 });
 
-describe("SI-6 (audit 2026-12): Styles on a phone", () => {
-  it.each([["&place=look", true], ["", false]])("the panel is open with %j: %s", async (place, open) => {
+describe("SI-6 (audit 2026-12): a place on a phone", () => {
+  it.each([["&place=shared", true], ["", false]])("the panel is open with %j: %s", async (place, open) => {
     vi.stubGlobal("matchMedia", () => ({ matches: false, addEventListener() {}, removeEventListener() {}, addListener() {}, removeListener() {} }));
     location.hash = `#/edit?path=%2F&mode=full${place}`;
     render(<App />);

@@ -5,6 +5,15 @@ Notes moved out of HANDOVER.md on 2026-11-03 so a new session reads less
 Nothing here is needed to start a feature; look things up when a feature
 touches an older area ("How it fits" notes per feature, newest first).
 
+## Archived 2026-12-24 (F144 finished)
+
+   - **Admin redesign:** he chose A, "clear rooms", and approved the eight steps (2026-12-24): F142 to F149, plan in `docs/admin-redesign.md`,
+     drawn on https://claude.ai/artifact/QacXLBECMEUHf8jd9hA33e. F142 (the menu) passed; F143 (Settings) is built. **He tries each step
+     before the next starts**; then F144, Design part one. Code: `settings/SettingsScreen.tsx`, `settings-screen.css`; old addresses in
+     `app-frame/SiteNav.tsx` (`legacySettingsHash`). Both steps are live (PR #186).
+     Two open choices are drawn for him before F144: how the Design list is grouped, and Esc on the phone menu (A-02):
+     https://claude.ai/artifact/Wv1jJsijACYe7C6BwsH8Mw. DECISIONS "F143".
+
 ## Archived 2026-12-23 (F141 finished)
 
 ### Now: F139 if unblocked, otherwise F141 (owner, 2026-12-22)

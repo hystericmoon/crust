@@ -4,7 +4,7 @@ import type { Data } from "@puckeditor/core";
 import { act, cleanup, fireEvent, render, screen, within } from "@testing-library/react";
 import { useState } from "react";
 import { afterEach, beforeAll, describe, expect, it, vi } from "vitest";
-import { SiteSettings } from "../settings/SiteSettings";
+import { openDesign, saveNow } from "../design/harness.test-helper";
 import { HeightPicker, SectionStyleEditor, StyleTiles, TintPicker } from "./controls";
 import { countSectionStyles } from "./site-style";
 
@@ -125,22 +125,12 @@ describe("counting section styles on a page", () => {
   });
 });
 
-describe("Site settings: Section styles", () => {
-  const site: Site = { name: "Test", baseUrl: "https://t.dev", language: "en", tokens: defaultTokens };
-  const page: Page = { path: "/", title: "Home", description: "d", puck: { root: { props: {} }, content: [] } };
-
-  it("edits each style for the whole site and saves with the other settings", async () => {
-    const onSave = vi.fn(async (_t: SiteTokens) => "Saved.");
-    function Harness() {
-      const [draft, setDraft] = useState(defaultTokens);
-      return <SiteSettings site={site} page={page} saved={defaultTokens} draft={draft} onChange={setDraft} onSave={onSave} onDiscard={() => undefined} />;
-    }
-    render(<Harness />);
-    fireEvent.click(screen.getByRole("button", { name: "Section styles" }));
-    const card = screen.getByRole("region", { name: "Section styles" });
-    const dark = within(card).getByRole("group", { name: "Dark sections" });
+describe("Design: Section styles", () => {
+  it("edits each style for the whole site and saves with the rest", async () => {
+    const design = openDesign("section-styles");
+    const dark = screen.getByRole("group", { name: "Dark sections" });
     fireEvent.click(within(dark).getByRole("radio", { name: "Site colour: Primary" }));
-    await act(async () => fireEvent.click(screen.getByRole("button", { name: "Save" })));
-    expect(onSave.mock.lastCall![0].sectionStyles!.dark).toEqual({ bg: "primary", button: "inverse" });
+    await saveNow();
+    expect(design.onSave.mock.lastCall![0].sectionStyles!.dark).toEqual({ bg: "primary", button: "inverse" });
   });
 });

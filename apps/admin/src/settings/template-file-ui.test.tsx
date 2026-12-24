@@ -1,20 +1,12 @@
 // @vitest-environment happy-dom
-import { config, defaultTokens, readTemplate, type Page, type Site } from "@crust/blocks";
-import { act, cleanup, fireEvent, render, screen, within } from "@testing-library/react";
-import { afterEach, beforeAll, describe, expect, it, vi } from "vitest";
+import { config, readTemplate, type Page } from "@crust/blocks";
+import { act, cleanup, fireEvent, render, screen } from "@testing-library/react";
+import { afterEach, describe, expect, it, vi } from "vitest";
 import type { TemplateLoader } from "../templates/collect";
-import { SiteSettings } from "./SiteSettings";
+import { openSettings } from "../design/harness.test-helper";
 
-const site: Site = { name: "Studio", baseUrl: "https://example.pages.dev", language: "en", tokens: defaultTokens };
 const home: Page = { path: "/", title: "Home", description: "Hi", puck: { root: { props: {} }, content: [{ type: "Heading", props: { id: "h", text: "Studio", level: "h1", align: "left" } }] } };
 
-beforeAll(() => {
-  globalThis.ResizeObserver ??= class {
-    observe() {}
-    unobserve() {}
-    disconnect() {}
-  } as unknown as typeof ResizeObserver;
-});
 afterEach(() => {
   cleanup();
   localStorage.clear();
@@ -37,28 +29,18 @@ function setup(pages: Page[] = [home], githubOn = true) {
     return "blob:x";
   }) as typeof URL.createObjectURL;
   URL.revokeObjectURL = vi.fn();
-  render(
-    <SiteSettings
-      site={site}
-      page={home}
-      saved={defaultTokens}
-      draft={defaultTokens}
-      onChange={() => undefined}
-      onSave={async () => "Saved."}
-      onDiscard={() => undefined}
-      templateLoader={loader(pages)}
-      githubOn={githubOn}
-    />,
-  );
-  act(() => fireEvent.click(within(screen.getByRole("navigation", { name: "Style groups" })).getByRole("button", { name: "Template" })));
+  openSettings("template", { templateLoader: loader(pages), githubOn });
   return { download, blobs };
 }
 
-describe("template-file: Site settings → Save as template (F045)", () => {
+/** What the open form says; the save bar has its own message. */
+const message = () => document.querySelector(".se-reveal:not([hidden]) [role=status]")!.textContent;
+
+describe("template-file: Settings → Save as template (F045)", () => {
   it("has a heading, a named field for the name and description, and one button", () => {
     setup();
-    expect(screen.getByRole("heading", { level: 2, name: "Save as template" })).toBeTruthy();
-    expect((screen.getByLabelText("Template name") as HTMLInputElement).value).toBe("Studio");
+    expect(screen.getByRole("heading", { level: 3, name: "Save as template" })).toBeTruthy();
+    expect((screen.getByLabelText("Template name") as HTMLInputElement).value).toBe("Test");
     expect(screen.getByLabelText(/Description/)).toBeTruthy();
     expect(screen.getByText(/300 characters left/)).toBeTruthy();
     expect(screen.queryByText(/sample site that comes with the builder/)).toBeNull();
@@ -71,9 +53,9 @@ describe("template-file: Site settings → Save as template (F045)", () => {
     expect(blobs).toHaveLength(1);
     const check = readTemplate(await blobs[0]!.text(), config.components);
     expect(check.problems).toEqual([]);
-    expect(check.template).toMatchObject({ name: "Studio", description: "For studios.", pages: [{ path: "/", title: "Home" }] });
-    expect(within(document.getElementById("template")!).getByRole("status").textContent).toMatch(/^Saved studio\.crust \(\d+ KB\)\. It's in your Downloads folder\.$/);
-    expect(screen.getByRole("heading", { level: 3, name: "In the template" })).toBeTruthy();
+    expect(check.template).toMatchObject({ name: "Test", description: "For studios.", pages: [{ path: "/", title: "Home" }] });
+    expect(message()).toMatch(/^Saved test\.crust \(\d+ KB\)\. It's in your Downloads folder\.$/);
+    expect(screen.getByRole("heading", { level: 4, name: "In the template" })).toBeTruthy();
     expect(screen.getByText("1 page: Home")).toBeTruthy();
   });
 
@@ -81,7 +63,7 @@ describe("template-file: Site settings → Save as template (F045)", () => {
     const { blobs } = setup([{ ...home, path: "/about", title: "About" }]);
     await act(async () => fireEvent.click(screen.getByRole("button", { name: "Save as template" })));
     expect(blobs).toHaveLength(0);
-    expect(within(document.getElementById("template")!).getByRole("status").textContent).toBe("Not saved. This site can't be a template yet:");
+    expect(message()).toBe("Not saved. This site can't be a template yet:");
     expect(screen.getByText("The template needs a Home page (address /).")).toBeTruthy();
   });
 

@@ -5,7 +5,6 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 import { MovingField, sectionFieldShown } from "../sections/sections-v2-fields";
 import { SiteStyleContext, type SiteStyle } from "../sections/site-style";
 import { tabOf } from "../tabs/tabs";
-import { groups } from "./SiteSettings";
 import { MotionOptions } from "./StyleGroups";
 
 afterEach(() => cleanup());
@@ -13,12 +12,7 @@ const radio = (name: string) => screen.getByRole("radio", { name });
 const withMotion = (motion: "off" | "subtle" | "lively"): SiteTokens => ({ ...defaultTokens, style: { motion } });
 const site = (tokens: SiteTokens): SiteStyle => ({ tokens, setTokens: () => undefined, dirty: false, save: async () => "", discard: () => undefined });
 
-describe("F075 Site settings → Motion", () => {
-  it("is its own group, after Links", () => {
-    const ids = groups.map((g) => g.id);
-    expect(ids.indexOf("motion")).toBe(ids.indexOf("links") + 1);
-  });
-
+describe("F075 Design → Motion", () => {
   it("offers Off, Subtle and Lively; missing means Off; picking keeps the other style options", () => {
     const onChange = vi.fn();
     const tokens = { ...defaultTokens, style: { buttonShape: "pill" as const } };

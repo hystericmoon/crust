@@ -1,6 +1,7 @@
 import { defaultTokens, type Page, type Site } from "@crust/blocks";
 import { describe, expect, it } from "vitest";
 import { renderPage } from "./render";
+import { withoutMenuScript } from "./menu-script.test-helper";
 
 const site = (motion?: string): Site => ({
   name: "Haho",
@@ -22,7 +23,7 @@ describe("published motion (F075)", () => {
       expect(html).not.toContain("cr-enter-rise");
       expect(html).not.toContain("prefers-reduced-motion");
     }
-    expect(renderPage(site("lively"), page, "")).not.toContain("<script");
+    expect(withoutMenuScript(renderPage(site("lively"), page, ""))).not.toContain("<script");
   });
 
   it("adds it, minified and intact, when motion is on", () => {

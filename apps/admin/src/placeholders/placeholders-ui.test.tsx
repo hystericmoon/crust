@@ -89,10 +89,14 @@ describe("placeholders: the To replace list", () => {
   });
 
   it("selects a block with Change", () => {
+    // Change looks for the field on a timer: run it to its end here, so nothing is left running after the test.
+    vi.useFakeTimers();
     render(<PlaceholderChecklist />);
     fireEvent.click(screen.getByRole("button", { name: "To replace 3" }));
     fireEvent.click(screen.getByRole("button", { name: "Change Card “Service”" }));
     expect(dispatch).toHaveBeenCalledWith({ type: "setUi", ui: { itemSelector: { index: 0, zone: "s:content" } } });
+    act(() => vi.runAllTimers());
+    vi.useRealTimers();
   });
 
   it("keeps a block as is, as one undo step", () => {

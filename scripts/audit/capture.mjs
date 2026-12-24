@@ -36,8 +36,7 @@ const EDIT_EMPTY = { hash: "/#/edit?path=/", seed: "empty", builder: true };
 const FIRST_RUN = { hash: "/", app: { host: "none", firstRun: true }, wait: ".fr-form" };
 const PHOTO_PICK = [{ canvas: CARD }, { click: 'button:has-text("Choose photo"):visible' }, { waitFor: "dialog[open]" }];
 const MEDIA = { media: true };
-const STYLES = { hash: "/#/edit?path=%2F&mode=full&place=look", builder: true, wait: ".sp-head" };
-const STYLE_ROW = (name) => `.sp-row-h button:has-text("${name}")`;
+const DESIGN = (part) => ({ hash: `/#/design${part ? `?part=${part}` : ""}`, wait: ".ds .st-preview iframe" });
 // A post opened from a browser draft (offline, as scripts/check-builder-a11y.mjs does); seeded with screen.post.
 const SAMPLE_POST = {
   slug: "audit-post",
@@ -124,18 +123,18 @@ const SCREENS = [
 
   // Area 6: Styles, header and footer (the editor's "Your site" list) and the Settings page (F143).
   { id: "S47", area: 6, title: "Settings page", hash: "/#/settings", wait: ".se", steps: [] },
-  { id: "S48", area: 6, title: "Styles panel in the builder rail", hash: "/#/edit?path=/", builder: true, steps: [{ click: RAIL_YOUR_SITE }, { click: '.af-place-link:has(strong:text-is("Styles"))' }, { waitFor: ".sp-head" }] },
-  { id: "S49", area: 6, title: "Styles, Colours open (with the contrast checks)", ...STYLES, steps: [{ click: STYLE_ROW("Colours") }] },
-  { id: "S50", area: 6, title: "Styles, Type open (font pairs)", ...STYLES, steps: [{ click: STYLE_ROW("Type") }] },
-  { id: "S51", area: 6, title: "Styles, Spacing and shape open", ...STYLES, steps: [{ click: STYLE_ROW("Spacing and shape") }] },
-  { id: "S52", area: 6, title: "Contrast checks", shares: "S49", note: "The checks are inside the open Colours row; not captured separately." },
-  { id: "S53", area: 6, title: "Header and menu", hash: "/#/edit?path=%2F&mode=full&place=header", builder: true, steps: [] },
-  { id: "S54", area: 6, title: "Footer", hash: "/#/edit?path=%2F&mode=full&place=footer", builder: true, steps: [] },
+  { id: "S48", area: 6, title: "Design", ...DESIGN(), steps: [] },
+  { id: "S49", area: 6, title: "Design, Colours (with the contrast checks)", ...DESIGN("colours"), steps: [] },
+  { id: "S50", area: 6, title: "Design, Fonts (font pairs)", ...DESIGN("fonts"), steps: [] },
+  { id: "S51", area: 6, title: "Design, Spacing and corners open", ...DESIGN("spacing"), steps: [] },
+  { id: "S52", area: 6, title: "Contrast checks", shares: "S49", note: "The checks are inside Colours; not captured separately." },
+  { id: "S53", area: 6, title: "Design, Header and menu", ...DESIGN("site-header"), steps: [] },
+  { id: "S54", area: 6, title: "Design, Footer", ...DESIGN("footer"), steps: [] },
   { id: "S55", area: 6, title: "Theme pack (Settings)", hash: "/#/settings?group=theme-pack", wait: ".se", steps: [] },
   { id: "S56", area: 6, title: "Save as template (Settings)", hash: "/#/settings?group=template", wait: ".se", steps: [] },
   { id: "S57", area: 6, title: "Your own web address (Settings)", hash: "/#/settings?group=address", wait: "#site-address", steps: [] },
   // Turning on another style makes the site's styles unsaved, which shows the Discard and Save bar.
-  { id: "S58", area: 6, title: "Discard and Save bar (after a change)", ...STYLES, steps: [{ click: '.st-look:has-text("Atelier")' }, { waitFor: 'button:has-text("Discard")' }] },
+  { id: "S58", area: 6, title: "Discard and Save bar (after a change)", ...DESIGN("styles"), steps: [{ click: '.st-look:has-text("Atelier")' }, { waitFor: 'button:has-text("Discard")' }] },
 
   // Area 7: Publish and hosting. Publish is never pressed: pages are reached by route and clicks never touch Publish.
   { id: "S59", area: 7, title: "Page list with Publish panel (web)", hash: "/#/?focus=publish", steps: [] },

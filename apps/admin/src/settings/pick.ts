@@ -1,4 +1,5 @@
 import type { ColorRole } from "@crust/blocks";
+import type { DesignGroup } from "../app-frame/SiteNav";
 
 /**
  * Which colour token styles the clicked part of the preview (F014).
@@ -19,4 +20,15 @@ export function roleForElement(el: Element): ColorRole {
   if (surface?.classList.contains("cr-bg-surface")) return "surface";
   if (surface?.classList.contains("cr-bg-primary")) return "primary";
   return "background";
+}
+
+/** The Design group for a clicked part of the preview; null: its colour (roleForElement). */
+export function groupForElement(el: Element): DesignGroup | null {
+  if (el.closest(".cr-site-header")) return "site-header";
+  if (el.closest(".cr-site-footer")) return "footer";
+  if (el.closest(".cr-button")) return "buttons";
+  if (el.closest(".cr-card-link")) return "links";
+  if (el.closest(".cr-card")) return "cards";
+  if (el.closest(".cr-heading")) return "fonts";
+  return null;
 }

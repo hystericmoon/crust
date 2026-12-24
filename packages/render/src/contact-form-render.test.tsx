@@ -1,6 +1,7 @@
 import { defaultTokens, type Page, type Site } from "@crust/blocks";
 import { describe, expect, it } from "vitest";
 import { renderPage } from "./render";
+import { withoutMenuScript } from "./menu-script.test-helper";
 
 const site: Site = { name: "Haho", baseUrl: "https://haho.test", language: "en", tokens: defaultTokens };
 const page = (content: Page["puck"]["content"]): Page => ({ path: "/contact", title: "Contact", description: "Say hi", puck: { root: { props: {} }, content } });
@@ -19,6 +20,6 @@ describe("published contact forms (F037)", () => {
   it("without the setup, the form says it isn't connected and no script loads", () => {
     const html = renderPage(site, page([form]), "");
     expect(html).toContain("This form isn&#x27;t connected yet.");
-    expect(html).not.toContain("<script");
+    expect(withoutMenuScript(html)).not.toContain("<script");
   });
 });

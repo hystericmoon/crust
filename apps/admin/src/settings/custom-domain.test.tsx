@@ -6,18 +6,11 @@ import { afterEach, beforeAll, describe, expect, it, vi } from "vitest";
 import { ADDRESS_KEY, loadSavedAddress, saveAddress, siteToSave } from "../chrome-store";
 import { PublishPanel } from "../publish/PublishPanel";
 import { addressNote } from "../publish/live-url";
-import { SiteSettings } from "./SiteSettings";
+import { openSettings, saveNow, saveStatus } from "../design/harness.test-helper";
 
 const site: Site = { name: "Test", baseUrl: "https://example.pages.dev", language: "en", tokens: defaultTokens };
 const page: Page = { path: "/", title: "Home", description: "d", puck: { root: { props: {} }, content: [] } };
 
-beforeAll(() => {
-  globalThis.ResizeObserver ??= class {
-    observe() {}
-    unobserve() {}
-    disconnect() {}
-  } as unknown as typeof ResizeObserver;
-});
 afterEach(() => {
   cleanup();
   localStorage.clear();
@@ -25,48 +18,27 @@ afterEach(() => {
   vi.restoreAllMocks();
 });
 
-let address = "";
 function setup(saved = site.baseUrl) {
-  const onSave = vi.fn(async (_t: SiteTokens) => "Saved.");
-  function Harness() {
-    const [draft, setDraft] = useState(saved);
-    address = draft;
-    return (
-      <SiteSettings
-        site={site}
-        page={page}
-        saved={defaultTokens}
-        draft={defaultTokens}
-        onChange={() => undefined}
-        onSave={onSave}
-        onDiscard={() => setDraft(saved)}
-        address={draft}
-        onAddressChange={setDraft}
-        addressDirty={draft !== saved}
-      />
-    );
-  }
-  render(<Harness />);
-  act(() => fireEvent.click(within(screen.getByRole("navigation", { name: "Style groups" })).getByRole("button", { name: /^Site address/ })));
-  return { onSave, field: () => screen.getByLabelText("Domain") as HTMLInputElement };
+  const settings = openSettings("address", { address: saved });
+  return { ...settings, field: () => screen.getByLabelText("Domain") as HTMLInputElement };
 }
 
-describe("custom domain: Site settings → Site address (F044)", () => {
+describe("custom domain: Settings → Web address (F044)", () => {
   it("starts empty while the site uses its free address", () => {
     const { field } = setup();
-    expect(screen.getByRole("heading", { level: 2, name: "Site address" })).toBeTruthy();
+    expect(screen.getByRole("heading", { level: 2, name: "Web address" })).toBeTruthy();
     expect(field().value).toBe("");
     expect(screen.getByText(/stays at its free .pages.dev address/)).toBeTruthy();
     expect(screen.getByRole("link", { name: /custom domain guide/ }).getAttribute("href")).toContain("docs/setup-custom-domain.md");
-    expect(screen.getByText("All changes saved")).toBeTruthy();
+    expect(saveStatus()).toBe("All changes saved");
   });
 
   it("turns what's typed into the site's address and shows an example page", () => {
-    const { field } = setup();
+    const { field, address } = setup();
     act(() => fireEvent.change(field(), { target: { value: "https://Studio.com/" } }));
-    expect(address).toBe("https://studio.com");
+    expect(address()).toBe("https://studio.com");
     expect(screen.getByText("https://studio.com/about")).toBeTruthy();
-    expect(screen.getByText("Unsaved changes")).toBeTruthy();
+    expect(saveStatus()).toBe("Unsaved changes");
     act(() => fireEvent.blur(field()));
     expect(field().value).toBe("studio.com");
   });
@@ -77,17 +49,16 @@ describe("custom domain: Site settings → Site address (F044)", () => {
     expect(field().getAttribute("aria-invalid")).toBe("true");
     expect(field().getAttribute("aria-describedby")).toContain("site-address-error");
     expect(screen.getByText(/without a page address after it/)).toBeTruthy();
-    expect(within(screen.getByRole("navigation", { name: "Style groups" })).getByRole("button", { name: "Site address (fix)" })).toBeTruthy();
-    await act(async () => fireEvent.click(screen.getByRole("button", { name: "Save" })));
+    await saveNow();
     expect(onSave).not.toHaveBeenCalled();
     expect(screen.getByText(/Not saved. Fix the field marked in red first./)).toBeTruthy();
   });
 
   it("clearing the field goes back to the free address; Discard restores the saved one", () => {
-    const { field } = setup("https://studio.com");
+    const { field, address } = setup("https://studio.com");
     expect(field().value).toBe("studio.com");
     act(() => fireEvent.change(field(), { target: { value: "" } }));
-    expect(address).toBe("https://example.pages.dev");
+    expect(address()).toBe("https://example.pages.dev");
     window.confirm = vi.fn(() => true);
     act(() => fireEvent.click(screen.getByRole("button", { name: "Discard" })));
     expect(field().value).toBe("studio.com");

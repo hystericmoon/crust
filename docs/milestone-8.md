@@ -56,7 +56,8 @@ milestone; F063 now depends on F084.
   its own without a pause; sliders, tabs, menus and lightboxes work by
   keyboard and screen reader.
 - Speed: Lighthouse performance stays at 95 or more; no JavaScript on
-  pages that don't use an interactive block.
+  pages that don't use an interactive block, except the tiny script (under
+  1 KB) that closes the phone menu with Esc (owner, 2026-12-24).
 - Free and open-source only. Fonts are mostly under the SIL Open Font
   License (OFL 1.1); the owner allowed it on 2026-11-02 (CLAUDE.md).
 

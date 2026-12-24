@@ -93,37 +93,38 @@ const screens = [
   ["app Sites screen, update ready", "/#/sites", null, null, ['button:has-text("Check for updates")'], { app: "none", update: "available", wait: ".up-about" }],
   ["app What's new dialog", "/#/sites", null, null, ['button:has-text("Check for updates")', '.up-banner button:has-text("What\'s new")', "dialog[open]"], { app: "none", update: "available", wait: ".up-about" }],
   ["app Pages screen, update ready", "/#/sites", null, null, ['button:has-text("Check for updates")', ".sn-link[href=\"#/\"]"], { app: "none", update: "available", wait: ".up-about" }],
-  // F117: Layout and Styles open the editor's "Your site" list (the standalone settings screen is gone).
-  ["Styles from the site menu (F117 route)", "/#/edit?path=%2F&mode=full&place=look", null, null, [], { wait: ".sp-head" }],
-  ["Styles from the site menu, Type open", "/#/edit?path=%2F&mode=full&place=look", null, null, ['.sp-row-h button:has-text("Type")'], { wait: ".sp-head" }],
-  ["Old settings address goes to Styles", "/#/settings?group=typography", null, null, [], { wait: ".sp-head" }],
+  // F144: Design is a screen: the list, every row, one group opened, every element beside it, a bad value, and the phone.
+  ["Design", "/#/design", null, null, [], { wait: ".ds .st-preview iframe" }],
+  ["Design, ready-made styles", "/#/design?part=styles", null, null, [], { wait: ".ds .st-preview iframe" }],
+  ["Design, colours", "/#/design?part=colours", null, null, [], { wait: ".ds .st-preview iframe" }],
+  ["Design, section styles", "/#/design?part=section-styles", null, null, [], { wait: ".ds .st-preview iframe" }],
+  ["Design, fonts", "/#/design?part=fonts", null, null, [], { wait: ".ds .st-preview iframe" }],
+  ["Design, buttons", "/#/design?part=shapes", null, null, ['.sp-row-h button:has-text("Buttons")'], { wait: ".ds .st-preview iframe" }],
+  ["Design, spacing", "/#/design?part=spacing", null, null, [], { wait: "#radius" }],
+  ["Design, header and menu", "/#/design?part=site-header", null, null, [], { wait: ".ds .st-preview iframe" }],
+  ["Design, footer", "/#/design?part=footer", null, null, [], { wait: ".ds .st-preview iframe" }],
+  ["phone Design", "/#/design", null, null, [], { phone: true, wait: ".ds" }],
+  ["phone Design, colours with the preview", "/#/design?part=colours", null, null, [".st-preview-toggle"], { phone: true, wait: ".ds" }],
   // F073: a Section's Style tab (Layout, Background, Over and under), then Gradient and Photo picked.
   ["Section Style tab", "/#/edit?path=/", null, '[data-puck-component^="Section"]', [], { then: ['.tb-tab:has-text("Style"):visible'] }],
   ["Section Style tab, gradient", "/#/edit?path=/", null, '[data-puck-component^="Section"]', [], { then: ['.tb-tab:has-text("Style"):visible', '[aria-label="Background"] .sx-seg-option:has-text("Gradient"):visible'] }],
   ["Section Style tab, video", "/#/edit?path=/", null, '[data-puck-component^="Section"]', [], { then: ['.tb-tab:has-text("Style"):visible', '[aria-label="Background"] .sx-seg-option:has-text("Video"):visible'] }],
   // F080: saving a section's style (the name form), and the layout gallery with the new layouts and the "Simple" group.
   ["Section Style tab, saving a style", "/#/edit?path=/", null, '[data-puck-component^="Section"]', [], { then: ['.tb-tab:has-text("Style"):visible', ".es-save:visible"] }],
-  // F093: the Styles panel (a group opened), which the scan did not open before.
-  ["Styles panel", "/#/edit?path=/", null, null, ['[class*="NavItem-link"]:has-text("Your site")', '.af-place-link:has(strong:text-is("Styles"))', ".sp-head"]],
-  ["Styles panel, Colours open", "/#/edit?path=/", null, null, ['[class*="NavItem-link"]:has-text("Your site")', '.af-place-link:has(strong:text-is("Styles"))', '.sp-row-h button:has-text("Colours")']],
-  // F138: a style picked and taken back: the message with Redo, over the canvas.
-  ["Undo message", "/#/edit?path=/", null, null, ['[class*="NavItem-link"]:has-text("Your site")', '.af-place-link:has(strong:text-is("Styles"))', '.st-look[aria-pressed="false"]', "#af-undo", ".un-text:has-text('Undid')"]],
+  // F138: a style picked and taken back: the message with Redo.
+  ["Undo message", "/#/design?part=styles", null, null, ['.st-look[aria-pressed="false"]', "#af-undo", ".un-text:has-text('Undid')"], { wait: ".ds" }],
   // F140: History: then and now over the canvas, a sitting opened to its saves, one page on show, the first save (nothing before it), and the phone.
   ["History", "/#/edit?path=/", null, null, ['[class*="NavItem-link"]:has-text("This page")', "#hi-open-history", ".hi-line"], { history: 3 }],
   ["History, saves opened", "/#/edit?path=/", null, null, ['[class*="NavItem-link"]:has-text("This page")', "#hi-open-history", ".hi-open", ".hi-saves .hi-version", '.hi-seg button:has-text("Then")'], { history: 3 }],
   ["History, nothing yet", "/#/edit?path=/", null, null, ['[class*="NavItem-link"]:has-text("This page")', "#hi-open-history"], { history: 1 }],
   ["phone History", "/#/edit?path=/", null, null, [".hi-phone-open", ".hi-line"], { phone: true, wait: ".ps", history: 3 }],
-  // F111: "Show every element": the specimen covers the canvas.
   // F114: the phone's bottom sheet: Edit (half), Publish, Pages, folded to Peek, and Full.
   ["phone sheet, Edit", "/#/edit?path=/", null, null, [], { phone: true, wait: ".ps" }],
   ["phone sheet, Publish", "/#/edit?path=/", null, null, ['.ps-tab:has-text("Publish")'], { phone: true, wait: ".ps" }],
   ["phone sheet, Pages", "/#/edit?path=/", null, null, ['.ps-tab:has-text("Pages")'], { phone: true, wait: ".ps" }],
   ["phone sheet, Peek", "/#/edit?path=/", null, null, ['.ps-size-button[aria-label="Show less"]'], { phone: true, wait: ".ps" }],
   ["phone sheet, Full", "/#/edit?path=/", null, null, ['.ps-size-button[aria-label="Show more"]'], { phone: true, wait: ".ps" }],
-  ["Styles panel, every element", "/#/edit?path=/", null, null, ['[class*="NavItem-link"]:has-text("Your site")', '.af-place-link:has(strong:text-is("Styles"))', ".sp-specimen-switch"]],
-  ["Styles panel, Header and menu open", "/#/edit?path=/", null, null, ['[class*="NavItem-link"]:has-text("Your site")', '.af-place-link:has(strong:text-is("Styles"))', '.sp-row-h button:has-text("Header and menu")']],
   // F110: the site menu's own panels.
-  ["Your site, Header and menu", "/#/edit?path=/", null, null, ['[class*="NavItem-link"]:has-text("Your site")', '.af-place-link:has(strong:text-is("Header and menu"))', ".pd-path-here"]],
   ["Your site, Shared sections", "/#/edit?path=/", null, null, ['[class*="NavItem-link"]:has-text("Your site")', '.af-place-link:has(strong:text-is("Shared sections"))', ".pd-path-here"]],
   ["Your site, Page designs", "/#/edit?path=/", null, null, ['[class*="NavItem-link"]:has-text("Your site")', '.af-place-link:has(strong:text-is("Page designs"))', ".pd-path-here"]],
   // F143: Settings is a screen: as it opens, the address and a template form open, with something wrong, on the phone.

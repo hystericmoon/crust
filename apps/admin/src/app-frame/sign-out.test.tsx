@@ -1,7 +1,8 @@
 // @vitest-environment happy-dom
-/** F118: Sign out is reachable from every screen on the web: list screens, the editor's Help panel, the phone's More sheet. Never in the desktop app. */
+/** F118: Sign out is reachable from every screen on the web: list screens, the editor's Help panel, and on a phone at the end of Settings. Never in the desktop app. */
 import { cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
+import { openSettings } from "../design/harness.test-helper";
 import { setDesktopContent } from "../desktop/content";
 import { SIGN_OUT_URL } from "../sign-out";
 import { LinkedSectionsProvider } from "../linked/store";
@@ -45,10 +46,12 @@ describe("F118 sign-out is everywhere", () => {
     expect(signOuts()).toHaveLength(0);
   });
 
-  it("is in the list screens' menu and the phone's More sheet", () => {
+  it("is in the menu, and at the end of Settings for phones", () => {
     render(<SiteNav />);
-    const hrefs = signOuts().map((a) => a.getAttribute("href"));
-    expect(hrefs).toHaveLength(2);
-    expect(new Set(hrefs)).toEqual(new Set([SIGN_OUT_URL]));
+    expect(signOuts().map((a) => a.getAttribute("href"))).toEqual([SIGN_OUT_URL]);
+    cleanup();
+    openSettings();
+    expect(signOuts().map((a) => a.getAttribute("href"))).toEqual([SIGN_OUT_URL]);
+    expect(screen.queryByRole("link", { name: "All sites" })).toBeNull();
   });
 });

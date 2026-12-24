@@ -3,25 +3,9 @@ import { defaultTokens, makeThemePack, migrateChrome, type Page, type Site, type
 import { act, cleanup, fireEvent, render, screen, within } from "@testing-library/react";
 import { useState } from "react";
 import { afterEach, beforeAll, describe, expect, it, vi } from "vitest";
-import { MyLayoutsProvider, readLocalLayouts } from "../layouts/mine";
-import { SiteSettings } from "./SiteSettings";
+import { readLocalLayouts } from "../layouts/mine";
+import { openSettings, saveStatus } from "../design/harness.test-helper";
 
-const site: Site = { name: "Haho", baseUrl: "https://t.dev", language: "en", tokens: defaultTokens };
-const page: Page = {
-  path: "/",
-  title: "Home",
-  description: "d",
-  puck: { root: { props: {} }, content: [{ type: "Heading", props: { id: "h", text: "Hello", level: "h1", align: "left" } }] },
-};
-const pages = [{ path: "/", title: "Home" }];
-
-beforeAll(() => {
-  globalThis.ResizeObserver ??= class {
-    observe() {}
-    unobserve() {}
-    disconnect() {}
-  } as unknown as typeof ResizeObserver;
-});
 afterEach(() => {
   cleanup();
   localStorage.clear();
@@ -29,36 +13,9 @@ afterEach(() => {
 });
 
 function setup() {
-  const chrome0 = migrateChrome(site, pages);
-  let latest: { tokens: SiteTokens; chrome: SiteChrome } = { tokens: defaultTokens, chrome: chrome0 };
-  function Harness() {
-    const [draft, setDraft] = useState(defaultTokens);
-    const [chrome, setChrome] = useState(chrome0);
-    latest = { tokens: draft, chrome };
-    return (
-      <MyLayoutsProvider githubOn={false}>
-        <SiteSettings
-          site={site}
-          page={page}
-          saved={defaultTokens}
-          draft={draft}
-          onChange={setDraft}
-          onSave={async () => "Saved."}
-          onDiscard={() => undefined}
-          chrome={chrome}
-          onChromeChange={setChrome}
-          chromeDirty={JSON.stringify(chrome) !== JSON.stringify(chrome0)}
-          pages={pages}
-        />
-      </MyLayoutsProvider>
-    );
-  }
-  render(<Harness />);
-  act(() => fireEvent.click(within(screen.getByRole("navigation", { name: "Style groups" })).getByRole("button", { name: "Theme pack" })));
-  return () => latest;
+  const settings = openSettings("theme-pack", { pages: [{ path: "/", title: "Home" }] });
+  return () => ({ tokens: settings.tokens(), chrome: settings.chrome() });
 }
-
-const previewHtml = () => (screen.getByTitle("Home page preview") as HTMLIFrameElement).getAttribute("srcdoc") ?? "";
 
 async function choose(content: string) {
   const input = screen.getByLabelText("Choose a .crust file") as HTMLInputElement;
@@ -83,7 +40,7 @@ const goodPack = () =>
     ),
   );
 
-describe("theme pack: Site settings", () => {
+describe("theme pack: Settings", () => {
   it("downloads this site's look as a .crust file", () => {
     setup();
     const blobs: Blob[] = [];
@@ -130,19 +87,9 @@ describe("theme pack: Site settings", () => {
     await choose(goodPack());
     expect(screen.getByRole("heading", { name: "Previewing “Forest look”" })).toBeTruthy();
     expect(screen.getByRole("list", { name: "Its colours" }).textContent).toContain("Primary #0F766E");
-    expect(previewHtml()).toContain("--cr-color-primary: #0F766E;");
-    expect(previewHtml()).toContain("cr-site-header cr-style-dark cr-sticky");
     expect(latest().tokens).toBe(defaultTokens);
     act(() => fireEvent.click(screen.getByRole("button", { name: "Cancel" })));
-    expect(previewHtml()).toContain("--cr-color-primary: #4338ca;");
     expect(screen.getByText("“Forest look” wasn't used. Nothing changed.")).toBeTruthy();
-  });
-
-  it("only previews while its group is open", async () => {
-    setup();
-    await choose(goodPack());
-    act(() => fireEvent.click(within(screen.getByRole("navigation", { name: "Style groups" })).getByRole("button", { name: "Colours" })));
-    expect(previewHtml()).toContain("--cr-color-primary: #4338ca;");
   });
 
   it("uses the ticked parts: style and header look into the draft (unsaved), layouts into My layouts", async () => {
@@ -152,7 +99,7 @@ describe("theme pack: Site settings", () => {
     await act(async () => fireEvent.click(screen.getByRole("button", { name: "Use this theme" })));
     expect(latest().tokens.colors.primary).toBe("#0F766E");
     expect(latest().chrome.header.style).toBe("background");
-    expect(screen.getByText("Unsaved changes")).toBeTruthy();
+    expect(saveStatus()).toBe("Unsaved changes");
     expect(readLocalLayouts().map((l) => l.name)).toEqual(["FAQ"]);
     expect(screen.getByText(/Used “Forest look”\. The style is in place: Save to keep it, or Discard to undo it\. Added 1 layout to My layouts\./)).toBeTruthy();
   });

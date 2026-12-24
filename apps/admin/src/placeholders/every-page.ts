@@ -4,9 +4,8 @@
  * One list for "To replace", the Publish checks and Next steps.
  */
 import { blockName, findChromePlaceholders, findPlaceholders, type ChromePlaceholder, type LinkedSectionFile, type SiteChrome } from "@crust/blocks";
-import { useGetPuck } from "@puckeditor/core";
 import { useContext, useMemo } from "react";
-import { focusWhenDrawn, openSitePlace, visible } from "../app-frame/open-place";
+import { designScreenHref } from "../app-frame/SiteNav";
 import { sectionEditorHref } from "../linked/fields";
 import { useLinkedSections } from "../linked/store";
 import { StylesPanelContext } from "../styles-panel/context";
@@ -49,11 +48,13 @@ export function everyPageItems(chrome: SiteChrome | undefined, section: (id: str
   ];
 }
 
+/** Where the header or footer words are changed: the Design screen, on their field. */
+export const wordsHref = (part: ChromePlaceholder["part"], path?: string) => designScreenHref(part === "header" ? "site-header" : part, path);
+
 export function useEveryPage() {
   // Only the page builder has these settings beside it; elsewhere there's nothing to list.
   const site = useContext(StylesPanelContext);
   const linked = useLinkedSections();
-  const getPuck = useGetPuck();
   const chrome = site?.chrome;
   const items = useMemo(() => everyPageItems(chrome, linked.get), [chrome, linked]);
 
@@ -62,13 +63,12 @@ export function useEveryPage() {
     count: items.reduce((n, i) => n + i.count, 0),
     /** The header or footer was changed and not saved yet. */
     unsaved: !!site?.chromeDirty,
-    /** Opens the settings the words are in, with the keyboard in their field. */
+    /** Opens the Design screen on the words, with the keyboard in their field. */
     change: (item: EveryPageItem) => {
       if (item.section) location.hash = sectionEditorHref(item.section);
       if (!item.words) return;
       const { part, path } = item.words;
-      openSitePlace(getPuck, part);
-      focusWhenDrawn(() => visible(`[data-chrome-field="${CSS.escape(path)}"]`));
+      location.hash = wordsHref(part, path);
     },
     /** These words stay. A shared section's are kept in its own editor. */
     keep: (item: EveryPageItem) => {

@@ -66,7 +66,7 @@ function RestartButton({ updater }: { updater: Updater }) {
       </button>
       {asking ? (
         <p className="st-error up-warning" role="alert">
-          You have unsaved changes in Site settings. Save them first, or they'll be lost when Crust restarts.
+          You have unsaved changes to your site in Design or Settings. Save them first, or they'll be lost when Crust restarts.
         </p>
       ) : null}
     </>

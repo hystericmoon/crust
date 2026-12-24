@@ -365,7 +365,7 @@ function HeaderOverField({ value, onChange }: { value: boolean | undefined; onCh
 export function MotionOffNote() {
   const site = useSiteStyle();
   if (motionOf(site.tokens) !== "off") return null;
-  return <p className="sx-note">Motion is Off for this site, so this has no effect yet. Turn it on in Styles → Motion.</p>;
+  return <p className="sx-note">Motion is Off for this site, so this has no effect yet. Turn it on in Design → Buttons and shapes → Motion.</p>;
 }
 
 function EntranceField({ value, onChange }: { value: Entrance | undefined; onChange: (e: Entrance) => void }) {

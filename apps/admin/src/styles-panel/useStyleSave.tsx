@@ -1,4 +1,4 @@
-/** F092: save and discard for the Styles panel and the Settings screen, with the same checks as the old Site settings screen. */
+/** F092: save and discard for the Design and Settings screens. */
 import { useCallback, useState } from "react";
 import { checkSiteSeo, validateChrome, validateTokens } from "@crust/blocks";
 import { useSiteStyle } from "../sections/site-style";

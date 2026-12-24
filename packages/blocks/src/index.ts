@@ -94,6 +94,8 @@ export {
   defaultTopBar,
   footerStarter,
   DROPDOWN_SCRIPT,
+  MENU_SCRIPT,
+  headerScript,
   hasDropdowns,
   headerLayoutHelp,
   headerLayoutNames,

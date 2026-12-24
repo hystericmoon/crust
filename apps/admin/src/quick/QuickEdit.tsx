@@ -21,10 +21,9 @@ import { applyEdits } from "../client/edits";
 import { SentToYou } from "../client/SentToYou";
 import { sentWords, usePeople } from "../client/people-store";
 import { PagesTab, PublishTab } from "../phone-sheet/Tabs";
-import { placeHref } from "../app-frame/SiteNav";
 import { PhoneHistory } from "../history/PhoneHistory";
 import { useLinkedSections } from "../linked/store";
-import { everyPageItems } from "../placeholders/every-page";
+import { everyPageItems, wordsHref } from "../placeholders/every-page";
 import { sectionEditorHref } from "../linked/fields";
 import { pageChecks, type Check } from "../publish-sidebar/checks";
 
@@ -190,8 +189,8 @@ export function QuickEdit({ page: initial, githubOn, saveMessage, pages, preview
     if (!to) return;
     setHistoryOpen(false);
     if (to.kind === "everyPage") {
-      // The header and footer are edited in the full builder. Changes here are already kept in this browser.
-      location.hash = to.item.section ? sectionEditorHref(to.item.section) : placeHref(to.item.words!.part, initial.path);
+      // The header and footer are edited on the Design screen. Changes here are already kept in this browser.
+      location.hash = to.item.section ? sectionEditorHref(to.item.section) : wordsHref(to.item.words!.part, to.item.words!.path);
       return;
     }
     setTab("edit");

@@ -1,4 +1,4 @@
-import { defaultTokens, type Page, type Site } from "@crust/blocks";
+import { defaultTokens, DROPDOWN_SCRIPT, MENU_SCRIPT, type Page, type Site } from "@crust/blocks";
 import { describe, expect, it } from "vitest";
 import { renderPage } from "./render";
 
@@ -28,10 +28,13 @@ describe("published header v2 (F076)", () => {
     expect(renderPage(site(), photo, "")).toContain('<header class="cr-site-header cr-style-background">');
   });
 
-  it("adds the small closing script only when the menu has a dropdown", () => {
+  it("adds the small closing script to pages with a menu, and the dropdown part only when there is one", () => {
     const menu = [{ label: "Studio", href: "", children: [{ label: "Team", href: "/team" }] }];
-    expect(renderPage(site({ menu }), plain, "")).toContain('<script type="module">document.addEventListener("keydown"');
-    expect(renderPage(site(), plain, "")).not.toContain("<script");
+    expect(renderPage(site({ menu }), plain, "")).toContain(`<script type="module">${MENU_SCRIPT}${DROPDOWN_SCRIPT}</script>`);
+    expect(renderPage(site(), plain, "")).toContain(`<script type="module">${MENU_SCRIPT}</script>`);
+    // No menu, or no header: nothing to close, no script.
+    expect(renderPage(site({ menu: [] }), plain, "")).not.toContain("<script");
+    expect(renderPage(site({ show: false }), plain, "")).not.toContain("<script");
   });
 
   it("adds the header v2 CSS only to sites that use it (keeps other pages light)", () => {

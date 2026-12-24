@@ -2,17 +2,18 @@ import { defaultTokens, INTERACTIVE_CSS, LIGHTBOX_SCRIPT, SLIDER_SCRIPT, TABS_SC
 import { describe, expect, it } from "vitest";
 import { renderPost } from "./blog";
 import { minifyCss, renderPage } from "./render";
+import { withoutMenuScript } from "./menu-script.test-helper";
 
 const site: Site = { name: "Test", baseUrl: "https://example.test", language: "en", tokens: defaultTokens };
 const page = (content: Page["puck"]["content"]): Page => ({ path: "/", title: "Home", description: "Desc", puck: { root: { props: {} }, content } });
 const h1 = { type: "Heading", props: { id: "h", text: "Home", level: "h1", align: "left" } };
 const slide = (n: number) => ({ imageSrc: `/s${n}.jpg`, imageAlt: `Slide ${n}`, title: "", text: "", linkLabel: "", linkHref: "" });
-const scripts = (html: string) => html.match(/<script type="module">/g)?.length ?? 0;
+const scripts = (html: string) => withoutMenuScript(html).match(/<script type="module">/g)?.length ?? 0;
 
 describe("F079 interactive blocks on published pages", () => {
   it("a page without them gets no script and none of their CSS", () => {
     const html = renderPage(site, page([h1]), "");
-    expect(html).not.toContain("<script");
+    expect(withoutMenuScript(html)).not.toContain("<script");
     expect(html).not.toContain(".cr-slider-track");
   });
   it("each block brings only its own script, once, however many there are", () => {

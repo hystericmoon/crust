@@ -156,7 +156,7 @@ describe("linked-sections API (F043)", () => {
     files.delete("content/pages/about.json");
     const res = await post({ action: "delete", id: "footer" });
     expect(res.status).toBe(409);
-    expect((await res.json()).error).toBe("“Footer” is still on your site footer: Site footer (every page). Unlink or remove it there first (the footer: Styles → Footer).");
+    expect((await res.json()).error).toBe("“Footer” is still on your site footer: Site footer (every page). Unlink or remove it there first (the footer: Design → Header, menu and footer).");
     files.set("content/site.json", JSON.stringify({ footer: { show: true, kind: "simple" } }));
     expect((await post({ action: "delete", id: "footer" })).status).toBe(200);
   });

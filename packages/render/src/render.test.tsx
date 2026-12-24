@@ -3,6 +3,7 @@ import { describe, expect, it } from "vitest";
 // A frozen sample (the Crust demo site), so editing the real content/ folder never breaks these tests.
 import sample from "./fixtures/sample-content/pages/index.json";
 import { outputFileFor, renderBody, renderNotFound, renderPage } from "./render";
+import { withoutMenuScript } from "./menu-script.test-helper";
 
 const site: Site = { name: "Test", baseUrl: "https://example.test", language: "en", tokens: defaultTokens };
 const page = (content: Page["puck"]["content"]): Page => ({
@@ -28,7 +29,7 @@ describe("renderPage", () => {
     expect(html).toContain("--cr-color-primary: #4338ca;");
     // F071: the sample hero is a Display heading with a small label above it.
     expect(html).toContain('<hgroup class="cr-hgroup cr-align-center"><p class="cr-eyebrow">Visual website builder</p><h1 class="cr-heading cr-h1 cr-display cr-align-center">Build fast sites, visually</h1></hgroup>');
-    expect(html).not.toContain("<script");
+    expect(withoutMenuScript(html)).not.toContain("<script");
   });
 
   it("renders nested slot content inside sections", () => {
@@ -108,7 +109,7 @@ describe("renderNotFound", () => {
     expect(html.match(/<h1/g)).toHaveLength(1);
     expect(html).toContain("Page not found</h1>");
     expect(html).toMatch(/<a [^>]*href="\/"[^>]*>Go to the home page<\/a>/);
-    expect(html).not.toContain("<script");
+    expect(withoutMenuScript(html)).not.toContain("<script");
   });
 });
 

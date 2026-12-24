@@ -2,6 +2,7 @@ import { defaultTokens, type Page, type Site } from "@crust/blocks";
 import { describe, expect, it } from "vitest";
 import { renderPage } from "./render";
 import { renderPost } from "./blog";
+import { withoutMenuScript } from "./menu-script.test-helper";
 
 const site: Site = {
   name: "Test",
@@ -38,7 +39,7 @@ describe("F073 sections v2 on published pages", () => {
     const html = renderPage(site, page([video]), "");
     expect(html).toContain('<script type="module">const still=matchMedia("(prefers-reduced-motion: reduce)")');
     expect(html).toContain('type="video/webm"');
-    expect(renderPage(site, page([hero({ imageSrc: "/media/still.jpg" })]), "")).not.toContain("<script");
+    expect(withoutMenuScript(renderPage(site, page([hero({ imageSrc: "/media/still.jpg" })]), ""))).not.toContain("<script");
   });
 
   it("adds the video script to posts with a background video", () => {

@@ -138,8 +138,6 @@
 .af-media-danger:hover:not(:disabled) { background: var(--app-danger-hover); }
 .af-media-link { justify-self: start; padding: 4px 0; border: 0; background: transparent; color: var(--app-acc-ink, var(--app-ink)); font: inherit; text-decoration: underline; cursor: pointer; }
 .af-panel button:disabled { opacity: 0.55; cursor: default; }
-.af-add-layouts { padding: 12px 16px 0; }
-.af-add-layouts .crust-header-link { width: 100%; justify-content: center; }
 
 /* F096: the two places (This page, Your site) */
 .af-place { display: grid; gap: 10px; padding: 12px 16px 16px; font-family: var(--app-font); color: var(--app-ink); }
@@ -210,7 +208,6 @@ nav[class*="Nav"] > ul > li[class*="NavItem--mobileOnly"] { display: none; }
 .sn :is(a, button):focus-visible { outline: 3px solid var(--app-acc); outline-offset: 2px; }
 .sn-all { margin-bottom: 2px; }
 .sn-all .sn-link { color: var(--app-mute); }
-.sn-more-button, .sn-sheet { display: none; }
 .sn-item-divider { margin-top: 8px; padding-top: 8px; border-top: 1px solid var(--app-line); }
 .sn-foot { position: relative; margin-top: auto; display: grid; gap: 2px; padding-top: 8px; border-top: 1px solid var(--app-line); }
 .sn-foot .sn-link, .sn-fold { color: var(--app-mute); }
@@ -261,17 +258,10 @@ nav[class*="Nav"] > ul > li[class*="NavItem--mobileOnly"] { display: none; }
     border-right: 0; border-top: 1px solid var(--app-line); z-index: 50;
   }
   .sn-items { align-content: stretch; display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; width: 100%; gap: 0; }
-  .sn-head, .sn-all, .sn-foot, .sn-item-more { display: none; }
-  .sn-more-button { display: block; }
+  .sn-head, .sn-all, .sn-foot { display: none; }
   .sn-item-divider { margin: 0; padding: 0; border: 0; }
   .sn-mode-all .sn-foot { display: block; border: 0; padding: 0; }
   .sn-link { flex-direction: column; justify-content: center; gap: 2px; padding: 6px 2px; font-size: 12px; min-height: 52px; text-align: center; }
-  .sn-sheet {
-    position: absolute; right: 8px; bottom: calc(100% + 6px); min-width: 200px; padding: 6px; border: 1px solid var(--app-line);
-    border-radius: 10px; background: var(--app-panel); box-shadow: 0 12px 32px var(--app-shadow);
-  }
-  .sn-sheet:not([hidden]) { display: block; }
-  .sn-sheet .sn-link { flex-direction: row; justify-content: flex-start; gap: 12px; padding: 0 12px; font-size: 14px; text-align: left; min-height: 44px; }
 }
 
 /* F107: Sidebar studio (docs/milestone-12.md). On a desktop-sized window the builder is one sidebar on the left (the

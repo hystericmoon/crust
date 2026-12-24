@@ -40,7 +40,7 @@ describe("F076 menu: dropdowns made with buttons", () => {
   it("every action is a named button, and the result is announced", () => {
     let current = menu;
     const { rerender } = render(<MenuEditor menu={current} pages={pages} onChange={(m) => (current = m)} />);
-    fireEvent.click(screen.getByRole("button", { name: "Put Team under Studio" }));
+    fireEvent.click(screen.getByRole("button", { name: "Put under above: Team, under Studio" }));
     expect(current[1]!.children).toEqual([{ label: "Team", href: "/team" }]);
     expect(screen.getByRole("status").textContent).toBe("Team is now in the Studio dropdown.");
     rerender(<MenuEditor menu={current} pages={pages} onChange={(m) => (current = m)} />);

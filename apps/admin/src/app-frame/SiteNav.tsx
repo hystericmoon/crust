@@ -1,11 +1,11 @@
 /**
  * F100: the left menu inside a site (level 2 of the two-level menu,
  * DECISIONS 2026-11-25). "← All sites" (desktop app only), then Pages, Posts,
- * Photos, and Layout, Styles, Settings; Help and Sign out at the foot.
+ * Photos, and Design, Settings; Help and Sign out at the foot.
  * F142: one shape on every screen, the editor included. It is wide or folded to
  * icons only when the person presses the button at its top (menu-size.ts).
- * One nav landmark named "Site". On a phone: a bottom bar (Pages, Posts,
- * Layout, Styles, More; More holds Photos, Settings, All sites).
+ * One nav landmark named "Site". On a phone: a bottom bar with the same five
+ * (F144; All sites and Sign out are at the end of the Settings screen there).
  */
 import { useEffect, useId, useRef, useState, useSyncExternalStore, type ReactNode } from "react";
 import { KeyboardHelp, openKeyboardHelp } from "../keyboard/KeyboardHelp";
@@ -14,7 +14,7 @@ import { FrameIcon, type FrameIconName } from "./icons";
 import { setMenuFolded, useMenuFolded } from "./menu-size";
 import { useAppFrame } from "./AppTopBar";
 
-export type NavId = "pages" | "posts" | "layout" | "styles" | "media" | "settings";
+export type NavId = "pages" | "posts" | "media" | "design" | "settings";
 export type NavMode = "list" | "all";
 export type AllId = "sites" | "templates" | "settings";
 
@@ -23,14 +23,12 @@ interface Item {
   label: string;
   href: string;
   icon: FrameIconName;
-  /** On a phone these sit behind "More". */
-  more?: boolean;
   /** A line above it: what follows is about the whole site, not its content. */
   divider?: boolean;
 }
 
-/** F117: the places of the editor's "Your site" list that Layout and Styles open (one list, everywhere). */
-export const SITE_PLACES = ["pages", "blog", "media", "header", "footer", "shared", "designs", "look", "help"] as const;
+/** The places of the editor's "Your site" list. F144: header, footer and styles are on the Design screen. */
+export const SITE_PLACES = ["pages", "blog", "media", "shared", "designs", "help"] as const;
 export type SitePlaceId = (typeof SITE_PLACES)[number];
 
 /** The editor with "Your site" open on a place. `mode=full` keeps phones in the editor (they get quick edit otherwise). */
@@ -51,30 +49,70 @@ export type SettingsGroup = (typeof SETTINGS_GROUPS)[number];
 const groupOf = (hash: string) => new URLSearchParams(hash.split("?")[1] ?? "").get("group");
 export const settingsGroup = (hash: string): SettingsGroup | undefined => SETTINGS_GROUPS.find((g) => g === groupOf(hash));
 
+/** F144: the five rows of the Design screen. */
+export const DESIGN_PARTS = ["styles", "colours", "fonts", "shapes", "header"] as const;
+export type DesignPart = (typeof DESIGN_PARTS)[number];
+/** What an address can open there: a row, or one group inside a row. */
+const DESIGN_GROUPS = {
+  styles: "styles",
+  colours: "colours",
+  "section-styles": "colours",
+  fonts: "fonts",
+  shapes: "shapes",
+  buttons: "shapes",
+  cards: "shapes",
+  links: "shapes",
+  spacing: "shapes",
+  motion: "shapes",
+  header: "header",
+  "site-header": "header",
+  footer: "header",
+} as const satisfies Record<string, DesignPart>;
+export type DesignGroup = keyof typeof DESIGN_GROUPS;
+export const designPartOf = (group: DesignGroup): DesignPart => DESIGN_GROUPS[group];
+const isDesignGroup = (g: string | null): g is DesignGroup => g !== null && Object.hasOwn(DESIGN_GROUPS, g);
+
+/** The Design screen, on a row or group; `field` gets the keyboard. ("#/design?kind=…" is a page design.) */
+export function designScreenHref(group?: DesignGroup, field?: string): string {
+  return `#/design${group ? `?part=${group}${field ? `&field=${encodeURIComponent(field)}` : ""}` : ""}`;
+}
+export function designScreen(hash: string): { group?: DesignGroup; field?: string } {
+  const q = new URLSearchParams(hash.split("?")[1] ?? "");
+  const part = q.get("part");
+  return isDesignGroup(part) ? { group: part, field: q.get("field") ?? undefined } : {};
+}
+
+/** Names the old settings groups and editor places had, where they differ. */
+const OLD_GROUPS: Record<string, DesignGroup> = { presets: "styles", typography: "fonts", shape: "spacing", header: "site-header" };
+
 /**
  * An address from before a screen moved, and where it leads now; null for any other address. F117: #/settings?group=x
- * was the old Site settings screen; header, footer and the look are in the editor's "Your site" list. F143: Settings
- * and People were places of that list; they are the Settings screen now.
+ * was the old Site settings screen, then the editor's "Your site" list had it all. F143: Settings and People are the
+ * Settings screen. F144: header, footer and the look are the Design screen.
  */
 export function legacySettingsHash(hash: string): string | null {
+  const design = (name: string | null) => {
+    const group = OLD_GROUPS[name ?? ""] ?? name;
+    return designScreenHref(isDesignGroup(group) ? group : undefined);
+  };
   if (hash.startsWith("#/edit")) {
     const place = new URLSearchParams(hash.split("?")[1] ?? "").get("place");
-    return place === "settings" ? "#/settings" : place === "people" ? "#/settings?group=people" : null;
+    if (place === "settings") return "#/settings";
+    if (place === "people") return "#/settings?group=people";
+    return place === "look" || place === "header" || place === "footer" ? design(place) : null;
   }
   if (!hash.startsWith("#/settings")) return null;
   const group = groupOf(hash);
-  if (group === "header" || group === "footer") return placeHref(group);
   if (settingsGroup(hash) || (group === null && /^#\/settings\/?(\?|$)/.test(hash))) return null;
-  return placeHref("look");
+  return design(group);
 }
 
 export const NAV_ITEMS: Item[] = [
   { id: "pages", label: "Pages", href: "#/", icon: "pages" },
   { id: "posts", label: "Posts", href: "#/posts", icon: "blog" },
-  { id: "media", label: "Photos", href: "#/media", icon: "media", more: true },
-  { id: "layout", label: "Layout", href: placeHref("header"), icon: "layout", divider: true },
-  { id: "styles", label: "Styles", href: placeHref("look"), icon: "brush" },
-  { id: "settings", label: "Settings", href: "#/settings", icon: "site", more: true },
+  { id: "media", label: "Photos", href: "#/media", icon: "media" },
+  { id: "design", label: "Design", href: designScreenHref(), icon: "brush", divider: true },
+  { id: "settings", label: "Settings", href: "#/settings", icon: "site" },
 ];
 
 /** Which menu item a screen belongs to (null: none, like the all-sites screen). */
@@ -85,10 +123,9 @@ export function navCurrent(hash: string): NavId | null {
   if (h.startsWith("#/media")) return "media";
   if (h.startsWith("#/design?")) {
     const kind = new URLSearchParams(h.split("?")[1] ?? "").get("kind");
-    return kind === "notFound" ? "pages" : "posts";
+    if (kind) return kind === "notFound" ? "pages" : "posts";
   }
-  const place = placeFromHash(h);
-  if (place) return place === "header" || place === "footer" ? "layout" : place === "look" ? "styles" : "pages";
+  if (h.startsWith("#/design")) return "design";
   if (h.startsWith("#/settings")) return "settings";
   // Pages, the page editor, a linked section and Start from a template all live under Pages.
   return "pages";
@@ -218,26 +255,17 @@ export function SiteNav({ hash, desktop, siteName }: { hash?: string; desktop?: 
   const here = navCurrent(hash ?? live);
   const isDesktop = desktop ?? frame.desktop;
   const name = siteName ?? frame.siteName;
-  const [more, setMore] = useState(false);
-  const moreId = useId();
   const [help, setHelp] = useState(false);
   const helpId = useId();
-  const moreBox = useRef<HTMLDivElement>(null);
-  const moreButton = useRef<HTMLButtonElement>(null);
   const helpBox = useRef<HTMLDivElement>(null);
   const helpButton = useRef<HTMLButtonElement>(null);
 
-  // The phone's More sheet and Help close on Escape, on any move and on a press elsewhere.
+  // Help closes on Escape, on any move and on a press elsewhere.
+  useEffect(() => setHelp(false), [live]);
   useEffect(() => {
-    setMore(false);
-    setHelp(false);
-  }, [live]);
-  useEffect(() => {
-    if (!more && !help) return;
-    const outside = (e: Event, ...els: (HTMLElement | null)[]) => !els.some((el) => el?.contains(e.target as Node));
+    if (!help) return;
     const onAway = (e: Event) => {
-      if (outside(e, moreBox.current, moreButton.current)) setMore(false);
-      if (outside(e, helpBox.current, helpButton.current)) setHelp(false);
+      if (![helpBox.current, helpButton.current].some((el) => el?.contains(e.target as Node))) setHelp(false);
     };
     document.addEventListener("pointerdown", onAway);
     document.addEventListener("focusin", onAway);
@@ -245,18 +273,15 @@ export function SiteNav({ hash, desktop, siteName }: { hash?: string; desktop?: 
       document.removeEventListener("pointerdown", onAway);
       document.removeEventListener("focusin", onAway);
     };
-  }, [more, help]);
-
-  const moreHasCurrent = NAV_ITEMS.some((i) => i.more && i.id === here);
+  }, [help]);
 
   return (
     <Menu
       label="Site"
       name={name}
       onEscape={() => {
-        if (!more && !help) return false;
-        (more ? moreButton : helpButton).current?.focus();
-        setMore(false);
+        if (!help) return false;
+        helpButton.current?.focus();
         setHelp(false);
         return true;
       }}
@@ -271,48 +296,14 @@ export function SiteNav({ hash, desktop, siteName }: { hash?: string; desktop?: 
           </li>
         ) : null}
         {NAV_ITEMS.map((i) => (
-          <li key={i.id} className={`sn-item${i.more ? " sn-item-more" : ""}${i.divider ? " sn-item-divider" : ""}`}>
+          <li key={i.id} className={`sn-item${i.divider ? " sn-item-divider" : ""}`}>
             <a className="sn-link" href={i.href} aria-current={here === i.id ? "page" : undefined} onClick={() => (focusHeadingNext = true)}>
               <FrameIcon name={i.icon} size={18} />
               <span className="sn-label">{i.label}</span>
             </a>
           </li>
         ))}
-        <li className="sn-item sn-more-button">
-          <button ref={moreButton} type="button" className="sn-link" aria-expanded={more} aria-controls={moreId} aria-current={moreHasCurrent && !more ? "true" : undefined} onClick={() => setMore((m) => !m)}>
-            <FrameIcon name="more" size={18} />
-            <span className="sn-label">More</span>
-          </button>
-        </li>
       </ul>
-      {/* Phone only: Photos, Settings and All sites, shown by More. */}
-      <div ref={moreBox} id={moreId} className="sn-sheet" hidden={!more}>
-        <ul>
-          {NAV_ITEMS.filter((i) => i.more).map((i) => (
-            <li key={i.id}>
-              <a className="sn-link" href={i.href} aria-current={here === i.id ? "page" : undefined} onClick={() => (focusHeadingNext = true)}>
-                <FrameIcon name={i.icon} size={18} />
-                <span className="sn-label">{i.label}</span>
-              </a>
-            </li>
-          ))}
-          {isDesktop ? (
-            <li>
-              <a className="sn-link" href="#/sites" onClick={() => (focusHeadingNext = true)}>
-                <FrameIcon name="back" size={18} />
-                <span className="sn-label">All sites</span>
-              </a>
-            </li>
-          ) : (
-            <li>
-              <a className="sn-link" href={SIGN_OUT_URL}>
-                <FrameIcon name="signout" size={18} />
-                <span className="sn-label">Sign out</span>
-              </a>
-            </li>
-          )}
-        </ul>
-      </div>
       <div className="sn-foot">
         <button ref={helpButton} type="button" className="sn-link" aria-expanded={help} aria-controls={helpId} onClick={() => setHelp((h) => !h)}>
           <FrameIcon name="help" size={18} />

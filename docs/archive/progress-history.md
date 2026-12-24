@@ -3,6 +3,10 @@
 Moved out of PROGRESS.md on 2026-11-03 to keep the start of each session
 short. Older "Current" entries (newest first) and the older log.
 
+- **2026-12-24, F143: Settings gets its own page** (step 2 of 8 of the admin redesign, `docs/admin-redesign.md`). Name, what the site is about, language,
+  the Google preview, web address, people, templates and the previous site stand on one page; the settings dialog is gone. **To try:** press Settings,
+  change "What it's about" and watch the Google preview, then Save. Look at it on the phone too (More, Settings). **Next:** step 3, Design part one
+  (F144), after he has tried this one. He passed the menu (F142). F139 still needs one save and publish from him.
 - **2026-12-23, F141: client mode.** A client types on their own page and sends the changes; you see then and now in Publish and put them live. **To try:** Your site, People. It shows the two settings to make first (`docs/setup-client-mode.md`); after that, invite a second address of your own, sign in with it in a private window, change a heading and send it. **Next:** F139 Google sign-in, once your setup is done; everything else in `features.json` is built.
 - **2026-12-23, F140: version history.** This page has a History button: earlier versions, one per sitting, then and now side by side, and "Bring this version back". **To try:** open Home in the editor, This page, History, pick an older entry, press a difference, bring it back, then Undo. Also in Quick edit on the phone. **Next:** F139 Google sign-in (waits for your setup), otherwise F141 client mode, starting with drawn options.
 - **2026-12-23, F138: one Undo for everything.** Undo, Redo and Ctrl/Cmd+Z cover the page, header, footer, menu and styles in one order, with a message that offers Redo. **To try:** delete a card, pick another style, then press Undo twice: the style comes back first, then the card. **Next:** F139 Google sign-in (waits for your setup), otherwise F140 version history, starting with drawn options.
