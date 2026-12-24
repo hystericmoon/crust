@@ -186,7 +186,7 @@
 /* Logos: whole, on a light ground in both themes (most are dark, and see-through around the letters). */
 :is(.ph-card, .mp-photo).is-logo img { object-fit: contain; box-sizing: border-box; padding: 12%; }
 .mp-photo.is-logo { background: var(--app-raised); }
-[data-app-theme="dark"] .ph-card.is-logo img, [data-app-theme="dark"] .mp-photo.is-logo { background: var(--app-ink); }
+[data-app-theme="dark"] :is(.ph-card.is-logo img, .ph-large.is-logo, .ph-large.is-logo ~ .ph-focus img), [data-app-theme="dark"] .mp-photo.is-logo { background: var(--app-ink); }
 .ph-name {
   max-width: 100%; margin-top: 4px; font-weight: 600; line-height: 1.35; overflow-wrap: anywhere;
   display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden;

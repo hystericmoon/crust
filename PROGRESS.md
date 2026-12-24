@@ -6,6 +6,8 @@ entry to docs/archive/progress-history.md.
 
 ## Current
 
+- **2026-12-24, his eight-step list run by Claude first.** All eight pass on a copy of the site (`scripts/e2e/checklist.ts`); two fixes: dark logos in a photo's details in
+  dark mode, and a deleted page came back when it was still open on another device. **To try:** the same list on the live editor, ending with one save and publish signed in with Google.
 - **2026-12-24, end-to-end test of the whole admin.** Nine test runs in a real browser: web on a computer and a phone, light and dark, keyboard only, the desktop
   app's screens, client mode, trouble cases and one real publish. All pass after eleven fixes (DECISIONS "End-to-end test"). **To try:** the list he got in chat.
   **Next:** F139 (one save and publish from him), then the two client mode settings, one step at a time.
@@ -21,7 +23,7 @@ Reviews, questions and expiring tokens: HANDOVER.md "Waiting on the owner". Acco
 
 ## Known gaps
 
-- Two devices editing the same page at once: the last save wins, with no warning (two tabs in one browser are handled).
+- Two devices editing the same page at once: the last save wins, with no warning (two tabs in one browser are handled; a deleted page isn't brought back).
 - Saving only works from crust-admin.pages.dev; preview links sign in
   but can't save (different Access app). Intended.
 

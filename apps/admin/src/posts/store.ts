@@ -7,6 +7,7 @@ import { defaultBlog, migrateRichTextBlocks, sortPosts, type BlogSettings, type 
 import type { Data } from "@puckeditor/core";
 import { getPost, listPosts, type PostSummary } from "../api-client";
 import { desktopContent } from "../desktop/content";
+import { forgetOnSite, wasOnSite } from "../on-site";
 import type { Opened } from "../pages/store";
 import { draftsChanged } from "../publish/drafts-event";
 import { templateBase } from "../templates/local-site";
@@ -18,6 +19,8 @@ interface LocalPost {
   post: Post;
   updatedAt: string;
   savedToGitHub: boolean;
+  /** The site has had this post: if it's gone, it was deleted, and isn't new. */
+  onSite?: true;
 }
 
 const built: Post[] = Object.values(import.meta.glob<Post>("../../../../content/posts/*.json", { eager: true, import: "default" }));
@@ -45,7 +48,8 @@ export const getLocalPost = read;
 /** Keeps a post in this browser; false if the browser wouldn't store it. */
 export function saveLocalPost(post: Post, savedToGitHub: boolean): boolean {
   try {
-    localStorage.setItem(PREFIX + post.slug, JSON.stringify({ post, updatedAt: new Date().toISOString(), savedToGitHub }));
+    const onSite = savedToGitHub || wasOnSite("post", post.slug) || read(post.slug)?.onSite;
+    localStorage.setItem(PREFIX + post.slug, JSON.stringify({ post, updatedAt: new Date().toISOString(), savedToGitHub, ...(onSite ? { onSite } : {}) }));
     draftsChanged();
     return true;
   } catch {
@@ -54,6 +58,7 @@ export function saveLocalPost(post: Post, savedToGitHub: boolean): boolean {
 }
 
 export function removeLocalPost(slug: string) {
+  forgetOnSite("post", slug);
   try {
     localStorage.removeItem(PREFIX + slug);
   } catch {
@@ -117,7 +122,7 @@ export async function loadPost(slug: string, githubOn: boolean): Promise<Opened<
     saveLocalPost(local.post, true);
     return { value: local.post };
   }
-  return { value: local.post, unsaved: !res.ok && res.missing ? "new" : "changed" };
+  return { value: local.post, unsaved: !res.ok && res.missing && !local.onSite ? "new" : "changed" };
 }
 
 /** The post's details live in Puck's root props while editing. */

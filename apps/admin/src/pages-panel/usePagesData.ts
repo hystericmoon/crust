@@ -129,6 +129,7 @@ export function usePagesData(githubOn: boolean | null) {
     let path = `${row.path === "/" ? "/home" : row.path}-copy`;
     for (let n = 2; taken.has(path); n++) path = `${row.path === "/" ? "/home" : row.path}-copy-${n}`;
     const copy: Page = { ...page, path, title: `Copy of ${page.title || row.title}` };
+    removeLocalDraft(copy.path);
     if (!saveLocalDraft(copy, false)) return "This browser wouldn't store the copy. Try again.";
     reload();
     return null;

@@ -17,7 +17,7 @@ import {
   type BlogSettings,
   type Post,
 } from "@crust/blocks/posts";
-import { fail, gate, keptIn, githubFailure, repoFor, json, type Env } from "./api";
+import { fail, gate, keptIn, githubFailure, goneMessage, repoFor, json, type Env } from "./api";
 import { MAX_BYTES } from "./content";
 import { commitFiles, listFolder, readFile } from "./github";
 
@@ -68,6 +68,7 @@ export async function handlePosts(request: Request, env: Env, fetchFn: typeof fe
       const p = body.post as Post;
       // Only the known fields are written (the file format is a contract).
       const post: Post = { slug: p.slug, title: p.title.trim(), description: p.description.trim(), date: p.date, cover: p.cover.trim(), coverAlt: p.coverAlt.trim(), puck: p.puck };
+      if (body.existing === true && (await readFile(cfg, postFileFor(post.slug), fetchFn)) === null) return fail(410, goneMessage("post"));
       const result = await commitFiles(cfg, [{ path: postFileFor(post.slug), content: serialize(post) }], `Save post "${post.title}" from the builder\n\nSaved by ${user.email}`, fetchFn);
       return json(200, { ok: true, post, commit: result.commit });
     }

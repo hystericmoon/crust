@@ -293,7 +293,7 @@ export function MediaPanel({ addRef, headingRef }: { addRef?: RefObject<AddPhoto
               <FrameIcon name="close" size={18} />
             </button>
           </div>
-          <img className="ph-large" src={mediaSrc(item.file)} alt="" />
+          <img className={isLogoShaped(item) ? "ph-large is-logo" : "ph-large"} src={mediaSrc(item.file)} alt="" />
           <div className="mp-field">
             <label className="mp-label" htmlFor="ph-alt">
               What does it show?

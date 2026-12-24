@@ -1180,7 +1180,7 @@ Owner chose 2A (https://claude.ai/artifact/XbbzAiXRsqKyso1Ef8cfYE). Code: `apps/
 ## End-to-end test of the admin (2026-12-24)
 
 - **How:** `scripts/e2e/` opens the built admin on the real server functions, with a stand-in for GitHub and for Cloudflare's sign-in (`bench.ts`), and works through it
-  like a person. `npm run check:e2e` runs the nine journeys; `tsx scripts/e2e/tour.ts <folder>` photographs 18 screens on computer and phone, light and dark,
+  like a person. `npm run check:e2e` runs the ten journeys; `tsx scripts/e2e/tour.ts <folder>` photographs 18 screens on computer and phone, light and dark,
   with the WCAG check. Run `npm run build` first. Not in CI: about five minutes, by hand before a release.
 - **Not covered by it:** the real Cloudflare sign-in, the real GitHub, and the installed desktop app (its screens run in a browser with its commands imitated).
 - **Fixed:** 1. Undo within a quarter of a second skipped the newest change. 2. Delete in the page drawing took the selected block, not the one the keyboard was on.
@@ -1188,4 +1188,10 @@ Owner chose 2A (https://claude.ai/artifact/XbbzAiXRsqKyso1Ef8cfYE). Code: `apps/
   differed. 6. The panel stopped following a publish that GitHub listed late. 7. Logos cropped to letters and nearly invisible in dark. 8. Template pictures had no
   fonts behind the sign-in. 9. "This page" in the post editor. 10. No tab icon. 11. The keyboard hint didn't mention Delete.
 - **Template pictures use `sandbox="allow-same-origin"`,** still without scripts: with no origin of their own they send no sign-in cookie, so fonts were refused.
-- **Logos sit on a light ground in dark mode too.** Most are dark with a see-through ground. A white logo will be faint there; the details still show it.
+- **Logos sit on a light ground in dark mode too,** in the grid, the photo's details and its crop pictures. Most are dark with a see-through ground. A white logo
+  will be faint in both themes.
+- **The owner's eight-step list** runs as one journey, `scripts/e2e/checklist.ts` (part of `check:e2e`, now ten). It found that the logo fix had missed the photo's
+  details, and that a photo added while trying stays in the library: the clean-up in step 8 has to name it.
+- **A deleted page or post isn't brought back by another device.** A save says `existing: true` when this browser has seen the page on the site (`src/on-site.ts`);
+  if the file is gone, the server answers 410 in plain words instead of creating it again. Browser drafts remember it as `onSite` (optional, browser only, not the
+  page format). Edits on two devices are unchanged: the last save wins.
