@@ -13,7 +13,7 @@ message the owner asked for every time). Content JSON: `crust-content-format`.
 The message after every `/clear` stays the same: "Read HANDOVER.md on
 branch <branch> and continue".
 
-Last updated: 2026-12-24 (end-to-end test of the admin done, eleven fixes; he tries it himself next); branch `ccr-d50f7e80-weuq18`.
+Last updated: 2026-12-24 (new home page live, inner pages built, the name is cRust); branch `ccr-d50f7e80-weuq18`.
 
 ## Now: finish F139 with him, then the client mode settings, one step at a time, waiting for his "ok" after each
 
@@ -26,7 +26,10 @@ Last updated: 2026-12-24 (end-to-end test of the admin done, eleven fixes; he tr
    - After F139: guide him one step at a time through docs/setup-client-mode.md (item 2), waiting for his "ok" after each.
    - **Admin redesign (F142 to F149) and the end-to-end test are done** (DECISIONS "End-to-end test"; `npm run check:e2e`). He got a list of eight
      steps to try himself. Claude ran all eight on a copy (`scripts/e2e/checklist.ts`) and fixed two things; he hasn't said he tested any step yet. Record a Pass only when he says he tested it.
-   - **Home page and inner pages: live** (https://crust-home.pages.dev). Code: `home/page`, `scripts/home-pages.mjs`, `scripts/build-home.mjs`; tests `scripts/home-site.test.ts`. Run "Publish home"
+   - **FIRST: put the inner pages live** (he said yes, 2026-12-24). The new home page is live (https://crust-home.pages.dev); its inner pages are in PR #196, not online until
+     "Publish home" runs again. When #196 has merged: `gh api -X POST repos/hystericmoon/crust/actions/workflows/publish-home.yml/dispatches -f ref=main`, then check /, /templates/,
+     /templates/stay/, /help/, /licence/, /download/ and a wrong address on the live site, tell him, and replace this item. If #196 isn't merged, subscribe to it and look at its checks.
+   - Home page code: `home/page`, `scripts/home-pages.mjs`, `scripts/build-home.mjs`; tests `scripts/home-site.test.ts`. Run "Publish home"
      again after a new desktop version or template. Not tried on a real older phone. DECISIONS "Home page redesign".
    - **The name is cRust** (owner, 2026-12-24), changed everywhere people read it (DECISIONS "The name is written cRust" lists what stays). The live store and the desktop app still say "Crust" until their next release: ask him first.
 2. **F141 client mode** is built (DECISIONS "F141"). It switches on with two settings only he can make (docs/setup-client-mode.md). When he
