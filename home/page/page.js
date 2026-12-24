@@ -2,7 +2,7 @@ import { makeWorld, still } from "./worlds.js";
 
 const $ = (s) => document.querySelector(s);
 const root = document.documentElement;
-/** The six looks: real Crust templates, with their own colours and headline fonts. */
+/** The six looks: real cRust templates, with their own colours and headline fonts. */
 const LOOKS = [
   { id: "portfolio", name: "Portfolio", font: "Bodoni Moda", face: "Bodoni", fit: 1, weight: 500, paper: "#F7F1EE", ink: "#2A1416", main: "#6E1F2B", on: "#fff", glow: "conic-gradient(from 40deg,#6E1F2B,#FF9C8A,#E8506A,#6E1F2B)", shows: "a brand designer’s portfolio" },
   { id: "stay", name: "Stay", font: "Prata", face: "Prata", fit: 0.88, weight: 400, paper: "#032615", ink: "#EEE7D8", main: "#CAE430", on: "#012111", glow: "radial-gradient(circle at 50% 30%,#FFFFD0,#CAE430 30%,#2F6B2C 70%)", shows: "a guesthouse in the hills" },
@@ -47,7 +47,7 @@ function wear(next, from) {
 function show(l) {
   const editor = $("#editor"), phone = $("#phone");
   editor.dataset.want = `img/editor-${l.id}`; phone.dataset.want = `img/phone-${l.id}`;
-  picture(editor, `img/editor-${l.id}`, `The Crust editor with ${l.shows} open: the page’s sections listed on the left, the site itself on the right`, "(max-width: 880px) 118vw, 66vw");
+  picture(editor, `img/editor-${l.id}`, `The cRust editor with ${l.shows} open: the page’s sections listed on the left, the site itself on the right`, "(max-width: 880px) 118vw, 66vw");
   picture(phone, `img/phone-${l.id}`, "");
   $("#chip-colours").replaceChildren(...[l.ink, l.main, l.paper].map((c) => { const i = document.createElement("i"); i.style.background = c; return i; }));
   $("#chip-letters span").textContent = l.font;

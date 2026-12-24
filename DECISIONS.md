@@ -1206,3 +1206,5 @@ Owner chose 2A (https://claude.ai/artifact/XbbzAiXRsqKyso1Ef8cfYE). Code: `apps/
 - **Calm behind words:** each world fades to the template's own paper colour where text stands. Lowest measured contrast on the first and last
   screens is 6.7, in six looks at four widths. Motion pauses with one button and starts still under reduced motion; picking a look stops the automatic change.
 - Going live stays a hand-started "Publish home" run, after he has seen the preview.
+- **The name is written cRust** (owner, 2026-12-24: "cRust = CMS Rust"), also at the start of a sentence. The home page uses it first. Code names, addresses,
+  the `.crust` file type and folder names stay in small letters.

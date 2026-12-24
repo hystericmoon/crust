@@ -29,7 +29,7 @@ describe("home page: words and links", () => {
     const levels = [...html.matchAll(/<h([1-6])/g)].map((m) => m[1]);
     expect(levels[0]).toBe("1");
     expect(levels.slice(1).every((l) => l === "2")).toBe(true);
-    expect(html).toContain(`href="${DOWNLOADS}">Download Crust</a>`);
+    expect(html).toContain(`href="${DOWNLOADS}">Download cRust</a>`);
   });
 
   it("only links to Crust's own sites and to parts of itself", () => {
