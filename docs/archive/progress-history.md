@@ -1458,3 +1458,7 @@ Older entries: docs/archive/progress-history.md.
   and "Page not found"), Shared sections and Templates. Theme packs are inside Ready-made styles. **To try:** press Design, open Special pages and point at
   each row: the preview shows it. Press Edit, then Back. Open Shared sections and Templates. Look at it on the phone too. **Next:** step 5, the editor is for
   one page (F146), after he has tried this one. He passed Design, part one (F144). F139 still needs one save and publish from him.
+
+- **2026-12-24, F149: Photos** (step 8 of 8 of the admin redesign, `docs/admin-redesign.md`). Details beside the grid, photos without a description pointed
+  out, links to where a photo is used, Delete asks first. All eight steps are built; **none is tested by him yet.** **Next:** an end-to-end test of the
+  whole admin by Claude, fixes, then one list for him to try. F139 still needs one save and publish from him.

@@ -6,9 +6,9 @@ entry to docs/archive/progress-history.md.
 
 ## Current
 
-- **2026-12-24, F149: Photos** (step 8 of 8 of the admin redesign, `docs/admin-redesign.md`). Details beside the grid, photos without a description pointed
-  out, links to where a photo is used, Delete asks first. All eight steps are built; **none is tested by him yet.** **Next:** an end-to-end test of the
-  whole admin by Claude, fixes, then one list for him to try. F139 still needs one save and publish from him.
+- **2026-12-24, end-to-end test of the whole admin.** Nine test runs in a real browser: web on a computer and a phone, light and dark, keyboard only, the desktop
+  app's screens, client mode, trouble cases and one real publish. All pass after eleven fixes (DECISIONS "End-to-end test"). **To try:** the list he got in chat.
+  **Next:** F139 (one save and publish from him), then the two client mode settings, one step at a time.
 - **2026-12-22, his answers:** Gather passed, the store is published, app 0.1.3 is out.
 - **2026-12-22, builder audit from a blank site:** 22 findings, all fixed except one design choice. **To try:** delete a section, Undo, reload: it stays. On a phone, open Styles.
 - **2026-12-22, template reviews:** fourteen of fifteen passed. Gather is recoloured in Mint and teal. **To try:** the builder's Templates, "Gather". Guided start: option C chosen.

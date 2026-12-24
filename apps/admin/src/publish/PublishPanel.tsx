@@ -81,6 +81,8 @@ export function PublishPanel({ githubOn, siteUrl, changes = null, titles = new M
   const [notConnected, setNotConnected] = useState<string | null>(null);
   // The run seen in progress, so its finish can refresh what's waiting.
   const watching = useRef<number | null>(null);
+  // A publish just asked for: the newest run before it, until GitHub lists the new one (or `until`, when it never does).
+  const asked = useRef<{ before: number; until: number } | null>(null);
   const publishRef = useRef<HTMLButtonElement>(null);
   const finished = useRef(onFinished);
   finished.current = onFinished;
@@ -92,6 +94,17 @@ export function PublishPanel({ githubOn, siteUrl, changes = null, titles = new M
     if (res.liveUrl !== undefined) setReportedUrl(res.liveUrl);
     setNotConnected(res.notConnected ?? null);
     const latest = res.runs[0];
+    if (asked.current) {
+      if (latest && latest.id !== asked.current.before) {
+        asked.current = null;
+        // It can be over before it is first seen.
+        watching.current = latest.id;
+        setStarting(false);
+      } else if (Date.now() > asked.current.until) {
+        asked.current = null;
+        setStarting(false);
+      } else return;
+    }
     if (latest && latest.status !== "completed") watching.current = latest.id;
     else if (latest && watching.current === latest.id) {
       watching.current = null;
@@ -150,11 +163,10 @@ export function PublishPanel({ githubOn, siteUrl, changes = null, titles = new M
     setMessage("Starting…");
     const res = await startPublish();
     if (res.ok) {
+      asked.current = { before: latest?.id ?? 0, until: Date.now() + 120_000 };
       setMessage("Publishing started. It usually takes 2 to 3 minutes; you can close this panel meanwhile.");
-      // GitHub needs a moment before the new run shows up.
-      setTimeout(() => {
-        void refresh().finally(() => setStarting(false));
-      }, 4000);
+      // GitHub needs a moment before the new run shows up; the check every 10 seconds goes on until it does.
+      setTimeout(() => void refresh(), 4000);
     } else {
       setMessage("");
       setFailure(`Couldn't start publishing: ${res.error} Nothing changed on the live site; try again in a minute.`);

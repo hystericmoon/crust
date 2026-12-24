@@ -203,6 +203,15 @@ describe("pages-panel: the panel", () => {
     expect(screen.getByText(/Made a copy of “About”/)).toBeTruthy();
   });
 
+  it("closes a menu with Escape while the keyboard is still on its button", () => {
+    show();
+    const button = screen.getByRole("button", { name: "More for About" });
+    act(() => button.click());
+    fireEvent.keyDown(button, { key: "Escape" });
+    expect(screen.queryByRole("list", { name: "About" })).toBeNull();
+    expect(button.getAttribute("aria-expanded")).toBe("false");
+  });
+
   it("closes a menu with Escape and puts focus back on its button", () => {
     show();
     const button = screen.getByRole("button", { name: "More for About" });

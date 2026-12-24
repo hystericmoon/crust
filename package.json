@@ -19,6 +19,7 @@
     "check:a11y": "npm run publish:local && node scripts/check-a11y.mjs && npm run -s publish:store && node scripts/check-a11y.mjs dist/store && npm run -s check:layouts && npm run -s check:builder",
     "check:perf": "npm run publish:local && node scripts/check-perf.mjs && npm run -s publish:store && node scripts/check-perf.mjs dist/store",
     "check:layouts": "tsx packages/render/src/layouts-cli.ts content dist/layout-check && node scripts/check-a11y.mjs dist/layout-check",
+    "check:e2e": "for j in web-pages web-posts web-site phone keyboard trouble client desktop publish; do tsx scripts/e2e/$j.ts || exit 1; done",
     "check:builder": "node scripts/check-builder-a11y.mjs",
     "check:template": "tsx scripts/check-template.ts",
     "build:starters": "tsx scripts/starter-templates/build.ts",

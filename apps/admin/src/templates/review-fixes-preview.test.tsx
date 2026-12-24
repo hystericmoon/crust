@@ -48,6 +48,8 @@ describe("review-fixes 4: template preview height (F048)", () => {
     const t = await tallHero();
     render(<TemplatesScreen siteName="Bakery" githubOn={false} currentSite={async () => ({ language: "en", pages: [], posts: 0, sections: [], photos: [], drafts: 0 })} sources={[{ id: "tall", load: async () => ({ template: t, problems: [] }) }]} />);
     await act(async () => undefined);
+    // Behind the sign-in, a picture without its own origin has no cookie and gets no fonts. Scripts stay off.
+    expect(document.querySelector(".tp-thumb iframe")?.getAttribute("sandbox") ?? "allow-same-origin").toBe("allow-same-origin");
     fireEvent.click(screen.getByRole("button", { name: /^Tall/ }));
     const desktop = screen.getByTitle("Tall: Home, desktop width") as HTMLIFrameElement;
     expect(desktop.style.width).toBe("1280px");

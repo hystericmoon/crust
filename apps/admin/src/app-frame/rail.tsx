@@ -17,7 +17,8 @@ import { BackToPublish } from "../publish/PageChecks";
 
 const usePuck = createUsePuck();
 
-export function railPlugins(): Plugin[] {
+export function railPlugins(noun: "page" | "post" = "page"): Plugin[] {
+  const title = `This ${noun}`;
   const blocks = blocksPlugin();
   /** F099: a picked block's settings, in plain fields, in the sidebar. F109: under the path (page › its sections › it). */
   function SectionSettings() {
@@ -45,7 +46,8 @@ export function railPlugins(): Plugin[] {
   }
 
   function ThisPage() {
-    const picked = usePuck((s) => !!s.appState.ui.itemSelector);
+    // The block itself, not only its place: deleting the last section leaves a place with nothing in it.
+    const picked = usePuck((s) => !!s.selectedItem);
     // F140: the page's earlier versions, only where the page has any to show (not for posts or shared sections).
     const hasHistory = useContext(HistoryContext) !== null;
     const [history, setHistory] = useState(false);
@@ -66,7 +68,7 @@ export function railPlugins(): Plugin[] {
     return (
       <div className="af-place">
         <div className="hi-head">
-          <h2 className="af-panel-title">This page</h2>
+          <h2 className="af-panel-title">{title}</h2>
           {hasHistory ? (
             <button type="button" id={HISTORY_BUTTON} className="af-panel-link hi-open-button" onClick={() => setHistory(true)}>
               <FrameIcon name="history" size={14} /> History
@@ -91,6 +93,6 @@ export function railPlugins(): Plugin[] {
 
   return [
     // "This page" keeps Puck's block list under the name "this-page" so drag-and-drop from the Add view still works.
-    { ...blocks, name: "this-page", label: "This page", icon: <FrameIcon name="layers" size={18} />, render: () => <ThisPage /> },
+    { ...blocks, name: "this-page", label: title, icon: <FrameIcon name="layers" size={18} />, render: () => <ThisPage /> },
   ];
 }

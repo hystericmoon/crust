@@ -176,6 +176,35 @@ describe("F108 in the builder", () => {
     expect(nameOf(document.activeElement as HTMLElement)).toMatch(/, changed$/);
     expect(document.activeElement?.querySelector(".pd-dot")).toBeTruthy();
   }, 20_000);
+
+  const sections = (tree: HTMLElement) => within(tree).getAllByRole("treeitem").filter((i) => i.getAttribute("aria-level") === "1");
+
+  it("Undo pressed right after a change takes back that change", async () => {
+    const tree = await openTree();
+    await new Promise((ok) => setTimeout(ok, 400)); // the page as opened is in the history
+    const ids = () => sections(tree).map((i) => i.dataset.key);
+    const before = ids();
+    fireEvent.keyDown(sections(tree)[0]!, { key: "ArrowDown", altKey: true });
+    await waitFor(() => expect(ids()).not.toEqual(before));
+    fireEvent.click(screen.getByRole("button", { name: "Undo" }));
+    await waitFor(() => expect(ids()).toEqual(before));
+  }, 20_000);
+
+  it("Delete removes the box the keyboard is on, whichever block was selected, and keeps the keyboard in the drawing", async () => {
+    const tree = await openTree();
+    const [first, second] = sections(tree).map((i) => i.dataset.key!);
+    const count = sections(tree).length;
+    const row = (key: string) => tree.querySelector<HTMLElement>(`[data-key="${key}"]`);
+    row(first!)!.focus();
+    fireEvent.keyDown(row(first!)!, { key: "ArrowDown", altKey: true }); // selects or moves the first
+    await waitFor(() => expect(sections(tree)[1]!.dataset.key).toBe(first));
+    row(second!)!.focus();
+    fireEvent.keyDown(row(second!)!, { key: "Delete" });
+    await waitFor(() => expect(row(second!)).toBeNull());
+    expect(row(first!)).toBeTruthy();
+    expect(sections(tree)).toHaveLength(count - 1);
+    await waitFor(() => expect(document.activeElement?.getAttribute("role")).toBe("treeitem"));
+  }, 20_000);
 });
 
 describe("F108 wiring and look", () => {

@@ -183,6 +183,10 @@
 .ph-card:hover { background: var(--app-hover); }
 .ph-card[aria-current] { border-color: var(--app-pri); background: var(--app-fill); }
 .ph-card img { display: block; width: 100%; aspect-ratio: 10 / 7; object-fit: cover; border-radius: 8px; background: var(--app-raised); }
+/* Logos: whole, on a light ground in both themes (most are dark, and see-through around the letters). */
+:is(.ph-card, .mp-photo).is-logo img { object-fit: contain; box-sizing: border-box; padding: 12%; }
+.mp-photo.is-logo { background: var(--app-raised); }
+[data-app-theme="dark"] .ph-card.is-logo img, [data-app-theme="dark"] .mp-photo.is-logo { background: var(--app-ink); }
 .ph-name {
   max-width: 100%; margin-top: 4px; font-weight: 600; line-height: 1.35; overflow-wrap: anywhere;
   display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden;

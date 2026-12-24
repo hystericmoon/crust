@@ -12,6 +12,8 @@ Features Claude suggests, still open. They are not work until the owner adds the
 
 - **Blocks for guesthouses and other booking sites (F131, 2026-12-18).** Live availability with a deposit link, a rate-table
   block that reads prices from one place, a how-to-find-us block. Details in "F131 Stay template".
+- **Bring back a deleted post (2026-12-24).** Deleted pages have "Recently deleted"; deleted posts don't, though the history keeps them. Found by the
+  end-to-end test.
 - **Eight ideas he has not picked (2026-12-22).** Facts typed once, one search, site health, draft comments, a calendar, visitor
   numbers in words, a second language, a writing helper. Drawn on https://claude.ai/artifact/ANAvt2ADVfaW6eJRuogAc1, source `design/ideas-2026-12-22/`.
 - **Optional message in the contact form (F130, 2026-12-22).** The form block always requires its message, so a booking form has to say "or write none".
@@ -1174,3 +1176,16 @@ Owner chose 2A (https://claude.ai/artifact/XbbzAiXRsqKyso1Ef8cfYE). Code: `apps/
 - **Not built: Replace,** drawn on the canvas but not in the approved step. **Proposal:** replace a photo everywhere it is used, in one go.
 - **Proposal:** use "What does it show?" in "Choose an image" and the image fields as well, where it still says "Alt text".
 - **One PR with F148** (#192), an exception to one PR per feature: he asked to save everything for a clear while F148's CI was still running.
+
+## End-to-end test of the admin (2026-12-24)
+
+- **How:** `scripts/e2e/` opens the built admin on the real server functions, with a stand-in for GitHub and for Cloudflare's sign-in (`bench.ts`), and works through it
+  like a person. `npm run check:e2e` runs the nine journeys; `tsx scripts/e2e/tour.ts <folder>` photographs 18 screens on computer and phone, light and dark,
+  with the WCAG check. Run `npm run build` first. Not in CI: about five minutes, by hand before a release.
+- **Not covered by it:** the real Cloudflare sign-in, the real GitHub, and the installed desktop app (its screens run in a browser with its commands imitated).
+- **Fixed:** 1. Undo within a quarter of a second skipped the newest change. 2. Delete in the page drawing took the selected block, not the one the keyboard was on.
+  3. A nameless settings panel after deleting the last section. 4. Escape did nothing right after opening "⋯" (Pages, Posts). 5. The number on Publish and its list
+  differed. 6. The panel stopped following a publish that GitHub listed late. 7. Logos cropped to letters and nearly invisible in dark. 8. Template pictures had no
+  fonts behind the sign-in. 9. "This page" in the post editor. 10. No tab icon. 11. The keyboard hint didn't mention Delete.
+- **Template pictures use `sandbox="allow-same-origin"`,** still without scripts: with no origin of their own they send no sign-in cookie, so fonts were refused.
+- **Logos sit on a light ground in dark mode too.** Most are dark with a see-through ground. A white logo will be faint there; the details still show it.
