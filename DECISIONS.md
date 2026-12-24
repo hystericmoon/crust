@@ -1120,3 +1120,19 @@ Owner chose 2A (https://claude.ai/artifact/XbbzAiXRsqKyso1Ef8cfYE). Code: `apps/
 - **"To replace" has its own row above the toolbar** on a computer, since beside Help it squeezed the device buttons under 24 px (WCAG 2.5.8).
 - **Fixed on the way:** in the page design and shared section editors the top bar was squeezed into the sidebar (since F107), so Save was cut off.
 - **Old addresses:** `place=blog` leads to Posts, `place=media` to Photos, `place=pages` and `place=help` to Pages.
+
+## F147 Publish in one place (2026-12-24)
+
+- **He passed the editor for one page (F146)** in chat on 2026-12-24.
+- **One panel, drawn once for the whole app.** The Publish button is at the top right on every screen and always does the same: a panel drops down
+  under it with the list of changes and the button that puts them live. Before, it led to Pages or to a tab, so the same word did three things.
+- **The panel is a real dialog:** the keyboard stays in it, Esc, Close or a press beside it closes it, and the focus returns to the button.
+- **Closing it doesn't stop a publish.** The button says "Publishing…" on every screen, and a note at the foot says how it ended if the panel was closed.
+- **In the page editor the panel starts with this page's checks.** What needs fixing is shown with Fix; what passes is folded away, so the list of
+  changes isn't pushed down. Back to Publish still returns to the check.
+- **The editor's bar runs across the whole top**, as in the approved drawing. Since F107 it was squeezed into the left column, so Publish wasn't at the
+  top right and "Saved, 3 changes not live" was cut off. The tools moved from the foot of the column into the bar; in full-size preview they still float.
+  With one place left in the column, its tab strip is gone.
+- **Unsaved Design or Settings changes** are named in the panel, because they don't go live until they're saved.
+- **What clients sent** is at the top of the panel, no longer on Pages.
+- **Unchanged:** quick edit on a phone keeps "Save and publish" and its own checks; client mode has Send. The old address `#/?focus=publish` opens the panel.

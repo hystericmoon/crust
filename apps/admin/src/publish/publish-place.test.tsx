@@ -1,5 +1,5 @@
 // @vitest-environment happy-dom
-/** F112 part B: Publish in the sidebar: where it goes, this page's checks with Fix, what changed and the button. */
+/** F147: Publish in one place: one panel on every screen, with the open page's checks and Fix in the page editor. */
 import { blockName, config, findPlaceholders } from "@crust/blocks";
 import type { ComponentData, Config, Data } from "@puckeditor/core";
 import { act, cleanup, fireEvent, render, screen, within } from "@testing-library/react";
@@ -9,8 +9,17 @@ import { findById } from "../keyboard/moves";
 import { railPlugins } from "../app-frame/rail";
 import { isStudioFull, setStudioFull } from "../app-frame/studio";
 import { findMissingAlt, pageChecks } from "./checks";
-import { BackToPublish, openPublish, PublishPlace } from "./PublishPlace";
-import { fixOrigin, setFixOrigin } from "./store";
+import { App } from "../App";
+import { AppTopBar } from "../app-frame/AppTopBar";
+import { BackToPublish, PublishThisPage } from "./PageChecks";
+import { closePublish, openPublish, PAGE_SETTINGS, publishPlace, setPublishPlace } from "./place";
+import { PublishDialog, type PublishWatch } from "./PublishDialog";
+
+vi.mock("../api-client", async (orig) => ({
+  ...(await orig<typeof import("../api-client")>()),
+  getStatus: async () => ({ ok: false, notConfigured: true, error: "Not switched on yet." }),
+}));
+vi.stubGlobal("fetch", async () => new Response("{}", { status: 404 }));
 
 const announce = vi.hoisted(() => vi.fn());
 vi.mock("../keyboard/KeyboardEditing", async (orig) => ({ ...(await orig<typeof import("../keyboard/KeyboardEditing")>()), announce }));
@@ -55,7 +64,7 @@ beforeEach(() => {
   dispatch.mockReset();
   announce.mockReset();
   panelMode.mockReset();
-  setFixOrigin(null);
+  setPublishPlace({ open: false, busy: false, focus: null, fixOrigin: null, unsavedSite: false });
 });
 afterEach(() => {
   cleanup();
@@ -66,7 +75,16 @@ const frames = (n = 4) =>
   act(async () => {
     for (let i = 0; i < n; i++) await new Promise<void>((r) => requestAnimationFrame(() => r()));
   });
-const place = () => render(<PublishPlace panel={() => <section aria-label="Panel">PANEL</section>} />);
+/** The page editor with Publish open. */
+const place = () => {
+  render(
+    <>
+      <PublishThisPage path="/" />
+      <PublishDialog onAdded={() => {}} panel={() => null} />
+    </>,
+  );
+  act(() => openPublish());
+};
 
 describe("the checks", () => {
   it("finds photos without a description, in columns and in a block's list, in page order", () => {
@@ -105,36 +123,23 @@ describe("the checks", () => {
   });
 });
 
-describe("Publish in the sidebar", () => {
-  it("is the sidebar's second tab only where it is given (the page builder, not the post editor)", () => {
-    expect(railPlugins({ publish: { panel: () => null } }).map((p) => p.label)).toEqual(["This page", "Publish"]);
+describe("this page's checks in Publish", () => {
+  it("has no Publish tab in the editor's sidebar any more", () => {
     expect(railPlugins().map((p) => p.label)).toEqual(["This page"]);
   });
 
-  it("opens from the Publish button: the sidebar comes back from full-size preview, nothing stays selected", async () => {
-    setStudioFull(true);
-    openPublish(() => fake as never);
-    expect(isStudioFull()).toBe(false);
-    expect(dispatch).toHaveBeenCalledWith({ type: "setUi", ui: { plugin: { current: "publish" }, leftSideBarVisible: true, itemSelector: null }, recordHistory: false });
-    place();
-    await frames();
-    expect(document.activeElement?.textContent).toBe("Publish");
-  });
-
-  it("shows the checks as a named list with the count to fix, then the publish panel", () => {
+  it("shows what is left to fix first, and folds away what passes", () => {
     place();
     expect(screen.getByText("2 things to fix before publishing.")).toBeTruthy();
-    const list = within(screen.getByRole("region", { name: "Checks on this page" })).getAllByRole("listitem");
-    expect(list.map((li) => li.querySelector("strong")?.textContent)).toEqual([
-      "Add a summary for search: to fix.",
-      "A photo needs a description: to fix.",
-      "Sample content: passes.",
-    ]);
+    const region = screen.getByRole("region", { name: "This page" });
+    const names = (list: Element) => [...list.querySelectorAll("li strong")].map((el) => el.textContent);
+    expect(names(region.querySelector(":scope > .pb-list")!)).toEqual(["Add a summary for search: to fix.", "A photo needs a description: to fix."]);
+    expect(names(region.querySelector("details .pb-list")!)).toEqual(["Sample content: passes."]);
+    expect(within(region).getByText("1 check passes")).toBeTruthy();
     expect(screen.getAllByRole("button", { name: /^Fix/ }).map((b) => b.getAttribute("aria-label"))).toEqual([
       "Fix: the page's summary for search",
       "Fix: photo description in Image",
     ]);
-    expect(screen.getByRole("region", { name: "Panel" }).textContent).toBe("PANEL");
   });
 
   it("says the page is ready when nothing is left", () => {
@@ -145,49 +150,140 @@ describe("Publish in the sidebar", () => {
     expect(screen.queryByRole("button", { name: /^Fix/ })).toBeNull();
   });
 
-  it("Fix on a photo selects its block, says so, and its settings offer Back to Publish", async () => {
+  it("Fix on a photo closes Publish, selects its block and offers Back to Publish there", async () => {
+    setStudioFull(true);
     place();
     fireEvent.click(screen.getByRole("button", { name: "Fix: photo description in Image" }));
+    expect(publishPlace().open).toBe(false);
+    // Its settings are in the sidebar, so the full-size preview ends.
+    expect(isStudioFull()).toBe(false);
     expect(dispatch).toHaveBeenCalledWith({ type: "setUi", ui: { itemSelector: { index: 0, zone: "root:default-zone" } } });
     expect(announce.mock.calls[0]![0]).toMatch(/^A photo needs a description\. In Image\. /);
-    expect(fixOrigin()).toMatchObject({ id: "photo" });
-    cleanup();
-    // The settings of another block don't offer it; the photo's do.
     const { unmount } = render(<BackToPublish id="cols" />);
     expect(screen.queryByRole("button", { name: "Back to Publish" })).toBeNull();
     unmount();
     render(<BackToPublish id="photo" />);
-    dispatch.mockReset();
     fireEvent.click(screen.getByRole("button", { name: "Back to Publish" }));
-    expect(dispatch.mock.calls[0]![0].ui.plugin).toEqual({ current: "publish" });
-  });
-
-  it("Back to Publish lands on the check's Fix while it still fails, and on the summary once it passes", async () => {
-    place();
-    fireEvent.click(screen.getByRole("button", { name: "Fix: photo description in Image" }));
-    const key = fixOrigin()!.key;
-    openPublish(() => fake as never, key);
+    expect(publishPlace().open).toBe(true);
     await frames();
     expect(document.activeElement?.getAttribute("aria-label")).toBe("Fix: photo description in Image");
+  });
+
+  it("Back to Publish lands on the summary line once the check passes", async () => {
+    place();
+    fireEvent.click(screen.getByRole("button", { name: "Fix: photo description in Image" }));
+    const { key } = publishPlace().fixOrigin!;
     cleanup();
     (data.content[0]!.props as Record<string, unknown>).alt = "A blue door";
     place();
-    openPublish(() => fake as never, key);
+    act(() => openPublish(key));
     await frames();
     expect(document.activeElement?.textContent).toBe("1 thing to fix before publishing.");
   });
 
-  it("Fix on the summary opens the page's settings and keeps Publish in the sidebar", () => {
+  it("Fix on the summary opens the page's settings, with Back to Publish there", () => {
     place();
     fireEvent.click(screen.getByRole("button", { name: "Fix: the page's summary for search" }));
     expect(panelMode).toHaveBeenCalledWith("page");
-    expect(dispatch).not.toHaveBeenCalled();
+    expect(publishPlace()).toMatchObject({ open: false, fixOrigin: { id: PAGE_SETTINGS } });
+    render(<BackToPublish id={PAGE_SETTINGS} />);
+    expect(screen.getByRole("button", { name: "Back to Publish" })).toBeTruthy();
+  });
+});
+
+describe("the Publish panel", () => {
+  let watch: PublishWatch;
+  const panel = () => {
+    render(
+      <>
+        <AppTopBar where={<h1>Photos</h1>} />
+        <PublishDialog
+          onAdded={() => {}}
+          panel={(w) => {
+            watch = w;
+            return <p>WHAT GOES LIVE</p>;
+          }}
+        />
+      </>,
+    );
+    return document.querySelector<HTMLDialogElement>(".pb-dialog")!;
+  };
+  const press = () => fireEvent.click(screen.getByRole("button", { name: /^Publish/ }));
+
+  it("opens from the top right button with the keyboard on its heading, and closes with Close", () => {
+    const dialog = panel();
+    expect(dialog.open).toBe(false);
+    expect(screen.queryByText("WHAT GOES LIVE")).toBeNull();
+    press();
+    expect(dialog.open).toBe(true);
+    expect(document.activeElement?.id).toBe("pb-title");
+    expect(within(dialog).getByText("WHAT GOES LIVE")).toBeTruthy();
+    fireEvent.click(within(dialog).getByRole("button", { name: "Close Publish" }));
+    expect(dialog.open).toBe(false);
+    expect(publishPlace().open).toBe(false);
   });
 
-  it("uses the pages screen's own panel under a level-3 heading, and the top bar's Publish opens the sidebar", () => {
-    const app = readFileSync("apps/admin/src/App.tsx", "utf8");
-    expect(app).toMatch(/<PublishPanel[\s\S]*?title="Where it goes and what changed"\s+level=\{3\}/);
-    expect(app).toContain("publishHere: true");
-    expect(readFileSync("apps/admin/src/app-frame/EditorBar.tsx", "utf8")).toContain("onPublish={publishHere ? () => openPublish(getPuck) : undefined}");
+  it("closes on a press outside it and when you go to another screen, not when a dialog inside it closes", () => {
+    const dialog = panel();
+    press();
+    const inner = document.createElement("dialog");
+    within(dialog).getByText("WHAT GOES LIVE").append(inner);
+    fireEvent(inner, new Event("close", { bubbles: true }));
+    expect(publishPlace().open).toBe(true);
+    fireEvent.click(within(dialog).getByText("WHAT GOES LIVE"));
+    expect(publishPlace().open).toBe(true);
+    fireEvent.click(dialog);
+    expect(publishPlace().open).toBe(false);
+    press();
+    act(() => void window.dispatchEvent(new Event("hashchange")));
+    expect(publishPlace().open).toBe(false);
+  });
+
+  it("keeps following a publish after it is closed: the button says so, and a note says how it ended", () => {
+    panel();
+    press();
+    act(() => watch.onBusy(true));
+    act(() => closePublish());
+    expect(screen.getByText("WHAT GOES LIVE")).toBeTruthy();
+    expect(screen.getByRole("button", { name: "Publishing…" })).toBeTruthy();
+    act(() => {
+      watch.onBusy(false);
+      watch.onEnded(false);
+    });
+    expect(screen.getByText("Publishing didn't finish. Your live site hasn't changed.")).toBeTruthy();
+    fireEvent.click(screen.getByRole("button", { name: "See what happened" }));
+    expect(publishPlace().open).toBe(true);
+    expect(screen.queryByText(/didn't finish/)).toBeNull();
+  });
+
+  it("says when Design or Settings hold changes that aren't saved", () => {
+    panel();
+    act(() => setPublishPlace({ unsavedSite: true }));
+    press();
+    expect(screen.getByText("Your changes in Design or Settings aren't saved yet,")).toBeTruthy();
+  });
+});
+
+describe("Publish on every screen", () => {
+  afterEach(() => {
+    location.hash = "";
+  });
+
+  it.each(["#/", "#/posts", "#/media", "#/design", "#/settings"])("%s: the top right button opens it there", async (hash) => {
+    location.hash = hash;
+    render(<App />);
+    const button = await screen.findByRole("button", { name: /^Publish/ }, { timeout: 5000 });
+    // Not on the page itself any more.
+    expect(screen.queryByText("What goes live")).toBeNull();
+    fireEvent.click(button);
+    expect(await screen.findByRole("heading", { name: "What goes live" })).toBeTruthy();
+    expect(location.hash).toBe(hash === "#/" ? "#/" : hash);
+  });
+
+  it("the old address opens it over Pages, once", async () => {
+    location.hash = "#/?focus=publish";
+    render(<App />);
+    expect(await screen.findByRole("heading", { name: "What goes live" }, { timeout: 5000 })).toBeTruthy();
+    expect(location.hash).toBe("#/");
   });
 });

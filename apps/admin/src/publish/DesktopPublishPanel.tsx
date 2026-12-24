@@ -3,7 +3,7 @@
  * site is built on the computer, then shown in the browser or exported
  * to a folder (design/f056-publish-on-computer-v1.html, direction A).
  */
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import type { BuildReport, LocalPublisher } from "../desktop/local-publish";
 import { Dialog, focusAfterDialog } from "../pages/PageActions";
 import { HostPublish } from "./HostPublish";
@@ -11,9 +11,10 @@ import type { HostsApi } from "./hosts";
 import { useUnsavedDrafts, type UnsavedDraft } from "./unsaved";
 
 export interface DesktopPublishPanelProps {
-  /** F112: the heading, when the panel sits under another one (Publish in the builder's sidebar). */
-  title?: string;
-  level?: 2 | 3;
+  /** F147: building or uploading started or stopped, for the Publish button. */
+  onBusy?: (busy: boolean) => void;
+  /** It stopped; only this panel knows how it went. */
+  onEnded?: (ok: null) => void;
   publisher: LocalPublisher;
   /** site.json's baseUrl; may still be the example placeholder. */
   siteUrl: string;
@@ -50,8 +51,7 @@ type State =
   | { kind: "exported"; report: BuildReport | null; folder: string }
   | { kind: "failed"; lead: string; items: string[] };
 
-export function DesktopPublishPanel({ publisher, siteUrl, hosts, title = "Publish", level = 2 }: DesktopPublishPanelProps) {
-  const H = level === 3 ? "h3" : "h2";
+export function DesktopPublishPanel({ publisher, siteUrl, hosts, onBusy, onEnded }: DesktopPublishPanelProps) {
   const [state, setState] = useState<State>({ kind: "idle" });
   const [replace, setReplace] = useState<{ folder: string; report: BuildReport } | null>(null);
   const exportRef = useRef<HTMLButtonElement>(null);
@@ -59,6 +59,12 @@ export function DesktopPublishPanel({ publisher, siteUrl, hosts, title = "Publis
   const [hostUrl, setHostUrl] = useState<string | null>(null);
   const busy = state.kind === "busy" || hostBusy;
   const unsaved = useUnsavedDrafts();
+  const wasBusy = useRef(false);
+  useEffect(() => {
+    onBusy?.(busy);
+    if (wasBusy.current && !busy) onEnded?.(null);
+    wasBusy.current = busy;
+  }, [busy, onBusy, onEnded]);
 
   const fail = (e: unknown) => setState({ kind: "failed", ...splitProblems(e instanceof Error ? e.message : String(e)) });
 
@@ -106,9 +112,7 @@ export function DesktopPublishPanel({ publisher, siteUrl, hosts, title = "Publis
 
   return (
     <section className="st-card pg-publish" aria-labelledby="publish-h">
-      <H id="publish-h" tabIndex={-1}>
-        {title}
-      </H>
+      <h3 id="publish-h">Where it goes</h3>
       <UnsavedWarning drafts={unsaved} />
       {hosts ? (
         <>

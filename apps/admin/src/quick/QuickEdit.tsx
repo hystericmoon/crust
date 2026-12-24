@@ -26,7 +26,7 @@ import { PhoneHistory } from "../history/PhoneHistory";
 import { useLinkedSections } from "../linked/store";
 import { everyPageItems, wordsHref } from "../placeholders/every-page";
 import { sectionEditorHref } from "../linked/fields";
-import { pageChecks, type Check } from "../publish-sidebar/checks";
+import { pageChecks, type Check } from "../publish/checks";
 
 export const fullBuilderHref = (path: string) => `#/edit?path=${encodeURIComponent(path)}&mode=full`;
 /** A205: the page as visitors will see it, in the builder's Preview (opens already in preview). */
@@ -152,8 +152,8 @@ export function QuickEdit({ page: initial, githubOn, saveMessage, pages, preview
     const res = await startPublish();
     setStatus(
       res.ok
-        ? "Saved and publishing. The live site updates in about 2 to 3 minutes; see progress on the Pages screen."
-        : `Saved, but publishing didn't start: ${res.error} Try Publish on the Pages screen.`,
+        ? "Saved and publishing. The live site updates in about 2 to 3 minutes; to follow it, open Pages and press Publish."
+        : `Saved, but publishing didn't start: ${res.error} Open Pages and press Publish to try again.`,
     );
     setBusy(false);
   };

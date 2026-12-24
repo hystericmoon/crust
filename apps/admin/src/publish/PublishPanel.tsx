@@ -7,9 +7,6 @@ import { describeChanges, withoutDraftPages } from "./changes";
 import { addressNote, chooseLiveUrl } from "./live-url";
 
 export interface PublishPanelProps {
-  /** F112: the heading, when the panel sits under another one (Publish in the builder's sidebar). */
-  title?: string;
-  level?: 2 | 3;
   /** Publishing runs on GitHub, so it needs the GitHub connection. */
   githubOn: boolean;
   /** site.json's baseUrl; may still be the example placeholder. */
@@ -26,8 +23,10 @@ export interface PublishPanelProps {
   placeholders?: { path: string; title: string; count: number }[];
   /** F137: the same for the header and footer: how many, and where the first one is edited. */
   everyPage?: { href: string; count: number };
-  /** Called when a publish this panel watched finishes. */
-  onFinished?: () => void;
+  /** Called when a publish this panel watched finishes; `ok` when the site is live with it. */
+  onFinished?: (ok: boolean) => void;
+  /** F147: a publish started or stopped, for the Publish button. */
+  onBusy?: (busy: boolean) => void;
 }
 
 /** F046: what's left of a template's sample content, with a way to each page. */
@@ -71,8 +70,7 @@ export function describeRun(run: PublishRun | undefined): { label: string; tone:
 const formatDate = (iso: string) =>
   new Intl.DateTimeFormat(undefined, { dateStyle: "medium", timeStyle: "short" }).format(new Date(iso));
 
-export function PublishPanel({ githubOn, siteUrl, changes = null, titles = new Map(), drafts = [], placeholders = [], everyPage, onSaveDrafts, onFinished, title = "Publish", level = 2 }: PublishPanelProps) {
-  const H = level === 3 ? "h3" : "h2";
+export function PublishPanel({ githubOn, siteUrl, changes = null, titles = new Map(), drafts = [], placeholders = [], everyPage, onSaveDrafts, onFinished, onBusy }: PublishPanelProps) {
   const [runs, setRuns] = useState<PublishRun[] | null>(null);
   const [message, setMessage] = useState("");
   const [failure, setFailure] = useState("");
@@ -99,7 +97,7 @@ export function PublishPanel({ githubOn, siteUrl, changes = null, titles = new M
       watching.current = null;
       // F069: "Publishing started…" is old news once the run says Live or Failed.
       setMessage("");
-      finished.current?.();
+      finished.current?.(latest.conclusion === "success");
     }
   }, []);
 
@@ -111,6 +109,8 @@ export function PublishPanel({ githubOn, siteUrl, changes = null, titles = new M
 
   const latest = runs?.[0];
   const busy = starting || (latest !== undefined && latest.status !== "completed");
+
+  useEffect(() => onBusy?.(busy), [busy, onBusy]);
 
   // While a publish runs, check every 10 seconds.
   useEffect(() => {
@@ -150,7 +150,7 @@ export function PublishPanel({ githubOn, siteUrl, changes = null, titles = new M
     setMessage("Starting…");
     const res = await startPublish();
     if (res.ok) {
-      setMessage("Publishing started. It usually takes 2 to 3 minutes; this panel updates by itself.");
+      setMessage("Publishing started. It usually takes 2 to 3 minutes; you can close this panel meanwhile.");
       // GitHub needs a moment before the new run shows up.
       setTimeout(() => {
         void refresh().finally(() => setStarting(false));
@@ -190,27 +190,9 @@ export function PublishPanel({ githubOn, siteUrl, changes = null, titles = new M
 
   return (
     <section className="st-card pg-publish" aria-labelledby="publish-h">
-      <H id="publish-h" tabIndex={-1}>
-        {title}
-      </H>
+      <h3 id="publish-h">What goes live</h3>
       {githubOn ? (
         <>
-          <p className="st-lede">
-            Publishing turns your saved pages into the live site. Only what's saved goes live; drafts kept in this
-            browser don't.
-          </p>
-          <p className={`pg-run is-${state.tone}`}>
-            <strong aria-live="polite">{state.label}</strong>
-            {latest ? (
-              <>
-                {" "}
-                Last publish started {formatDate(latest.createdAt)}.{" "}
-                <a href={latest.url} target="_blank" rel="noreferrer">
-                  See details
-                </a>
-              </>
-            ) : null}
-          </p>
           {pending || draftItems.length ? (
             <div className="pg-pending">
               {summary ? <p>{summary}</p> : null}
@@ -246,6 +228,18 @@ export function PublishPanel({ githubOn, siteUrl, changes = null, titles = new M
               </a>
             ) : null}
           </div>
+          <p className={`pg-run is-${state.tone}`}>
+            <strong aria-live="polite">{state.label}</strong>
+            {latest ? (
+              <>
+                {" "}
+                Last publish started {formatDate(latest.createdAt)}.{" "}
+                <a href={latest.url} target="_blank" rel="noreferrer">
+                  See details
+                </a>
+              </>
+            ) : null}
+          </p>
           {liveUrl ? (
             <p className="st-help pg-live-url">
               Live at <span className="pg-path">{liveUrl.replace(/^https?:\/\//, "")}</span>

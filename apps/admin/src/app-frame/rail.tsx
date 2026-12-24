@@ -1,7 +1,7 @@
 /**
  * F096: the places in the editor's sidebar (Puck plugins). "This page": the
  * page drawn as boxes (F108) plus "+ Add section" (the Add by picture panel opens in the
- * same place, with a back arrow). Publish, in the page editor (F112).
+ * same place, with a back arrow).
  * F146: the editor is for one page; pages, posts, photos and settings are in the site menu, one Back away.
  */
 import { blocksPlugin, createUsePuck, Puck, type Plugin } from "@puckeditor/core";
@@ -13,16 +13,11 @@ import { isInlineEditing } from "../inline-text/store";
 import { InLeftPanel } from "../page-first/PageFirst";
 import { PageDrawing } from "../page-drawing/PageDrawing";
 import { SettingsPath } from "../page-drawing/SettingsPath";
-import { BackToPublish, PUBLISH_PLACE, PublishPlace, type PublishPlaceProps } from "../publish-sidebar/PublishPlace";
-
-export interface RailOptions {
-  /** F112: Publish in the sidebar (a second tab): the app's publish panel, and the site's default summary for search. */
-  publish?: PublishPlaceProps;
-}
+import { BackToPublish } from "../publish/PageChecks";
 
 const usePuck = createUsePuck();
 
-export function railPlugins({ publish }: RailOptions = {}): Plugin[] {
+export function railPlugins(): Plugin[] {
   const blocks = blocksPlugin();
   /** F099: a picked block's settings, in plain fields, in the sidebar. F109: under the path (page › its sections › it). */
   function SectionSettings() {
@@ -97,6 +92,5 @@ export function railPlugins({ publish }: RailOptions = {}): Plugin[] {
   return [
     // "This page" keeps Puck's block list under the name "this-page" so drag-and-drop from the Add view still works.
     { ...blocks, name: "this-page", label: "This page", icon: <FrameIcon name="layers" size={18} />, render: () => <ThisPage /> },
-    ...(publish ? [{ name: PUBLISH_PLACE, label: "Publish", icon: <FrameIcon name="publish" size={18} />, render: () => <PublishPlace {...publish} /> }] : []),
   ];
 }

@@ -1,7 +1,7 @@
 # Admin redesign: "Clear rooms"
 
 The owner chose direction A on 2026-12-24. Drawings: https://claude.ai/artifact/QacXLBECMEUHf8jd9hA33e (the plan is the top row).
-**Status: he approved the eight steps on 2026-12-24. They are F142 to F149 in `features.json`. Steps 1 to 4 (F142 to F145) passed, step 5 (F146) is built; he tries each step before
+**Status: he approved the eight steps on 2026-12-24. They are F142 to F149 in `features.json`. Steps 1 to 5 (F142 to F146) passed, step 6 (F147) is built; he tries each step before
 the next one starts.**
 
 The idea: one menu with five places (Pages, Posts, Photos, Design, Settings), each thing in one of them. The editor is for one page
@@ -20,7 +20,7 @@ One PR per step, in this order. Every step goes live by itself, so the admin has
 4. **Design, part two** (built): special pages (post, blog and "Page not found" designs), shared sections, templates. Theme packs sit in Ready-made styles.
 5. **The editor is for one page.** The site menu gives way to "Back" to where you came from; the "Your site" tab goes. Every place in it must
    have moved by then (steps 2 to 4; Pages, Blog, Photos and Help are in the menu).
-6. **Publish in one place:** top right on every screen, opens the list of changes. Replaces the panel on Pages and the editor's Publish tab.
+6. **Publish in one place** (built): top right on every screen, opens the list of changes. Replaces the panel on Pages and the editor's Publish tab.
 7. **Pages and Posts lists:** thumbnails, "In your site's menu" with move up and down, labels only for exceptions.
 8. **Photos:** details beside the grid, missing descriptions pointed out, where a photo is used, a confirmation or Undo for Delete.
 

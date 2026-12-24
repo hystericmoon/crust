@@ -13,7 +13,7 @@ import { PeoplePanel } from "../client/PeoplePanel";
 import { desktopContent } from "../desktop/content";
 import { ImageField } from "../media/ImageField";
 import { addressNote, chooseLiveUrl } from "../publish/live-url";
-import { PUBLISH_HREF } from "../publish/shortcut";
+import { openPublish } from "../publish/place";
 import { SIGN_OUT_URL } from "../sign-out";
 import { useStylesPanel } from "../styles-panel/context";
 import { SaveBar, useInvalid } from "../styles-panel/useStyleSave";
@@ -197,7 +197,9 @@ export function SettingsScreen({ group }: { group?: SettingsGroup }) {
         {desktop ? (
           <Part id="publish" title="Where it publishes">
             <p className="st-help">Connect a host, or export the site as files.</p>
-            <a className="st-button st-link-button" href={PUBLISH_HREF}>Open Publish</a>
+            <button type="button" className="st-button" aria-haspopup="dialog" onClick={() => openPublish()}>
+              Open Publish
+            </button>
           </Part>
         ) : (
           <Part id="people" title="People">

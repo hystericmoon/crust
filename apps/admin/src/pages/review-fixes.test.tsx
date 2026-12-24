@@ -91,15 +91,4 @@ describe("review fixes: page list", () => {
     act(() => screen.getByRole("button", { name: "More for Home" }).click());
     expect(screen.getByText("Home always lives at /")).toBeTruthy();
   });
-
-  it("puts the Publish panel before the page list", () => {
-    render(
-      <PageList siteName="Demo" rows={rows} sourceNote="" onCreate={() => {}}>
-        <section aria-label="Publish panel" />
-      </PageList>,
-    );
-    const publish = screen.getByRole("region", { name: "Publish panel" });
-    const pages = screen.getByRole("heading", { name: "Pages" });
-    expect(publish.compareDocumentPosition(pages) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
-  });
 });

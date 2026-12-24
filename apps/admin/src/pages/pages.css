@@ -60,7 +60,7 @@
 .pg-dialog p { margin: 0; }
 .pg-dialog-body { display: grid; gap: 8px; }
 #pages-h:focus { outline: none; }
-#pages-h:focus-visible, #publish-h:focus-visible { outline: 2px solid var(--st-focus); outline-offset: 4px; }
+#pages-h:focus-visible { outline: 2px solid var(--st-focus); outline-offset: 4px; }
 
 
 @media (max-width: 640px) {
@@ -183,8 +183,6 @@
 .hp-account { color: var(--st-muted); }
 .st-button.hp-link { min-height: 44px; font-weight: 600; }
 /* A heading that script focuses (Publish shortcut) gets a quiet inset mark, not a full-width box. */
-#publish-h:focus { outline: none; }
-#publish-h:focus-visible { outline: none; box-shadow: inset 3px 0 0 var(--st-focus); padding-left: 8px; }
 .hp-progress { width: 100%; max-width: 28rem; height: 8px; accent-color: var(--st-text); }
 .hp-sub { font-size: 1rem; margin: 20px 0 8px; padding-top: 16px; border-top: 1px solid var(--st-divider); }
 .hp-how { margin: 0; padding-left: 22px; display: grid; gap: 6px; }

@@ -1,6 +1,6 @@
 /** F114: the bottom sheet's Pages and Publish panels. Edit is Quick edit's own form (QuickEdit.tsx). */
 import type { ReactNode } from "react";
-import { plural, type Check } from "../publish-sidebar/checks";
+import { plural, type Check } from "../publish/checks";
 import { editHref } from "../pages-panel/format";
 
 /** Pages: every page as a row at least 44 px tall; the open one is marked, not only coloured. */

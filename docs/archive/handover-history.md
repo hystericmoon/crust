@@ -5,6 +5,15 @@ Notes moved out of HANDOVER.md on 2026-11-03 so a new session reads less
 Nothing here is needed to start a feature; look things up when a feature
 touches an older area ("How it fits" notes per feature, newest first).
 
+## Archived 2026-12-24 (F146 finished)
+
+   - **Admin redesign:** he chose A, "clear rooms", and approved the eight steps (2026-12-24): F142 to F149, plan in `docs/admin-redesign.md`,
+     drawn on https://claude.ai/artifact/QacXLBECMEUHf8jd9hA33e. F142 to F145 passed; F146 (the editor is for one page) is built. **He tries each
+     step before the next starts**; then F147, Publish in one place. Code: `apps/admin/src/design/` (`DesignScreen.tsx`, `reused.tsx` the
+     special pages and shared sections, `drawings.ts` what the preview draws), addresses in `app-frame/SiteNav.tsx`. DECISIONS "F145".
+     F146: Back and which screens stand alone are in `app-frame/came-from.tsx`, Help in `app-frame/EditorHelp.tsx`. DECISIONS "F146".
+     For F147: the editor has a Publish tab (`rail.tsx`), and Pages has its own Publish panel.
+
 ## Archived 2026-12-24 (F145 finished)
 
    - **Admin redesign:** he chose A, "clear rooms", and approved the eight steps (2026-12-24): F142 to F149, plan in `docs/admin-redesign.md`,
