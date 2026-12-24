@@ -14,7 +14,7 @@
     "version": "0.1.2",
     "date": "2026-11-11",
     "notes": [
-      "Crust now has a version for Linux (an AppImage that runs on most computers, and a .deb for Ubuntu and Debian).",
+      "cRust now has a version for Linux (an AppImage that runs on most computers, and a .deb for Ubuntu and Debian).",
       "The download page lists Mac, Windows and Linux."
     ]
   },
@@ -22,18 +22,18 @@
     "version": "0.1.1",
     "date": "2026-11-11",
     "notes": [
-      "Updates are now signed, so Crust can check that a new version really comes from us before installing it.",
-      "This is the first version that can update itself: from now on, new versions download in the background and install the next time you open Crust.",
-      "Install this one yourself from the downloads page; after that, Crust keeps itself up to date."
+      "Updates are now signed, so cRust can check that a new version really comes from us before installing it.",
+      "This is the first version that can update itself: from now on, new versions download in the background and install the next time you open cRust.",
+      "Install this one yourself from the downloads page; after that, cRust keeps itself up to date."
     ]
   },
   {
     "version": "0.1.0",
     "date": "2026-11-02",
     "notes": [
-      "The first version of the Crust app for Mac and Windows.",
+      "The first version of the cRust app for Mac and Windows.",
       "Keep several sites on your computer and publish them to Cloudflare Pages, Netlify or your own host.",
-      "Crust now updates itself: new versions download in the background and install the next time you open it."
+      "cRust now updates itself: new versions download in the background and install the next time you open it."
     ]
   }
 ]

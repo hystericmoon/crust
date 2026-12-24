@@ -239,7 +239,7 @@ export function VideoInput({ value, onChange, hasStill }: { value: string | unde
   const message = !raw.trim()
     ? "The web address of a short, silent video file (.mp4 or .webm), starting with https://."
     : !ok
-      ? "This isn't a video address Crust can use. It must start with https:// and end in .mp4 or .webm."
+      ? "This isn't a video address cRust can use. It must start with https:// and end in .mp4 or .webm."
       : !hasStill
         ? "Add a still photo above: the video needs one."
         : "Plays silently in a loop, with a pause button. Visitors with Reduce motion on see the still photo.";

@@ -185,7 +185,7 @@ function pickLayouts(v: unknown, known: BlockSpecs): { layouts: PackLayout[]; pr
     }
     const content = Array.isArray(l.content) && l.content.length ? cleanValue(l.content, known, 0, count) : undefined;
     if (!Array.isArray(content) || !content.every((b) => isObject(b) && typeof b.type === "string")) {
-      problems.push(`${label} has blocks Crust doesn't know, or damaged ones.`);
+      problems.push(`${label} has blocks cRust doesn't know, or damaged ones.`);
       return;
     }
     // F042: links inside Text blocks follow the same rules as anywhere else.
@@ -220,11 +220,11 @@ export function readThemePack(text: string, blocks: BlockSpecs): PackCheck {
   try {
     raw = JSON.parse(text);
   } catch {
-    return { pack: null, problems: ["This file isn't a Crust theme pack (it couldn't be read)."] };
+    return { pack: null, problems: ["This file isn't a cRust theme pack (it couldn't be read)."] };
   }
   if (isObject(raw) && raw.format === "crust-template") return { pack: null, problems: ["This file is a whole-site template, not a theme pack."] };
-  if (!isObject(raw) || raw.format !== PACK_FORMAT) return { pack: null, problems: ["This file isn't a Crust theme pack."] };
-  if (raw.version !== PACK_VERSION) return { pack: null, problems: ["This theme pack was made by a newer Crust. Update Crust, then try again."] };
+  if (!isObject(raw) || raw.format !== PACK_FORMAT) return { pack: null, problems: ["This file isn't a cRust theme pack."] };
+  if (raw.version !== PACK_VERSION) return { pack: null, problems: ["This theme pack was made by a newer cRust. Update cRust, then try again."] };
 
   const problems: string[] = [];
   const warnings: string[] = [];

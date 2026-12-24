@@ -79,7 +79,7 @@ describe("customizer: buttons", () => {
 
 describe("customizer: presets", () => {
   it("has 9 complete looks", () => {
-    expect(themePresets.map((p) => p.name)).toEqual(["Crust", "Ink", "Forest", "Sunset", "Mono", "Ocean", "Studio", "Paper", "Night"]);
+    expect(themePresets.map((p) => p.name)).toEqual(["cRust", "Ink", "Forest", "Sunset", "Mono", "Ocean", "Studio", "Paper", "Night"]);
   });
 
   it.each(themePresets.map((p) => [p.name, p] as const))("%s keeps every section style readable", (_, preset) => {
@@ -104,7 +104,7 @@ describe("customizer: presets", () => {
     expect(matchingPreset({ ...sunset, sectionStyles: { ...sunset.sectionStyles!, surface: { bg: "surface", button: "outline" } } })).toBeUndefined();
   });
 
-  it("a site saved before F028 still counts as Crust", () => {
+  it("a site saved before F028 still counts as cRust", () => {
     expect(matchingPreset(defaultTokens)?.id).toBe("crust");
   });
 });

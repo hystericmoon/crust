@@ -125,7 +125,7 @@ jobs:
               echo "Preview is live and private (Cloudflare Access sign-in): $URL"
               exit 0
             fi
-            if curl -fsSL --max-time 10 "$URL" | grep -q "<title>Crust builder</title>" \
+            if curl -fsSL --max-time 10 "$URL" | grep -q "<title>cRust builder</title>" \
               && curl -fsSL --max-time 10 "$URL/api/status" | jq -e '.ok == true' > /dev/null; then
               echo "Preview is live: $URL"
               exit 0

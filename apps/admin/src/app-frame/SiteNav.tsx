@@ -220,7 +220,7 @@ export function AllSitesNav({ hash }: { hash?: string }) {
   const here = allCurrent(hash ?? live);
   const frame = useAppFrame();
   return (
-    <Menu label="Crust" name="Crust" className=" sn-mode-all">
+    <Menu label="cRust" name="cRust" className=" sn-mode-all">
       <ul className="sn-items">
         {ALL_ITEMS.map((i) => (
           <li key={i.id} className="sn-item">

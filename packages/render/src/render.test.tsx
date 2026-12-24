@@ -24,8 +24,8 @@ describe("renderPage", () => {
     const html = renderPage(site, sample as Page, "");
     expect(html).toMatch(/^<!doctype html>/);
     expect(html).toContain('<html lang="en">');
-    expect(html).toContain("<title>Crust demo | Test</title>");
-    expect(html).toContain('<meta name="description" content="A sample page built with the Crust visual builder.">');
+    expect(html).toContain("<title>cRust demo | Test</title>");
+    expect(html).toContain('<meta name="description" content="A sample page built with the cRust visual builder.">');
     expect(html).toContain("--cr-color-primary: #4338ca;");
     // F071: the sample hero is a Display heading with a small label above it.
     expect(html).toContain('<hgroup class="cr-hgroup cr-align-center"><p class="cr-eyebrow">Visual website builder</p><h1 class="cr-heading cr-h1 cr-display cr-align-center">Build fast sites, visually</h1></hgroup>');

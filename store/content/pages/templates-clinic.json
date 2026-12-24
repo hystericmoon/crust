@@ -181,7 +181,7 @@
                             "type": "p",
                             "children": [
                               {
-                                "text": "It's already in the app: open Crust and choose Pages → Start from a template."
+                                "text": "It's already in the app: open cRust and choose Pages → Start from a template."
                               }
                             ]
                           }
@@ -252,7 +252,7 @@
                           "text": "Designs for the post page, blog page and “Page not found”"
                         },
                         {
-                          "text": "Fonts: Plus Jakarta Sans and DM Sans, included with Crust"
+                          "text": "Fonts: Plus Jakarta Sans and DM Sans, included with cRust"
                         },
                         {
                           "text": "3 photos to swap for your own"
@@ -288,7 +288,7 @@
                             "type": "p",
                             "children": [
                               {
-                                "text": "Free with Crust. Use it for as many sites as you like."
+                                "text": "Free with cRust. Use it for as many sites as you like."
                               }
                             ]
                           }
@@ -426,7 +426,7 @@
                 "items": [
                   {
                     "title": "Harbour",
-                    "text": "Architects, interiors and studios. Free with Crust.",
+                    "text": "Architects, interiors and studios. Free with cRust.",
                     "imageSrc": "/media/harbour-home-desktop.jpg",
                     "imageAlt": "The Harbour template's Home page on a computer screen",
                     "linkLabel": "See Harbour",
@@ -434,7 +434,7 @@
                   },
                   {
                     "title": "Signal",
-                    "text": "Agencies, product studios and events. Free with Crust.",
+                    "text": "Agencies, product studios and events. Free with cRust.",
                     "imageSrc": "/media/signal-home-desktop.jpg",
                     "imageAlt": "The Signal template's Home page on a computer screen",
                     "linkLabel": "See Signal",
@@ -442,7 +442,7 @@
                   },
                   {
                     "title": "Corner",
-                    "text": "Bakeries, cafés, shops and makers. Free with Crust.",
+                    "text": "Bakeries, cafés, shops and makers. Free with cRust.",
                     "imageSrc": "/media/corner-home-desktop.jpg",
                     "imageAlt": "The Corner template's Home page on a computer screen",
                     "linkLabel": "See Corner",
@@ -450,7 +450,7 @@
                   },
                   {
                     "title": "Showcase",
-                    "text": "Photographers, studios and portfolios. Free with Crust.",
+                    "text": "Photographers, studios and portfolios. Free with cRust.",
                     "imageSrc": "/media/showcase-home-desktop.jpg",
                     "imageAlt": "The Showcase template's Home page on a computer screen",
                     "linkLabel": "See Showcase",
@@ -458,7 +458,7 @@
                   },
                   {
                     "title": "Portfolio",
-                    "text": "Freelance designers, developers and writers. Free with Crust.",
+                    "text": "Freelance designers, developers and writers. Free with cRust.",
                     "imageSrc": "/media/portfolio-home-desktop.jpg",
                     "imageAlt": "The Portfolio template's Home page on a computer screen",
                     "linkLabel": "See Portfolio",
@@ -466,7 +466,7 @@
                   },
                   {
                     "title": "Launch",
-                    "text": "Apps, software and side projects. Free with Crust.",
+                    "text": "Apps, software and side projects. Free with cRust.",
                     "imageSrc": "/media/launch-home-desktop.jpg",
                     "imageAlt": "The Launch template's Home page on a computer screen",
                     "linkLabel": "See Launch",
@@ -474,7 +474,7 @@
                   },
                   {
                     "title": "Local trades",
-                    "text": "Plumbers, electricians, cleaners and gardeners. Free with Crust.",
+                    "text": "Plumbers, electricians, cleaners and gardeners. Free with cRust.",
                     "imageSrc": "/media/trades-home-desktop.jpg",
                     "imageAlt": "The Local trades template's Home page on a computer screen",
                     "linkLabel": "See Local trades",
@@ -482,7 +482,7 @@
                   },
                   {
                     "title": "Community",
-                    "text": "Charities, clubs, schools and places of worship. Free with Crust.",
+                    "text": "Charities, clubs, schools and places of worship. Free with cRust.",
                     "imageSrc": "/media/community-home-desktop.jpg",
                     "imageAlt": "The Community template's Home page on a computer screen",
                     "linkLabel": "See Community",
@@ -490,7 +490,7 @@
                   },
                   {
                     "title": "Writer",
-                    "text": "Writers, journalists and newsletters. Free with Crust.",
+                    "text": "Writers, journalists and newsletters. Free with cRust.",
                     "imageSrc": "/media/writer-home-desktop.jpg",
                     "imageAlt": "The Writer template's Home page on a computer screen",
                     "linkLabel": "See Writer",
@@ -498,7 +498,7 @@
                   },
                   {
                     "title": "Stay",
-                    "text": "Guesthouses, B&Bs and holiday lets. Free with Crust.",
+                    "text": "Guesthouses, B&Bs and holiday lets. Free with cRust.",
                     "imageSrc": "/media/stay-home-desktop.jpg",
                     "imageAlt": "The Stay template's Home page on a computer screen",
                     "linkLabel": "See Stay",
@@ -506,7 +506,7 @@
                   },
                   {
                     "title": "Gather",
-                    "text": "Fairs, festivals and one-off events. Free with Crust.",
+                    "text": "Fairs, festivals and one-off events. Free with cRust.",
                     "imageSrc": "/media/gather-home-desktop.jpg",
                     "imageAlt": "The Gather template's Home page on a computer screen",
                     "linkLabel": "See Gather",
@@ -514,7 +514,7 @@
                   },
                   {
                     "title": "Academy",
-                    "text": "Schools, courses and workshops. Free with Crust.",
+                    "text": "Schools, courses and workshops. Free with cRust.",
                     "imageSrc": "/media/academy-home-desktop.jpg",
                     "imageAlt": "The Academy template's Home page on a computer screen",
                     "linkLabel": "See Academy",
@@ -522,7 +522,7 @@
                   },
                   {
                     "title": "Bistro",
-                    "text": "Restaurants, wine bars and suppers. Free with Crust.",
+                    "text": "Restaurants, wine bars and suppers. Free with cRust.",
                     "imageSrc": "/media/bistro-home-desktop.jpg",
                     "imageAlt": "The Bistro template's Home page on a computer screen",
                     "linkLabel": "See Bistro",
@@ -530,7 +530,7 @@
                   },
                   {
                     "title": "Counsel",
-                    "text": "Law, accounting and advice. Free with Crust.",
+                    "text": "Law, accounting and advice. Free with cRust.",
                     "imageSrc": "/media/counsel-home-desktop.jpg",
                     "imageAlt": "The Counsel template's Home page on a computer screen",
                     "linkLabel": "See Counsel",

@@ -548,7 +548,7 @@ export const sectionLayoutsV2: SectionLayout[] = [
         [heading("Services", { eyebrow: "In detail" }), text("Open any service to see what's included and how long it takes."), button("Ask for a price", "/contact", "soft")],
         [accordion([
           ["Brand identity", "Name, logo, colours and a short guide. Usually four weeks."],
-          ["Websites", "Design, words and build on Crust, so you can edit it yourself. Usually six weeks."],
+          ["Websites", "Design, words and build on cRust, so you can edit it yourself. Usually six weeks."],
           ["Photography", "A day at your place for photos you can use everywhere."],
           ["Ongoing help", "A few hours a month for changes, campaigns and advice."],
         ])],

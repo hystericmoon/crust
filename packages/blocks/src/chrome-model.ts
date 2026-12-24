@@ -160,7 +160,7 @@ function checkLinks(list: unknown, path: string, what: string, max: number): Chr
     // F076: a dropdown's own label may have no page of its own.
     if ((!isStr(l?.href) || !l.href.trim()) && Array.isArray(l?.children) && l.children.length) return;
     if (!isStr(l?.href) || !l.href.trim()) problems.push({ path: `${path}.${i}.href`, message: `${what}: "${l?.label ?? `link ${i + 1}`}" needs an address.` });
-    else if (safeUrl(l.href) !== l.href.trim()) problems.push({ path: `${path}.${i}.href`, message: `${what}: "${l.label}" has an address Crust can't link to. Use a page like /about or a web address.` });
+    else if (safeUrl(l.href) !== l.href.trim()) problems.push({ path: `${path}.${i}.href`, message: `${what}: "${l.label}" has an address cRust can't link to. Use a page like /about or a web address.` });
   });
   return problems;
 }
@@ -180,10 +180,10 @@ export function validateChrome(chrome: { header?: unknown; footer?: unknown }): 
     if (h.cta && isStr(h.cta.label) && h.cta.label.trim() && !(isStr(h.cta.href) && h.cta.href.trim())) {
       problems.push({ path: "header.cta.href", message: "Header: the button needs an address." });
     } else if (h.cta && isStr(h.cta.href) && h.cta.href.trim() && safeUrl(h.cta.href) !== h.cta.href.trim()) {
-      problems.push({ path: "header.cta.href", message: "Header: the button has an address Crust can't link to. Use a page like /contact or a web address." });
+      problems.push({ path: "header.cta.href", message: "Header: the button has an address cRust can't link to. Use a page like /contact or a web address." });
     }
     if (h.logo && isStr(h.logo.imageSrc) && h.logo.imageSrc.trim() && safeUrl(h.logo.imageSrc) !== h.logo.imageSrc.trim()) {
-      problems.push({ path: "header.logo.imageSrc", message: "Header: Crust can't use that logo image address. Use a web address (https://…) or a path like /logo.svg." });
+      problems.push({ path: "header.logo.imageSrc", message: "Header: cRust can't use that logo image address. Use a web address (https://…) or a path like /logo.svg." });
     }
     if (h.style !== undefined && !(sectionStyleIds as readonly string[]).includes(h.style)) problems.push({ path: "header.style", message: "Header: pick one of the section styles." });
     if (h.layout !== undefined && !(headerLayouts as readonly string[]).includes(h.layout)) problems.push({ path: "header.layout", message: "Header: pick one of the layouts." });

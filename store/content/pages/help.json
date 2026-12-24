@@ -1,7 +1,7 @@
 {
   "path": "/help",
   "title": "Help",
-  "description": "Answers about Crust templates: opening one, changing it, and publishing your site.",
+  "description": "Answers about cRust templates: opening one, changing it, and publishing your site.",
   "puck": {
     "root": {
       "props": {}
@@ -41,7 +41,7 @@
                       "type": "p",
                       "children": [
                         {
-                          "text": "Short answers about templates and Crust."
+                          "text": "Short answers about templates and cRust."
                         }
                       ]
                     }
@@ -68,7 +68,7 @@
                 "items": [
                   {
                     "question": "How do I open a template?",
-                    "answer": "In Crust, choose Pages → Start from a template. Free templates are listed there. A template you bought is a .crust file: choose Open a file and pick it."
+                    "answer": "In cRust, choose Pages → Start from a template. Free templates are listed there. A template you bought is a .crust file: choose Open a file and pick it."
                   },
                   {
                     "question": "Will a template replace my site?",
@@ -76,7 +76,7 @@
                   },
                   {
                     "question": "Can I change everything?",
-                    "answer": "Yes: every word, photo, colour, font and page. The template's sample words and photos are marked To replace, and Crust won't publish while any are left, so nothing made up goes live by accident."
+                    "answer": "Yes: every word, photo, colour, font and page. The template's sample words and photos are marked To replace, and cRust won't publish while any are left, so nothing made up goes live by accident."
                   },
                   {
                     "question": "Do I need to know code?",
@@ -84,10 +84,10 @@
                   },
                   {
                     "question": "Where does my site go live?",
-                    "answer": "Where you choose: Cloudflare Pages or Netlify (both have free plans), or any web host by FTP or SFTP. Crust publishes plain pages that load fast."
+                    "answer": "Where you choose: Cloudflare Pages or Netlify (both have free plans), or any web host by FTP or SFTP. cRust publishes plain pages that load fast."
                   },
                   {
-                    "question": "Is Crust really free?",
+                    "question": "Is cRust really free?",
                     "answer": "Yes. The app and its free templates cost nothing. Some templates in this store will have a price; the free ones stay free."
                   }
                 ]

@@ -126,8 +126,8 @@ export function unpackTemplate(t: Template): Map<string, string | Uint8Array> {
 
 export function fileGroup(problems: string[], missing: string[] = []): CheckGroup {
   const items: CheckItem[] = problems.length
-    ? [{ status: "fail", text: "Crust can't open this template.", detail: problems }]
-    : [{ status: "pass", text: "Crust can open this template; every value is one Crust itself would save." }];
+    ? [{ status: "fail", text: "cRust can't open this template.", detail: problems }]
+    : [{ status: "pass", text: "cRust can open this template; every value is one cRust itself would save." }];
   if (missing.length) items.push({ status: "fail", text: "Photos used on a page aren't in the photo library, so they'd be left out.", detail: missing });
   return { id: "file", title: "The file opens", why: "A template either arrives complete or not at all.", items };
 }

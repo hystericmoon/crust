@@ -19,7 +19,7 @@ Never paste a key into the chat.
 ## 1. Turnstile (spam check)
 
 1. Go to **dash.cloudflare.com** → **Turnstile** → **Add widget**.
-2. Name: `Crust contact form`. Hostname: `crust-site.pages.dev` (and your
+2. Name: `cRust contact form`. Hostname: `crust-site.pages.dev` (and your
    own domain later). Widget mode: **Managed**.
 3. Copy the **Site key** (public) and the **Secret key** (private).
 

@@ -38,7 +38,7 @@ const licence = await readFile(join(root, "node_modules/@fontsource-variable/fra
 const ofl = licence.slice(licence.indexOf("This Font Software"));
 await writeFile(
   join(out, "LICENSE.txt"),
-  `The fonts in this folder are licensed under the SIL Open Font License, Version 1.1.\nThey ship with Crust and are published with sites that use them.\n\n${licences.join("\n\n")}\n\n---\n\n${ofl}`,
+  `The fonts in this folder are licensed under the SIL Open Font License, Version 1.1.\nThey ship with cRust and are published with sites that use them.\n\n${licences.join("\n\n")}\n\n---\n\n${ofl}`,
 );
 // The download size of each font's main file (Latin, upright), for "Adds about … KB".
 const sizes: Record<string, number> = {};

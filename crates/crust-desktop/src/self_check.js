@@ -37,7 +37,7 @@
     }
     check("first run made the site", sessionStorage.getItem("crust:self-check-first-run") === "1" && (await invoke("site_info")).id === "Self check site", (await invoke("site_info")).id);
     check("builder shows", !!document.querySelector("#root > *"), document.body.innerText.slice(0, 200));
-    check("window is named after the site", / · Crust$/.test(document.title), document.title);
+    check("window is named after the site", / · cRust$/.test(document.title), document.title);
 
     const status = await (await fetch("/api/status")).json();
     check("server answers in the window", status.ok && status.configured, JSON.stringify(status));

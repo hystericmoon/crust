@@ -238,7 +238,7 @@ function main() {
     const q = (s) => JSON.stringify(s);
     const out = [
       "/**",
-      " * Crust's icons (F077). Written by scripts/sync-icons.mjs; don't edit by hand.",
+      " * cRust's icons (F077). Written by scripts/sync-icons.mjs; don't edit by hand.",
       " *",
       ` * Everyday icons: Lucide (${LUCIDE}), ISC licence,`,
       " * Copyright (c) for portions of Lucide are held by Cole Bemis 2013-2022 as",

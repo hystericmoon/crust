@@ -118,7 +118,7 @@ async function sendEmail(env: Env, m: Message, fetchFn: typeof fetch): Promise<b
     const res = await fetchFn("https://api.resend.com/emails", {
       method: "POST",
       headers: { Authorization: `Bearer ${env.RESEND_API_KEY}`, "Content-Type": "application/json" },
-      body: JSON.stringify({ from: env.FROM_EMAIL || "Crust contact form <onboarding@resend.dev>", to: [env.TO_EMAIL], reply_to: m.email, subject, text }),
+      body: JSON.stringify({ from: env.FROM_EMAIL || "cRust contact form <onboarding@resend.dev>", to: [env.TO_EMAIL], reply_to: m.email, subject, text }),
     });
     return res.ok;
   } catch {

@@ -72,7 +72,7 @@ function home(): Page {
   return {
     path: "/",
     title: "Home",
-    description: "Stillwater runs slow walking journeys on quiet coasts and northern lakes: small groups, short days and a lot of looking. A demo site made with Crust.",
+    description: "Stillwater runs slow walking journeys on quiet coasts and northern lakes: small groups, short days and a lot of looking. A demo site made with cRust.",
     puck: {
       root: { props: {} },
       content: [
@@ -80,7 +80,7 @@ function home(): Page {
           k.h1("Walk slowly. Stay longer by the water.", { eyebrow: "Slow journeys, north and west", mark: false }),
           k.text("Small-group walks on quiet coasts and mountain lakes, with time to stop and look.", { tone: "default" }),
           k.spacer("xs"),
-          k.columns([[k.button("See the journeys", "/journeys")], [k.button("Made with Crust", CRUST_HOME, "arrow")]], { gap: "sm", widths: "one-three", valign: "middle" }),
+          k.columns([[k.button("See the journeys", "/journeys")], [k.button("Made with cRust", CRUST_HOME, "arrow")]], { gap: "sm", widths: "one-three", valign: "middle" }),
         ], { photo: "faroe-hills-mist.jpg", height: "full", valign: "bottom", tint: "medium", parallax: true, focus: { x: 50, y: 60 } }),
         k.section("background", [
           k.heading("We walk about ten kilometres a day. The rest of the time is for the water, the weather and whoever is sitting next to you.", { eyebrow: "How we travel", mark: false }),
@@ -211,7 +211,7 @@ function about(): Page {
                 ["How fit do I need to be?", "If you can walk for three hours with breaks, you can join any journey. The one high day on each trip is always optional."],
                 ["What if the weather is bad?", "It often is, a little. We carry spare routes for every day, and some of the best photos happen in the rain."],
                 ["Can I come alone?", "Most people do. Rooms are single unless you ask to share."],
-                ["Is Stillwater real?", "No. Stillwater is a made-up company, and this is a demo site made with Crust to show what it can do."],
+                ["Is Stillwater real?", "No. Stillwater is a made-up company, and this is a demo site made with cRust to show what it can do."],
               ]),
             ],
           ], { widths: "one-two", gap: "xl" }),
@@ -247,12 +247,12 @@ function madeWithCrust() {
   const k = kit("crust");
   return {
     id: "made-with-crust",
-    name: "Made with Crust",
+    name: "Made with cRust",
     content: [
       k.section("dark", [
         k.columns([
-          [k.heading("This site was made with Crust", { eyebrow: "A demo", mark: false })],
-          [k.text("Stillwater isn't real. Its site is a Crust template with new photos, published as plain, fast pages.", { tone: "default" }), k.button("Make a site like this", CRUST_HOME)],
+          [k.heading("This site was made with cRust", { eyebrow: "A demo", mark: false })],
+          [k.text("Stillwater isn't real. Its site is a cRust template with new photos, published as plain, fast pages.", { tone: "default" }), k.button("Make a site like this", CRUST_HOME)],
         ], { widths: "two-one", valign: "bottom", gap: "xl" }),
       ], { paddingY: "xl" }),
     ] as Block[],
@@ -277,10 +277,10 @@ function chrome(): SiteChrome {
     },
     footer: {
       show: true,
-      text: "Stillwater is a made-up company. This demo site was made with Crust; the photos are from Burst.",
+      text: "Stillwater is a made-up company. This demo site was made with cRust; the photos are from Burst.",
       columns: [
         { title: "Stillwater", links: [{ label: "Journeys", href: "/journeys" }, { label: "About", href: "/about" }, { label: "Photo credits", href: "/photos" }] },
-        { title: "Crust", links: [{ label: "Make a site like this", href: CRUST_HOME }] },
+        { title: "cRust", links: [{ label: "Make a site like this", href: CRUST_HOME }] },
       ],
       copyright: "© {year} {name}",
       style: "surface",

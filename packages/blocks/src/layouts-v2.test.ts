@@ -74,7 +74,7 @@ describe("layout library v2 (F080)", () => {
     }
   });
 
-  it("uses only icons from Crust's set", () => {
+  it("uses only icons from cRust's set", () => {
     for (const l of sectionLayoutsV2) {
       for (const b of all(l.build())) {
         for (const name of [b.props.icon, ...(((b.props.items as { icon?: string }[] | undefined) ?? []).map((i) => i.icon))]) {

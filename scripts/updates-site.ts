@@ -119,8 +119,8 @@ function indexPage(release: Release, downloads: UpdatesSite["downloads"]): strin
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Download Crust</title>
-  <meta name="description" content="Download the Crust app for Mac, Windows and Linux.">
+  <title>Download cRust</title>
+  <meta name="description" content="Download the cRust app for Mac, Windows and Linux.">
   <style>
     body { margin: 0; background: #f6f6f7; color: #18181b; font: 16px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; }
     main { max-width: 40rem; margin: 0 auto; padding: 48px 16px; }
@@ -136,8 +136,8 @@ function indexPage(release: Release, downloads: UpdatesSite["downloads"]): strin
 </head>
 <body>
   <main>
-    <h1>Download Crust</h1>
-    <p class="muted">Version ${escapeHtml(release.version)}, ${escapeHtml(release.date)}. Once installed, Crust keeps itself up to date.</p>
+    <h1>Download cRust</h1>
+    <p class="muted">Version ${escapeHtml(release.version)}, ${escapeHtml(release.date)}. Once installed, cRust keeps itself up to date.</p>
     <ul class="downloads">
 ${links}
     </ul>
@@ -189,7 +189,7 @@ async function main(argv: string[]) {
   await writeFile(join(output, "index.html"), site.index);
   // The feed must never be cached for long, or people get updates late.
   await writeFile(join(output, "_headers"), "/updates/*\n  Cache-Control: no-cache\n");
-  console.log(`Downloads site for Crust ${release.version} in ${relative(process.cwd(), output) || "."}: ${site.downloads.map((d) => d.label).join(", ")}; updates for ${Object.keys(site.latest.platforms).join(", ") || "nothing (no update key)"}.`);
+  console.log(`Downloads site for cRust ${release.version} in ${relative(process.cwd(), output) || "."}: ${site.downloads.map((d) => d.label).join(", ")}; updates for ${Object.keys(site.latest.platforms).join(", ") || "nothing (no update key)"}.`);
 }
 
 if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {

@@ -151,7 +151,7 @@ describe("audit F063/F066 polish", () => {
     const thanks = storePages([...templates, priced(POLAR_TEST)], test).find((p) => p.path === THANKS_PATH)!;
     const blocks = blocksOf(thanks.puck.content);
     expect(blocks.some((b) => b.type === "Columns")).toBe(false);
-    expect(blocks.filter((b) => b.type === "Button").map((b) => b.props.label)).toEqual(["Download Crust", "Help"]);
+    expect(blocks.filter((b) => b.type === "Button").map((b) => b.props.label)).toEqual(["Download cRust", "Help"]);
   });
   it("shows the phone price as a labelled heading above the Get button", () => {
     const page = storePages([priced(POLAR_TEST)], test).find((p) => p.path === "/templates/harbour-plus")!;

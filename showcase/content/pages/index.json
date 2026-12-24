@@ -1,7 +1,7 @@
 {
   "path": "/",
   "title": "Home",
-  "description": "Stillwater runs slow walking journeys on quiet coasts and northern lakes: small groups, short days and a lot of looking. A demo site made with Crust.",
+  "description": "Stillwater runs slow walking journeys on quiet coasts and northern lakes: small groups, short days and a lot of looking. A demo site made with cRust.",
   "puck": {
     "root": {
       "props": {}
@@ -86,7 +86,7 @@
                     "type": "Button",
                     "props": {
                       "id": "home-button-5",
-                      "label": "Made with Crust",
+                      "label": "Made with cRust",
                       "href": "https://crust-home.pages.dev",
                       "variant": "arrow",
                       "align": "left"

@@ -104,7 +104,7 @@ export function ClientPage({ person, work, many, pages, hrefOf }: { person: Me; 
     setRequest(res.request);
     setDraft({ edits: res.request.edits, note: res.request.note });
     keepDraft(person.id, page.path, null);
-    setSaid("Sent. Your designer sees it the next time they open Crust.");
+    setSaid("Sent. Your designer sees it the next time they open cRust.");
     return true;
   };
   const back = async () => {

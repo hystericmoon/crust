@@ -278,7 +278,7 @@ pub fn login_refused(which: Password) -> HostError {
 /// Checks the folder can be written: puts a small file there and removes it.
 pub fn check_folder(remote: &mut dyn Remote, settings: &FtpSettings) -> Result<(), HostError> {
     let path = join(&settings.folder, CHECK_FILE);
-    remote.put(&path, b"Crust checks it can publish here. Safe to delete.\n").map_err(|why| folder_problem(settings, why))?;
+    remote.put(&path, b"cRust checks it can publish here. Safe to delete.\n").map_err(|why| folder_problem(settings, why))?;
     let _ = remote.delete(&path);
     Ok(())
 }

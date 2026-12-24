@@ -1,6 +1,6 @@
 {
   "id": "made-with-crust",
-  "name": "Made with Crust",
+  "name": "Made with cRust",
   "content": [
     {
       "type": "Section",
@@ -24,7 +24,7 @@
                   "type": "Heading",
                   "props": {
                     "id": "crust-heading-1",
-                    "text": "This site was made with Crust",
+                    "text": "This site was made with cRust",
                     "level": "h2",
                     "align": "left",
                     "size": "normal",
@@ -44,7 +44,7 @@
                           "type": "p",
                           "children": [
                             {
-                              "text": "Stillwater isn't real. Its site is a Crust template with new photos, published as plain, fast pages."
+                              "text": "Stillwater isn't real. Its site is a cRust template with new photos, published as plain, fast pages."
                             }
                           ]
                         }

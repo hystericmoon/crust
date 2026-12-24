@@ -432,7 +432,7 @@ function DeleteSiteDialog({ site, onClose, onDelete }: { site: SiteSummary; onCl
         <h2 id={`${id}-h`}>Delete “{site.name}”?</h2>
         <div className="pg-dialog-body" id={`${id}-body`}>
           <p>It moves to Recently deleted on this screen. You can restore it for 30 days; after that it's removed from your computer.</p>
-          <p>Your live website isn't touched.{site.open ? " Crust opens your most recently edited other site." : ""}</p>
+          <p>Your live website isn't touched.{site.open ? " cRust opens your most recently edited other site." : ""}</p>
         </div>
         {error ? (
           <p className="st-error" role="alert">

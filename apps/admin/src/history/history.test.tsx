@@ -196,10 +196,10 @@ describe("history: on the phone", () => {
     expect(await screen.findByText("2 differences from now")).toBeTruthy();
   });
 
-  it("won't bring back a version with a block Crust no longer has", async () => {
+  it("won't bring back a version with a block cRust no longer has", async () => {
     api.getPageVersion.mockImplementation(async (_: string, id: string) => ({ ok: true, page: id[0] === "3" ? page([block("OldThing", "x1")]) : now }));
     await open();
-    expect(await screen.findByText(/a block Crust no longer uses/)).toBeTruthy();
+    expect(await screen.findByText(/a block cRust no longer uses/)).toBeTruthy();
     expect(screen.queryByRole("button", { name: /^Bring back/ })).toBeNull();
   });
 });

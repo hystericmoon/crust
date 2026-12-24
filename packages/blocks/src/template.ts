@@ -280,16 +280,16 @@ export function readTemplatePhoto(m: unknown): TemplatePhoto | string {
  */
 export function readTemplate(fileText: string, blocks: BlockSpecs): TemplateCheck {
   const fail = (...problems: string[]): TemplateCheck => ({ template: null, problems });
-  if (fileText.length > templateLimits.bytes) return fail("This file is too big to be a Crust template.");
+  if (fileText.length > templateLimits.bytes) return fail("This file is too big to be a cRust template.");
   let raw: unknown;
   try {
     raw = JSON.parse(fileText);
   } catch {
-    return fail("This file isn't a Crust template (it couldn't be read).");
+    return fail("This file isn't a cRust template (it couldn't be read).");
   }
   if (isObject(raw) && raw.format === "crust-theme-pack") return fail("This file is a theme pack (a look), not a whole-site template. Bring it in from Design → Ready-made styles → Theme pack.");
-  if (!isObject(raw) || raw.format !== TEMPLATE_FORMAT) return fail("This file isn't a Crust template.");
-  if (raw.version !== TEMPLATE_VERSION) return fail("This template was made by a newer Crust. Update Crust, then try again.");
+  if (!isObject(raw) || raw.format !== TEMPLATE_FORMAT) return fail("This file isn't a cRust template.");
+  if (raw.version !== TEMPLATE_VERSION) return fail("This template was made by a newer cRust. Update cRust, then try again.");
 
   const problems: string[] = [];
   const count = { blocks: 0 };
@@ -341,8 +341,8 @@ export function readTemplate(fileText: string, blocks: BlockSpecs): TemplateChec
       problems.push(`${label} is damaged.`);
       continue;
     }
-    if (!isTemplatePagePath(p.path)) problems.push(`${label} has an address Crust can't use.`);
-    else if (isBlogPath(p.path) || isSearchPath(p.path)) problems.push(`${label} uses ${p.path}, which Crust keeps for the blog or search.`);
+    if (!isTemplatePagePath(p.path)) problems.push(`${label} has an address cRust can't use.`);
+    else if (isBlogPath(p.path) || isSearchPath(p.path)) problems.push(`${label} uses ${p.path}, which cRust keeps for the blog or search.`);
     else if (paths.has(p.path)) problems.push(`Two pages use the address ${p.path}.`);
     const title = text(p.title, 120)?.trim();
     const desc = text(p.description, 300);
@@ -352,7 +352,7 @@ export function readTemplate(fileText: string, blocks: BlockSpecs): TemplateChec
     problems.push(...seoProblems.map((s) => `${label}: ${s}`));
     const content = isObject(p.puck) ? cleanBlocks(p.puck.content, blocks, count, templateLimits.blocks) : null;
     if (!content) {
-      problems.push(`${label} has blocks Crust doesn't know, or damaged ones.`);
+      problems.push(`${label} has blocks cRust doesn't know, or damaged ones.`);
       continue;
     }
     const textProblems = richTextProblems(content);
@@ -377,7 +377,7 @@ export function readTemplate(fileText: string, blocks: BlockSpecs): TemplateChec
     }
     const nameProblems = checkSectionName(s.name);
     const content = cleanBlocks(s.content, blocks, count, templateLimits.blocks);
-    const contentProblems = content ? checkSectionContent(content) : [`${label} has blocks Crust doesn't know, or damaged ones.`];
+    const contentProblems = content ? checkSectionContent(content) : [`${label} has blocks cRust doesn't know, or damaged ones.`];
     problems.push(...nameProblems, ...contentProblems);
     if (!nameProblems.length && !contentProblems.length && content) sections.push({ id: s.id, name: String(s.name).trim(), content: content as LinkedSectionFile["content"] });
   }

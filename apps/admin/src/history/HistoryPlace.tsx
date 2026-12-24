@@ -145,7 +145,7 @@ export function HistoryPlace({ onClose }: { onClose: () => void }) {
                     compare.show(d);
                   }}
                 />
-                {compare.unknown ? <p className="hi-note">This version has a block Crust no longer uses, so it can’t be brought back.</p> : null}
+                {compare.unknown ? <p className="hi-note">This version has a block cRust no longer uses, so it can’t be brought back.</p> : null}
                 {compare.then ? <p className="hi-note">Shown with today’s colours, header and footer. Visitors see a version you bring back after you publish.</p> : null}
               </div>
               <ComparePages preview={preview} then={compare.then} now={now} time={compare.time} differences={compare.differences} side={shown} target={compare.target} />

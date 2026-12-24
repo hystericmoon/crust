@@ -104,7 +104,7 @@ export function AppSettings() {
         <UpdateBanner />
         <section className="st-card" aria-labelledby="look-h">
           <h2 id="look-h">Appearance</h2>
-          <p className="st-lede">Light or dark for the Crust app. Your websites keep their own look.</p>
+          <p className="st-lede">Light or dark for the cRust app. Your websites keep their own look.</p>
           <ThemeToggle />
         </section>
         <AboutCrust />

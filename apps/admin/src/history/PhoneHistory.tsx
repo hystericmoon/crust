@@ -61,7 +61,7 @@ export function PhoneHistory({ page, preview, host, onClose, onBringBack }: {
             Try again
           </button>
         ) : null}
-        {compare.unknown ? <p className="hi-note">This version has a block Crust no longer uses, so it can’t be brought back.</p> : null}
+        {compare.unknown ? <p className="hi-note">This version has a block cRust no longer uses, so it can’t be brought back.</p> : null}
         {compare.canBringBack ? (
           <button type="button" className="qe-button qe-primary" aria-label={`Bring back the version from ${compare.time}`} onClick={() => onBringBack(compare.then!, compare.time)}>
             Bring back

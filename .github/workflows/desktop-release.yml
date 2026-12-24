@@ -20,7 +20,7 @@ on:
         default: all
         options: [all, both, linux, mac, windows]
       downloads:
-        description: "Put on the downloads site (needs all three; everyone with Crust gets this version)"
+        description: "Put on the downloads site (needs all three; everyone with cRust gets this version)"
         type: boolean
         default: false
       commit:
@@ -251,7 +251,7 @@ jobs:
           if gh release view "v$version" >/dev/null 2>&1; then
             gh release upload "v$version" $files --clobber
           else
-            gh release create "v$version" $files --target "$BUILT" --title "Crust $version" --notes "Installers and update files for Crust $version. The download page has what's new: https://crust-downloads.pages.dev"
+            gh release create "v$version" $files --target "$BUILT" --title "cRust $version" --notes "Installers and update files for cRust $version. The download page has what's new: https://crust-downloads.pages.dev"
           fi
 
       - name: Put together the downloads site
@@ -272,5 +272,5 @@ jobs:
             echo "### Downloads site updated"
             echo ""
             echo "Download page: https://$SUBDOMAIN/"
-            echo "Everyone with Crust gets this version the next time it checks (at most a day)."
+            echo "Everyone with cRust gets this version the next time it checks (at most a day)."
           } >> "$GITHUB_STEP_SUMMARY"

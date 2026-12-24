@@ -1,7 +1,7 @@
 {
   "path": "/download",
-  "title": "Download Crust",
-  "description": "Crust is a free website builder for Mac and Windows. Download it, then open any template from the store.",
+  "title": "Download cRust",
+  "description": "cRust is a free website builder for Mac and Windows. Download it, then open any template from the store.",
   "puck": {
     "root": {
       "props": {}
@@ -23,7 +23,7 @@
               "type": "Heading",
               "props": {
                 "id": "download-heading-1",
-                "text": "Download Crust",
+                "text": "Download cRust",
                 "level": "h1",
                 "align": "left",
                 "size": "display",
@@ -41,7 +41,7 @@
                       "type": "p",
                       "children": [
                         {
-                          "text": "Crust is a website builder that runs on your computer. Your site stays in a folder you own, and you publish it when you're ready."
+                          "text": "cRust is a website builder that runs on your computer. Your site stays in a folder you own, and you publish it when you're ready."
                         }
                       ]
                     }

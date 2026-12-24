@@ -24,7 +24,7 @@ export type ApiResult<T = Record<string, never>> =
     };
 
 const NOT_AVAILABLE = "Saving isn't available here yet.";
-const SIGNED_OUT = "Your sign-in has run out. Open Crust in a new tab and sign in, then come back here and try again.";
+const SIGNED_OUT = "Your sign-in has run out. Open cRust in a new tab and sign in, then come back here and try again.";
 
 export async function call<T>(path: string, init?: RequestInit): Promise<ApiResult<T>> {
   let res: Response;

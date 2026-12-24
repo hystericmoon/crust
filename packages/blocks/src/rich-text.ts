@@ -81,7 +81,7 @@ export function normalizeRichText(doc: RichText): RichText {
 /** Problems with a Text block's text, in plain words; empty when it's fine. */
 export function checkRichText(value: unknown): string[] {
   if (typeof value === "string") return [];
-  if (!isRichText(value)) return ["A Text block's text isn't in a format Crust knows."];
+  if (!isRichText(value)) return ["A Text block's text isn't in a format cRust knows."];
   const problems: string[] = [];
   const doc = value;
   if (doc.blocks.length > richLimits.blocks) problems.push(`A Text block has more than ${richLimits.blocks} paragraphs and lists; split it into several blocks.`);
@@ -90,12 +90,12 @@ export function checkRichText(value: unknown): string[] {
   const bad = new Set<string>();
   const visit = (list: unknown) => {
     if (!Array.isArray(list)) {
-      problems.push("A Text block has a paragraph Crust can't read.");
+      problems.push("A Text block has a paragraph cRust can't read.");
       return;
     }
     for (const s of list) {
       if (!isObject(s) || typeof s.text !== "string") {
-        problems.push("A Text block has words Crust can't read.");
+        problems.push("A Text block has words cRust can't read.");
         continue;
       }
       spans++;
@@ -104,12 +104,12 @@ export function checkRichText(value: unknown): string[] {
     }
   };
   for (const b of doc.blocks as unknown[]) {
-    if (!isObject(b)) problems.push("A Text block has a paragraph Crust can't read.");
+    if (!isObject(b)) problems.push("A Text block has a paragraph cRust can't read.");
     else if (b.type === "p") visit(b.children);
     else if (b.type === "ul" || b.type === "ol") {
       if (!Array.isArray(b.items) || b.items.length > richLimits.items) problems.push(`A list in a Text block has more than ${richLimits.items} items, or can't be read.`);
       else for (const item of b.items) visit(item);
-    } else problems.push("A Text block has a paragraph Crust can't read.");
+    } else problems.push("A Text block has a paragraph cRust can't read.");
   }
   if (spans > richLimits.spans || chars > richLimits.chars) problems.push("A Text block is too long; split it into several blocks.");
   for (const href of bad) problems.push(`A link in a Text block can't be used: "${href.slice(0, 80)}". Use a page like /menu, a web address starting with https://, mailto: or tel:.`);

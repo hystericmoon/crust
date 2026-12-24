@@ -323,9 +323,9 @@ describe("sites: the Sites screen", () => {
   });
 
   it("says when the sites can't be read, with Try again", async () => {
-    const list = vi.fn().mockRejectedValueOnce(new Error("The Crust folder is locked.")).mockResolvedValue([]);
+    const list = vi.fn().mockRejectedValueOnce(new Error("The cRust folder is locked.")).mockResolvedValue([]);
     await showScreen(fakeApi({ list }));
-    expect(screen.getByRole("alert").textContent).toContain("Couldn't read your sites: The Crust folder is locked.");
+    expect(screen.getByRole("alert").textContent).toContain("Couldn't read your sites: The cRust folder is locked.");
     fireEvent.click(screen.getByRole("button", { name: "Try again" }));
     await flush();
     expect(screen.queryByRole("alert")).toBeNull();

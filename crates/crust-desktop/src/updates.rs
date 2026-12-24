@@ -198,18 +198,18 @@ pub fn plain_notes(body: &str) -> Vec<String> {
 pub fn plain_error(error: &UpdaterError) -> String {
     match error {
         UpdaterError::Reqwest(_) | UpdaterError::Network(_) => {
-            "Crust couldn't reach its update site. Check your internet connection and try again.".into()
+            "cRust couldn't reach its update site. Check your internet connection and try again.".into()
         }
         UpdaterError::Minisign(_) | UpdaterError::Base64(_) | UpdaterError::SignatureUtf8(_) | UpdaterError::SignedVersionMismatch { .. } | UpdaterError::MissingSignedVersion => {
-            "The update didn't pass Crust's safety check (its signature doesn't match), so it wasn't installed.".into()
+            "The update didn't pass cRust's safety check (its signature doesn't match), so it wasn't installed.".into()
         }
         UpdaterError::ReleaseNotFound | UpdaterError::Serialization(_) | UpdaterError::Semver(_) | UpdaterError::UrlParse(_) => {
-            "Crust's update site answered with something Crust doesn't understand. Try again later.".into()
+            "cRust's update site answered with something cRust doesn't understand. Try again later.".into()
         }
         UpdaterError::TargetNotFound(_) | UpdaterError::TargetsNotFound(_) | UpdaterError::UnsupportedOs | UpdaterError::UnsupportedArch => {
             "There's no update for this kind of computer yet.".into()
         }
-        UpdaterError::InsecureTransportProtocol => "Crust only downloads updates over a secure connection.".into(),
+        UpdaterError::InsecureTransportProtocol => "cRust only downloads updates over a secure connection.".into(),
         other => format!("The update couldn't be installed: {other}"),
     }
 }

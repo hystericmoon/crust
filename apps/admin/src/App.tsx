@@ -299,24 +299,24 @@ function AppScreens({ githubOn, round }: { githubOn: boolean | null; round: numb
   useEffect(() => {
     document.title =
       route.name === "media"
-        ? "Photos · Crust"
+        ? "Photos · cRust"
         : route.name === "settings"
-          ? "Settings · Crust"
+          ? "Settings · cRust"
         : route.name === "look"
-          ? "Design · Crust"
+          ? "Design · cRust"
         : route.name === "edit"
-          ? `Editing ${route.path} · Crust`
+          ? `Editing ${route.path} · cRust`
           : route.name === "posts"
-            ? "Posts · Crust"
+            ? "Posts · cRust"
             : route.name === "post"
-              ? `Editing post /blog/${route.slug} · Crust`
+              ? `Editing post /blog/${route.slug} · cRust`
               : route.name === "section"
-                ? "Editing a linked section · Crust"
+                ? "Editing a linked section · cRust"
                 : route.name === "templates"
-                  ? "Start from a template · Crust"
+                  ? "Start from a template · cRust"
                   : route.name === "design"
-                    ? `${designNames[route.kind]} design · Crust`
-                    : "Pages · Crust";
+                    ? `${designNames[route.kind]} design · cRust`
+                    : "Pages · cRust";
   }, [route]);
 
   const saveSiteTokens = async (tokens: SiteTokens) => {

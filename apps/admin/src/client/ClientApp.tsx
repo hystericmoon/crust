@@ -51,7 +51,7 @@ export function ClientApp({ person }: { person: Me }) {
   }, []);
   useEffect(() => void (open !== null && openPage(open)), [open, openPage]);
   useEffect(() => {
-    document.title = work && open ? `${work.page.title || open} · ${work.site.name}` : "Your pages · Crust";
+    document.title = work && open ? `${work.page.title || open} · ${work.site.name}` : "Your pages · cRust";
   }, [work, open]);
 
   if (open !== null && work && work.page.path === open) return <ClientPage key={open} person={person} work={work} many={(pages?.length ?? 1) > 1} pages={pages ?? []} hrefOf={hrefOf} />;

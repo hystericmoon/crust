@@ -194,7 +194,7 @@ export function TintPicker({
       />
       <p className={raised ? "sx-note is-raised" : "sx-note"} role="status">
         {raised
-          ? `${tintNames[value]} is too faint on ${sectionStyleNames[style]}; Crust makes it stronger so text stays readable on any photo.`
+          ? `${tintNames[value]} is too faint on ${sectionStyleNames[style]}; cRust makes it stronger so text stays readable on any photo.`
           : "Text stays readable on any photo."}
       </p>
       {raised && fix ? (

@@ -467,7 +467,7 @@ export const Quote: ComponentConfig<QuoteProps> = {
       ],
     },
   },
-  defaultProps: { text: "Crust made our site faster and easier to change.", name: "Alex Rivera", role: "Studio Rivera", imageSrc: "", align: "left", size: "normal" },
+  defaultProps: { text: "cRust made our site faster and easier to change.", name: "Alex Rivera", role: "Studio Rivera", imageSrc: "", align: "left", size: "normal" },
   render: ({ text, name, role, imageSrc, align, size }) => (
     <figure className={`cr-quote cr-quote-${size} cr-align-${align}`}>
       <blockquote className="cr-quote-text">{paragraphs(text)}</blockquote>

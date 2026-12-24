@@ -207,7 +207,7 @@ export function includedLines(f: TemplateFacts): string[] {
     `${plural(f.pages.length, "page")}: ${listOf(f.pages)}`,
     ...(f.posts ? [`A blog with ${plural(f.posts, "finished post")}`] : []),
     ...(f.designs.length ? [`Designs for the ${listOf(f.designs)}`] : []),
-    ...(f.fonts.length ? [`${f.fonts.length === 1 ? "Font" : "Fonts"}: ${listOf(f.fonts)}, included with Crust`] : []),
+    ...(f.fonts.length ? [`${f.fonts.length === 1 ? "Font" : "Fonts"}: ${listOf(f.fonts)}, included with cRust`] : []),
     ...(f.photos ? [`${plural(f.photos, "photo")} to swap for your own`] : []),
     ...(f.linkedSections ? [`${plural(f.linkedSections, "shared section")}, edited once for every page`] : []),
     "Header, footer and colours set up in Site settings",
@@ -255,7 +255,7 @@ function unmark<T>(value: T): T {
 
 const media = (file: string) => `/media/${file}`;
 const templatePath = (id: string) => `/templates/${id}`;
-const priceLabel = (item: StoreItem) => (isPriced(item) ? item.price : "Free with Crust");
+const priceLabel = (item: StoreItem) => (isPriced(item) ? item.price : "Free with cRust");
 const HELP_OPEN = "/help#questions";
 
 function cards(k: ReturnType<typeof kit>, templates: StoreTemplate[], all: ReturnType<typeof picturesNeeded>, level: "h2" | "h3" = "h3"): Block {
@@ -282,15 +282,15 @@ const page = (path: string, title: string, description: string, content: Block[]
 
 function homePage(templates: StoreTemplate[], pics: ReturnType<typeof picturesNeeded>): Page {
   const k = kit("home");
-  return page("/", "Templates for Crust", "Whole websites for Crust, the free website builder: pick a template, open it in Crust and make it yours.", [
+  return page("/", "Templates for cRust", "Whole websites for cRust, the free website builder: pick a template, open it in cRust and make it yours.", [
     k.section("background", [
-      k.h1("Whole websites, ready for your words.", { eyebrow: "Templates for Crust", mark: false }),
-      k.text("Pick a template, open it in the free Crust app and make it yours. Every page, post and photo is ready to change.", { tone: "muted" }),
+      k.h1("Whole websites, ready for your words.", { eyebrow: "Templates for cRust", mark: false }),
+      k.text("Pick a template, open it in the free cRust app and make it yours. Every page, post and photo is ready to change.", { tone: "muted" }),
       k.spacer("xs"),
       // Stacked, not in two columns: in 1/4 + 3/4 columns the buttons sat about 100px apart.
       k.button("See all templates", "/templates"),
       k.spacer("xs"),
-      k.button("Download Crust", "/download", "arrow"),
+      k.button("Download cRust", "/download", "arrow"),
     ], { paddingY: "xl" }),
     k.section("background", [
       k.columns([[k.heading("The templates", { mark: false })], [k.link("All templates", "/templates", "right")]], { widths: "two-one", valign: "bottom", gap: "sm" }),
@@ -301,15 +301,15 @@ function homePage(templates: StoreTemplate[], pics: ReturnType<typeof picturesNe
         [k.heading("From template to live site", { mark: false, eyebrow: "How it works" })],
         [k.steps([
           "Choose a template here and look through its pages.",
-          "Open it in Crust: Pages → Start from a template.",
+          "Open it in cRust: Pages → Start from a template.",
           "Replace the words and photos with your own, then publish.",
         ])],
       ], { widths: "one-two", gap: "xl" }),
     ], { paddingY: "xl" }),
     k.section("background", [
       k.columns([
-        [k.heading("Crust is free", { mark: false }), k.text("A website builder for Mac and Windows. Design with blocks, publish plain, fast pages to the host you choose. No account, no monthly fee.")],
-        [k.button("Download Crust", "/download", "primary", { align: "right" })],
+        [k.heading("cRust is free", { mark: false }), k.text("A website builder for Mac and Windows. Design with blocks, publish plain, fast pages to the host you choose. No account, no monthly fee.")],
+        [k.button("Download cRust", "/download", "primary", { align: "right" })],
       ], { widths: "two-one", valign: "middle", gap: "lg" }),
     ], { paddingY: "xl" }),
   ]);
@@ -317,10 +317,10 @@ function homePage(templates: StoreTemplate[], pics: ReturnType<typeof picturesNe
 
 function allPage(templates: StoreTemplate[], pics: ReturnType<typeof picturesNeeded>): Page {
   const k = kit("all");
-  return page("/templates", "All templates", "Every template for Crust, with who it's for and what it costs.", [
+  return page("/templates", "All templates", "Every template for cRust, with who it's for and what it costs.", [
     k.section("background", [
       k.h1("All templates", { mark: false }),
-      k.text(`${templates.length === 1 ? "One template" : `${templates.length} templates`}, each written for one kind of business. Free ones come with Crust; more are on the way.`),
+      k.text(`${templates.length === 1 ? "One template" : `${templates.length} templates`}, each written for one kind of business. Free ones come with cRust; more are on the way.`),
       k.spacer("sm"),
       cards(k, templates, pics, "h2"),
     ], { paddingY: "xl" }),
@@ -356,8 +356,8 @@ function templatePage(st: StoreTemplate, others: StoreTemplate[], pics: ReturnTy
   const demo = (): Block => k.button("Try the live demo", `${demoPath(item.id)}/`, "secondary", { icon: "external-link" });
   const buy = isPriced(item)
     ? [buyButton(), ...afterBuy(k, checkout, demo())]
-    : [k.text("It's already in the app: open Crust and choose Pages → Start from a template.", { tone: "muted" }), k.button("How to open it", HELP_OPEN, "secondary")];
-  const licence = isPriced(item) ? item.licence! : "Free with Crust. Use it for as many sites as you like.";
+    : [k.text("It's already in the app: open cRust and choose Pages → Start from a template.", { tone: "muted" }), k.button("How to open it", HELP_OPEN, "secondary")];
+  const licence = isPriced(item) ? item.licence! : "Free with cRust. Use it for as many sites as you like.";
   return page(templatePath(item.id), `${template.name} template`, `${template.name}: ${template.description}`.slice(0, 300), [
     k.section("background", [
       k.h1(template.name, { eyebrow: item.kind, mark: false }),
@@ -401,10 +401,10 @@ function templatePage(st: StoreTemplate, others: StoreTemplate[], pics: ReturnTy
 
 function downloadPage(): Page {
   const k = kit("download");
-  return page("/download", "Download Crust", "Crust is a free website builder for Mac and Windows. Download it, then open any template from the store.", [
+  return page("/download", "Download cRust", "cRust is a free website builder for Mac and Windows. Download it, then open any template from the store.", [
     k.section("background", [
-      k.h1("Download Crust", { eyebrow: "Free for Mac and Windows", mark: false }),
-      k.text("Crust is a website builder that runs on your computer. Your site stays in a folder you own, and you publish it when you're ready.", { tone: "default" }),
+      k.h1("Download cRust", { eyebrow: "Free for Mac and Windows", mark: false }),
+      k.text("cRust is a website builder that runs on your computer. Your site stays in a folder you own, and you publish it when you're ready.", { tone: "default" }),
       k.spacer("xs"),
       k.button("Go to the downloads", DOWNLOADS_URL, "primary", { icon: "download" }),
       k.text("The downloads page has the newest version for each kind of computer, with what's new.", { tone: "muted" }),
@@ -429,17 +429,17 @@ function downloadPage(): Page {
 function helpPage(): Page {
   const k = kit("help");
   const qa: [string, string][] = [
-    ["How do I open a template?", "In Crust, choose Pages → Start from a template. Free templates are listed there. A template you bought is a .crust file: choose Open a file and pick it."],
+    ["How do I open a template?", "In cRust, choose Pages → Start from a template. Free templates are listed there. A template you bought is a .crust file: choose Open a file and pick it."],
     ["Will a template replace my site?", "Starting from a template replaces your pages, posts, look, header and footer with the template's. Your site's address stays. If you change your mind, Bring back my previous site undoes it in one step."],
-    ["Can I change everything?", "Yes: every word, photo, colour, font and page. The template's sample words and photos are marked To replace, and Crust won't publish while any are left, so nothing made up goes live by accident."],
+    ["Can I change everything?", "Yes: every word, photo, colour, font and page. The template's sample words and photos are marked To replace, and cRust won't publish while any are left, so nothing made up goes live by accident."],
     ["Do I need to know code?", "No. You edit pages by clicking, with a panel of settings beside each block. Everything also works with the keyboard."],
-    ["Where does my site go live?", "Where you choose: Cloudflare Pages or Netlify (both have free plans), or any web host by FTP or SFTP. Crust publishes plain pages that load fast."],
-    ["Is Crust really free?", "Yes. The app and its free templates cost nothing. Some templates in this store will have a price; the free ones stay free."],
+    ["Where does my site go live?", "Where you choose: Cloudflare Pages or Netlify (both have free plans), or any web host by FTP or SFTP. cRust publishes plain pages that load fast."],
+    ["Is cRust really free?", "Yes. The app and its free templates cost nothing. Some templates in this store will have a price; the free ones stay free."],
   ];
-  return page("/help", "Help", "Answers about Crust templates: opening one, changing it, and publishing your site.", [
+  return page("/help", "Help", "Answers about cRust templates: opening one, changing it, and publishing your site.", [
     k.section("background", [
       k.h1("Help", { mark: false }),
-      k.text("Short answers about templates and Crust."),
+      k.text("Short answers about templates and cRust."),
       k.spacer("sm"),
       k.raw("Accordion", { anchor: "questions", firstOpen: "no", oneAtATime: "no", items: qa.map(([question, answer]) => ({ question, answer })) }),
     ], { paddingY: "xl", width: "narrow" }),
@@ -465,19 +465,19 @@ function thanksPage(checkout: Checkout | null): Page {
           { tone: "default" },
         ),
         k.spacer("xs"),
-        k.heading("Then open it in Crust", { level: "h2", mark: false }),
+        k.heading("Then open it in cRust", { level: "h2", mark: false }),
         k.raw("IconList", {
           icon: "numbers",
           numberStyle: "circle",
           items: [
             "Download the template file from the link in the email. The link keeps working, so you can come back for updates.",
-            "Open Crust and choose Pages → Start from a template → Open a file.",
+            "Open cRust and choose Pages → Start from a template → Open a file.",
             "Pick the file. Replace the words and photos with your own, then publish.",
           ].map((text) => ({ text })),
         }),
         k.spacer("xs"),
         // F066: both buttons in one column, so there is no wide gap between them.
-        k.button("Download Crust", "/download", "primary"),
+        k.button("Download cRust", "/download", "primary"),
         k.button("Help", "/help", "secondary"),
       ], { paddingY: "xl", width: "narrow" }),
     ]),
@@ -497,27 +497,27 @@ function storeTokens() {
 /** The store's site.json. */
 export function storeSite(templates: StoreTemplate[]): Site {
   return {
-    name: "Crust",
+    name: "cRust",
     baseUrl: STORE_URL,
     language: "en",
     tokens: storeTokens(),
     header: {
       show: true,
-      logo: { text: "Crust", imageSrc: "", imageAlt: "" },
+      logo: { text: "cRust", imageSrc: "", imageAlt: "" },
       menu: [
         { label: "Templates", href: "/templates" },
         { label: "Help", href: "/help" },
       ],
-      cta: { label: "Download Crust", href: "/download" },
+      cta: { label: "Download cRust", href: "/download" },
       sticky: false,
       style: "background",
       layout: "classic",
     },
     footer: {
       show: true,
-      text: "Crust is a free website builder that publishes plain, fast pages. These templates are made for\u00A0it.",
+      text: "cRust is a free website builder that publishes plain, fast pages. These templates are made for\u00A0it.",
       columns: [
-        { title: "Store", links: [{ label: "All templates", href: "/templates" }, { label: "Download Crust", href: "/download" }, { label: "Help", href: "/help" }] },
+        { title: "Store", links: [{ label: "All templates", href: "/templates" }, { label: "Download cRust", href: "/download" }, { label: "Help", href: "/help" }] },
         { title: "Templates", links: templates.map(({ item, template }) => ({ label: template.name, href: templatePath(item.id) })) },
         // F068
         // Owner, 2026-11-05: while everything is free there's just the licence.

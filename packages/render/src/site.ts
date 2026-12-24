@@ -84,7 +84,7 @@ export async function readSiteContent(source: ContentSource): Promise<SiteConten
   for (const file of await jsonFiles(source, "sections")) {
     const id = file.replace(/\.json$/, "");
     const section = parseLinkedSection(await source.read(`sections/${file}`), id);
-    if (!section) throw new Error(`content/sections/${file} isn't a linked section Crust can read.`);
+    if (!section) throw new Error(`content/sections/${file} isn't a linked section cRust can read.`);
     linkedSections.set(id, section);
   }
   // F082: designs. A damaged one stops the publish rather than quietly using the built-in look.

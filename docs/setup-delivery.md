@@ -54,7 +54,7 @@ Actions**.
     one; either works)
   - `DELIVERY_WEBHOOK_SECRET`: leave for now; it comes from Polar in step 5
 - **Variables** tab (only once Resend has your domain):
-  `DELIVERY_FROM_EMAIL`, for example `Crust templates <hello@yourdomain.com>`
+  `DELIVERY_FROM_EMAIL`, for example `cRust templates <hello@yourdomain.com>`
 
 ## 4. Install the Worker
 
@@ -82,7 +82,7 @@ Worker's address, ending in `workers.dev`. Copy it.
    `4242 4242 4242 4242`.
 3. Within a minute you get an email titled "Test order: Your … template"
    with your download page. Open it, download the file, and open it in
-   Crust (Pages → Start from a template → Open a file).
+   cRust (Pages → Start from a template → Open a file).
 
 If no email comes: Polar's webhook page lists each delivery and the
 Worker's answer in plain words (for example "Signature doesn't match":

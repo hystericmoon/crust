@@ -139,7 +139,7 @@ pub fn export_site(build: &Path, target: &Path, replace: bool) -> Result<Exporte
         return Ok(Exported::Exists(target.to_path_buf()));
     }
     if occupied && !looks_like_export(target) {
-        return Err(format!("{} holds other files, so Crust won't replace it. Choose another place.", target.display()));
+        return Err(format!("{} holds other files, so cRust won't replace it. Choose another place.", target.display()));
     }
     let staging = sibling(target, "exporting");
     remove_dir(&staging)?;

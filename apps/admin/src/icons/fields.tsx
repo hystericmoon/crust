@@ -59,7 +59,7 @@ function SocialHelp() {
         </p>
       ) : null}
       <p className="ic-note">
-        Crust picks the icon from the address: {socialNetworks.map((n) => socialNetworkNames[n]).join(", ")}. Other sites get a globe.
+        cRust picks the icon from the address: {socialNetworks.map((n) => socialNetworkNames[n]).join(", ")}. Other sites get a globe.
       </p>
     </div>
   );

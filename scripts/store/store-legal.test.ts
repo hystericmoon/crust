@@ -62,13 +62,13 @@ describe("the licence, terms and refund pages", () => {
     const t = textOf(legal[0]!);
     expect(t).toContain("any number of websites, for yourself or for clients");
     expect(t).toContain("Sell, share or give away the template file");
-    expect(t).toContain("templates that come with Crust are free");
+    expect(t).toContain("templates that come with cRust are free");
   });
 
   it("name the payment company in the terms, and the seller once the owner has said who", () => {
     const draft = textOf(legalPages(polarTest)[1]!);
     expect(draft).toContain("Polar handles the payment");
-    expect(draft).toContain("the maker of Crust");
+    expect(draft).toContain("the maker of cRust");
     expect(textOf(legalPages(null)[1]!)).toContain("Our payment company handles the payment");
     expect(textOf(legalPages(polarTest, approved)[1]!)).toContain("made by Studio Example");
   });

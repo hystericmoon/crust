@@ -145,7 +145,7 @@ describe("delivery Worker (F067): a paid order", () => {
     const res = await send(env, await polarRequest(paid()), fetchFn);
     expect(res.status).toBe(200);
     expect(sent).toHaveLength(1);
-    expect(sent[0]).toMatchObject({ to: ["ana@example.com"], subject: "Your Harbour template", from: "Crust templates <onboarding@resend.dev>" });
+    expect(sent[0]).toMatchObject({ to: ["ana@example.com"], subject: "Your Harbour template", from: "cRust templates <onboarding@resend.dev>" });
     const token = tokenFrom(sent[0]!.text);
     expect(sent[0]!.text).toContain(`${ORIGIN}/d/${token}`);
     expect(JSON.parse(kv.map.get(keys.link(token))!)).toMatchObject({ template: "harbour", order: "ord_1", provider: "polar", test: false });

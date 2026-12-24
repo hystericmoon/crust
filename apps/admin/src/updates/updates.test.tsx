@@ -65,7 +65,7 @@ afterEach(() => {
   vi.useRealTimers();
 });
 
-describe("updates: when Crust looks", () => {
+describe("updates: when cRust looks", () => {
   it("looks at most once a day", () => {
     const now = Date.UTC(2026, 10, 2, 9);
     expect(dueForCheck(null, now)).toBe(true);
@@ -123,10 +123,10 @@ describe("updates: the state", () => {
     await upToDate.check(true);
     expect(upToDate.phase).toEqual({ kind: "upToDate", current: "0.1.0" });
 
-    const offline = () => Promise.reject(new Error("Crust couldn't reach its update site."));
+    const offline = () => Promise.reject(new Error("cRust couldn't reach its update site."));
     const asked = new Updater(fakeApi({ check: offline }).api);
     await asked.check(true);
-    expect(asked.phase).toEqual({ kind: "failed", message: "Crust couldn't reach its update site." });
+    expect(asked.phase).toEqual({ kind: "failed", message: "cRust couldn't reach its update site." });
     const quiet = new Updater(fakeApi({ check: offline }).api);
     await quiet.check(false);
     expect(quiet.phase).toEqual({ kind: "idle" });
@@ -135,9 +135,9 @@ describe("updates: the state", () => {
     await off.check(true);
     expect(off.phase).toEqual({ kind: "off", current: "0.1.0" });
 
-    const badDownload = new Updater(fakeApi({ download: () => Promise.reject(new Error("The update didn't pass Crust's safety check.")) }).api);
+    const badDownload = new Updater(fakeApi({ download: () => Promise.reject(new Error("The update didn't pass cRust's safety check.")) }).api);
     await badDownload.check(true);
-    expect(badDownload.phase).toEqual({ kind: "failed", message: "The update didn't pass Crust's safety check." });
+    expect(badDownload.phase).toEqual({ kind: "failed", message: "The update didn't pass cRust's safety check." });
   });
 
   it("asks once at a time, and doesn't look again once one is ready", async () => {
@@ -165,7 +165,7 @@ describe("updates: the state", () => {
         handler?.({ downloaded: 1, total: 2 });
         return "0.2.0";
       }
-      if (cmd === "update_check") throw "Crust couldn't reach its update site.";
+      if (cmd === "update_check") throw "cRust couldn't reach its update site.";
       return null;
     };
     const listen = async <T,>(event: string, h: (p: T) => void) => {
@@ -189,12 +189,12 @@ describe("updates: the state", () => {
 
 describe("updates: words", () => {
   it("says what's happening in plain words", () => {
-    expect(phaseLine({ kind: "idle" }, "0.1.0")).toBe("You have Crust 0.1.0.");
+    expect(phaseLine({ kind: "idle" }, "0.1.0")).toBe("You have cRust 0.1.0.");
     expect(phaseLine({ kind: "checking" }, "0.1.0")).toBe("Checking for updates…");
-    expect(phaseLine({ kind: "upToDate", current: "0.1.0" }, "0.1.0")).toBe("Crust 0.1.0 is the newest version.");
+    expect(phaseLine({ kind: "upToDate", current: "0.1.0" }, "0.1.0")).toBe("cRust 0.1.0 is the newest version.");
     expect(phaseLine({ kind: "off", current: "0.1.0" }, "0.1.0")).toMatch(/doesn't update itself/);
-    expect(phaseLine({ kind: "downloading", version: "0.2.0", notes: [], date: null, percent: 40 }, "0.1.0")).toBe("Downloading Crust 0.2.0… 40%");
-    expect(phaseLine({ kind: "ready", version: "0.2.0", notes: [], date: null }, "0.1.0")).toMatch(/installed the next time Crust opens/);
+    expect(phaseLine({ kind: "downloading", version: "0.2.0", notes: [], date: null, percent: 40 }, "0.1.0")).toBe("Downloading cRust 0.2.0… 40%");
+    expect(phaseLine({ kind: "ready", version: "0.2.0", notes: [], date: null }, "0.1.0")).toMatch(/installed the next time cRust opens/);
     expect(phaseLine({ kind: "failed", message: "No internet." }, "0.1.0")).toBe("Couldn't update: No internet.");
     // The app's one date style (medium, as on the Sites list), the same day in any time zone.
     expect(releaseDate("2026-11-02")).toBe(new Intl.DateTimeFormat(undefined, { dateStyle: "medium", timeZone: "UTC" }).format(new Date(Date.UTC(2026, 10, 2))));
@@ -237,11 +237,11 @@ describe("updates: the screens", () => {
   it("offers a ready update: what's new, restart now, or later", async () => {
     const { updater, calls } = await ready();
     render(<UpdateBanner updater={updater} />);
-    expect(screen.getByRole("heading", { name: "Crust 0.2.0 is ready" })).toBeTruthy();
-    expect(screen.getByText(/installed the next time Crust opens/)).toBeTruthy();
+    expect(screen.getByRole("heading", { name: "cRust 0.2.0 is ready" })).toBeTruthy();
+    expect(screen.getByText(/installed the next time cRust opens/)).toBeTruthy();
 
     fireEvent.click(screen.getByRole("button", { name: "What's new" }));
-    expect(screen.getByRole("heading", { name: "What's new in Crust 0.2.0" })).toBeTruthy();
+    expect(screen.getByRole("heading", { name: "What's new in cRust 0.2.0" })).toBeTruthy();
     expect(screen.getByText(`Released ${releaseDate("2026-11-02")}`)).toBeTruthy();
     expect(screen.getAllByRole("listitem").map((li) => li.textContent)).toEqual(AVAILABLE.notes);
     fireEvent.click(screen.getByRole("button", { name: "Close" }));
@@ -272,40 +272,40 @@ describe("updates: the screens", () => {
     }
   });
 
-  it("checks for updates from the Crust card", async () => {
+  it("checks for updates from the cRust card", async () => {
     let answer: UpdateCheck = { state: "upToDate", current: "0.1.0" };
     const fake = fakeApi({ check: async () => answer });
     const updater = new Updater(fake.api);
     await updater.start();
     render(<AboutCrust updater={updater} />);
-    expect(screen.getByRole("heading", { name: "Crust" })).toBeTruthy();
-    expect(line()).toBe("You have Crust 0.1.0.");
+    expect(screen.getByRole("heading", { name: "cRust" })).toBeTruthy();
+    expect(line()).toBe("You have cRust 0.1.0.");
 
     fireEvent.click(screen.getByRole("button", { name: "Check for updates" }));
     await flush();
-    expect(line()).toBe("Crust 0.1.0 is the newest version.");
+    expect(line()).toBe("cRust 0.1.0 is the newest version.");
 
     answer = AVAILABLE;
     fireEvent.click(screen.getByRole("button", { name: "Check for updates" }));
     await flush();
     // The banner says it is ready; the card doesn't repeat it (audit A308).
-    expect(line()).toBe("You have Crust 0.1.0.");
+    expect(line()).toBe("You have cRust 0.1.0.");
     // The banner offers Restart now until it's put away with Later; then the card does.
     expect(screen.queryByRole("button", { name: "Restart now" })).toBeNull();
     act(() => updater.dismiss());
-    expect(line()).toMatch(/Crust 0.2.0 is ready/);
+    expect(line()).toMatch(/cRust 0.2.0 is ready/);
     expect(screen.getByRole("button", { name: "Restart now" })).toBeTruthy();
     fireEvent.click(screen.getByRole("button", { name: "What's new" }));
-    expect(screen.getByRole("heading", { name: "What's new in Crust 0.2.0" })).toBeTruthy();
+    expect(screen.getByRole("heading", { name: "What's new in cRust 0.2.0" })).toBeTruthy();
   });
 
   it("says why an update failed and offers to try again", async () => {
-    const updater = new Updater(fakeApi({ check: () => Promise.reject(new Error("Crust couldn't reach its update site.")) }).api);
+    const updater = new Updater(fakeApi({ check: () => Promise.reject(new Error("cRust couldn't reach its update site.")) }).api);
     await updater.start();
     render(<AboutCrust updater={updater} />);
     fireEvent.click(screen.getByRole("button", { name: "Check for updates" }));
     await flush();
-    expect(line()).toBe("Couldn't update: Crust couldn't reach its update site.");
+    expect(line()).toBe("Couldn't update: cRust couldn't reach its update site.");
     expect(screen.getByRole("button", { name: "Try again" })).toBeTruthy();
   });
 
@@ -325,10 +325,10 @@ describe("updates: the screens", () => {
     fireEvent.click(screen.getByRole("button", { name: "Check for updates" }));
     await flush();
     act(() => report({ downloaded: 30, total: 100 }));
-    expect(line()).toBe("Downloading Crust 0.2.0… 30%");
-    expect(screen.getByRole("progressbar", { name: "Downloading Crust 0.2.0" }).getAttribute("value")).toBe("30");
+    expect(line()).toBe("Downloading cRust 0.2.0… 30%");
+    expect(screen.getByRole("progressbar", { name: "Downloading cRust 0.2.0" }).getAttribute("value")).toBe("30");
     expect(screen.getByRole("button", { name: "Check for updates" }).getAttribute("aria-disabled")).toBe("true");
     await act(async () => finish("0.2.0"));
-    expect(line()).toBe("You have Crust 0.1.0.");
+    expect(line()).toBe("You have cRust 0.1.0.");
   });
 });

@@ -616,7 +616,7 @@ function ChangeDialog({
         </div>
         {isFtp ? (
           <p className="st-help" id={`${id}-resend`}>
-            Crust remembers which files are already on the server and sends only changes. If files were changed or removed there by hand, send everything once.
+            cRust remembers which files are already on the server and sends only changes. If files were changed or removed there by hand, send everything once.
           </p>
         ) : null}
       </div>
@@ -858,7 +858,7 @@ function FtpDialog({
             Cancel
           </button>
         </div>
-        <p className="st-help">Crust signs in and saves a small test file in the folder (then removes it) to check it can publish there.</p>
+        <p className="st-help">cRust signs in and saves a small test file in the folder (then removes it) to check it can publish there.</p>
       </form>
     </Dialog>
   );

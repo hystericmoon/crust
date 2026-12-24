@@ -53,7 +53,7 @@ describe("image tint", () => {
 
   it("says when a tint is too faint and fixes it in one click", () => {
     render(<Harness style="background" />);
-    expect(screen.getByRole("status").textContent).toMatch(/Light is too faint on Page; Crust makes it stronger/);
+    expect(screen.getByRole("status").textContent).toMatch(/Light is too faint on Page; cRust makes it stronger/);
     act(() => fireEvent.click(screen.getByRole("button", { name: /Use (medium|strong) tint/ })));
     expect(screen.getByRole("status").textContent).toBe("Text stays readable on any photo.");
   });

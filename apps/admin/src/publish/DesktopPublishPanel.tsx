@@ -116,13 +116,13 @@ export function DesktopPublishPanel({ publisher, siteUrl, hosts, onBusy, onEnded
       <UnsavedWarning drafts={unsaved} />
       {hosts ? (
         <>
-          <p className="st-lede">Crust turns your saved pages into a finished website on your computer, then puts it online.</p>
+          <p className="st-lede">cRust turns your saved pages into a finished website on your computer, then puts it online.</p>
           <HostPublish hosts={hosts} busyElsewhere={state.kind === "busy"} onBusy={setHostBusy} onConnection={setHostUrl} />
           <h3 className="hp-sub">Or keep it on this computer</h3>
         </>
       ) : (
         <p className="st-lede">
-          Crust turns your saved pages into a finished website, right here on your computer. Publishing it to a web host comes in a later
+          cRust turns your saved pages into a finished website, right here on your computer. Publishing it to a web host comes in a later
           update.
         </p>
       )}

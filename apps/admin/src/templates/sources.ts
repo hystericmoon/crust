@@ -28,7 +28,7 @@ async function sampleSite(): Promise<TemplateCheck> {
   const site = (desktopContent()?.site ?? siteJson) as Site;
   const pages = contentPages();
   const result = await collectTemplate(
-    { name: "Sample site", description: "The site Crust ships with: a simple start to shape into your own." },
+    { name: "Sample site", description: "The site cRust ships with: a simple start to shape into your own." },
     { name: site.name, language: site.language, tokens: site.tokens, chrome: migrateChrome(site, pages), layouts: [] },
     { pages: async () => pages, sections: async () => [], blog: async () => ({ blog: defaultBlog, posts: [] }), media: async () => [], photo: async () => null },
   );

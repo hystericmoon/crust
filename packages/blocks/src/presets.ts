@@ -27,7 +27,7 @@ const style = (o: Partial<StyleOptions>): StyleOptions => ({ ...defaultStyleOpti
 export const themePresets: ThemePreset[] = [
   {
     id: "crust",
-    name: "Crust",
+    name: "cRust",
     description: "Neutral greys with an indigo accent",
     colors: { ...defaultTokens.colors },
     fonts: { ...defaultTokens.fonts },

@@ -1,7 +1,7 @@
 {
   "path": "/",
-  "title": "Crust demo",
-  "description": "A sample page built with the Crust visual builder.",
+  "title": "cRust demo",
+  "description": "A sample page built with the cRust visual builder.",
   "puck": {
     "root": {
       "props": {}
@@ -29,7 +29,7 @@
               "type": "Text",
               "props": {
                 "id": "Text-hero",
-                "text": "Design pages with blocks and design tokens. Crust publishes them as plain, fast HTML.",
+                "text": "Design pages with blocks and design tokens. cRust publishes them as plain, fast HTML.",
                 "align": "center",
                 "tone": "muted"
               }

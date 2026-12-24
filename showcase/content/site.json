@@ -89,7 +89,7 @@
   },
   "footer": {
     "show": true,
-    "text": "Stillwater is a made-up company. This demo site was made with Crust; the photos are from Burst.",
+    "text": "Stillwater is a made-up company. This demo site was made with cRust; the photos are from Burst.",
     "columns": [
       {
         "title": "Stillwater",
@@ -109,7 +109,7 @@
         ]
       },
       {
-        "title": "Crust",
+        "title": "cRust",
         "links": [
           {
             "label": "Make a site like this",

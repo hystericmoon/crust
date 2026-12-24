@@ -73,7 +73,7 @@ describe("updates site: the feed", () => {
   it("writes a download page that escapes what's new", () => {
     const { index } = updatesSite([MAC, DMG, WIN], RELEASE);
     expect(index).toContain('<html lang="en">');
-    expect(index).toContain("<title>Download Crust</title>");
+    expect(index).toContain("<title>Download cRust</title>");
     expect(index).toContain(`href="${filesUrl("0.2.0")}/Crust_0.2.0_universal.dmg"`);
     expect(index).toContain("Photos &lt;b&gt;fixed&lt;/b&gt; &amp; tidier.");
     expect(index).not.toContain("<b>fixed</b>");
@@ -104,7 +104,7 @@ describe("updates site: the feed", () => {
       // The installers are not copied into the Pages folder (too big for it).
       expect(existsSync(join(out, version))).toBe(false);
       expect(readFileSync(join(out, "_headers"), "utf8")).toContain("Cache-Control: no-cache");
-      expect(readFileSync(join(out, "index.html"), "utf8")).toContain("Download Crust");
+      expect(readFileSync(join(out, "index.html"), "utf8")).toContain("Download cRust");
     });
   }, 30_000);
 });
