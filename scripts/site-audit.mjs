@@ -29,8 +29,12 @@ export async function sitePages(siteDir) {
  * Runs axe on every page at each width. Returns one result per page and
  * width: the serious and critical issues (which fail a check) and how many
  * minor ones there were (which don't).
+ *
+ * `still` asks the pages for less motion, for a page that changes by itself:
+ * otherwise a slow computer can measure colours halfway through a change.
+ * `also` adds addresses with a query, such as "/?look=1".
  */
-export async function axeSite(siteDir, sizes = ["desktop", "phone"]) {
+export async function axeSite(siteDir, sizes = ["desktop", "phone"], { still = false, also = [] } = {}) {
   const axeSource = await readFile(require.resolve("axe-core/axe.min.js"), "utf8");
   const server = await serve(siteDir);
   const browser = await chromium.launch({ executablePath: process.env.CHROME_PATH || undefined });
@@ -38,9 +42,14 @@ export async function axeSite(siteDir, sizes = ["desktop", "phone"]) {
   try {
     const paths = await sitePages(siteDir);
     if (paths.length === 0) throw new Error(`No pages in ${siteDir}. Run npm run publish:local first.`);
-    for (const path of paths) {
-      for (const size of sizes) {
-        const page = await browser.newPage({ viewport: { width: widths[size], height: 900 }, javaScriptEnabled: true });
+    const jobs = [...paths, ...also].flatMap((path) => sizes.map((size) => ({ path, size })));
+    let next = 0;
+    // Three pages at a time; results keep the order of the pages.
+    const worker = async () => {
+      while (next < jobs.length) {
+        const n = next++;
+        const { path, size } = jobs[n];
+        const page = await browser.newPage({ viewport: { width: widths[size], height: 900 }, javaScriptEnabled: true, reducedMotion: still ? "reduce" : "no-preference" });
         await page.goto(server.url + path, { waitUntil: "load" });
         await page.addScriptTag({ content: axeSource });
         const run = await page.evaluate(() =>
@@ -50,10 +59,11 @@ export async function axeSite(siteDir, sizes = ["desktop", "phone"]) {
         const serious = run.violations
           .filter((v) => v.impact === "serious" || v.impact === "critical")
           .map((v) => ({ id: v.id, help: v.help, impact: v.impact, targets: v.nodes.slice(0, 3).map((n) => n.target.join(" ")) }));
-        results.push({ path, size, serious, minor: run.violations.length - serious.length });
+        results[n] = { path, size, serious, minor: run.violations.length - serious.length };
         await page.close();
       }
-    }
+    };
+    await Promise.all([worker(), worker(), worker()]);
   } finally {
     await browser.close();
     await server.close();

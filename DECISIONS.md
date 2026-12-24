@@ -1210,6 +1210,9 @@ Owner chose 2A (https://claude.ai/artifact/XbbzAiXRsqKyso1Ef8cfYE). Code: `apps/
   `store/list.json` and the app's version files, so a new template or version only needs a new "Publish home" run. A template's page wears that template's look;
   two more backgrounds (ribbed glass, cut paper) take any template's colours. A new template needs a line in `WORLDS` (the build says so).
   The other pages keep the look picked last on the home page. The old store stays up: the live demos, paid delivery and the app's catalogue use it.
+- **Home page check holds still** (2026-12-24): the first publish of the inner pages was stopped because the accessibility check measured text colours
+  while the home page was changing template, on a slow machine. "Publish home" now checks with less motion on, and checks all six looks (before: only the
+  first). Pages are checked three at a time. During the short fade itself, text can be fainter for a moment; the page has a Pause button.
 - **The name is written cRust** (owner, 2026-12-24: "cRust = CMS Rust"), also at the start of a sentence, everywhere people read it: home page, editor,
   store, emails, published sites, desktop app. Unchanged because something depends on them: code names, addresses, the `.crust` file type, the app's file
   name (`productName`: updates and installs go by it), the `Documents/Crust` folder (people's sites are in it), the keychain entry, and "Crust admin" in

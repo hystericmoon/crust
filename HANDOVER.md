@@ -26,8 +26,9 @@ Last updated: 2026-12-24 (new home page and inner pages, the name is cRust); bra
    - After F139: guide him one step at a time through docs/setup-client-mode.md (item 2), waiting for his "ok" after each.
    - **Admin redesign (F142 to F149) and the end-to-end test are done** (DECISIONS "End-to-end test"; `npm run check:e2e`). He got a list of eight
      steps to try himself. Claude ran all eight on a copy (`scripts/e2e/checklist.ts`) and fixed two things; he hasn't said he tested any step yet. Record a Pass only when he says he tested it.
-   - **Home page: live; inner pages (PR #196, merged) published by "Publish home" run 51679851656**, started 2026-12-24 22:39 UTC. Check once that
-     https://crust-home.pages.dev/templates/ shows all templates; if not, look at that run. Then wait for his notes.
+   - **Home page: live; inner pages are merged but NOT live yet.** "Publish home" run 51679851656 was stopped by its accessibility check, which measured
+     colours while the home page was changing template (DECISIONS "Home page check holds still"). The fix is in PR #197. Once that is merged, start "Publish home" on
+     `main`, check https://crust-home.pages.dev/templates/ shows all templates and `/nope` gives a 404, then wait for his notes.
    - Home page code: `home/page`, `scripts/home-pages.mjs`, `scripts/build-home.mjs`; tests `scripts/home-site.test.ts`. Run "Publish home"
      again after a new desktop version or template. Not tried on a real older phone. DECISIONS "Home page redesign".
    - **The name is cRust** (owner, 2026-12-24), changed everywhere people read it (DECISIONS "The name is written cRust" lists what stays). The live store and the desktop app still say "Crust" until their next release: ask him first.
