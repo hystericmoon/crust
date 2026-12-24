@@ -1,4 +1,4 @@
-/** The keyboard shortcuts dialog: from Help in the left menu (F142), Help in Your site, and the "?" key. */
+/** The keyboard shortcuts dialog: from Help in the left menu (F142), Help in the editor (F146), and the "?" key. */
 import { useEffect, useId, useRef } from "react";
 
 /** The builder and the left menu each have the dialog; the one added last opens. */

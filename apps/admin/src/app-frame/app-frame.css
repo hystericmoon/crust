@@ -24,12 +24,33 @@
 /* Where you are */
 .af-title { margin: 0; font-size: 15px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .af-sep { width: 1px; height: 20px; background: var(--app-line); flex: none; }
-.af-switch, .af-crumb {
+.af-switch {
   display: inline-flex; align-items: center; gap: 8px; min-height: 36px; padding: 0 4px 0 10px;
   border: 1px solid var(--app-line); border-radius: 8px; color: var(--app-ink); text-decoration: none; max-width: 300px;
 }
-.af-crumb { padding-right: 10px; }
-.af-crumb:hover { background: var(--app-hover); }
+/* F146: Back, at the top left of every editor, named after the room it leads to. */
+.af-back {
+  display: inline-flex; align-items: center; gap: 4px; flex: none; min-height: 36px; padding: 0 10px 0 4px; border-radius: 8px;
+  color: var(--app-ink); font-weight: 500; text-decoration: none; white-space: nowrap;
+}
+.af-back:hover { background: var(--app-hover); }
+.af-back:focus-visible { outline: 3px solid var(--app-acc); outline-offset: 2px; }
+/* Help in the editor's toolbar: over the page, below its button (above it from 900px, where the toolbar is at the foot). */
+.af-help { position: relative; }
+.af-help-panel {
+  position: absolute; right: 0; top: calc(100% + 8px); z-index: 6; display: grid; gap: 12px; width: 272px; padding: 16px; box-sizing: border-box;
+  border: 1px solid var(--app-line); border-radius: 10px; background: var(--app-panel); box-shadow: 0 12px 32px var(--app-shadow); line-height: 1.5;
+}
+.af-help-panel[hidden] { display: none; }
+.af-help-panel p { margin: 0; }
+.af-help-panel .af-panel-link { min-height: 44px; }
+.af-help-panel .af-panel-link:focus-visible { outline: 3px solid var(--app-acc); outline-offset: 2px; }
+/* The post's name, where a page has its switcher. */
+.af-editing { flex: 1 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 600; }
+/* The design and shared section editors: Back beside Puck's own header. */
+.af-editor-head { display: flex; align-items: stretch; background: var(--app-top); border-bottom: 1px solid var(--app-line); }
+.af-editor-head > .af-back { align-self: center; margin-left: 12px; }
+.af-editor-head > header { flex: 1 1 auto; min-width: 0; border-bottom: 0; }
 .af-switch-label { color: var(--app-mute); font-size: 13px; }
 .af-switch select {
   min-height: 34px; max-width: 220px; border: 0; background: transparent; color: var(--app-ink);
@@ -87,13 +108,16 @@
 @media (pointer: coarse), (max-width: 560px) {
   .af-button, .af-tools .st-button, .af-tools .crust-header-link, .af-publish { min-height: 44px; }
   .af-icon-button { width: 44px; height: 44px; }
+  .af-back { min-height: 44px; }
 }
 @media (max-width: 560px) {
   /* Audit A108: on a phone the status shrinks to its dot (the words stay for screen readers and the long-press tooltip), so
      someone writing a post can still see "kept" at a glance. A failure keeps its words. */
   .af-status:not(.af-status-danger) .af-status-text { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
   .af-status .af-dot { width: 10px; height: 10px; }
-  .af-where { order: 10; flex-basis: 100%; }
+  .af-where { order: -1; flex-basis: 100%; }
+  .af-help { position: static; }
+  .af-help-panel { right: 8px; top: 100%; }
   /* Audit A301: tighten the row so the light/dark switch stays beside Publish instead of dropping to its own line. */
   .af-top { gap: 4px; padding-inline: 8px; }
   .af-tools .st-button { padding-inline: 10px; }
@@ -108,12 +132,6 @@
 .af-panel { display: grid; gap: 10px; padding: 16px; font-family: var(--app-font); color: var(--app-ink); }
 .af-panel-title { margin: 0; font-size: 13px; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; color: var(--app-mute); }
 .af-panel-note { margin: 0; font-size: 13px; color: var(--app-mute); line-height: 1.5; }
-.af-panel-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; }
-.af-panel-list a {
-  display: grid; gap: 1px; padding: 8px 10px; border-radius: 8px; color: var(--app-ink); text-decoration: none;
-}
-.af-panel-list a:hover { background: var(--app-hover); }
-.af-panel-list small { color: var(--app-mute); font-size: 12px; }
 .af-panel-link {
   display: flex; align-items: center; min-height: 36px; padding: 0 12px; border: 1px solid var(--app-line-strong);
   border-radius: 8px; background: transparent; color: var(--app-ink); font: inherit; font-weight: 500; text-decoration: none; cursor: pointer; text-align: left;
@@ -139,23 +157,10 @@
 .af-media-link { justify-self: start; padding: 4px 0; border: 0; background: transparent; color: var(--app-acc-ink, var(--app-ink)); font: inherit; text-decoration: underline; cursor: pointer; }
 .af-panel button:disabled { opacity: 0.55; cursor: default; }
 
-/* F096: the two places (This page, Your site) */
+/* F096: a place in the editor's sidebar (This page, Publish) */
 .af-place { display: grid; gap: 10px; padding: 12px 16px 16px; font-family: var(--app-font); color: var(--app-ink); }
 .af-place > .af-panel, .af-place > .af-addsec { padding: 0; }
-.af-back {
-  display: inline-flex; align-items: center; gap: 6px; justify-self: start; min-height: 32px; padding: 0 10px 0 6px;
-  border: 0; border-radius: 8px; background: transparent; color: var(--app-acc-ink, var(--app-ink)); font: inherit; font-weight: 600; cursor: pointer;
-}
-.af-back:hover { background: var(--app-hover); }
 .af-add-section { gap: 8px; font-weight: 600; }
-.af-places { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
-.af-place-link {
-  display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 12px; width: 100%; min-height: 56px; padding: 10px 12px;
-  border: 1px solid var(--app-line-strong); border-radius: 10px; background: transparent; color: var(--app-ink); font: inherit; text-align: left; cursor: pointer;
-}
-.af-place-link:hover { background: var(--app-hover); }
-.af-place-link span { display: grid; gap: 2px; }
-.af-place-link small { color: var(--app-mute); font-size: 12px; line-height: 1.4; }
 .af-place :is(a, button):focus-visible { outline: 3px solid var(--app-acc); outline-offset: 2px; }
 .af-place h2[tabindex="-1"]:focus { outline: none; }
 
@@ -187,6 +192,8 @@ nav[class*="Nav"] > ul > li[class*="NavItem--mobileOnly"] { display: none; }
 .sn-shell { --sn-w: 224px; display: grid; grid-template-columns: var(--sn-w) minmax(0, 1fr); min-height: 100vh; }
 .sn-shell-folded { --sn-w: 72px; }
 .sn-main { min-width: 0; }
+/* F146: an editor has the whole window. */
+.sn-shell-alone { --sn-w: 0px; grid-template-columns: minmax(0, 1fr); }
 .sn {
   position: sticky; top: 0; align-self: start; height: 100vh; display: flex; flex-direction: column; box-sizing: border-box;
   padding: 10px; background: var(--app-panel); color: var(--app-ink); border-right: 1px solid var(--app-line);
@@ -253,6 +260,7 @@ nav[class*="Nav"] > ul > li[class*="NavItem--mobileOnly"] { display: none; }
 @media (max-width: 700px) {
   .sn-shell { display: block; }
   .sn-main { padding-bottom: 64px; }
+  .sn-shell-alone .sn-main { padding-bottom: 0; }
   .sn {
     position: fixed; inset: auto 0 0 0; top: auto; height: auto; flex-direction: row; padding: 4px 4px env(safe-area-inset-bottom, 0);
     border-right: 0; border-top: 1px solid var(--app-line); z-index: 50;
@@ -275,6 +283,12 @@ nav[class*="Nav"] > ul > li[class*="NavItem--mobileOnly"] { display: none; }
     grid-template-columns: var(--st-side) minmax(0, 1fr) 0;
     grid-template-rows: auto auto minmax(0, 1fr);
   }
+  /* F146: the design and shared section editors keep Puck's own header, which needs the whole width: in the sidebar's its
+     Save was cut off. */
+  .Puck [class*="_PuckLayout_"] [class*="_PuckLayout-inner_"]:has(.af-editor-head) {
+    --st-bar: 0px;
+    grid-template-areas: "header header header" "sidenav editor right" "left editor right";
+  }
   .Puck [class*="_PuckLayout--rightSideBarVisible_"] [class*="_PuckLayout-inner_"] {
     grid-template-columns: var(--st-side) minmax(0, 1fr) var(--puck-sidebar-right-width);
   }
@@ -295,6 +309,10 @@ nav[class*="Nav"] > ul > li[class*="NavItem--mobileOnly"] { display: none; }
     padding: 0 12px; gap: 4px; background: var(--app-top); border-top: 1px solid var(--app-line); border-right: 1px solid var(--app-line);
   }
   .Puck .af-tools > .af-divider { margin-left: auto; }
+  /* F146: "To replace" (a new template's sample words) takes a row of its own above the tools; beside Help it squeezed them. */
+  :root:not([data-studio-full]) .Puck [class*="_PuckLayout_"] [class*="_PuckLayout-inner_"]:has(.af-tools .ph-button) { --st-bar: 108px; }
+  :root:not([data-studio-full]) .Puck .af-top > .af-tools:has(.ph-button) { flex-wrap: wrap; align-content: center; row-gap: 8px; }
+  :root:not([data-studio-full]) .Puck .af-tools .ph-button { flex: 1 0 100%; justify-content: center; }
   /* The two places as tabs under the header. */
   .Puck [class*="_PuckLayout-nav_"] { border-right: 1px solid var(--app-line); border-bottom: 1px solid var(--app-line); background: var(--app-top); }
   .Puck [class*="_PuckLayout-nav_"] nav { display: block; }
@@ -306,6 +324,10 @@ nav[class*="Nav"] > ul > li[class*="NavItem--mobileOnly"] { display: none; }
   }
   .Puck [class*="_PuckLayout-nav_"] [class*="_NavItem-linkIcon_"] { width: 18px; height: 18px; }
   .Puck [class*="_PuckLayout-nav_"] [class*="_NavItem--active_"] > [class*="_NavItem-link_"] { border-bottom-color: var(--app-sun-line); color: var(--app-ink); font-weight: 600; }
+  /* In a post, Publish is a link to its own screen, not a tab here: "This page" would be a lone tab, which is no choice. */
+  .Puck [class*="_PuckLayout-inner_"]:has(a.af-publish) > [class*="_PuckLayout-nav_"] { display: none; }
+  .Puck .af-help-panel { top: auto; bottom: calc(100% + 12px); left: -120px; right: auto; }
+  :root[data-studio-full] .Puck .af-help-panel { left: 0; }
   /* The panel fills what is left, above the bar. */
   .Puck [class*="_Sidebar--left_"] { display: flex; padding-bottom: var(--st-bar); box-sizing: border-box; min-height: 0; }
   .Puck [class*="_Sidebar--left_"] + [class*="_Sidebar-resizeHandle_"] { display: none; }
@@ -324,3 +346,11 @@ nav[class*="Nav"] > ul > li[class*="NavItem--mobileOnly"] { display: none; }
   :root[data-studio-full] .Puck .af-tools > .af-divider { margin-left: 4px; }
 }
 .af-studio-toggle[aria-pressed="true"] { background: var(--app-sun-soft); color: var(--app-ink); box-shadow: inset 0 0 0 1px var(--app-sun-line); }
+/* F146: below that size there is no sidebar to hide, so its button made no difference. */
+@media (max-width: 899px) {
+  .af-studio-toggle, .af-tools > .af-divider { display: none; }
+}
+/* The section's name and Save have to fit; how many pages use it is on Save too. */
+@media (max-width: 1199px) {
+  .af-editor-head .ls-editing { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+}

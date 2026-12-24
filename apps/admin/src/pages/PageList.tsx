@@ -102,7 +102,6 @@ export function PageList({ allSites = false, siteName, rows, sourceNote, loadErr
         {/* F091: the Pages panel replaces the table; the editor's left bar shows the same panel. */}
         <section className="st-card">
           <PagesPanel
-            variant="screen"
             rows={rows}
             menu={menu}
             onMenuChange={onMenuChange}

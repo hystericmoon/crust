@@ -3,11 +3,6 @@
 .pp-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
 .pp-head h2 { margin: 0; }
 .pp-head h2:focus-visible { outline: 3px solid var(--app-acc); outline-offset: 2px; border-radius: 4px; }
-.pp-new {
-  min-height: 32px; padding: 0 12px; border: 1px solid var(--app-line-strong); border-radius: 8px;
-  background: transparent; color: var(--app-ink); font: inherit; font-size: 13px; font-weight: 500; cursor: pointer;
-}
-.pp-new:hover { background: var(--app-hover); }
 .pp-lede { margin: 0; }
 .pp-find { display: grid; gap: 4px; }
 .pp-find .st-input { width: 100%; max-width: none; }
@@ -19,7 +14,6 @@
 .pp-item.is-over { box-shadow: 0 -2px 0 var(--app-acc); }
 .pp-row { display: flex; align-items: center; gap: 8px; min-width: 0; padding: 6px 6px 6px 4px; border: 1px solid transparent; border-radius: 8px; }
 .pp-row:hover { background: var(--app-hover); }
-.pp-row.is-current { background: var(--app-acc-soft); border-color: var(--app-acc); }
 .pp-row[draggable="true"] { cursor: grab; }
 .pp-grip, .pp-more {
   flex: none; display: inline-flex; align-items: center; justify-content: center; min-width: 32px; min-height: 32px;
@@ -28,7 +22,7 @@
 .pp-grip { cursor: grab; }
 .pp-grip:hover, .pp-more:hover { background: var(--app-hover); color: var(--app-ink); }
 .pp-grip:disabled { cursor: default; opacity: 0.5; }
-.pp-grip:focus-visible, .pp-more:focus-visible, .pp-new:focus-visible,
+.pp-grip:focus-visible, .pp-more:focus-visible,
 .pp-menu :is(a, button):focus-visible, .pp-name a:focus-visible { outline: 3px solid var(--app-acc); outline-offset: 2px; }
 .pp-name { flex: 1; min-width: 0; display: grid; gap: 1px; }
 .pp-name a { color: var(--app-ink); font-weight: 500; text-underline-offset: 0.2em; overflow-wrap: anywhere; }
@@ -52,15 +46,10 @@
 .pp-menu .pp-danger { color: var(--app-danger); }
 .pp-menu [aria-disabled="true"] { opacity: 0.6; cursor: progress; }
 .pp-note, .pp-empty { padding: 6px 10px; font-size: 13px; color: var(--app-mute); }
-.pp-rail .st-lede, .pp-rail .st-status-inline, .pp-rail .st-error { font-size: 13px; }
-.pp-rail .pg-deleted { margin: 8px 0 0; padding: 0; border: 0; background: transparent; }
-.pp-rail .st-input { background: var(--app-bg); color: var(--app-ink); border: 1px solid var(--app-line-strong); }
-.pp-rail .pg-form { gap: 10px; }
 @media (max-width: 640px) { .pp-status { max-width: 6rem; } }
 /* Audit A309: on touch screens and phones every tap target in the list is 44px; dragging keeps its keyboard alternative (the Move buttons in the menu). */
 @media (pointer: coarse), (max-width: 640px) {
   .pp-grip, .pp-more { min-width: 44px; min-height: 44px; }
-  .pp-new { min-height: 44px; }
   .pp-name a { display: flex; align-items: center; min-height: 44px; }
   .pp-menu { margin-left: 0; }
   .pp-menu :is(a, button) { min-height: 44px; }

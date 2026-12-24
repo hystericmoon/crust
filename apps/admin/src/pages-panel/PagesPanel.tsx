@@ -4,10 +4,10 @@
  * menu". Reorder by dragging a row, or with the Up and Down arrow keys on its
  * grip, or with Move up / Move down in its menu. The dot is always paired with
  * words. Each page's menu holds its settings (title, search and sharing),
- * address, duplicate and delete. The same panel is the left bar's Pages panel
- * in the editor and the list on the home screen.
+ * address, duplicate and delete. It is the list on the Pages screen (F146: the
+ * editor no longer has its own copy).
  */
-import { placeholderSummary, type MenuLink, type Page } from "@crust/blocks";
+import { placeholderSummary, type MenuLink } from "@crust/blocks";
 import { useEffect, useId, useRef, useState, type KeyboardEvent } from "react";
 import type { DeletedPage } from "../api-client";
 import { DeleteDialog, focusAfterDialog, RenameDialog, type LinkingPage, type PageAction } from "../pages/PageActions";
@@ -15,22 +15,15 @@ import { FIND_FROM, matchesQuery, pageStatus } from "../pages/list-view";
 import type { PageRow } from "../pages/store";
 import { breakablePath, editHref, relinkedNote, settingsHref } from "./format";
 import { addPage, atKey, groupPages, moveBefore, moveStep, positionOf, sameAt, takeOut, type MenuEntry, type MenuPath } from "./model";
-import { NewPageForm } from "./NewPageForm";
 import { RecentlyDeleted } from "./RecentlyDeleted";
 
 export interface PagesPanelProps {
-  /** "rail": the editor's left panel. "screen": the card on the home screen. */
-  variant?: "rail" | "screen";
   /** null while loading. */
   rows: PageRow[] | null;
   /** The header menu; the pages it links to are "In the menu". */
   menu: MenuLink[];
   /** Saves a changed menu. Without it the panel only shows the groups. */
   onMenuChange?: (menu: MenuLink[]) => void | Promise<string | null | void>;
-  /** The page being edited, marked in the list. */
-  currentPath?: string;
-  /** For the page being edited, "Page settings" opens the panel here instead of following a link. */
-  onOpenSettings?: (row: PageRow) => void;
   sourceNote?: string;
   loadError?: string;
   onRetry?: () => void;
@@ -43,19 +36,14 @@ export interface PagesPanelProps {
   onDuplicate?: (row: PageRow) => PageAction;
   deleted?: DeletedPage[] | null;
   onRestore?: (page: DeletedPage) => Promise<string | null | { redirectNote: string }>;
-  /** With a create handler the panel has its own "New page" button (the editor's panel). */
-  onCreate?: (page: Page) => void;
 }
 
 type Drag = { kind: "in"; at: MenuPath } | { kind: "out"; row: PageRow };
 
 export function PagesPanel({
-  variant = "screen",
   rows,
   menu,
   onMenuChange,
-  currentPath,
-  onOpenSettings,
   sourceNote,
   loadError,
   onRetry,
@@ -68,7 +56,6 @@ export function PagesPanel({
   onDuplicate,
   deleted,
   onRestore,
-  onCreate,
 }: PagesPanelProps) {
   const id = useId();
   const [query, setQuery] = useState("");
@@ -79,9 +66,7 @@ export function PagesPanel({
   const [dialog, setDialog] = useState<{ kind: "rename" | "delete"; row: PageRow } | null>(null);
   const [busy, setBusy] = useState<string | null>(null);
   const [over, setOver] = useState<string | null>(null);
-  const [creating, setCreating] = useState(false);
   const headingRef = useRef<HTMLHeadingElement>(null);
-  const newRef = useRef<HTMLButtonElement>(null);
   const rootRef = useRef<HTMLDivElement>(null);
   const drag = useRef<Drag | null>(null);
   const focusGrip = useRef<string | null>(null);
@@ -256,7 +241,6 @@ export function PagesPanel({
     const menuId = `${id}-m-${row.path}`;
     const isOpen = open === row.path;
     const top = entry && entry.at.length === 1;
-    const settingsHere = onOpenSettings && row.path === currentPath;
     const choose = (fn: () => void) => () => {
       setOpen(null);
       fn();
@@ -271,7 +255,7 @@ export function PagesPanel({
         onDrop={top ? dropOnMenu(entry.at) : undefined}
       >
         <div
-          className={`pp-row${row.path === currentPath ? " is-current" : ""}`}
+          className="pp-row"
           draggable={canMenu && !!(top || !entry)}
           onDragStart={canMenu ? startDrag(entry ? { kind: "in", at: entry.at } : { kind: "out", row }) : undefined}
           onDragEnd={endDrag}
@@ -292,9 +276,7 @@ export function PagesPanel({
           ) : null}
           <span className={`pp-dot is-${status.key}`} aria-hidden="true" />
           <span className="pp-name">
-            <a href={editHref(row.path)} aria-current={row.path === currentPath ? "page" : undefined}>
-              {row.title || row.path}
-            </a>
+            <a href={editHref(row.path)}>{row.title || row.path}</a>
             <small>
               {breakablePath(row.path)}
               {entry?.under ? ` · in the “${entry.under}” dropdown` : ""}
@@ -328,13 +310,7 @@ export function PagesPanel({
             }}
           >
             <li>
-              {settingsHere ? (
-                <button type="button" onClick={choose(() => onOpenSettings(row))}>
-                  Page settings
-                </button>
-              ) : (
-                <a href={settingsHref(row.path)}>Page settings</a>
-              )}
+              <a href={settingsHref(row.path)}>Page settings</a>
             </li>
             {entry ? (
               <>
@@ -418,37 +394,12 @@ export function PagesPanel({
   };
 
   return (
-    <div ref={rootRef} className={`pp pp-${variant}`}>
+    <div ref={rootRef} className="pp">
       <div className="pp-head">
-        <h2 id={`${id}-h`} ref={headingRef} tabIndex={-1} className={variant === "rail" ? "af-panel-title" : undefined}>
+        <h2 id={`${id}-h`} ref={headingRef} tabIndex={-1}>
           Pages
         </h2>
-        {onCreate ? (
-          <button
-            ref={newRef}
-            type="button"
-            className="pp-new"
-            aria-expanded={creating}
-            aria-controls={`${id}-new`}
-            onClick={() => setCreating((c) => !c)}
-          >
-            New page
-          </button>
-        ) : null}
       </div>
-      {onCreate ? (
-        <div id={`${id}-new`} hidden={!creating}>
-          <NewPageForm
-            open={creating}
-            existing={all.map((r) => r.path)}
-            onCancel={() => {
-              setCreating(false);
-              newRef.current?.focus();
-            }}
-            onCreate={onCreate}
-          />
-        </div>
-      ) : null}
       {sourceNote ? <p className="st-lede pp-lede">{sourceNote}</p> : null}
       {loadError ? (
         <div className="pg-load-error">

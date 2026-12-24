@@ -1,6 +1,6 @@
-/** F100: Media from the site menu: all the site's photos on a screen of their own (the same panel the editor has). */
+/** F100: Media from the site menu: all the site's photos on a screen of their own (F146: the only place for them). */
 import { AppTopBar } from "../app-frame/AppTopBar";
-import { MediaPanel } from "../app-frame/rail";
+import { MediaPanel } from "./MediaPanel";
 
 export function MediaScreen() {
   return (

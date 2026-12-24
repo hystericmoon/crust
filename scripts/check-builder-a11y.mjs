@@ -61,8 +61,13 @@ const screens = [
   ["To replace, Change opens the header settings", "/#/edit?path=/", null, null, ["button:has(.ph-count)", "[data-ph-change]"], { samples: true }],
   // F142: the left menu, folded and wide, and its Help.
   ["menu folded, a name showing", "/#/posts", null, null, ['.sn-fold:has-text("Collapse menu")'], { wait: ".sn-fold" }],
-  ["menu wide in the editor", "/#/edit?path=/", null, null, ['.sn-fold:has-text("Collapse menu")', '.sn-fold:has-text("Expand menu")']],
+  ["menu wide again", "/#/posts", null, null, ['.sn-fold:has-text("Collapse menu")', '.sn-fold:has-text("Expand menu")'], { wait: ".sn-fold" }],
   ["menu Help", "/#/posts", null, null, ['.sn-foot button:has-text("Help")'], { wait: ".sn-fold" }],
+  // F146: the editors on their own, with Back; and Help in the toolbar.
+  ["editor Help", "/#/edit?path=/", null, null, [".af-help > button"]],
+  ["phone editor, Help", "/#/edit?path=/&mode=full", null, null, [".af-help > button"], { phone: true }],
+  ["shared section editor", "/#/section?id=cta", null, null, [], { shared: true, wait: ".af-editor-head" }],
+  ["phone shared section editor", "/#/section?id=cta", null, null, [], { shared: true, phone: true, wait: ".af-editor-head" }],
   ["post builder", "/#/post?slug=check-post", samplePost, null],
   ["template gallery", "/#/templates", null, null],
   ["template preview", "/#/templates", null, null, [".tp-card[id]"]],
@@ -135,9 +140,8 @@ const screens = [
   ["Settings", "/#/settings", null, null, [], { wait: ".se" }],
   ["Settings, web address open", "/#/settings?group=address", null, null, [], { wait: "#site-address" }],
   ["phone Settings", "/#/settings", null, null, [], { phone: true, wait: ".se" }],
-  // F091: the Pages panel in the left bar, and a page's menu open.
-  ["Pages panel", "/#/edit?path=/", null, null, ['[class*="NavItem-link"]:has-text("Your site")', '.af-place-link:has(strong:text-is("Pages"))', '.pp-group-title:has-text("In the menu")']],
-  ["Pages panel, page menu", "/#/edit?path=/", null, null, ['[class*="NavItem-link"]:has-text("Your site")', '.af-place-link:has(strong:text-is("Pages"))', 'button[aria-label^="More for"]', '.pp-menu']],
+  // F091, F146: a page's menu open, on the Pages screen.
+  ["Pages, page menu", "/#/", null, null, ['button[aria-label^="More for"]', '.pp-menu'], { wait: ".pp-item" }],
   // F098: the one full-screen gallery: opened from This page, a layout chosen, the Hero topic, and the Mine tab.
   ["layout gallery", "/#/edit?path=/", null, null, ['[class*="NavItem-link"]:has-text("This page")', '.af-add-section', "dialog[open]"]],
   ["layout gallery, Hero chosen", "/#/edit?path=/", null, null, ['[class*="NavItem-link"]:has-text("This page")', '.af-add-section', '.ag-filter-option:has-text("Hero")', ".lg-card-button"]],

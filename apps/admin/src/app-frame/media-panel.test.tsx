@@ -3,7 +3,7 @@ import type { MediaItem } from "@crust/blocks";
 import { cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { resetMediaStore } from "../media/store";
-import { MediaPanel } from "./rail";
+import { MediaPanel } from "../media/MediaPanel";
 
 const api = vi.hoisted(() => ({
   listMedia: vi.fn(),
@@ -27,7 +27,7 @@ beforeEach(() => {
 });
 afterEach(() => cleanup());
 
-describe("Media panel in the rail (audit A103)", () => {
+describe("Photo list (audit A103)", () => {
   it("lists every photo as a named, keyboard-reachable choice", async () => {
     render(<MediaPanel />);
     const photos = await screen.findAllByRole("radio");

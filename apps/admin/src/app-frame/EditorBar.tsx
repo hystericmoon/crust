@@ -10,6 +10,7 @@ import { PlaceholderChecklist } from "../placeholders/Checklist";
 import { usePanelToggle } from "../page-first/PageFirst";
 import { isDesktopWidth } from "../page-first/store";
 import { AppTopBar } from "./AppTopBar";
+import { EditorHelp } from "./EditorHelp";
 import { FrameIcon, type FrameIconName } from "./icons";
 import { useStudioFull } from "./studio";
 import type { SavePhase } from "./autosave";
@@ -28,6 +29,8 @@ export interface EditorFrame {
   devices?: Viewport[];
   /** F112: Publish opens in the sidebar (the page builder) instead of the pages screen. */
   publishHere?: boolean;
+  /** F146: this page in quick edit, for Help; a post has none. */
+  quickEdit?: string;
 }
 
 export const EditorFrameContext = createContext<EditorFrame>({ where: null, phase: "saved" });
@@ -122,7 +125,7 @@ function PreviewButton() {
 }
 
 export function EditorBar() {
-  const { where, phase, heading, publishHere } = useContext(EditorFrameContext);
+  const { where, phase, heading, publishHere, quickEdit } = useContext(EditorFrameContext);
   const getPuck = useGetPuck();
   return (
     <AppTopBar
@@ -135,6 +138,7 @@ export function EditorBar() {
           <DeviceToggle />
           <UndoRedoButtons />
           <PanelToggle />
+          <EditorHelp quickEdit={quickEdit} />
           <span className="af-divider" aria-hidden="true" />
           <SidebarToggle />
         </>

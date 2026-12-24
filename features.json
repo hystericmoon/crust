@@ -1542,7 +1542,8 @@
       "depends_on": ["F144"],
       "done_check": "npm test -- design && npm run typecheck && npm run check:builder",
       "passes": true,
-      "needs_review": true
+      "needs_review": true,
+      "reviewed": true
     },
     {
       "id": "F146",
@@ -1550,7 +1551,7 @@
       "description": "In the editor the site menu gives way to Back to where you came from, and the Your site tab goes. Everything in it has moved by then. Owner chose direction A on https://claude.ai/artifact/QacXLBECMEUHf8jd9hA33e and approved the eight steps on 2026-12-24 (docs/admin-redesign.md).",
       "depends_on": ["F145"],
       "done_check": "npm test -- app-frame && npm run typecheck && npm run check:builder",
-      "passes": false,
+      "passes": true,
       "needs_review": true
     },
     {

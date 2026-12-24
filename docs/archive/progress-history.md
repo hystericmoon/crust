@@ -1440,3 +1440,8 @@ Older entries: docs/archive/progress-history.md.
 - **2026-12-24, F142: the menu stays put** (step 1 of 8 of the admin redesign, `docs/admin-redesign.md`). One menu on every screen, with a button to
   collapse or expand it. **To try:** open a page and go back to Pages: the menu doesn't change. Collapse it, and point at an icon. **Next:** step 2,
   Settings gets its own page (F143), after he has tried this one. F139 still needs one save and publish from him.
+
+- **2026-12-24, F145: Design, part two** (step 4 of 8 of the admin redesign, `docs/admin-redesign.md`). Design has three more rows: Special pages (post, blog
+  and "Page not found"), Shared sections and Templates. Theme packs are inside Ready-made styles. **To try:** press Design, open Special pages and point at
+  each row: the preview shows it. Press Edit, then Back. Open Shared sections and Templates. Look at it on the phone too. **Next:** step 5, the editor is for
+  one page (F146), after he has tried this one. He passed Design, part one (F144). F139 still needs one save and publish from him.

@@ -44,11 +44,9 @@ describe("F095 look", () => {
     expect(uses).toEqual([":root .af-hero", ":root .af-hero:hover"]);
   });
 
-  it("plays the selection light once, then stops, and switches all motion off for reduce-motion", () => {
-    expect(look).toMatch(/animation: app-beam 1\.6s ease-out 1 forwards/);
+  it("never loops a motion, and switches it off for reduce-motion", () => {
     expect(look).not.toMatch(/infinite/);
     const reduce = look.slice(look.indexOf("prefers-reduced-motion"));
-    expect(reduce).toMatch(/animation: none/);
     expect(reduce).toMatch(/transition: none/);
   });
 
