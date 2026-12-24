@@ -5,7 +5,8 @@ import { act, cleanup, render, screen } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { stopInlineEdit } from "../inline-text/store";
 import { findById } from "./moves";
-import { handleKey, openKeyboardHelp, KeyboardRoot } from "./KeyboardEditing";
+import { handleKey, KeyboardRoot } from "./KeyboardEditing";
+import { openKeyboardHelp } from "./KeyboardHelp";
 
 vi.mock("@puckeditor/core", async (orig) => ({
   ...(await orig<typeof import("@puckeditor/core")>()),

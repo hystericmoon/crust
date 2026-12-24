@@ -36,7 +36,7 @@ describe("all sites: the level-1 menu", () => {
   });
 
   it("level 2 offers '← All sites' first, in the desktop app only", () => {
-    render(<SiteNav mode="list" hash="#/" desktop siteName="Harbour" />);
+    render(<SiteNav hash="#/" desktop siteName="Harbour" />);
     const first = within(screen.getByRole("navigation", { name: "Site" })).getAllByRole("link")[0]!;
     expect(first.textContent).toBe("All sites");
     expect(first.getAttribute("href")).toBe("#/sites");

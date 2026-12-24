@@ -46,14 +46,9 @@ describe("F118 sign-out is everywhere", () => {
   });
 
   it("is in the list screens' menu and the phone's More sheet", () => {
-    render(<SiteNav mode="list" />);
+    render(<SiteNav />);
     const hrefs = signOuts().map((a) => a.getAttribute("href"));
     expect(hrefs).toHaveLength(2);
     expect(new Set(hrefs)).toEqual(new Set([SIGN_OUT_URL]));
-  });
-
-  it("is in the editor's menu markup too (shown on the phone's More sheet; the narrow desktop rail hides it)", () => {
-    render(<SiteNav mode="rail" />);
-    expect(signOuts().length).toBeGreaterThan(0);
   });
 });

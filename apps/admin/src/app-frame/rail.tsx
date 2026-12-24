@@ -7,7 +7,7 @@
  */
 import { blocksPlugin, createUsePuck, Puck, type Plugin } from "@puckeditor/core";
 import { formatBytes, type MediaItem } from "@crust/blocks";
-import { openKeyboardHelp } from "../keyboard/KeyboardEditing";
+import { openKeyboardHelp } from "../keyboard/KeyboardHelp";
 import { openLayoutGallery } from "../layouts/library";
 import { useContext, useEffect, useMemo, useRef, useState } from "react";
 import { filterMedia } from "../media/MediaPicker";
@@ -482,7 +482,7 @@ export function railPlugins({ pages, hrefFor, quickEdit, pagesPanel, stylesPanel
             </a>
           ) : null}
           <p className="af-panel-note">Changes save on their own. Visitors see them after you press Publish.</p>
-          {/* F118: the editor's menu is a narrow rail with no room for Sign out; web only, like the list screens. */}
+          {/* F118: Sign out is here too, for phones, where the sheet takes the place of the menu; web only. */}
           {desktopContent() ? null : (
             <a className="af-panel-link" href={SIGN_OUT_URL}>
               Sign out

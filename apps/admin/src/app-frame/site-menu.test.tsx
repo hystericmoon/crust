@@ -22,11 +22,11 @@ describe("F100: the site menu on screens", () => {
     expect(screen.queryByRole("button", { name: /site menu/ })).toBeNull();
   });
 
-  it("Media is a screen of its own", async () => {
+  it("Photos is a screen of its own", async () => {
     location.hash = "#/media";
     render(<App />);
-    expect(await screen.findByRole("heading", { level: 1, name: "Media" })).toBeTruthy();
-    expect(within(screen.getByRole("navigation", { name: "Site" })).getByRole("link", { name: "Media" }).getAttribute("aria-current")).toBe("page");
+    expect(await screen.findByRole("heading", { level: 1, name: "Photos" })).toBeTruthy();
+    expect(within(screen.getByRole("navigation", { name: "Site" })).getByRole("link", { name: "Photos" }).getAttribute("aria-current")).toBe("page");
   });
 
   it("F117: the old settings address leads into the editor's Your site list, with no second list of groups", async () => {
@@ -71,12 +71,5 @@ describe("F100: the site menu on screens", () => {
     const nav = screen.getByRole("navigation", { name: "Site" });
     expect(within(nav).getByRole("link", { name: "Settings" }).getAttribute("aria-current")).toBe("page");
     expect(screen.getByRole("heading", { name: "Site settings" })).toBeTruthy();
-  });
-
-  it("the editor gets the narrow rail", async () => {
-    location.hash = "#/edit?path=/";
-    render(<App />);
-    await screen.findByRole("button", { name: "Undo" }, { timeout: 5000 });
-    expect(document.querySelector(".sn-shell-rail .sn-mode-rail")).not.toBeNull();
   });
 });

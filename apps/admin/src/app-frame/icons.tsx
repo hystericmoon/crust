@@ -13,6 +13,8 @@ const paths = {
   publish: "M12 15V4M7 9l5-5 5 5M4 15v5h16v-5",
   panel: "M3 4h18v16H3zM15 4v16",
   sidebar: "M3 4h18v16H3zM9 4v16",
+  collapse: "M3 4h18v16H3zM9 4v16M16.5 9l-3 3 3 3",
+  expand: "M3 4h18v16H3zM9 4v16M13.5 9l3 3-3 3",
   header: "M3 4h18v16H3zM3 9h18",
   footer: "M3 4h18v16H3zM3 15h18",
   sliders: "M4 7h9M17 7h3M15 5v4M4 17h3M11 17h9M9 15v4",
@@ -27,6 +29,7 @@ const paths = {
   history: "M4 12a8 8 0 108-8 8 8 0 00-6.5 3.3M5 3.5v4h4M12 8v4.5l3 2",
   people: "M9 11a4 4 0 100-8 4 4 0 000 8zM2 20c0-4 3-6 7-6s7 2 7 6M16 4a4 4 0 010 7M18.5 14.6c2.2 .9 3.5 2.7 3.5 5.4",
   help: "M12 3a9 9 0 100 18 9 9 0 000-18zM9.5 9a2.5 2.5 0 113.5 2.3c-.6.3-1 .9-1 1.6v.6M12 17h.01",
+  signout: "M14 4H5v16h9M10 12h11M17 8l4 4-4 4",
 } as const;
 
 export type FrameIconName = keyof typeof paths;

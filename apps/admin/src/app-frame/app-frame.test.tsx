@@ -150,10 +150,10 @@ describe("app frame: the top bar", () => {
 
   it("the left menu: one nav named Site with the six items, the current one marked", () => {
     setAppFrame({ desktop: false });
-    render(<SiteNav mode="list" hash="#/posts" />);
+    render(<SiteNav hash="#/posts" />);
     const nav = screen.getByRole("navigation", { name: "Site" });
     const names = within(nav).getAllByRole("link").map((l) => l.textContent);
-    expect(names).toEqual(["Pages", "Posts", "Layout", "Styles", "Media", "Settings", "Sign out"]);
+    expect(names).toEqual(["Pages", "Posts", "Photos", "Layout", "Styles", "Settings", "Sign out"]);
     expect(within(nav).getAllByRole("link", { current: "page" }).map((l) => l.textContent)).toEqual(["Posts"]);
     expect(within(nav).queryByText("Menus")).toBeNull();
     expect(within(nav).queryByText("Modules")).toBeNull();
@@ -161,7 +161,7 @@ describe("app frame: the top bar", () => {
 
   it("the left menu in the desktop app: All sites first in tab order after the skip button, and no signing out", () => {
     setAppFrame({ desktop: true });
-    render(<SiteNav mode="list" hash="#/" />);
+    render(<SiteNav hash="#/" />);
     const names = screen.getAllByRole("link").map((l) => l.textContent);
     expect(names[0]).toBe("All sites");
     expect(screen.getByRole("button", { name: "Skip to content" })).toBeTruthy();
@@ -169,9 +169,9 @@ describe("app frame: the top bar", () => {
     expect(screen.getByRole("link", { name: "All sites", hidden: false }).getAttribute("href")).toBe("#/sites");
   });
 
-  it("the phone's More button opens Media, Settings and All sites, and Escape closes it", () => {
+  it("the phone's More button opens Photos, Settings and All sites, and Escape closes it", () => {
     setAppFrame({ desktop: true });
-    render(<SiteNav mode="list" hash="#/" />);
+    render(<SiteNav hash="#/" />);
     const more = screen.getByRole("button", { name: "More" });
     expect(more.getAttribute("aria-expanded")).toBe("false");
     fireEvent.click(more);
@@ -198,7 +198,7 @@ describe("app frame: the top bar", () => {
     expect(navCurrent("#/edit?path=%2F&mode=full&place=settings")).toBe("settings");
     expect(navCurrent("#/edit?path=%2F&mode=full&place=blog")).toBe("pages");
     expect(navCurrent("#/sites")).toBeNull();
-    expect(navMode("#/edit?path=/")).toBe("rail");
+    expect(navMode("#/edit?path=/")).toBe("list"); // F142: the editor has the same menu
     expect(navMode("#/posts")).toBe("list");
     expect(navMode("#/sites")).toBe("list"); // web: no level 1
     expect(navMode("#/sites", true)).toBe("all");
@@ -207,7 +207,7 @@ describe("app frame: the top bar", () => {
   it("sizes its targets and has a phone bottom bar", () => {
     const css = readFileSync("apps/admin/src/app-frame/app-frame.css", "utf8");
     expect(css).toMatch(/\.sn-link \{[^}]*min-height: 44px/);
-    expect(css).toMatch(/\.sn-shell-rail \{ grid-template-columns: 72px/);
+    expect(css).toMatch(/\.sn-shell-folded \{ --sn-w: 72px/);
     expect(css).toMatch(/@media \(max-width: 700px\)[\s\S]*position: fixed/);
   });
 

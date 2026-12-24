@@ -59,6 +59,10 @@ const screens = [
   // F137: a template just applied: the open "To replace" list, with the header's and footer's sample words, and one of their fields.
   ["To replace list, every page and this page", "/#/edit?path=/", null, null, ["button:has(.ph-count)"], { samples: true }],
   ["To replace, Change opens the header settings", "/#/edit?path=/", null, null, ["button:has(.ph-count)", "[data-ph-change]"], { samples: true }],
+  // F142: the left menu, folded and wide, and its Help.
+  ["menu folded, a name showing", "/#/posts", null, null, ['.sn-fold:has-text("Collapse menu")'], { wait: ".sn-fold" }],
+  ["menu wide in the editor", "/#/edit?path=/", null, null, ['.sn-fold:has-text("Collapse menu")', '.sn-fold:has-text("Expand menu")']],
+  ["menu Help", "/#/posts", null, null, ['.sn-foot button:has-text("Help")'], { wait: ".sn-fold" }],
   ["post builder", "/#/post?slug=check-post", samplePost, null],
   ["template gallery", "/#/templates", null, null],
   ["template preview", "/#/templates", null, null, [".tp-card[id]"]],

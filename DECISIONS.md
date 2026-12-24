@@ -1035,3 +1035,16 @@ Owner chose 2A (https://claude.ai/artifact/XbbzAiXRsqKyso1Ef8cfYE). Code: `apps/
 
 - **He chose "clear rooms"** over "straight onto your site" (B) and "Write or Design" (C). Why, the order and the rules: `docs/admin-redesign.md`.
 - **Order of the steps:** the menu first (his first complaint). Settings and Design get their own pages before the editor's "Your site" tab goes, so nothing is ever without a home.
+- **He approved the eight steps** (2026-12-24): F142 to F149.
+
+## F142 The menu stays put (2026-12-24)
+
+- **Only the person changes the menu's shape.** The narrow rail in the editor is gone; `navMode` only tells the all-sites menu from a site's menu.
+- **Before they choose, the window's width decides** (1280 px and up: wide), on every screen alike. A wide menu and the editor's 380 px sidebar leave
+  too little of the site in a smaller window. The first press of the button settles it for that browser (`crust:menu`).
+- **The names beside collapsed icons are the items' own labels**, not a separate tooltip, so screen readers hear the same name in both shapes.
+  They show on hover and keyboard focus, the pointer can move onto them, and Escape hides them (WCAG 1.4.13).
+- **The button's words change** ("Collapse menu", "Expand menu"), so it has no `aria-expanded` as well: both together would say it twice.
+- **The count of changes left the menu's foot:** the top bar of the same screens already says it.
+- **Photos moved up** beside Pages and Posts, with a line before Layout, Styles and Settings: content first, then the whole site. The address stays `#/media`.
+- **Help opens a small panel** (how saving and publishing work, keyboard shortcuts). Sign out stays in the editor's own Help for phones, where the sheet replaces the menu.

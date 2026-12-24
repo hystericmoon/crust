@@ -1,7 +1,8 @@
 # Admin redesign: "Clear rooms"
 
 The owner chose direction A on 2026-12-24. Drawings: https://claude.ai/artifact/QacXLBECMEUHf8jd9hA33e (the plan is the top row).
-**Status: the eight steps wait for his approval. Nothing is in `features.json` yet; add them only when he says so.**
+**Status: he approved the eight steps on 2026-12-24. They are F142 to F149 in `features.json`. Step 1 (F142) is built; he tries each step before
+the next one starts.**
 
 The idea: one menu with five places (Pages, Posts, Photos, Design, Settings), each thing in one of them. The editor is for one page
 only. Publish is always at the top right.
