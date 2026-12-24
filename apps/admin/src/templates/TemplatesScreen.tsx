@@ -458,7 +458,7 @@ export function Thumbnail({ template }: { template: Template }) {
   }, []);
   return (
     <span className="tp-thumb" ref={boxRef} aria-hidden="true">
-      {html ? <iframe title={`${template.name}, home page`} tabIndex={-1} sandbox="" srcDoc={html} loading="lazy" style={{ transform: `scale(${scale})` }} /> : null}
+      {html ? <iframe title={`${template.name}, home page`} tabIndex={-1} sandbox="allow-same-origin" srcDoc={html} loading="lazy" style={{ transform: `scale(${scale})` }} /> : null}
     </span>
   );
 }

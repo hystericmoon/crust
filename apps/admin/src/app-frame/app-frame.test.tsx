@@ -215,6 +215,7 @@ describe("app frame: the top bar", () => {
 describe("app frame: the left icon bar", () => {
   it("F146: holds only what is about this page", () => {
     expect(railPlugins().map((p) => [p.name, p.label])).toEqual([["this-page", "This page"]]);
+    expect(railPlugins("post").map((p) => p.label)).toEqual(["This post"]);
   });
 });
 

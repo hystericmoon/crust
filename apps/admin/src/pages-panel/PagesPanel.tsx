@@ -311,6 +311,10 @@ export function PagesPanel({
             aria-expanded={isOpen}
             aria-controls={isOpen ? menuId : undefined}
             onClick={() => setOpen(isOpen ? null : row.path)}
+            // The keyboard is still here right after opening, so Escape has to work here too.
+            onKeyDown={(e) => {
+              if (e.key === "Escape" && isOpen) setOpen(null);
+            }}
           >
             <FrameIcon name="more" size={20} />
           </button>

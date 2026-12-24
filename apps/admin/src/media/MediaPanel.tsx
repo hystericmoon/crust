@@ -9,6 +9,7 @@ import { FrameIcon } from "../app-frame/icons";
 import { useLeaveGuard } from "../leave-guard";
 import { CENTRE, FocusPicker, sameFocus, type Focus } from "./FocusPicker";
 import { filterMedia } from "./MediaPicker";
+import { isLogoShaped } from "./PhotoGrid";
 import { ACCEPT } from "./shrink";
 import { addPhoto, describePhoto, loadMedia, removePhoto, savePhotoDetails, useMedia } from "./store";
 import { usedWords, whereHref } from "./where-used";
@@ -257,7 +258,7 @@ export function MediaPanel({ addRef, headingRef }: { addRef?: RefObject<AddPhoto
           <ul className="ph-grid" aria-label={`Photos (${shown.length})`}>
             {shown.map((p) => (
               <li key={p.file}>
-                <button type="button" className="ph-card" data-file={p.file} aria-current={p.file === selected ? "true" : undefined} onClick={() => open(p.file)}>
+                <button type="button" className={isLogoShaped(p) ? "ph-card is-logo" : "ph-card"} data-file={p.file} aria-current={p.file === selected ? "true" : undefined} onClick={() => open(p.file)}>
                   <img src={mediaSrc(p.file)} alt="" loading="lazy" decoding="async" style={p.focus ? { objectPosition: `${p.focus.x}% ${p.focus.y}%` } : undefined} />
                   <span className="ph-name">{nameOf(p)}</span>
                   <span className="ph-used">{usedWords(media.usage[p.file] ?? [])}</span>

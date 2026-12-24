@@ -9,6 +9,9 @@ import type { KeyboardEvent, RefObject } from "react";
 /** Columns in a CSS grid, for arrow keys up and down. */
 const columnsOf = (el: HTMLElement | null) => (el ? getComputedStyle(el).gridTemplateColumns.split(" ").filter(Boolean).length || 1 : 1);
 
+/** A strip far wider or taller than the tile: cropped to fill it, a logo shows two letters. Shown whole instead. */
+export const isLogoShaped = (p: Pick<MediaItem, "width" | "height">) => p.width > p.height * 2.2 || p.height > p.width * 2.2;
+
 export function PhotoGrid({
   items,
   selected,
@@ -57,7 +60,7 @@ export function PhotoGrid({
           type="button"
           role="radio"
           data-file={p.file}
-          className="mp-photo"
+          className={isLogoShaped(p) ? "mp-photo is-logo" : "mp-photo"}
           aria-checked={p.file === selected}
           tabIndex={p.file === tabStop ? 0 : -1}
           aria-label={p.alt ? p.alt : `${p.file} (needs alt text)`}

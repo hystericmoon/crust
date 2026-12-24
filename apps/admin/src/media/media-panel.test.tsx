@@ -4,6 +4,7 @@ import type { MediaItem } from "@crust/blocks";
 import { act, cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { resetMediaStore } from "./store";
+import { isLogoShaped } from "./PhotoGrid";
 import { MediaScreen } from "./MediaScreen";
 import { usedWords, whereHref } from "./where-used";
 
@@ -39,6 +40,14 @@ const details = () => screen.queryByRole("region", { name: "Photo details" });
 const description = () => screen.getByLabelText("What does it show?") as HTMLTextAreaElement;
 const type = (text: string) => fireEvent.change(description(), { target: { value: text } });
 const describeAs = (file: string, alt: string) => ({ ok: true, item: photo(file, alt) });
+
+describe("logos in the library", () => {
+  it("shows a strip whole, and crops only ordinary photos", () => {
+    expect(isLogoShaped({ width: 684, height: 82 })).toBe(true);
+    expect(isLogoShaped({ width: 1920, height: 1200 })).toBe(false);
+    expect(isLogoShaped({ width: 1280, height: 1600 })).toBe(false);
+  });
+});
 
 describe("Photos screen", () => {
   it("lists every photo with what it shows and where it is used, and labels only what is missing", async () => {

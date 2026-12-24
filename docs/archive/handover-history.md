@@ -1000,3 +1000,12 @@ https://claude.ai/artifact/L8fx2pEZUjjG5bAWLkfPLb. Waiting for his "add them" be
 
 - **F145 Design, part two done (2026-12-24, PR #189), passed by him the same day:** special pages, shared sections and templates in Design, theme packs in
   Ready-made styles. DECISIONS "F145".
+
+   - **Admin redesign:** he chose A, "clear rooms", and approved the eight steps (2026-12-24): F142 to F149, plan in `docs/admin-redesign.md`,
+     drawn on https://claude.ai/artifact/QacXLBECMEUHf8jd9hA33e. All eight are built. **He hasn't tested any step** (his earlier passes in chat were
+     not tests) and said: finish everything, run a full end-to-end test, he tries it all at the end. So test the
+     whole admin (every screen, phone, dark, keyboard, desktop app), fix what comes up, then give him one short list to try. F148 and F149
+     are both in PR #192: he asked to save everything for a clear while F148's CI still ran. **The end-to-end test hasn't started.** It covers: every
+     room in the web and desktop app; create, edit, move and delete a page and a post; design, settings, photos, publish; phone, dark, keyboard.
+     `scripts/audit/capture.mjs` and `scripts/check-builder-a11y.mjs` have mocked data to start from. Code for F148:
+     `pages-panel/PagesPanel.tsx` (the list), `posts/PostList.tsx`, `thumbs/` (the small pictures). F149: `media/MediaPanel.tsx`, `media/where-used.ts`.

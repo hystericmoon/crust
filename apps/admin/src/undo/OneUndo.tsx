@@ -34,8 +34,27 @@ function showEntry(getPuck: () => PuckApi, index: number) {
   after.dispatch({ type: "setUi", ui: { ...ui, itemSelector, field: { ...ui.field, focus: null } }, recordHistory: false });
 }
 
-/** Undo or redo one step. A focused control that disappears with the change hands the focus to the Undo button. */
+/** Puck writes an edit into its history a quarter of a second after it is made. */
+const RECORD_MS = 300;
+/** Whether the page has an edit that isn't in the history yet; set while the builder is open. */
+let unrecorded: () => boolean = () => false;
+let waiting: ReturnType<typeof setTimeout> | undefined;
+
+/**
+ * Undo or redo one step. Pressed right after an edit, it waits until that edit is recorded; it would otherwise be
+ * skipped, and the edit before it taken back.
+ */
 export function step(direction: Direction) {
+  if (waiting) return;
+  if (!unrecorded()) return stepNow(direction);
+  waiting = setTimeout(() => {
+    waiting = undefined;
+    stepNow(direction);
+  }, RECORD_MS);
+}
+
+/** Does the step. A focused control that disappears with the change hands the focus to the Undo button. */
+function stepNow(direction: Direction) {
   const focused = document.activeElement;
   if (!(direction === "undo" ? timeline.undo() : timeline.redo())) {
     announce(direction === "undo" ? "Nothing to undo." : "Nothing to redo.");
@@ -96,9 +115,17 @@ export function PageUndoWatcher() {
       showEntry(getPuck, direction === "undo" ? at - 1 : at);
       return true;
     });
+    unrecorded = () => {
+      const { appState, history } = getPuck();
+      const last = history.histories[history.index]?.state.data;
+      return !!last && last !== appState.data && JSON.stringify(last) !== JSON.stringify(appState.data);
+    };
     return () => {
       release();
       timeline.dropPage();
+      unrecorded = () => false;
+      clearTimeout(waiting);
+      waiting = undefined;
     };
   }, [getPuck]);
   useEffect(() => installUndoKeys(document), []);

@@ -941,7 +941,7 @@ function PostBuilder({ slug, githubOn, onSaved }: { slug: string; githubOn: bool
     },
     noun: "post",
   });
-  const plugins = useMemo(() => railPlugins(), []);
+  const plugins = useMemo(() => railPlugins("post"), []);
 
   if (post === undefined) return <Loading />;
   if (post === null) {

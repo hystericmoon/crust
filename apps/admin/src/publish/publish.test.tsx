@@ -63,6 +63,23 @@ describe("publish panel", () => {
     expect(screen.getByText("Publishing…", { selector: "strong" })).toBeTruthy();
   });
 
+  it("keeps watching until the new publish is listed, also when that takes a while and it is over by then", async () => {
+    let runs = [run("completed", "success")];
+    vi.stubGlobal("fetch", vi.fn(async (_url: string, init?: RequestInit) => new Response(JSON.stringify(init?.method === "POST" ? { ok: true } : { ok: true, runs }), { headers: { "Content-Type": "application/json" } })));
+    vi.useFakeTimers({ shouldAdvanceTime: true });
+    const finished = vi.fn();
+    render(<PublishPanel githubOn siteUrl="https://site.dev" onFinished={finished} />);
+    const wait = (ms: number) => act(async () => void (await vi.advanceTimersByTimeAsync(ms)));
+    await wait(10);
+    await act(async () => screen.getByRole("button", { name: "Publish site" }).click());
+    await wait(8000);
+    expect(screen.getByRole("button", { name: "Publishing…" })).toBeTruthy();
+    runs = [{ ...run("completed", "success"), id: 2 }, ...runs];
+    await wait(11_000);
+    expect(screen.queryByRole("button", { name: "Publishing…" })).toBeNull();
+    expect(finished).toHaveBeenCalledTimes(1);
+  });
+
   it("shows why publishing couldn't start", async () => {
     vi.stubGlobal(
       "fetch",

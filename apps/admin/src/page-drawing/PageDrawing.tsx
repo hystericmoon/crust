@@ -3,13 +3,14 @@
  * - Hover or focus a box and its block is outlined on the canvas; hover a block on the canvas and its box lights up.
  * - Click (or Enter/Space) selects the block; its settings open in the sidebar (F099).
  * - Keyboard: a WAI-ARIA tree. Up/Down walk, Right opens or goes in, Left folds or goes out, Home/End,
- *   Alt+Up/Down moves the block (the same moves as the canvas toolbar, so nothing is drag-only; WCAG 2.5.7).
+ *   Alt+Up/Down moves the block (the same moves as the canvas toolbar, so nothing is drag-only; WCAG 2.5.7),
+ *   Delete removes the box the keyboard is on (Puck's own Delete would remove whichever block was last selected).
  * - A dot marks the sections changed since the page was opened.
  */
 import { createUsePuck, useGetPuck, type Data } from "@puckeditor/core";
 import { useCallback, useEffect, useMemo, useRef, useState, type KeyboardEvent, type ReactNode } from "react";
 import { announce, select } from "../keyboard/KeyboardEditing";
-import { planMove } from "../keyboard/moves";
+import { findById, planMove } from "../keyboard/moves";
 import { clearReturn, takeReturn } from "./return";
 import "./page-drawing.css";
 import { changedSections, drawPage, parentOf, spokenExtra, walkOrder, type DrawNode } from "./tree";
@@ -17,6 +18,9 @@ import { changedSections, drawPage, parentOf, spokenExtra, walkOrder, type DrawN
 const usePuck = createUsePuck();
 
 const FIND = "data-crust-find";
+
+/** Whether the box `key` is `node` or somewhere inside it. */
+const within = (node: DrawNode, key: string): boolean => node.key === key || node.children.some((c) => within(c, key));
 
 function canvasDoc(): Document | null {
   return document.querySelector<HTMLIFrameElement>("iframe#preview-frame")?.contentDocument ?? null;
@@ -127,8 +131,28 @@ export function PageDrawing() {
     goTo(node.key);
   };
 
+  const remove = (node: DrawNode) => {
+    const puck = getPuck();
+    const at = node.kind === "column" ? null : findById(puck.appState.data as Data, node.blockId);
+    if (!at) {
+      announce(`${node.label} can't be deleted on its own.`);
+      return;
+    }
+    // The keyboard goes to the box after it, or before it when it was the last.
+    const i = order.findIndex((n) => n.key === node.key);
+    const next = order.slice(i + 1).find((n) => !within(node, n.key)) ?? order[i - 1];
+    findOnCanvas(null);
+    select(getPuck, null);
+    puck.dispatch({ type: "remove", index: at.index, zone: at.zone });
+    announce(`${node.label} deleted. Undo brings it back.`);
+    if (next) goTo(next.key);
+    else requestAnimationFrame(() => document.querySelector<HTMLElement>(".af-add-section")?.focus());
+  };
+
   const onKeyDown = (e: KeyboardEvent<HTMLDivElement>) => {
-    const i = order.findIndex((n) => n.key === current);
+    // The box the key was pressed on, not the last one drawn as current: Delete must never take another one.
+    const pressed = (e.target as HTMLElement).closest<HTMLElement>("[data-key]")?.dataset.key ?? current;
+    const i = order.findIndex((n) => n.key === pressed);
     const node = order[i];
     if (!node) return;
     const open = node.children.length > 0 && !folded.has(node.key);
@@ -146,7 +170,8 @@ export function PageDrawing() {
       if (open) toggle(node.key, false);
       else goTo(parentOf(nodes, node.key)?.key);
     } else if (e.key === "Enter" || e.key === " ") pick(node);
-    else handled = false;
+    else if (e.key === "Delete") remove(node);
+    else if (e.key !== "Backspace") handled = false;
     if (handled) {
       e.preventDefault();
       e.stopPropagation();
@@ -229,7 +254,7 @@ export function PageDrawing() {
       <div ref={tree} role="tree" aria-label="The page, top to bottom" className="pd-tree" onKeyDown={onKeyDown}>
         {draw(nodes)}
       </div>
-      <p className="pd-keys">Arrows walk the page, Enter opens settings, Alt+Up or Down moves.</p>
+      <p className="pd-keys">Arrows walk the page, Enter opens settings, Alt+Up or Down moves, Delete removes.</p>
     </div>
   );
 }

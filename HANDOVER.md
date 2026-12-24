@@ -13,9 +13,9 @@ message the owner asked for every time). Content JSON: `crust-content-format`.
 The message after every `/clear` stays the same: "Read HANDOVER.md on
 branch <branch> and continue".
 
-Last updated: 2026-12-24 (F149, Photos, is built: the admin redesign is complete; next an end-to-end test by Claude); branch `ccr-d50f7e80-weuq18`.
+Last updated: 2026-12-24 (end-to-end test of the admin done, eleven fixes; he tries it himself next); branch `ccr-d50f7e80-weuq18`.
 
-## Now: an end-to-end test of the whole admin by Claude; F139 and the client mode settings are still open
+## Now: finish F139 with him, then the client mode settings, one step at a time, waiting for his "ok" after each
 
 1. **F139** Google sign-in: **his setup is done** (all 4 steps, 2026-12-23); the live sign-in page shows Google and the email code.
    - Built: "Your sign-in has run out" replaces the wrong "check your connection" (DECISIONS "F139"). `passes` is still false.
@@ -24,14 +24,8 @@ Last updated: 2026-12-24 (F149, Photos, is built: the admin redesign is complete
    - Open: his Google address differs from his Claude account's address. Ask whether he added it to the Crust admin policy or it was there
      already; every address he signs in with has to be in `OWNER_EMAIL` (item 2). Never write his addresses in this public repository.
    - After F139: guide him one step at a time through docs/setup-client-mode.md (item 2), waiting for his "ok" after each.
-   - **Admin redesign:** he chose A, "clear rooms", and approved the eight steps (2026-12-24): F142 to F149, plan in `docs/admin-redesign.md`,
-     drawn on https://claude.ai/artifact/QacXLBECMEUHf8jd9hA33e. All eight are built. **He hasn't tested any step** (his earlier passes in chat were
-     not tests) and said: finish everything, run a full end-to-end test, he tries it all at the end. So test the
-     whole admin (every screen, phone, dark, keyboard, desktop app), fix what comes up, then give him one short list to try. F148 and F149
-     are both in PR #192: he asked to save everything for a clear while F148's CI still ran. **The end-to-end test hasn't started.** It covers: every
-     room in the web and desktop app; create, edit, move and delete a page and a post; design, settings, photos, publish; phone, dark, keyboard.
-     `scripts/audit/capture.mjs` and `scripts/check-builder-a11y.mjs` have mocked data to start from. Code for F148:
-     `pages-panel/PagesPanel.tsx` (the list), `posts/PostList.tsx`, `thumbs/` (the small pictures). F149: `media/MediaPanel.tsx`, `media/where-used.ts`.
+   - **Admin redesign (F142 to F149) and the end-to-end test are done** (DECISIONS "End-to-end test"; `npm run check:e2e`). He got one short list to try
+     everything himself; he hasn't tested any step yet. Record a Pass only when he says he tested it.
 2. **F141 client mode** is built (DECISIONS "F141"). It switches on with two settings only he can make (docs/setup-client-mode.md). When he
    says "done": the editor has to be deployed once more (any merge to main does it), then check that he still gets the builder and that
    People shows him as owner. Code: `apps/admin/src/client/`, `server/people.ts`, `server/client.ts`.
@@ -104,7 +98,7 @@ The main session's model per feature. Helpers always run on Sonnet 5.6 (CLAUDE.m
 
 ## Where things stand
 
-- **main** has everything through F147; F148 and F149 come with PR #192. **One PR per feature**; the session branch is brought up to date from main after each merge.
+- **main** has everything through F149; the end-to-end test and its fixes come with the PR from this branch. **One PR per feature**; the session branch is brought up to date from main after each merge.
 - **Merge and publish are automatic** since 2026-11-11 (`automerge.yml`; label a PR `hold` to stop it).
 - **Live site** https://crust-site.pages.dev. **Admin** https://crust-admin.pages.dev (main). Preview of the session
   branch: https://ccr-d50f7e80-weuq18.crust-admin.pages.dev (can't save).
