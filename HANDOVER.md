@@ -27,7 +27,9 @@ Last updated: 2026-12-24 (F143, the Settings page, is built; F139 waits for a sa
    - **Admin redesign:** he chose A, "clear rooms", and approved the eight steps (2026-12-24): F142 to F149, plan in `docs/admin-redesign.md`,
      drawn on https://claude.ai/artifact/QacXLBECMEUHf8jd9hA33e. F142 (the menu) passed; F143 (Settings) is built. **He tries each step
      before the next starts**; then F144, Design part one. Code: `settings/SettingsScreen.tsx`, `settings-screen.css`; old addresses in
-     `app-frame/SiteNav.tsx` (`legacySettingsHash`). Both steps are in PR #186.
+     `app-frame/SiteNav.tsx` (`legacySettingsHash`). Both steps are live (PR #186).
+     Two open choices are drawn for him before F144: how the Design list is grouped, and Esc on the phone menu (A-02):
+     https://claude.ai/artifact/Wv1jJsijACYe7C6BwsH8Mw. DECISIONS "F143".
 2. **F141 client mode** is built (DECISIONS "F141"). It switches on with two settings only he can make (docs/setup-client-mode.md). When he
    says "done": the editor has to be deployed once more (any merge to main does it), then check that he still gets the builder and that
    People shows him as owner. Code: `apps/admin/src/client/`, `server/people.ts`, `server/client.ts`.

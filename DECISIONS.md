@@ -1062,4 +1062,7 @@ Owner chose 2A (https://claude.ai/artifact/XbbzAiXRsqKyso1Ef8cfYE). Code: `apps/
 - **Addresses:** `#/settings` is the page and `?group=address|people|template|theme-pack` lands on a part. Other groups still lead to Styles or Layout; `place=settings` and `place=people` lead here.
 - **Desktop app:** "Where it publishes" in place of People.
 - **The builder scan failed once in CI on F142** (contrast, in the old dialog, opened by accident by the scan's click on `.sp-head`); it passed in seven local runs. The dialog and that button are gone, and the save bar here has a solid background. F143 therefore went into the same PR (#186).
-- **Known gap:** `scripts/audit/capture.mjs` still looks for the settings screen that F117 removed (S47 to S58, S69). Fix it with the next audit, once Design exists.
+- **`scripts/audit/capture.mjs`** still looked for the settings screen that F117 removed (S47 to S58, S69). Repaired the same day: they open Styles, header, footer
+  and the Settings page; all twelve were reached on desktop in light. F144 will move the Styles ones again.
+- **A-02 (Esc closes the phone menu) needs the owner.** The script for it would be on every page with a menu, against milestone 8's "no JavaScript on pages
+  that don't use an interactive block". Not built; the options are drawn for him.
