@@ -13,7 +13,7 @@ message the owner asked for every time). Content JSON: `crust-content-format`.
 The message after every `/clear` stays the same: "Read HANDOVER.md on
 branch <branch> and continue".
 
-Last updated: 2026-12-25 (logo picked, "Pause motion" live in the footer, dashboard half built); branch `ccr-d50f7e80-weuq18`.
+Last updated: 2026-12-25 (logo picked, "Pause motion" live in the footer, dashboard built, checks left); branch `ccr-d50f7e80-weuq18`.
 
 ## Checkpoint (2026-12-25): F150, BoardUI base and dashboard, is started
 
@@ -21,17 +21,17 @@ Last updated: 2026-12-25 (logo picked, "Pause motion" live in the footer, dashbo
 - **Logo picked (2026-12-25):** A4 Quarters in lime #D2FF3C and black #11140A. Files: `brand/logo/`, drawn by `node brand/build.mjs`; `brand/icons.py`
   (Pillow) makes the desktop icons and favicon. Kit page: https://claude.ai/artifact/HjLeqqHxny23mChqHzbR8s (design/brand-kit-2026-12-25). Icons are swapped in the editor, website and desktop app; screens are not restyled yet.
   Editor accent: lime marks where you are, main buttons are black (dark look: lime button, black words). Never lime text on white.
-- **Done (local commit "F150 in progress", not pushed until PR #200 has merged and the tests pass):** `#/` is the dashboard, Pages is `#/pages`. BoardUI parts are
-  in `apps/admin/src/boardui` (README there), the screen in `apps/admin/src/dashboard`. Checked by eye in light, dark and phone with made-up API answers.
-  `BoardScreen` puts the stylesheet on the page only while a BoardUI screen is open, so it never reaches the editor's canvas.
+- **Built for F150:** `#/` is the dashboard, Pages is `#/pages`, tests and e2e scripts follow (`dashboard/dashboard.test.tsx` is new). BoardUI parts are in
+  `apps/admin/src/boardui` (README there); `BoardScreen` puts their stylesheet on the page only while such a screen is open, so it never reaches the canvas.
+  Menu, top bar and every old screen are in black and lime through `--app-*` (app-theme.css: `--app-pri` main button, `--app-sun` lime for where you are,
+  `--app-acc` olive for links and focus on white). Inter comes from @fontsource-variable/inter (fonts.ts; licence in public/). Frame icons are Remix, the
+  current menu item filled; the Quarters mark is in the menu's head. Phone: figures two by two, changes as a list. Looked at in light, dark and phone.
 - **Left for F150:**
-  1. 12 tests still expect Pages at `#/` (app-frame, editor-alone, site-menu, page-first, pages, phone-sheet, publish-shortcut, tidy-up): update them. Also
-     `scripts/e2e/{publish,phone,trouble,checklist,keyboard,desktop}.ts`, `scripts/check-builder-a11y.mjs` (add the dashboard, also phone and dark) and `scripts/audit/capture.mjs`.
-  2. New tests: `dashboard/` (figures and screen) and one that the BoardUI sheet leaves the page with the screen.
-  3. Restyle the menu and top bar through `--app-*` in app-theme.css: neutral ink, lime #D2FF3C for the current item, black Publish (lime in dark) instead of
-     yellow, Inter, Remix icons, the Quarters mark in the menu's head. app-theme-contrast, app-look and fonts tests follow.
-  4. Phone: the four figures in two columns; the changes table runs off the side, so show a list there. "Dashboard" is tight in the six-item bar.
-  5. Check the desktop app's All sites and that no BoardUI style is in the editor's canvas; then done_check, DECISIONS, CHANGELOG, own PR.
+  1. `npm run check:builder` was still running at the last save: run it, fix what is serious (dashboard rows are new).
+  2. `npm run check:e2e` has not run on this work. Also look at the desktop app's All sites in the new look.
+  3. done_check, scripts/verify.sh, `passes: true`, DECISIONS, CHANGELOG, PROGRESS. Then take the `hold` label off its PR (put there because
+     green PRs merge and go live by themselves, and this one isn't finished).
+  4. After PR #200 (logo): start "Publish home" from main, so the website's tab icon goes live.
 - `@remixicon/react` stays pinned to 4.8.0 (later versions have a licence we can't use). No visitor numbers.
 
 ## Now: finish F139 with him, then the client mode settings, one step at a time, waiting for his "ok" after each

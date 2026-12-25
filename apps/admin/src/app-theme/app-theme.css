@@ -3,8 +3,9 @@
    :root, dark under :root[data-app-theme="dark"]. The site being edited (the
    canvas and the previews) keeps its own design; nothing here styles it.
 
-   Violet (--app-acc) is only for selection, active, focus and links. The
-   primary button is ink-black in light and white in dark (--app-pri).
+   F150, the cRust brand: neutral greys, black and lime (#D2FF3C). Lime (--app-sun) is a surface with black words
+   that marks where you are; on white it is never a word or a line, --app-sun-line and --app-acc (links, focus,
+   selection) are its dark olive there. The main button is black, and lime in the dark look (--app-pri).
    Every text pair is at least 4.5:1 and every boundary that matters (field
    borders, focus ring, selection) at least 3:1 in both themes: checked by
    app-theme-contrast.test.ts.
@@ -15,41 +16,37 @@
    scheme for native controls is set with <meta name="color-scheme"> (see
    index.html and theme.ts), which Puck doesn't copy. */
 
-/* Sidebar studio (F107, Milestone 12): marine ink, cool silver, white panels and
-   one sodium-yellow highlight for selection and Publish, always with dark text.
-   Schibsted Grotesk (SIL OFL 1.1) comes with the site fonts (F070), served at
-   /fonts/; installAppFonts (fonts.ts) adds its @font-face rules, so the desktop
-   app needs no network. --app-mono is only for code. */
+/* Inter (SIL OFL 1.1) is bundled with the app; installAppFonts (fonts.ts) adds its @font-face rules, so the desktop app needs no network. --app-mono is only for code. */
 
 /* app-theme:light */
 :root {
-  --app-font: "Schibsted Grotesk", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --app-font: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
   --app-mono: ui-monospace, Menlo, Consolas, monospace;
 
   --app-bg: #ffffff;
   --app-top: #ffffff;
   --app-panel: #ffffff;
-  --app-raised: #edf0f2;
-  --app-fill: rgba(13, 43, 62, 0.04);
-  --app-hover: rgba(13, 43, 62, 0.07);
-  --app-line: rgba(13, 43, 62, 0.12);
-  --app-line-strong: #7a8a96;
-  --app-ink: #0d2b3e;
-  --app-mute: #4f6170;
-  --app-acc: #1d5a86;
-  --app-acc-hover: #154768;
+  --app-raised: #f5f5f5;
+  --app-fill: rgba(17, 20, 10, 0.03);
+  --app-hover: rgba(17, 20, 10, 0.06);
+  --app-line: rgba(17, 20, 10, 0.12);
+  --app-line-strong: #7d7f79;
+  --app-ink: #11140a;
+  --app-mute: #5c5e58;
+  --app-acc: #4b6200;
+  --app-acc-hover: #384a00;
   --app-acc-fg: #ffffff;
-  --app-acc-soft: rgba(29, 90, 134, 0.08);
-  --app-pri: #0d2b3e;
-  --app-pri-hover: #1d4560;
+  --app-acc-soft: rgba(210, 255, 60, 0.35);
+  --app-pri: #11140a;
+  --app-pri-hover: #2f3423;
   --app-pri-fg: #ffffff;
-  --app-sun: #f0a500;
-  --app-sun-hover: #ffb81f;
-  --app-sun-fg: #1b1300;
-  --app-sun-soft: #fff1cc;
-  --app-sun-line: #a86f00;
-  --app-canvas: #edf0f2;
-  --app-dot: rgba(13, 43, 62, 0.07);
+  --app-sun: #d2ff3c;
+  --app-sun-hover: #dcff66;
+  --app-sun-fg: #11140a;
+  --app-sun-soft: #f1ffc9;
+  --app-sun-line: #5f7c00;
+  --app-canvas: #f0f0f0;
+  --app-dot: rgba(17, 20, 10, 0.07);
   --app-warn: #9a3b0b;
   --app-warn-hover: #7a2e08;
   --app-warn-fg: #ffffff;
@@ -60,48 +57,48 @@
   --app-danger-soft: #fef3f2;
   --app-ok: #0b6b37;
   --app-ok-soft: #e4f4ea;
-  --app-shadow: rgba(13, 43, 62, 0.16);
-  --app-backdrop: rgba(8, 18, 26, 0.55);
+  --app-shadow: rgba(17, 20, 10, 0.14);
+  --app-backdrop: rgba(10, 12, 6, 0.55);
 }
 
 /* app-theme:dark */
 :root[data-app-theme="dark"] {
-  --app-bg: #0e1a22;
-  --app-top: #0e1a22;
-  --app-panel: #132029;
-  --app-raised: #1a2b36;
+  --app-bg: #121212;
+  --app-top: #121212;
+  --app-panel: #171717;
+  --app-raised: #262626;
   --app-fill: rgba(255, 255, 255, 0.04);
   --app-hover: rgba(255, 255, 255, 0.07);
-  --app-line: rgba(255, 255, 255, 0.1);
-  --app-line-strong: #6f8494;
-  --app-ink: #e6edf2;
-  --app-mute: #9fb0bc;
-  --app-acc: #8ec2f2;
-  --app-acc-hover: #b3d6f6;
-  --app-acc-fg: #0e1a22;
-  --app-acc-soft: rgba(142, 194, 242, 0.14);
-  --app-pri: #e6edf2;
-  --app-pri-hover: #c9d6df;
-  --app-pri-fg: #0e1a22;
-  --app-sun: #f0a500;
-  --app-sun-hover: #ffb81f;
-  --app-sun-fg: #1b1300;
-  --app-sun-soft: #3a2e0f;
-  --app-sun-line: #f0a500;
-  --app-canvas: #0b151c;
+  --app-line: rgba(255, 255, 255, 0.12);
+  --app-line-strong: #7f7f7f;
+  --app-ink: #fafafa;
+  --app-mute: #a8a8a8;
+  --app-acc: #d2ff3c;
+  --app-acc-hover: #e2ff8a;
+  --app-acc-fg: #11140a;
+  --app-acc-soft: rgba(210, 255, 60, 0.14);
+  --app-pri: #d2ff3c;
+  --app-pri-hover: #dcff66;
+  --app-pri-fg: #11140a;
+  --app-sun: #d2ff3c;
+  --app-sun-hover: #dcff66;
+  --app-sun-fg: #11140a;
+  --app-sun-soft: #2b3411;
+  --app-sun-line: #d2ff3c;
+  --app-canvas: #0a0a0a;
   --app-dot: rgba(255, 255, 255, 0.06);
   --app-warn: #ffb27a;
   --app-warn-hover: #ffc9a3;
-  --app-warn-fg: #0e1a22;
+  --app-warn-fg: #11140a;
   --app-warn-soft: rgba(255, 178, 122, 0.12);
   --app-danger: #ff8f7a;
   --app-danger-hover: #ffb2a3;
-  --app-danger-fg: #0e1a22;
+  --app-danger-fg: #11140a;
   --app-danger-soft: rgba(255, 143, 122, 0.12);
   --app-ok: #6fd39c;
   --app-ok-soft: rgba(111, 211, 156, 0.12);
   --app-shadow: rgba(0, 0, 0, 0.5);
-  --app-backdrop: rgba(3, 8, 12, 0.7);
+  --app-backdrop: rgba(0, 0, 0, 0.7);
 }
 
 /* Puck's chrome (side panels, top bar, fields) in the app's colours and font.
@@ -173,7 +170,7 @@ body:has(> #root) {
   color: var(--app-ink);
   font-family: var(--app-font);
 }
-#root ::selection { background: var(--app-acc); color: var(--app-acc-fg); }
+#root ::selection { background: var(--app-sun); color: var(--app-sun-fg); }
 
 /* Puck's top bar and canvas well: the dotted canvas of the design. */
 :root {

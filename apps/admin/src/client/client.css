@@ -14,8 +14,8 @@
 .cm-button:disabled { opacity: 0.55; cursor: default; }
 .cm-primary { background: var(--app-pri); border-color: var(--app-pri); color: var(--app-pri-fg); }
 .cm-primary:hover { background: var(--app-pri-hover); }
-.cm-sun { background: var(--app-sun); border-color: var(--app-sun); color: var(--app-sun-fg); }
-.cm-sun:hover { background: var(--app-sun-hover); }
+.cm-sun { background: var(--app-pri); border-color: var(--app-pri); color: var(--app-pri-fg); }
+.cm-sun:hover { background: var(--app-pri-hover); }
 .cm-link { display: inline-flex; align-items: center; gap: 4px; min-height: 40px; padding: 0 4px; border: 0; background: none; color: var(--app-acc); font: 600 0.9375rem var(--app-font); text-decoration: underline; cursor: pointer; }
 :is(.cm-button, .cm-link, .cm-page, .cm-field textarea, .cm-field input, .cm-dialog):focus-visible { outline: 3px solid var(--app-acc); outline-offset: 2px; }
 .cm-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 12px; }

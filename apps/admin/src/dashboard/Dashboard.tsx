@@ -125,7 +125,7 @@ export function Dashboard({ siteName, address, githubOn, round, menu }: { siteNa
                 { icon: RiFileTextFill, label: "Pages", value: rows ? String(rows.length) : "–", caption: "In the menu", delta: rows ? String(inMenu(rows, menu)) : "–", deltaColor: "neutral", tone: "blue" },
                 { icon: RiArticleFill, label: "Posts", value: posts ? String(posts.rows.length) : "–", caption: "Saved to your site", delta: written === undefined ? "–" : String(written), deltaColor: "neutral", tone: "purple" },
                 { icon: RiImageFill, label: "Photos", value: photos ? String(photos.length) : "–", caption: "No description", delta: bare === undefined ? "–" : String(bare), deltaColor: "neutral", tone: "orange" },
-                { icon: RiUploadCloud2Line, label: "Not live yet", value: pending === null ? "–" : String(pending), caption: "Last published", delta: whenWords(published).split(",")[0] || "–", deltaColor: "neutral", tone: "emerald" },
+                { icon: RiUploadCloud2Line, label: "Not live yet", value: pending === null ? "–" : String(pending), caption: "Published", delta: published ? new Date(published).toLocaleDateString("en-GB", { day: "numeric", month: "short" }) : "–", deltaColor: "neutral", tone: "emerald" },
               ]}
             />
           </section>
@@ -133,7 +133,19 @@ export function Dashboard({ siteName, address, githubOn, round, menu }: { siteNa
           <div className="grid gap-4 xl:grid-cols-[1.6fr_1fr]">
             <Card title="Recent changes">
               {log.length ? (
-                <div className={cx(inner, "overflow-hidden px-2")}>
+                <>
+                <ul className={cx(inner, "px-4 sm:hidden")}>
+                  {log.map((c) => (
+                    <li key={c.key} className="flex items-center justify-between gap-3 border-b border-border-table py-3 last:border-b-0">
+                      <div className="min-w-0">
+                        {c.href ? <a href={c.href} className="text-body-medium text-text-primary underline underline-offset-4">{c.name}</a> : <p className="text-body-medium text-text-primary">{c.name}</p>}
+                        <p className="text-body-2-medium text-text-secondary">{[c.what, whenWords(c.when)].filter(Boolean).join(" · ")}</p>
+                      </div>
+                      {c.live === null ? null : <Chip color={c.live ? "lime" : "yellow"}>{c.live ? "Live" : "Not live yet"}</Chip>}
+                    </li>
+                  ))}
+                </ul>
+                <div className={cx(inner, "hidden overflow-hidden px-2 sm:block")}>
                   <Table aria-label="Recent changes">
                     <TableHeader>
                       <TableColumn isRowHeader>What</TableColumn>
@@ -158,6 +170,7 @@ export function Dashboard({ siteName, address, githubOn, round, menu }: { siteNa
                     </TableBody>
                   </Table>
                 </div>
+                </>
               ) : (
                 <p className={cx(inner, "p-4 text-body-regular text-text-secondary")}>{rows ? "Changes you make to your site show here." : "Loading…"}</p>
               )}

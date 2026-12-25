@@ -36,3 +36,7 @@
 /* The page pictures fill their card: drawn 1280 wide, scaled to the box. */
 .bui .th { width: 100%; height: auto; aspect-ratio: 16 / 10; border: 0; container-type: inline-size; background: var(--color-background-secondary-default); color: var(--color-text-tertiary); }
 .bui .th iframe { transform: scale(calc(100cqw / 1280px)); }
+/* A phone shows the four figures two by two, so what changed comes sooner. */
+@media (max-width: 639px) {
+  .bui-figures > div { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+}

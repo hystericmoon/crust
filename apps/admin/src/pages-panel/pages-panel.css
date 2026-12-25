@@ -29,7 +29,7 @@
 .pp-name a:hover { text-decoration: underline; text-underline-offset: 0.2em; }
 .pp-name small { color: var(--app-mute); font-size: 0.875rem; line-height: 1.4; overflow-wrap: anywhere; }
 .pp-edit { flex: none; min-height: 44px; padding-inline: 16px; display: inline-flex; align-items: center; box-sizing: border-box; text-decoration: none; }
-/* Labels are exceptions: sample words left (sodium), work only this browser has (warning), waiting for Publish (quiet). */
+/* Labels are exceptions: sample words left (lime), work only this browser has (warning), waiting for Publish (quiet). */
 .pp-tags { flex: 0 1 auto; display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 6px; }
 .pp-tag {
   display: inline-flex; align-items: center; min-height: 28px; box-sizing: border-box; padding: 2px 10px; border-radius: 14px;

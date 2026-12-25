@@ -18,7 +18,7 @@
 
 .af-logo {
   display: grid; place-items: center; width: 24px; height: 24px; flex: none;
-  border-radius: 6px; background: var(--app-pri); color: var(--app-pri-fg); font-size: 12px; font-weight: 600;
+  border-radius: 6px; background: var(--app-sun-fg); color: var(--app-sun);
 }
 
 /* Where you are */
@@ -196,7 +196,7 @@ nav[class*="Nav"] > ul > li[class*="NavItem--mobileOnly"] { display: none; }
   text-decoration: none; cursor: pointer; text-align: left;
 }
 .sn-link:hover { background: var(--app-hover); }
-.sn-link[aria-current="page"] { background: var(--app-acc-soft); color: var(--app-acc); font-weight: 600; }
+.sn-link[aria-current="page"] { background: var(--app-sun); color: var(--app-sun-fg); font-weight: 600; }
 .sn :is(a, button):focus-visible { outline: 3px solid var(--app-acc); outline-offset: 2px; }
 .sn-all { margin-bottom: 2px; }
 .sn-all .sn-link { color: var(--app-mute); }
@@ -222,7 +222,7 @@ nav[class*="Nav"] > ul > li[class*="NavItem--mobileOnly"] { display: none; }
   .sn-shell-folded .sn-fold { width: 100%; }
   .sn-fold .sn-label, .sn-shell-folded .sn-label {
     position: absolute; left: 100%; top: 50%; z-index: 2; transform: translateY(-50%); padding: 8px 12px; border-radius: 6px;
-    background: var(--app-pri); color: var(--app-pri-fg); font-size: 14px; font-weight: 500; line-height: 1.3; white-space: nowrap;
+    background: var(--app-ink); color: var(--app-panel); font-size: 14px; font-weight: 500; line-height: 1.3; white-space: nowrap;
     opacity: 0; pointer-events: none; clip-path: inset(50%);
   }
   .sn:not(.sn-hushed) .sn-fold:is(:hover, :focus-visible) .sn-label,
@@ -254,7 +254,7 @@ nav[class*="Nav"] > ul > li[class*="NavItem--mobileOnly"] { display: none; }
   .sn-head, .sn-all, .sn-foot { display: none; }
   .sn-item-divider { margin: 0; padding: 0; border: 0; }
   .sn-mode-all .sn-foot { display: block; border: 0; padding: 0; }
-  .sn-link { flex-direction: column; justify-content: center; gap: 2px; padding: 6px 2px; font-size: 12px; min-height: 52px; text-align: center; }
+  .sn-link { flex-direction: column; justify-content: center; gap: 2px; padding: 6px 0; font-size: 11px; min-height: 52px; text-align: center; }
 }
 
 /* F107: Sidebar studio (docs/milestone-12.md), F147: with one bar across the top, as on every other screen. Back and the

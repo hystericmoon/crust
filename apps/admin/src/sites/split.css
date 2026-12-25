@@ -2,7 +2,7 @@
    A column as wide as the editor's sidebar (--st-side) for the list, and the chosen site or template on the right.
    Narrower than 900px: one column, the list first. Tokens only (app-theme.css). */
 
-/* The list's choice: sodium, with a bar on its left edge, never colour alone. */
+/* The list's choice: lime, with a bar on its left edge, never colour alone. */
 .sx .sx-on { background: var(--app-sun-soft); border-color: var(--app-sun-line); box-shadow: inset 4px 0 0 var(--app-sun-line); }
 /* In the gallery the card carries the mark (the list item only holds it). */
 .sx .tp-grid > li.sx-on { background: none; border-color: transparent; box-shadow: none; }

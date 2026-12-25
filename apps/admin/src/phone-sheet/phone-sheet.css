@@ -1,5 +1,5 @@
 /* F114: the phone's bottom sheet (Sidebar studio, stage 8). Quick edit is a column: the top bar, the page (a live
-   picture), and the sheet at the bottom in three heights. Tokens only; sodium (--app-sun) with dark text marks the
+   picture), and the sheet at the bottom in three heights. Tokens only; lime (--app-sun) with dark text marks the
    chosen tab and what needs fixing. Rows and buttons are 44 px or taller. */
 :root { --qe-bar: 64px; --ps-head: 76px; }
 
@@ -9,9 +9,9 @@
 .qe-name { flex: 1 1 auto; min-width: 0; margin: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 700; font-size: 1rem; text-align: center; }
 .qe-publish {
   display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 16px; border: 0; border-radius: 10px;
-  background: var(--app-sun); color: var(--app-sun-fg); font: inherit; font-weight: 700; cursor: pointer;
+  background: var(--app-pri); color: var(--app-pri-fg); font: inherit; font-weight: 700; cursor: pointer;
 }
-.qe-publish:hover { background: var(--app-sun-hover); }
+.qe-publish:hover { background: var(--app-pri-hover); }
 
 /* The editor is a fixed screen: only the page picture and the sheet's panel scroll, never the page behind them. */
 :root[data-phone-sheet], :root[data-phone-sheet] body { overflow: hidden; overscroll-behavior: none; }
@@ -64,7 +64,7 @@
   padding-bottom: max(10px, env(safe-area-inset-bottom, 0px)); background: var(--app-panel); border-top: 1px solid var(--app-line);
 }
 .ps-primary {
-  min-height: 44px; padding: 0 18px; border: 0; border-radius: 10px; background: var(--app-sun); color: var(--app-sun-fg);
+  min-height: 44px; padding: 0 18px; border: 0; border-radius: 10px; background: var(--app-pri); color: var(--app-pri-fg);
   font: inherit; font-weight: 700; cursor: pointer;
 }
 .ps-primary:disabled { opacity: 0.55; cursor: default; }

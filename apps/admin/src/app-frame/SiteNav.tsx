@@ -10,7 +10,7 @@
 import { useEffect, useId, useRef, useState, useSyncExternalStore, type ReactNode } from "react";
 import { KeyboardHelp, openKeyboardHelp } from "../keyboard/KeyboardHelp";
 import { SIGN_OUT_URL } from "../sign-out";
-import { FrameIcon, type FrameIconName } from "./icons";
+import { FrameIcon, Mark, type FrameIconName } from "./icons";
 import { setMenuFolded, useMenuFolded } from "./menu-size";
 import { useAppFrame } from "./AppTopBar";
 
@@ -201,7 +201,7 @@ function Menu({ label, name, className = "", children, onEscape }: { label: stri
       </button>
       <div className="sn-head">
         <span className="af-logo" aria-hidden="true">
-          {name.trim().charAt(0).toUpperCase() || "C"}
+          <Mark />
         </span>
         <span className="sn-site-name" aria-hidden="true">
           {name}
@@ -227,7 +227,7 @@ export function AllSitesNav({ hash }: { hash?: string }) {
         {ALL_ITEMS.map((i) => (
           <li key={i.id} className="sn-item">
             <a className="sn-link" href={i.href} aria-current={here === i.id ? "page" : undefined} onClick={() => (focusHeadingNext = true)}>
-              <FrameIcon name={i.icon} size={18} />
+              <FrameIcon name={i.icon} size={18} on={here === i.id} />
               <span className="sn-label">{i.label}</span>
             </a>
           </li>
@@ -292,7 +292,7 @@ export function SiteNav({ hash, desktop, siteName }: { hash?: string; desktop?: 
         {NAV_ITEMS.map((i) => (
           <li key={i.id} className={`sn-item${i.divider ? " sn-item-divider" : ""}`}>
             <a className="sn-link" href={i.href} aria-current={here === i.id ? "page" : undefined} onClick={() => (focusHeadingNext = true)}>
-              <FrameIcon name={i.icon} size={18} />
+              <FrameIcon name={i.icon} size={18} on={here === i.id} />
               <span className="sn-label">{i.label}</span>
             </a>
           </li>

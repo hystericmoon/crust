@@ -1,4 +1,4 @@
-/* F147: Publish, one panel under the top right button. Then this page's checks in it: a problem in sodium with Fix,
+/* F147: Publish, one panel under the top right button. Then this page's checks in it: a problem in lime with Fix,
    passes folded away. Colours are --app-* tokens only. */
 .pb-dialog.st {
   position: fixed; inset: var(--pb-top, 64px) var(--pb-right, 16px) auto auto; width: min(440px, calc(100vw - 24px)); min-height: 0;
