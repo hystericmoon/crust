@@ -37,6 +37,9 @@ Last updated: 2026-12-25 (Pause motion moved to the footer, store published as c
    People shows him as owner. Code: `apps/admin/src/client/`, `server/people.ts`, `server/client.ts`.
 3. **Waiting for his review:** F136 guided start, F137 sample words, F138 one Undo, F140 version history, F141 client mode, F142 to F149 the admin redesign (DECISIONS by id).
 4. **Desktop app:** 0.1.3 is out. F136, F137, F138 and F140 come with the next version: ask him before releasing it.
+- **Pages and Posts look (his note, 2026-12-25):** he finds both screens "boring and generic" and not like our design system; he pointed to boardui.com. Three drawn
+  layouts: https://claude.ai/artifact/54xGDTrR2zo5HcwkEfvxLB (source `design/pages-posts-layout-2026-12-25`): A picture wall, B site beside the list (Claude's pick),
+  C full-width table. **Waiting for his A, B or C.** Then it is a rework he asked for: add the item, build, no new dependencies (BoardUI is ideas only).
 - **The live store:** ask him before publishing again.
 - **F130 audit, still open:** D-16, BC-12, BC-13 (DECISIONS "F130 second pass" and "F130, Bistro and Counsel").
 
