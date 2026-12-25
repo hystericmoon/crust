@@ -39,7 +39,7 @@ Last updated: 2026-12-25 (Pause motion moved to the footer, store published as c
 4. **Desktop app:** 0.1.3 is out. F136, F137, F138 and F140 come with the next version: ask him before releasing it.
 - **New look and dashboard (his words, 2026-12-25):** after signing in, show a dashboard with a summary of the website first, and use BoardUI's own components (buttons, every
   component). Working prototype: https://claude.ai/artifact/NMu6LHGojRbCu1nm5BaLUi (source `design/dashboard-boardui-2026-12-25`). BoardUI's free repo is MIT; it brings
-  Tailwind 4, React Aria, Remix icons. Its greys and button blue miss WCAG AA; `app.css.txt` has the token fix (axe clean, light and dark). Pages and Posts use the list beside a
+  Tailwind 4, React Aria, Remix icons. Its greys and button blue miss WCAG AA; `app.css.txt` has the token fix (axe clean, light and dark). All six menu screens are in it (he asked for Photos, Design and Settings too). Pages and Posts use the list beside a
   large preview (option B of https://claude.ai/artifact/54xGDTrR2zo5HcwkEfvxLB). **Waiting for his go on the prototype**, then add the items and build: shell and dashboard first, then the rest.
 - **Brand identity (he asked, 2026-12-25):** three logo directions, https://claude.ai/artifact/FPvQ7QGcj1mhfCSaxTHDa8 (source `design/brand-directions-2026-12-25`):
   A the crimp (Claude's pick), B the layers, C the blocks. **Waiting for A, B or C.** Then the full kit and the change everywhere. The admin's accent comes from it. No trademark search done.

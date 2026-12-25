@@ -1,0 +1,157 @@
+import { useRef, useState, type ReactNode } from "react";
+import { RiArrowDownSLine, RiArrowRightLine, RiArrowUpSLine, RiCheckLine, RiComputerLine, RiDeleteBinLine, RiFontSize, RiFoldersLine, RiGlobalLine, RiLayoutTopLine, RiMagicLine, RiPagesLine, RiPaletteLine, RiShapesLine, RiSmartphoneLine, RiStackLine, RiUploadCloud2Line, RiUserAddLine } from "@remixicon/react";
+import { Button } from "@/components/base/buttons/button";
+import { Chip } from "@/components/base/badges/chip";
+import { StatusDot } from "@/components/base/badges/status-dot";
+import { Avatar } from "@/components/base/avatar/avatar";
+import { ColorWell } from "@/components/base/color-picker/color-picker";
+import { Input } from "@/components/base/input/input";
+import { Textarea } from "@/components/base/textarea/textarea";
+import { SearchField } from "@/components/base/search-field/search-field";
+import { SegmentedControl, SegmentedControlItem } from "@/components/base/segmented-control/segmented-control";
+import { Select, SelectItem } from "@/components/base/select/select";
+import { Slider } from "@/components/base/slider/slider";
+import { Switch } from "@/components/base/switch/switch";
+import { cx } from "@/utils/cx";
+import { Pic, inner, reveal } from "./main";
+
+type Note = (s: string) => void;
+const Label = ({ children }: { children: ReactNode }) => <p className="text-body-medium text-text-primary">{children}</p>;
+const Help = ({ children }: { children: ReactNode }) => <p className="text-body-2-medium text-text-secondary">{children}</p>;
+function SaveBar({ dirty, save, undo }: { dirty: boolean; save: () => void; undo: () => void }) {
+  if (!dirty) return null;
+  return <div className="sticky bottom-20 z-10 flex flex-wrap items-center gap-2 rounded-xl border border-border-button-default bg-background-primary-default p-2.5 ps-4 shadow-lg lg:bottom-3"><p className="me-auto text-body-medium text-text-primary">Changed, not saved yet</p><Button variant="secondary" onClick={undo}>Undo</Button><Button leadingIcon={RiCheckLine} onClick={save}>Save</Button></div>;
+}
+
+/* ---------------------------------------------------------------- Photos */
+type Photo = { f: string; alt: string; size: string; kb: number; used: string[]; logo?: boolean };
+const PHOTOS: Photo[] = [
+  ["guitarist.jpg", "", "1920 × 1200", 253, []], ["stair-lights.jpg", "", "1920 × 1200", 357, []],
+  ["stage-crowd.jpg", "A crowd with raised hands in front of a stage lit in amber, beams of light above", "1920 × 1280", 257, ["Home"]],
+  ["red-stage.jpg", "Hands raised in a crowd against a red stage glow", "1920 × 1200", 320, ["Work", "How Northfield sold out before the line-up"]],
+  ["studio-lounge.jpg", "A person at a window bar in a studio lounge with a red floor", "1920 × 1200", 298, ["Studio"]],
+  ["copper-stair.jpg", "A man in silhouette on a curving copper-coloured staircase beside tall windows", "1920 × 1200", 312, ["Work"]],
+  ["atrium.jpg", "A long vaulted atrium of steel and glass with one person walking through it", "1280 × 1600", 381, ["Services"]],
+  ["dark-desk.jpg", "A computer on a desk in a dark room, a window behind it", "1920 × 1200", 126, ["Why first ideas take nine days"]],
+  ["spiral-amber.jpg", "A spiral staircase seen from above in amber light", "1920 × 1200", 325, ["What a launch week looks like"]],
+  ["concrete-tower.jpg", "A concrete tower seen straight up from below, in black and white", "1280 × 1600", 354, ["Work"]],
+  ...(["Atlas", "Kestrel", "Lumen", "Northfield", "Orbit"].map((n) => [`logo-${n.toLowerCase()}.png`, n === "Lumen" ? "Lumen & Co" : n, "Logo", 5, ["Home"], true])),
+].map(([f, alt, size, kb, used, logo]) => ({ f, alt, size, kb, used, logo }) as Photo);
+
+export function Photos({ note, missingFirst }: { note: Note; missingFirst: boolean }) {
+  const [all, setAll] = useState(PHOTOS), [q, setQ] = useState(""), [tab, setTab] = useState(missingFirst ? "missing" : "all");
+  const [id, setId] = useState(missingFirst ? "guitarist.jpg" : "stage-crowd.jpg"), [sure, setSure] = useState(false);
+  const it = all.find((p) => p.f === id) ?? all[0]!;
+  const [text, setText] = useState(it.alt);
+  const missing = all.filter((p) => !p.alt).length;
+  const pick = (p: Photo) => { setId(p.f); setText(p.alt); setSure(false); reveal("detail"); };
+  const shown = all.filter((p) => (p.f + p.alt).toLowerCase().includes(q.toLowerCase()) && (tab === "all" || (tab === "missing" ? !p.alt : tab === "logos" ? p.logo : !p.used.length)));
+  const save = () => {
+    const next = all.map((p) => (p.f === it.f ? { ...p, alt: text.trim() } : p)); setAll(next);
+    const m = next.find((p) => !p.alt); note(m ? "Saved. One more photo needs a description." : "Saved. Every photo has a description."); if (m && !it.alt) { setId(m.f); setText(""); }
+  };
+  return (
+    <div className="grid flex-1 items-start gap-4 lg:grid-cols-[1fr_360px]">
+      <section aria-label="All photos" className="flex min-w-0 flex-col gap-3 rounded-2xl bg-background-secondary-default p-2">
+        <div className="flex flex-wrap items-center gap-2"><SearchField className="min-w-52 flex-1" placeholder="Search photos" shape="rounded" value={q} onChange={setQ} /><Button variant="secondary" leadingIcon={RiUploadCloud2Line} onClick={() => note("This would let you choose photos, or drop them on the page.")}>Add photos</Button></div>
+        <div className="max-w-full overflow-x-auto"><SegmentedControl aria-label="Show" selectedKeys={[tab]} onSelectionChange={(k) => setTab(String([...k][0]))}><SegmentedControlItem id="all">All {all.length}</SegmentedControlItem><SegmentedControlItem id="missing">No description {missing}</SegmentedControlItem><SegmentedControlItem id="unused">Not used {all.filter((p) => !p.used.length).length}</SegmentedControlItem><SegmentedControlItem id="logos">Logos {all.filter((p) => p.logo).length}</SegmentedControlItem></SegmentedControl></div>
+        <ul className="m-0 grid list-none grid-cols-2 gap-2 p-0 md:grid-cols-3 2xl:grid-cols-5 xl:grid-cols-4">{shown.map((p) => <li key={p.f}><button type="button" aria-current={p.f === it.f || undefined} onClick={() => pick(p)} className={cx(inner, "w-full cursor-pointer p-1.5 text-start outline-none focus-visible:ring-2 focus-visible:ring-border-focus-ring", p.f === it.f && "outline-solid outline-2 outline-accent-600")}>
+          <img src={`./${p.f}`} alt={p.alt || p.f} className={cx("aspect-[4/3] w-full rounded-lg", p.logo ? "bg-neutral-200 object-contain p-6" : "object-cover")} />
+          <span className="flex min-h-9 items-center justify-between gap-2 px-1.5 pt-1.5"><span className="truncate text-body-2-medium text-text-secondary">{p.f}</span></span>{!p.alt && <span className="block px-1.5 pb-1"><Chip variant="caption" color="yellow">No description</Chip></span>}</button></li>)}</ul>
+        {!shown.length && <p className="p-6 text-body-regular text-text-secondary">{tab === "missing" ? "Every photo has a description." : "Nothing matches. Try another word."}</p>}
+      </section>
+      <section id="detail" aria-label="Photo details" className="flex flex-col gap-2 rounded-2xl bg-background-secondary-default p-2 lg:sticky lg:top-3">
+        <img src={`./${it.f}`} alt={it.alt || it.f} className={cx("max-h-72 w-full rounded-xl", it.logo ? "aspect-video bg-neutral-200 object-contain p-10" : "object-cover")} />
+        <div className={cx(inner, "flex flex-col gap-4 p-4")}>
+          <div><h2 className="text-headline-medium break-all text-text-primary">{it.f}</h2><Help>{it.size}, {it.kb} KB</Help></div>
+          <Textarea label="Description" hint="Read aloud to people who can’t see the photo. Say what matters in it." rows={3} value={text} onChange={setText} />
+          <Button className="self-start" disabled={!text.trim() || text === it.alt} onClick={save}>Save description</Button>
+          <div className="flex flex-col gap-1"><Label>Where it’s used</Label>{it.used.length ? it.used.map((u) => <button key={u} type="button" onClick={() => note(`This would open “${u}”.`)} className="flex min-h-8 cursor-pointer items-center justify-between rounded-md text-start text-body-medium text-accent-700 underline-offset-4 outline-none hover:underline focus-visible:ring-2 focus-visible:ring-border-focus-ring dark:text-accent-300">{u}<RiArrowRightLine className="size-4 shrink-0" aria-hidden /></button>) : <Help>Not used on any page yet</Help>}</div>
+          {sure ? <div className="flex flex-col gap-2 rounded-xl border border-border-button-default p-3"><Label>Delete this photo?</Label><Help>{it.used.length ? `It will leave an empty space on ${it.used.join(" and ")}.` : "No page uses it."}</Help><div className="flex gap-2"><Button variant="danger" onClick={() => { const n = all.filter((p) => p.f !== it.f); setAll(n); pick(n[0]!); note("Photo deleted."); }}>Delete</Button><Button variant="secondary" onClick={() => setSure(false)}>Keep it</Button></div></div> : <Button className="self-start" variant="secondary" leadingIcon={RiDeleteBinLine} onClick={() => setSure(true)}>Delete photo</Button>}
+        </div>
+      </section>
+    </div>);
+}
+
+/* ---------------------------------------------------------------- Design */
+const COLS = [["bg", "Page"], ["surface", "Panels"], ["text", "Text"], ["primary", "Main colour"], ["on", "Text on main colour"]] as const;
+type Look = { style: string; bg: string; surface: string; text: string; primary: string; on: string; head: string; body: string; radius: number; pill: boolean; bar: boolean; sticky: boolean; layout: string; motion: string };
+const base = { radius: 4, pill: false, bar: true, sticky: true, layout: "centred", motion: "lively" };
+const STYLES: Look[] = [
+  { ...base, style: "Signal", bg: "#0E0F11", surface: "#191B1F", text: "#F2F2EF", primary: "#FF6B4A", on: "#0E0F11", head: "Geist", body: "Geist" },
+  { ...base, style: "Paper", bg: "#FFFFFF", surface: "#EEF1F4", text: "#16202A", primary: "#1D4ED8", on: "#FFFFFF", head: "Hanken Grotesk", body: "Hanken Grotesk", radius: 12 },
+  { ...base, style: "Orchard", bg: "#F1F6EC", surface: "#DCE8D2", text: "#16301F", primary: "#1F6B3A", on: "#FFFFFF", head: "Young Serif", body: "Hanken Grotesk", radius: 20, pill: true },
+  { ...base, style: "Poster", bg: "#FFD43B", surface: "#FFC300", text: "#1B1300", primary: "#C2185B", on: "#FFFFFF", head: "Bricolage Grotesque", body: "Hanken Grotesk", radius: 0 },
+];
+const FONTS = ["Geist", "Hanken Grotesk", "Bricolage Grotesque", "Young Serif"];
+const lum = (h: string) => { const v = [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16) / 255).map((x) => (x <= 0.04045 ? x / 12.92 : ((x + 0.055) / 1.055) ** 2.4)); return 0.2126 * v[0]! + 0.7152 * v[1]! + 0.0722 * v[2]!; };
+const ratio = (a: string, b: string) => { const [x, y] = [lum(a), lum(b)].sort((m, n) => m - n); return (y! + 0.05) / (x! + 0.05); };
+const PARTS = [["styles", "Ready-made styles", RiMagicLine], ["colours", "Colours", RiPaletteLine], ["fonts", "Fonts", RiFontSize], ["shapes", "Buttons and shapes", RiShapesLine], ["header", "Header, menu and footer", RiLayoutTopLine], ["special", "Special pages", RiPagesLine], ["shared", "Shared sections", RiStackLine], ["templates", "Templates", RiFoldersLine]] as const;
+type PartId = (typeof PARTS)[number][0];
+
+export function Design({ note, changed }: { note: Note; changed: () => void }) {
+  const [saved, setSaved] = useState(STYLES[0]!), [d, setD] = useState(STYLES[0]!), [part, setPart] = useState<PartId>("styles"), [size, setSize] = useState("desktop");
+  const [menu, setMenu] = useState(["Work", "Services", "Studio", "Notes", "Contact"]), [savedMenu, setSavedMenu] = useState(menu);
+  const set = (p: Partial<Look>) => setD({ ...d, ...p });
+  const dirty = JSON.stringify([d, menu]) !== JSON.stringify([saved, savedMenu]);
+  const move = (i: number, n: number) => { const m = [...menu]; if (!m[i + n]) return; [m[i], m[i + n]] = [m[i + n]!, m[i]!]; setMenu(m); };
+  const checks = [["Text on the page", ratio(d.text, d.bg)], ["Text on panels", ratio(d.text, d.surface)], ["Text on buttons", ratio(d.on, d.primary)]] as const;
+  const rows = (list: [string, string][], b: string) => <ul className="m-0 flex list-none flex-col gap-2 p-0">{list.map(([a, h]) => <li key={a} className="flex items-center gap-2"><div className="me-auto"><Label>{a}</Label><Help>{h}</Help></div><Button size="small" variant="secondary" onClick={() => note(`This would open “${a}” in the editor.`)}>{b}</Button></li>)}</ul>;
+  const body: Record<PartId, ReactNode> = {
+    styles: <div className="grid grid-cols-2 gap-2">{STYLES.map((s) => <button key={s.style} type="button" aria-pressed={d.style === s.style} onClick={() => setD(s)} className={cx("cursor-pointer rounded-xl border border-border-button-default p-1.5 text-start outline-none focus-visible:ring-2 focus-visible:ring-border-focus-ring", d.style === s.style && "outline-solid outline-2 outline-accent-600")}><span aria-hidden className="flex h-20 items-end justify-between rounded-lg p-2.5" style={{ background: s.bg, color: s.text, fontFamily: s.head }}><span className="text-[26px] leading-none">Aa</span><span className="size-5" style={{ background: s.primary, borderRadius: s.radius }} /></span><span className="block px-1 pt-1.5 text-body-medium text-text-primary">{s.style}</span></button>)}</div>,
+    colours: <div className="flex flex-col gap-3">{COLS.map(([k, l]) => <div key={k} className="flex items-center gap-3"><ColorWell aria-label={l} value={d[k]} onChange={(c) => set({ [k]: c.toString("hex").toUpperCase(), style: "Your own" })} /><span className="me-auto text-body-medium text-text-primary">{l}</span><span className="text-body-2-medium tabular-nums text-text-secondary">{d[k]}</span></div>)}<div className="flex flex-col gap-2 border-t border-separator-border pt-3"><Label>Easy to read?</Label>{checks.map(([a, r]) => <div key={a} className="flex items-center justify-between"><Help>{a}</Help>{r >= 4.5 ? <Chip variant="caption" color="lime">Yes, {r.toFixed(1)}:1</Chip> : <Chip variant="caption" color="rose">Too low, {r.toFixed(1)}:1</Chip>}</div>)}</div></div>,
+    fonts: <div className="flex flex-col gap-4">{([["head", "Headings"], ["body", "Text"]] as const).map(([k, l]) => <Select key={k} label={l} className="w-full" selectedKey={d[k]} onSelectionChange={(v) => set({ [k]: String(v), style: "Your own" })}>{FONTS.map((f) => <SelectItem key={f} id={f} textValue={f}>{f}</SelectItem>)}</Select>)}<p className="rounded-xl bg-background-secondary-default p-4 text-[30px] leading-tight text-text-primary" style={{ fontFamily: d.head }}>Launches and nights<span className="block pt-2 text-[16px] leading-normal" style={{ fontFamily: d.body }}>Each one started with a brief and a deadline.</span></p></div>,
+    shapes: <div className="flex flex-col gap-5"><Slider label="Rounded corners" minValue={0} maxValue={28} value={d.radius} onChange={(v) => set({ radius: Number(v), style: "Your own" })} /><Switch isSelected={d.pill} onChange={(v) => set({ pill: v, style: "Your own" })}>Fully round buttons</Switch><div className="flex flex-col gap-1.5"><Label>Motion</Label><SegmentedControl aria-label="Motion" selectedKeys={[d.motion]} onSelectionChange={(k) => set({ motion: String([...k][0]) })}><SegmentedControlItem id="none">None</SegmentedControlItem><SegmentedControlItem id="calm">Calm</SegmentedControlItem><SegmentedControlItem id="lively">Lively</SegmentedControlItem></SegmentedControl><Help>Visitors who ask their device for less motion never see it.</Help></div></div>,
+    header: <div className="flex flex-col gap-4"><Switch isSelected={d.bar} onChange={(v) => set({ bar: v })}>Thin bar above the header</Switch><Switch isSelected={d.sticky} onChange={(v) => set({ sticky: v })}>Keep the header in view</Switch><div className="flex flex-col gap-1.5"><Label>Menu position</Label><SegmentedControl aria-label="Menu position" selectedKeys={[d.layout]} onSelectionChange={(k) => set({ layout: String([...k][0]) })}><SegmentedControlItem id="left">Left</SegmentedControlItem><SegmentedControlItem id="centred">Centre</SegmentedControlItem><SegmentedControlItem id="right">Right</SegmentedControlItem></SegmentedControl></div><div><Label>Menu</Label><ul className="m-0 list-none p-0">{menu.map((m, i) => <li key={m} className="flex items-center border-b border-separator-border py-1 last:border-0"><span className="me-auto text-body-medium text-text-primary">{m}</span><Button size="small" variant="ghost" iconOnly aria-label={`Move ${m} up`} leadingIcon={RiArrowUpSLine} aria-disabled={!i} onClick={() => move(i, -1)} /><Button size="small" variant="ghost" iconOnly aria-label={`Move ${m} down`} leadingIcon={RiArrowDownSLine} aria-disabled={i === menu.length - 1} onClick={() => move(i, 1)} /></li>)}</ul></div></div>,
+    special: rows([["Every post", "How each post is laid out"], ["Blog page", "The list of all posts"], ["Page not found", "For a wrong address"]], "Edit"),
+    shared: rows([["Contact strip", "Changing it changes every page that uses it"], ["Site footer", "On every page"]], "Edit"),
+    templates: <div className="flex flex-col items-start gap-3"><Help>A template replaces your whole site with a new starting point. Your current site is kept, so you can bring it back.</Help><Button variant="secondary" onClick={() => note("This would show every template.")}>See the templates</Button><Button variant="secondary" onClick={() => note("This would save your site as a template file.")}>Save my site as a template</Button></div>,
+  };
+  const btn = { background: d.primary, color: d.on, borderRadius: d.pill ? 99 : d.radius };
+  const phone = size === "phone";
+  const items = (from: number, to: number) => PARTS.slice(from, to).map(([k, l, I]) => <li key={k} className={cx("rounded-xl", part === k && inner)}><button type="button" aria-expanded={part === k} onClick={() => setPart(k)} className="flex h-11 w-full cursor-pointer items-center gap-2.5 rounded-xl px-3 text-start text-body-medium text-text-primary outline-none hover:bg-background-secondary-hover focus-visible:ring-2 focus-visible:ring-border-focus-ring"><I className="size-5 text-foreground-icon-secondary" aria-hidden />{l}<RiArrowDownSLine className={cx("ms-auto size-5 transition-transform", part === k && "rotate-180")} aria-hidden /></button>{part === k && <div className="px-3 pt-2 pb-4">{body[k]}</div>}</li>);
+  return (
+    <div className="grid flex-1 items-start gap-4 lg:grid-cols-[360px_1fr]">
+      <section aria-label="Design" className="flex flex-col gap-1 rounded-2xl bg-background-secondary-default p-2">
+        <h2 className="px-3 pt-2 pb-1 text-body-2-medium text-text-secondary">The look of every page</h2><ul className="m-0 flex list-none flex-col p-0">{items(0, 5)}</ul>
+        <h2 className="px-3 pt-3 pb-1 text-body-2-medium text-text-secondary">Used in several places</h2><ul className="m-0 flex list-none flex-col p-0">{items(5, 8)}</ul>
+        <SaveBar dirty={dirty} undo={() => { setD(saved); setMenu(savedMenu); }} save={() => { setSaved(d); setSavedMenu(menu); changed(); note("Saved. Publish to put it on your site."); }} />
+      </section>
+      <section aria-label="Preview" className="flex min-w-0 flex-col gap-2 rounded-2xl bg-background-secondary-default p-2 lg:sticky lg:top-3">
+        <div className="flex items-center gap-2 ps-2"><h2 className="me-auto text-headline-medium text-text-primary">Work</h2><Help>{d.style}</Help><SegmentedControl aria-label="Preview size" selectedKeys={[size]} onSelectionChange={(k) => setSize(String([...k][0]))}><SegmentedControlItem id="desktop" aria-label="Desktop"><RiComputerLine className="size-5" aria-hidden /></SegmentedControlItem><SegmentedControlItem id="phone" aria-label="Phone"><RiSmartphoneLine className="size-5" aria-hidden /></SegmentedControlItem></SegmentedControl></div>
+        <div inert className={cx("@container overflow-hidden rounded-xl", phone && "mx-auto w-[340px] max-w-full")} style={{ background: d.bg, color: d.text, fontFamily: d.body }}>
+          {d.bar && <div className="px-6 py-2 text-[13px]" style={{ background: d.primary, color: d.on }}>Now booking launches for spring 2027.</div>}
+          <div className="flex items-center gap-5 px-6 py-4 text-[15px]"><b style={{ fontFamily: d.head }}>Signal &amp; Co</b><span className={cx("hidden flex-1 gap-5 @2xl:flex", d.layout === "centred" ? "justify-center" : d.layout === "right" && "justify-end")}>{menu.map((m) => <span key={m} className={m === "Work" ? "underline underline-offset-4" : ""}>{m}</span>)}</span><span className="ms-auto px-4 py-2 font-medium @2xl:ms-0" style={btn}>Start a project</span></div>
+          <div className="px-6 pt-12 pb-10"><p className="max-w-[15ch] text-[40px] leading-[1.04] tracking-[-0.03em] @2xl:text-[68px]" style={{ fontFamily: d.head }}>Launches, identities and nights people still talk about</p><p className="max-w-[46ch] pt-5 text-[17px] leading-relaxed">A few of the projects we’ve made since 2015. Each one started with a brief, a deadline and a team that wanted to be noticed.</p><div className="flex gap-3 pt-6"><span className="px-5 py-3 font-medium" style={btn}>See the work</span><span className="border px-5 py-3 font-medium" style={{ borderColor: d.text, borderRadius: btn.borderRadius }}>How we work</span></div></div>
+          <div className="grid gap-4 px-6 pb-8 @2xl:grid-cols-2">{([["red-stage", "Northfield Festival"], ["copper-stair", "Kestrel Hotel"]] as const).map(([f, t]) => <div key={f} className="overflow-hidden" style={{ background: d.surface, borderRadius: d.radius }}><Pic n={f} className="h-44" /><p className="p-4 text-[22px]" style={{ fontFamily: d.head }}>{t}</p></div>)}</div>
+        </div>
+      </section>
+    </div>);
+}
+
+/* -------------------------------------------------------------- Settings */
+const S0 = { name: "Crust demo", lang: "en", title: "Signal & Co, brand and launch studio", about: "Brand identities, campaigns and launch events for teams that want to be noticed." };
+const Part = ({ title, help, children }: { title: string; help: string; children: ReactNode }) => <section className="grid gap-2 rounded-2xl bg-background-secondary-default p-2 md:grid-cols-[200px_1fr]"><div className="p-3"><h2 className="text-headline-medium text-text-primary">{title}</h2><p className="pt-1 text-body-2-medium text-text-secondary">{help}</p></div><div className={cx(inner, "flex min-w-0 flex-col gap-4 p-4")}>{children}</div></section>;
+export function Settings({ note, changed }: { note: Note; changed: () => void }) {
+  const [saved, setSaved] = useState(S0), [d, setD] = useState(S0), [own, setOwn] = useState(false), [addr, setAddr] = useState("");
+  const box = useRef<HTMLDivElement>(null);
+  const bad = addr !== "" && !/^[a-z0-9-]+(\.[a-z0-9-]+)+$/i.test(addr);
+  const Row = ({ i, n, r, b }: { i: string; n: string; r: string; b?: string }) => <li className="flex flex-wrap items-center gap-3 border-b border-separator-border py-3 first:pt-0 last:border-0 last:pb-0"><Avatar size="md" color="neutral" initials={i} /><div className="me-auto"><Label>{n}</Label><Help>{r}</Help></div>{b && <Button size="small" variant="secondary" onClick={() => note("This would let you choose which pages they can edit.")}>{b}</Button>}</li>;
+  return (
+    <div className="grid items-start gap-4 xl:grid-cols-[1fr_380px]">
+      <div className="flex min-w-0 flex-col gap-4">
+        <Part title="Your site" help="The name people see in browser tabs."><Input label="Site name" value={d.name} onChange={(name) => setD({ ...d, name })} /><Select label="Language" className="w-full" selectedKey={d.lang} onSelectionChange={(v) => setD({ ...d, lang: String(v) })}><SelectItem id="en" textValue="English">English</SelectItem><SelectItem id="id" textValue="Bahasa Indonesia">Bahasa Indonesia</SelectItem></Select></Part>
+        <Part title="On Google and in shared links" help="Pages with their own words and picture keep them."><Input label="Title" value={d.title} onChange={(title) => setD({ ...d, title })} /><Textarea label="What it’s about" rows={3} maxLength={160} showCount value={d.about} onChange={(about) => setD({ ...d, about })} /><div className="flex items-center gap-3"><Pic n="stage-crowd" className="h-16 w-28 rounded-lg bg-center" /><div className="me-auto"><Label>Sharing picture</Label><Help>stage-crowd.jpg</Help></div><Button size="small" variant="secondary" onClick={() => note("This would open your photos.")}>Change</Button></div></Part>
+        <Part title="Web address" help="Where people find your site."><div className="flex flex-wrap items-center gap-2"><StatusDot /><span className="me-auto text-body-medium text-text-primary">crust-site.pages.dev</span><Button size="small" variant="secondary" leadingIcon={RiGlobalLine} aria-expanded={own} onClick={() => { setOwn(!own); setAddr(""); setTimeout(() => box.current?.querySelector("input")?.focus(), 30); }}>{own ? "Close" : "Use your own address"}</Button></div>{own && <div ref={box}><Input label="Your address" placeholder="yourstudio.com" value={addr} onChange={setAddr} isInvalid={bad} errorMessage="Write it like yourstudio.com, without spaces." hint="You buy it from a domain shop. We show the steps to connect it." /></div>}</Part>
+        <Part title="People" help="Who can change this site."><ul className="m-0 list-none p-0"><Row i="Y" n="You" r="Owner, can change everything" /><Row i="C" n="Client" r="Can change words and photos on 2 pages" b="Change" /></ul><Button className="self-start" variant="secondary" leadingIcon={RiUserAddLine} onClick={() => note("This would invite someone by email.")}>Invite someone</Button></Part>
+        <Part title="Previous site" help="From before you chose the Signal template."><div className="flex flex-wrap items-center gap-3"><p className="me-auto max-w-[40ch] text-body-regular text-text-secondary">Bringing it back replaces your pages, menu and look. You’ll be asked first.</p><Button variant="secondary" onClick={() => note("This would ask you to confirm first.")}>Bring back my previous site</Button></div></Part>
+        <Button className="self-start" variant="secondary" onClick={() => note("This would sign you out.")}>Sign out</Button>
+        <SaveBar dirty={JSON.stringify(d) !== JSON.stringify(saved)} undo={() => setD(saved)} save={() => { if (!d.name.trim()) return note("Your site needs a name."); setSaved(d); changed(); note("Saved. Publish to put it on your site."); }} />
+      </div>
+      <aside aria-label="How it looks to others" className="flex flex-col gap-2 rounded-2xl bg-background-secondary-default p-2 xl:sticky xl:top-3">
+        <h2 className="p-2 pb-1 text-headline-medium text-text-primary">How it looks to others</h2>
+        <div className={cx(inner, "p-4")}><Help>On Google</Help><p className="pt-3 text-body-2-medium text-text-secondary">crust-site.pages.dev</p><p className="pt-1 text-[19px] leading-snug break-words text-accent-700 dark:text-accent-300">{d.title || d.name}</p><p className="pt-1 text-body-regular break-words text-text-secondary">{d.about}</p></div>
+        <div className={cx(inner, "p-4")}><Help>In a chat</Help><div className="mt-3 overflow-hidden rounded-xl border border-border-button-default"><Pic n="stage-crowd" className="h-44 bg-center" /><div className="p-3"><p className="text-body-medium break-words text-text-primary">{d.title || d.name}</p><p className="text-body-2-medium text-text-secondary">crust-site.pages.dev</p></div></div></div>
+      </aside>
+    </div>);
+}
