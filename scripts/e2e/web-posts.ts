@@ -52,11 +52,11 @@ await t.step("the post saves with all of it", () =>
   }, SLOW));
 await t.step("it is in the list, with its date", async () => {
   await page.getByRole("link", { name: /^Back to/ }).click();
-  await page.getByRole("link", { name: "Edit A quiet winter" }).waitFor();
+  await page.getByRole("link", { name: "Edit post: A quiet winter" }).waitFor();
 });
 await t.shot("list");
 await t.step("an older date moves it down the list", async () => {
-  await page.getByRole("link", { name: "Edit A quiet winter" }).click();
+  await page.getByRole("link", { name: "Edit post: A quiet winter" }).click();
   const date = page.locator('input[type="date"]:visible');
   await page.waitForTimeout(1500);
   if (!(await date.count())) await button("Post settings").first().click();

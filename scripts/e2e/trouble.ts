@@ -66,7 +66,7 @@ await t.step("a page deleted on the phone stays deleted while it's open here", a
   t.expectErrors(true);
   await page.goto(`${bench.url}/#/pages`);
   await pick(page, "Services");
-  await page.getByRole("link", { name: "Edit Services", exact: true }).click();
+  await page.getByRole("link", { name: "Edit page: Services", exact: true }).click();
   const items = page.getByRole("treeitem", { name: "Section" });
   await items.first().waitFor();
   const phone = await (await browser.newContext(SIZES.phone)).newPage();

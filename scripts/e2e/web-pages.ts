@@ -80,7 +80,7 @@ await t.step("Undo straight after a change takes back that change", async () => 
 });
 await t.step("go back to Pages", async () => {
   await page.getByRole("link", { name: /^Back to/ }).click();
-  await page.getByRole("link", { name: "Edit Our Prices", exact: true }).waitFor();
+  await page.getByRole("link", { name: "Edit page: Our Prices", exact: true }).waitFor();
 });
 await t.shot("list");
 const more = (name: string, item: string) => moreFor(page, name, item);
@@ -99,11 +99,11 @@ await t.step("change its address; the menu follows", async () => {
   await page.locator("dialog[open]").getByRole("button", { name: "Change address" }).click();
   await until("the page moved", async () => (await saved("prices")) && !(await saved("our-prices")));
   await until("the menu follows", async () => JSON.stringify(await bench.readJson("content/site.json")).includes('"/prices"'));
-  await page.getByText("/prices", { exact: true }).waitFor();
+  await page.locator('[data-detail="/prices"]').waitFor();
 });
 await t.step("duplicate it", async () => {
   await more("Our Prices", "Duplicate");
-  await page.getByRole("link", { name: /^Edit .*copy/i }).waitFor();
+  await page.locator("[data-pick]").filter({ hasText: /copy/i }).waitFor();
 });
 await t.step("what's waiting shows on Publish, and publishing works", async () => {
   await button(/^Publish/).first().click();

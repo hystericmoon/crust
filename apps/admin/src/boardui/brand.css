@@ -43,10 +43,10 @@
 /* Finger-sized on touch. */
 @media (pointer: coarse) { .bui :is(button, a[data-press]) { min-height: 44px; min-width: 44px; } }
 /* Except the search field's little cross: Escape does the same, and the field around it is the target. */
-@media (pointer: coarse) { .bui [role="group"] button[tabindex="-1"] { min-height: 32px; min-width: 32px; } }
+@media (pointer: coarse) { .bui :is([role="group"], [role="presentation"]) button[tabindex="-1"] { min-height: 32px; min-width: 32px; } }
 /* The focus ring goes around the whole field, also when it holds a mistake, not inside it. */
 .bui.bui :is(input, textarea):focus-visible { outline: none; }
-.bui [role="group"]:has(:is(input, textarea):focus-visible) { outline: 3px solid var(--app-acc); outline-offset: 2px; }
+.bui [data-focus-within]:has(:is(input, textarea):focus-visible) { outline: 3px solid var(--app-acc); outline-offset: 2px; }
 /* The reset takes the browser's centring away. */
 .bui dialog { margin: auto; }
 /* "(required)" is said in words, so no star beside it (audit A109). */

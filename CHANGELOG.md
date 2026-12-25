@@ -4,6 +4,8 @@ User-visible changes, newest first, in plain language.
 
 ## Unreleased
 
+- **Pages and Posts show what you pick (2026-12-25, F151).** The list stays on the left and the page or post you press is drawn large beside it, as on a computer or a phone, with its status, its place in the menu, when it last changed and any sample content left. "Edit page" or a double click opens the editor. On a phone you see the list first, then the page. Everything the lists did is still there: moving pages in the menu, duplicate, change address, delete and bring back.
+- **Posts tell you what is live (2026-12-25, F151).** A new or changed post now counts in "not live yet" on the dashboard and in Publish, by its title. With many posts you can search them, and show only the live ones or only the others.
 - **A dashboard comes first (2026-12-25, F150).** After you sign in you see your website at a glance: whether it is live, what isn't live yet, how many pages, posts and photos it has, your latest changes, and what is worth fixing, each with a button that takes you there. Pages has its own place in the menu. There are no visitor numbers; cRust doesn't collect any.
 - **The editor is in cRust's own colours (2026-12-25, F150).** Black and lime, with the new logo in the menu, a new font and new icons, in the light and the dark look. Lime shows where you are; the main button is black, and lime in the dark look.
 - **cRust has a logo (2026-12-25).** Four quarters of a circle that read as c and R, in lime and black. It is the icon in the browser tab of the editor and the website; the desktop app gets it with its next release.

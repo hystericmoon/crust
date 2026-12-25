@@ -31,7 +31,7 @@ describe("browse: on a wide screen", () => {
     expect(pickButton("/").getAttribute("aria-current")).toBeNull();
     expect(within(detail()).getByText("2 of 2")).toBeTruthy();
     expect(within(detail()).getByText("2 things to replace")).toBeTruthy();
-    expect(screen.getByRole("link", { name: "Edit Contact" }).getAttribute("href")).toBe("#/edit?path=%2Fcontact");
+    expect(screen.getByRole("link", { name: "Edit page: Contact" }).getAttribute("href")).toBe("#/edit?path=%2Fcontact");
   });
 
   it("remembers the choice, and what was opened in the editor from elsewhere", () => {

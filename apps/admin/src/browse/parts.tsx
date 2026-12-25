@@ -133,7 +133,7 @@ export function Detail({ id, kind, name, sub, editHref, drawing, facts, more, ba
           </DropdownTrigger>
           <DropdownPopover aria-label={name} placement="bottom end">{more(run)}</DropdownPopover>
         </Dropdown>
-        <ButtonLink data-press leadingIcon={RiEditLine} href={editHref} aria-label={`Edit ${name}`}>{`Edit ${kind}`}</ButtonLink>
+        <ButtonLink data-press leadingIcon={RiEditLine} href={editHref} aria-label={`Edit ${kind}: ${name}`}>{`Edit ${kind}`}</ButtonLink>
       </div>
       {/* It scrolls and holds nothing to focus, so it takes the focus itself (WCAG 2.1.1). */}
       <div

@@ -117,7 +117,7 @@ describe("pages: list screen", () => {
 
   it("lists title, address and status, with links to the builder", () => {
     render(<PageList siteName="Demo" rows={rows} sourceNote="From GitHub." onCreate={() => {}} />);
-    expect(screen.getByRole("link", { name: "Edit Home" }).getAttribute("href")).toBe("#/edit?path=%2F");
+    expect(screen.getByRole("link", { name: "Edit page: Home" }).getAttribute("href")).toBe("#/edit?path=%2F");
     const about = Array.from(document.querySelectorAll("[data-item]")).find((i) => i.getAttribute("data-item") === "/about")!;
     expect(about.textContent).toContain("Only in this browser");
     expect(about.textContent).toContain("/about");

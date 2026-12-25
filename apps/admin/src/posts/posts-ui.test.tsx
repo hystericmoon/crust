@@ -33,10 +33,10 @@ describe("Posts screen (F035)", () => {
     api.listPosts.mockResolvedValue({ ok: true, posts: [summary("new", "New one", "2026-10-30"), summary("old", "Old one", "2026-01-02")], blog: { title: "News", intro: "" } });
     render(<PostList siteName="Haho" githubOn language="en-GB" />);
     await waitFor(() => expect(rowNames()).toEqual(["New one", "Old one"]));
-    expect(screen.getByRole("link", { name: "Edit New one" }).getAttribute("href")).toBe("#/post?slug=new");
+    expect(screen.getByRole("link", { name: "Edit post: New one" }).getAttribute("href")).toBe("#/post?slug=new");
     expect(pickButton("new").textContent).toContain("30 October 2026");
     pick("Old one");
-    expect(screen.getByRole("link", { name: "Edit Old one" }).getAttribute("href")).toBe("#/post?slug=old");
+    expect(screen.getByRole("link", { name: "Edit post: Old one" }).getAttribute("href")).toBe("#/post?slug=old");
     expect(screen.getAllByRole("listitem")).toHaveLength(2);
     expect((screen.getByLabelText("Title", { selector: "input[maxlength]" }) as HTMLInputElement).value).toBe("News");
   });

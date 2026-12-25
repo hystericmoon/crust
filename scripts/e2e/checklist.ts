@@ -150,7 +150,7 @@ await t.step("5 Photos: add one and describe it", async () => {
 await t.step("6 Keyboard: Tab, arrows, Enter and Delete in the outline", async () => {
   await page.goto(`${bench.url}/#/pages`);
   await pick(page, "Try out");
-  await page.getByRole("link", { name: "Edit Try out", exact: true }).click();
+  await page.getByRole("link", { name: "Edit page: Try out", exact: true }).click();
   const items = page.getByRole("treeitem", { name: "Section" });
   await items.first().waitFor();
   const on = () => page.evaluate(() => { const el = document.activeElement; return el?.getAttribute("role") === "treeitem" ? (el.getAttribute("aria-label") || el.textContent || "item").trim() : ""; });
@@ -177,7 +177,8 @@ const heading = phone.getByRole("textbox", { name: "Heading, part 1", exact: tru
 let was = "";
 const edit = async (text: string) => {
   await phone.goto(`${bench.url}/#/pages`);
-  await phone.getByRole("link", { name: "Studio", exact: true }).tap();
+  await pick(phone, "Studio");
+  await phone.getByRole("link", { name: "Edit page: Studio", exact: true }).tap();
   await heading.waitFor();
   was ||= await heading.inputValue();
   await heading.fill(text);

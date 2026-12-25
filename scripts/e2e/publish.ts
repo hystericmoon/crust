@@ -3,7 +3,7 @@ import { mkdtemp, readFile, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { startBench } from "./bench";
-import { journey, openBrowser, SIZES, until } from "./steps";
+import { journey, openBrowser, pick, SIZES, until } from "./steps";
 
 const out = await mkdtemp(join(tmpdir(), "crust-site-"));
 const bench = await startBench({ publishTo: out });
@@ -12,7 +12,8 @@ const page = await (await browser.newContext(SIZES.phone)).newPage();
 const t = await journey("publish", page, process.argv[2] ?? "dist/e2e");
 await t.step("change a heading on a phone, save and publish", async () => {
   await page.goto(`${bench.url}/#/pages`);
-  await page.getByRole("link", { name: "Studio", exact: true }).tap();
+  await pick(page, "Studio");
+  await page.getByRole("link", { name: "Edit page: Studio", exact: true }).tap();
   await page.getByRole("textbox", { name: "Heading, part 1", exact: true }).fill("Twelve people and one kettle");
   await page.getByRole("button", { name: "Save and publish" }).tap();
   await until("the publish ended", () => bench.publishes.length === 1, 150_000);
