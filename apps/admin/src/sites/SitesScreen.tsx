@@ -267,7 +267,7 @@ function SitePreview({ site, opening, empty, onOpen }: { site: SiteSummary | nul
           <h2 id="sx-site-h" className="sx-site-name">
             {site.name}
           </h2>
-          <p className="sx-site-state">{site.open ? "Open in this window. Opening it goes to its Home page." : "Saved on this computer."}</p>
+          <p className="sx-site-state">{site.open ? "Open in this window. Opening it shows its dashboard." : "Saved on this computer."}</p>
           <dl className="sx-facts">
             <div>
               <dt>Pages</dt>
