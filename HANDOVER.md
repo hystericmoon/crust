@@ -18,7 +18,9 @@ Last updated: 2026-12-25 (Pause motion moved to the footer, store published as c
 ## Checkpoint (2026-12-25): F150, BoardUI base and dashboard, is started
 
 - He said yes to all six screens in BoardUI: F150 to F154 are in features.json. Prototype code: design/dashboard-boardui-2026-12-25.
-- **Logo:** round 1 rejected ("more modern"); in round 2 (design/brand-modern-2026-12-25) he liked A and C and asked for variants: https://claude.ai/artifact/7nfzjBMtbCwWdjeWfGVVvF (design/brand-variants-2026-12-25). Claude's pick A2, runner-up A x C. His pick sets the accent colour; until then BoardUI's blue.
+- **Logo picked (2026-12-25):** A4 Quarters in lime #D2FF3C and black #11140A. Files: `brand/logo/`, drawn by `node brand/build.mjs`; `brand/icons.py`
+  (Pillow) makes the desktop icons and favicon. Kit page: https://claude.ai/artifact/HjLeqqHxny23mChqHzbR8s (design/brand-kit-2026-12-25). Icons are swapped in the editor, website and desktop app; screens are not restyled yet.
+  Editor accent: lime marks where you are, main buttons are black (dark look: lime button, black words). Never lime text on white.
 - **Done:** only the packages are installed (`@remixicon/react` pinned to 4.8.0: later versions have a licence we can't use). No app code yet.
 - **Plan:** `#/` becomes the dashboard and Pages moves to `#/pages` (NAV_ITEMS, navCurrent, came-from, parseRoute, legacySettingsHash, TemplateBanner, "Back to pages" links, tests, scripts/e2e, check-builder-a11y). `#/?focus=publish` opens Publish over the dashboard.
 - Copy the BoardUI parts (repo commit 8190cb43, MIT licence with them) into apps/admin/src/boardui with relative imports: button, chip, counter, status-dot, table, tooltip, dropdown, stat-cards, direction, cx. Leave out Pro parts.
