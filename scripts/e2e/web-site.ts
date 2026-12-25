@@ -76,7 +76,7 @@ await t.step("leaving Design with unsaved changes asks or keeps them", async () 
   }
 });
 await t.step("a special page opens in the editor and saves", async () => {
-  await go("/#/");
+  await go("/#/pages");
   await page.goto(`${bench.url}/#/design?kind=notFound`);
   await page.frameLocator("#preview-frame").locator("h1").first().waitFor();
   await t.shot("not-found");
@@ -138,7 +138,7 @@ await t.step("use it, then bring the old site back", async () => {
   await until("the site changed", async () => (await site()).name !== undefined && !(await bench.readJson("content/pages/work.json")), 20000);
   await page.waitForTimeout(1500);
   await t.shot("template-used");
-  await go("/#/");
+  await go("/#/pages");
   await button(/Bring back/).first().click();
   const sure = page.locator("dialog[open]");
   if (await sure.count()) await sure.getByRole("button", { name: /Bring/ }).last().click();

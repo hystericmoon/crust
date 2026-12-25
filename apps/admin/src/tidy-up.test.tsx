@@ -30,7 +30,7 @@ describe("tidy-up: Sign out (F040)", () => {
   // F069 moved it after New page, past a divider, so a slip doesn't sign out.
   // F100: at the foot of the left menu, away from New page.
   it("is on the Pages screen, in the left menu, away from New page", async () => {
-    location.hash = "#/";
+    location.hash = "#/pages";
     render(<App />);
     const newPage = await screen.findByRole("button", { name: "New page" }, { timeout: 5000 });
     const link = screen.getByRole("link", { name: "Sign out" });

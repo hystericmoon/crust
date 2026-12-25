@@ -97,7 +97,7 @@ const screens = [
   // F061: an update found from the Sites screen: the banner, the Crust card, and What's new.
   ["app Sites screen, update ready", "/#/sites", null, null, ['button:has-text("Check for updates")'], { app: "none", update: "available", wait: ".up-about" }],
   ["app What's new dialog", "/#/sites", null, null, ['button:has-text("Check for updates")', '.up-banner button:has-text("What\'s new")', "dialog[open]"], { app: "none", update: "available", wait: ".up-about" }],
-  ["app Pages screen, update ready", "/#/sites", null, null, ['button:has-text("Check for updates")', ".sn-link[href=\"#/\"]"], { app: "none", update: "available", wait: ".up-about" }],
+  ["app Pages screen, update ready", "/#/sites", null, null, ['button:has-text("Check for updates")', ".sn-link[href=\"#/pages\"]"], { app: "none", update: "available", wait: ".up-about" }],
   // F144: Design is a screen: the list, every row, one group opened, every element beside it, a bad value, and the phone.
   ["Design", "/#/design", null, null, [], { wait: ".ds .st-preview iframe" }],
   ["Design, ready-made styles", "/#/design?part=styles", null, null, [], { wait: ".ds .st-preview iframe" }],
@@ -141,9 +141,11 @@ const screens = [
   ["Settings, web address open", "/#/settings?group=address", null, null, [], { wait: "#site-address" }],
   ["phone Settings", "/#/settings", null, null, [], { phone: true, wait: ".se" }],
   // F091, F146: a page's menu open, on the Pages screen.
-  ["Pages, page menu", "/#/", null, null, ['button[aria-label^="More for"]', '.pp-menu'], { wait: ".pp-item" }],
+  ["Dashboard", "/#/", null, null, [], { wait: ".bui .th iframe" }],
+  ["Dashboard, on a phone", "/#/", null, null, [], { phone: true, wait: ".bui .th iframe" }],
+  ["Pages, page menu", "/#/pages", null, null, ['button[aria-label^="More for"]', '.pp-menu'], { wait: ".pp-item" }],
   // F148: the lists on a phone, and a post's menu with the question before deleting.
-  ["phone Pages, page menu", "/#/", null, null, ['button[aria-label^="More for"]', ".pp-menu"], { phone: true, wait: ".pp-item .th iframe" }],
+  ["phone Pages, page menu", "/#/pages", null, null, ['button[aria-label^="More for"]', ".pp-menu"], { phone: true, wait: ".pp-item .th iframe" }],
   ["Posts, deleting one", "/#/posts", null, null, ['button[aria-label^="More for"]', ".pp-menu .pp-danger"], { wait: ".pp-item .th iframe" }],
   ["phone Posts", "/#/posts", null, null, [], { phone: true, wait: ".pp-item .th iframe" }],
   // F149: Photos: a photo's details beside the grid, the question before deleting, and the details alone on a phone.
@@ -161,7 +163,7 @@ const screens = [
   // F147: Publish is one panel, on every screen; in the page editor with this page's checks.
   ["Publish in the editor", "/#/edit?path=/", null, null, ["button.af-publish", ".pb-passed summary"]],
   ["Publish, back from a Fix", "/#/edit?path=/", null, null, ["button.af-publish", ".pb-fix"], { samples: true }],
-  ["Publish on Pages", "/#/", null, null, ["button.af-publish"], { wait: "button.af-publish" }],
+  ["Publish on Pages", "/#/pages", null, null, ["button.af-publish"], { wait: "button.af-publish" }],
   ["Publish on Design", "/#/design", null, null, ["button.af-publish"], { wait: "button.af-publish" }],
   ["Publish on a phone", "/#/", null, null, ["button.af-publish"], { phone: true, wait: "button.af-publish" }],
   ["layout gallery, Mine", "/#/edit?path=/", null, null, ['.af-add-section', '.lg-kind-option:has-text("Mine")']],

@@ -48,7 +48,7 @@ await t.step("a new page", async () => {
   await page.getByText("Phone page").first().waitFor();
 });
 await t.step("move a page in the menu, then delete one", async () => {
-  await page.goto(`${bench.url}/#/`);
+  await page.goto(`${bench.url}/#/pages`);
   await button("Move Work down in the menu").tap();
   await until("moved", async () => (await bench.readJson("content/site.json")).header.menu[0].label !== "Work");
   await button("More for Services").tap();

@@ -59,7 +59,7 @@ const SCREENS = [
   { id: "S15", area: 3, title: "There's no page at this path", hash: "/#/edit?path=/no-such-page", steps: [] },
   { id: "S16", area: 3, title: "Editor top bar", shares: "S14", note: "Top bar is in every S14 capture." },
   { id: "S17", area: 3, title: "Left rail", shares: "S14", note: "Rail is in every S14 capture." },
-  { id: "S18", area: 3, title: "Pages screen, a page's menu open", hash: "/#/", steps: [{ click: 'button[aria-label^="More for"]' }] },
+  { id: "S18", area: 3, title: "Pages screen, a page's menu open", hash: "/#/pages", steps: [{ click: 'button[aria-label^="More for"]' }] },
   { id: "S19", area: 3, title: "Section selected (section toolbar)", ...EDIT_HOME, steps: [{ canvas: SECTION }] },
   // Section focused on the canvas, then the move shortcut from the Keyboard shortcuts list (Alt + ↓).
   { id: "S20", area: 3, title: "Keyboard move of a focused section", ...EDIT_HOME, steps: [{ canvas: SECTION }, { key: "Alt+ArrowDown" }] },

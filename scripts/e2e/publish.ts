@@ -11,7 +11,7 @@ const browser = await openBrowser();
 const page = await (await browser.newContext(SIZES.phone)).newPage();
 const t = await journey("publish", page, process.argv[2] ?? "dist/e2e");
 await t.step("change a heading on a phone, save and publish", async () => {
-  await page.goto(`${bench.url}/#/`);
+  await page.goto(`${bench.url}/#/pages`);
   await page.getByRole("link", { name: "Studio", exact: true }).tap();
   await page.getByRole("textbox", { name: "Heading, part 1", exact: true }).fill("Twelve people and one kettle");
   await page.getByRole("button", { name: "Save and publish" }).tap();

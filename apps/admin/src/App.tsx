@@ -193,6 +193,7 @@ export function parseRoute(hash: string): Route {
   if (hash.startsWith("#/edit")) {
     const path = new URLSearchParams(hash.split("?")[1] ?? "").get("path");
     if (path) return { name: "edit", path };
+    return { name: "pages" };
   }
   if (hash.startsWith("#/pages")) return { name: "pages" };
   // F024, F147: the first screen, with Publish open.

@@ -55,7 +55,7 @@ await t.step("skip past the menu", async () => {
 });
 await t.step("make a page", async () => {
   await page.goto(`${bench.url}/#/posts`);
-  await page.goto(`${bench.url}/#/`);
+  await page.goto(`${bench.url}/#/pages`);
   await page.getByRole("link", { name: "Edit Home" }).waitFor();
   await tabTo(/^New page/);
   await press("Enter");

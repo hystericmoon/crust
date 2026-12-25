@@ -64,12 +64,12 @@ await t.step("a wrong address says there's no page", async () => {
 });
 await t.step("a page deleted on the phone stays deleted while it's open here", async () => {
   t.expectErrors(true);
-  await page.goto(`${bench.url}/#/`);
+  await page.goto(`${bench.url}/#/pages`);
   await page.getByRole("link", { name: "Edit Services", exact: true }).click();
   const items = page.getByRole("treeitem", { name: "Section" });
   await items.first().waitFor();
   const phone = await (await browser.newContext(SIZES.phone)).newPage();
-  await phone.goto(`${bench.url}/#/`);
+  await phone.goto(`${bench.url}/#/pages`);
   await phone.getByRole("button", { name: "More for Services" }).tap();
   await phone.locator(".pp-menu").getByRole("button", { name: "Delete" }).tap();
   await phone.getByRole("button", { name: "Delete page" }).tap();

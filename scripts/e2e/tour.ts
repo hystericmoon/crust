@@ -11,7 +11,7 @@ const out = process.argv[2] ?? "dist/tour";
 await mkdir(out, { recursive: true });
 const axe = await readFile(createRequire(import.meta.url).resolve("axe-core/axe.min.js"), "utf8");
 const ROOMS: [string, string][] = [
-  ["pages", "/#/"], ["posts", "/#/posts"], ["photos", "/#/media"], ["design", "/#/design"], ["design-colours", "/#/design?part=colours"],
+  ["dashboard", "/#/"], ["pages", "/#/pages"], ["posts", "/#/posts"], ["photos", "/#/media"], ["design", "/#/design"], ["design-colours", "/#/design?part=colours"],
   ["design-fonts", "/#/design?part=fonts"], ["design-buttons", "/#/design?part=buttons"], ["design-header", "/#/design?part=site-header"],
   ["design-footer", "/#/design?part=footer"], ["design-special", "/#/design?part=special-pages"], ["settings", "/#/settings"], ["templates", "/#/templates"],
   ["edit-home", "/#/edit?path=/"], ["edit-about", "/#/edit?path=/about"], ["post", "/#/post?slug=northfield-sold-out"],

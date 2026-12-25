@@ -41,10 +41,10 @@ afterEach(() => {
 });
 
 describe("page first: opening a site", () => {
-  it("F146: lands on the pages of the site", () => {
-    expect(parseRoute("")).toEqual({ name: "pages" });
-    expect(parseRoute("#")).toEqual({ name: "pages" });
-    expect(parseRoute(HOME_HREF)).toEqual({ name: "pages" });
+  it("F146: lands on the dashboard (F150)", () => {
+    expect(parseRoute("")).toEqual({ name: "dashboard" });
+    expect(parseRoute("#")).toEqual({ name: "dashboard" });
+    expect(parseRoute(HOME_HREF)).toEqual({ name: "dashboard" });
   });
 
   it("opening a site in the desktop app goes to its pages", () => {

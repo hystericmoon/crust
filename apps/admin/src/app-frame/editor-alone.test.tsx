@@ -37,7 +37,8 @@ describe("F146: which screens stand alone", () => {
 describe("F146: Back", () => {
   it("goes to the room you came from, on the same row in Design and Settings", () => {
     for (const [room, href, label] of [
-      ["#/", "#/", "Pages"],
+      ["#/", "#/", "Dashboard"],
+      ["#/pages", "#/pages", "Pages"],
       ["#/posts", "#/posts", "Posts"],
       ["#/media", "#/media", "Photos"],
       ["#/design?part=special-pages", "#/design?part=special-pages", "Design"],
@@ -56,7 +57,7 @@ describe("F146: Back", () => {
   });
 
   it("with nothing remembered, a page goes back to Pages and a post to Posts", () => {
-    expect(cameFrom(PAGE)).toEqual({ href: "#/", label: "Pages" });
+    expect(cameFrom(PAGE)).toEqual({ href: "#/pages", label: "Pages" });
     expect(cameFrom(POST)).toEqual({ href: "#/posts", label: "Posts" });
     noteRoom("#/design");
     noteRoom("#/sites"); // another site may open next
@@ -67,7 +68,7 @@ describe("F146: Back", () => {
   it("only ever leads to a screen of this app, under its real name", () => {
     for (const kept of ['{"href":"https://evil.example","label":"Pages"}', '{"href":"javascript:alert(1)","label":"x"}', "not json", "5", '{"href":"#/edit?path=%2F","label":"x"}']) {
       sessionStorage.setItem("crust:came-from", kept);
-      expect(cameFrom(PAGE), kept).toEqual({ href: "#/", label: "Pages" });
+      expect(cameFrom(PAGE), kept).toEqual({ href: "#/pages", label: "Pages" });
     }
     sessionStorage.setItem("crust:came-from", '{"href":"#/posts","label":"Wrong"}');
     expect(cameFrom(PAGE).label).toBe("Posts");
