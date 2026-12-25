@@ -1,10 +1,10 @@
 import { makeWorld } from "./worlds.js";
-import { motionButton } from "./motion.js";
+import { followMotion } from "./motion.js";
 
 const canvas = document.querySelector("#world");
 const { world: kind, colours } = canvas.dataset;
 const world = makeWorld(canvas, Number(kind ?? document.documentElement.dataset.look), colours?.split(","));
-motionButton(world).begin();
+followMotion(world).begin();
 
 // The background rests while the page covers it.
 const sheet = document.querySelector(".sheet");

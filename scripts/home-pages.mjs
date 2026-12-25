@@ -96,7 +96,6 @@ ${own ? `:root{${vars(wear)}}` : ""}
     ${link("/templates/", "Templates")}
     ${link("/help/", "Help")}
   </nav>
-  <button class="pause" type="button" id="pause"><svg viewBox="0 0 16 16" aria-hidden="true"><path class="i-pause" d="M4 3h3v10H4zM9 3h3v10H9z"/><path class="i-play" d="M4 2.5 13 8l-9 5.5z"/></svg><span>Pause motion</span></button>
   <a class="btn small" href="/download/"${current === "/download/" ? ' aria-current="page"' : ""}>Download</a>
 </header>
 

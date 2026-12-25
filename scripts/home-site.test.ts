@@ -66,8 +66,8 @@ describe("home page: the six looks", () => {
 });
 
 describe("home page: motion", () => {
-  it("can be paused, and starts still for people who asked for less motion", () => {
-    expect(html).toMatch(/<button[^>]*id="pause"/);
+  it("has no pause button (owner, 2026-12-25), and stays still for people who asked for less motion", () => {
+    expect(html).not.toContain("Pause motion");
     expect(readFileSync(`${PAGE}/motion.js`, "utf8")).toContain("moving: !still.matches");
     expect(readFileSync(`${PAGE}/worlds.js`, "utf8")).toContain("prefers-reduced-motion: reduce");
     expect(css).toContain(".still *,");

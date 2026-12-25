@@ -13,7 +13,7 @@ message the owner asked for every time). Content JSON: `crust-content-format`.
 The message after every `/clear` stays the same: "Read HANDOVER.md on
 branch <branch> and continue".
 
-Last updated: 2026-12-24 (new home page and inner pages, the name is cRust); branch `ccr-d50f7e80-weuq18`.
+Last updated: 2026-12-25 (Pause button off the home page, store published as cRust); branch `ccr-d50f7e80-weuq18`.
 
 ## Now: finish F139 with him, then the client mode settings, one step at a time, waiting for his "ok" after each
 
@@ -30,7 +30,8 @@ Last updated: 2026-12-24 (new home page and inner pages, the name is cRust); bra
      do there except wait for his notes.
    - Home page code: `home/page`, `scripts/home-pages.mjs`, `scripts/build-home.mjs`; tests `scripts/home-site.test.ts`. Run "Publish home"
      again after a new desktop version or template. Not tried on a real older phone. DECISIONS "Home page redesign".
-   - **The name is cRust** (owner, 2026-12-24), changed everywhere people read it (DECISIONS "The name is written cRust" lists what stays). The live store and the desktop app still say "Crust" until their next release: ask him first.
+     He had the Pause motion button removed (2026-12-25). Open: WCAG 2.2.2 is not met without it; he was given ways to close the gap, his call.
+   - **The name is cRust** (owner, 2026-12-24), changed everywhere people read it (DECISIONS "The name is written cRust" lists what stays). The store was published again with it on 2026-12-25 (his yes). The desktop app and its downloads page still say "Crust" until the next version: ask him first.
 2. **F141 client mode** is built (DECISIONS "F141"). It switches on with two settings only he can make (docs/setup-client-mode.md). When he
    says "done": the editor has to be deployed once more (any merge to main does it), then check that he still gets the builder and that
    People shows him as owner. Code: `apps/admin/src/client/`, `server/people.ts`, `server/client.ts`.
