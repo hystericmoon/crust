@@ -85,12 +85,6 @@ Making another template:
   `crust-site`). F059, only if he has an FTP/SFTP host. The Cloudflare token link (audit A207) on his Mac. Record in DECISIONS.
 - **Tokens expire around 2027-01-26:** `crust-github-preview` (Cloudflare) and `crust-admin-save` (GitHub, about 01-27).
 
-## Side work: ISI (not Crust)
-
-Repo `hystericmoon/isi`, live at isi-indonesia.vercel.app. Editing at /keystatic is switched on; next, he signs in and saves
-a small Team bio edit, and Claude checks that the commit reached main and Vercel rebuilt. After that, the contact-form email
-(docs/contact-form.md there: Resend, Turnstile, Wix DNS, Vercel env).
-
 ## Working tips
 
 - Run `npm run build` before `npm run check:builder`: it tests the last built admin. All screens take about 18 minutes; run
