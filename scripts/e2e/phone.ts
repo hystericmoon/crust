@@ -1,6 +1,6 @@
 // End to end, web editor on a phone: every room from the bottom bar, quick edit, a new page and a post.
 import { startBench } from "./bench";
-import { journey, openBrowser, SIZES, until } from "./steps";
+import { journey, more, openBrowser, SIZES, until } from "./steps";
 
 const bench = await startBench();
 const browser = await openBrowser();
@@ -51,9 +51,7 @@ await t.step("move a page in the menu, then delete one", async () => {
   await page.goto(`${bench.url}/#/pages`);
   await button("Move Work down in the menu").tap();
   await until("moved", async () => (await bench.readJson("content/site.json")).header.menu[0].label !== "Work");
-  await button("More for Services").tap();
-  await t.shot("menu");
-  await page.locator(".pp-menu").getByRole("button", { name: "Delete" }).tap();
+  await more(page, "Services", "Delete", () => t.shot("menu"));
   await button("Delete page").tap();
   await until("gone", async () => !(await bench.readJson("content/pages/services.json")));
 });

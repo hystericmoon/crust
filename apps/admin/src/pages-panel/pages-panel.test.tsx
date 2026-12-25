@@ -3,6 +3,8 @@
 import type { MenuLink } from "@crust/blocks";
 import { act, cleanup, createEvent, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import { readFileSync } from "node:fs";
+import { forgetChosen } from "../browse/browse";
+import { moreButton, openMore, pick, rowNames } from "../browse/testing";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import type { PageRow } from "../pages/store";
 import { addPage, groupPages, moveBefore, moveStep, otherLinks, takeOut } from "./model";
@@ -10,7 +12,10 @@ import { PagesPanel } from "./PagesPanel";
 import { parseRoute } from "../App";
 import { settingsHref } from "./format";
 
-afterEach(cleanup);
+afterEach(() => {
+  cleanup();
+  forgetChosen();
+});
 
 const row = (path: string, title: string, over: Partial<PageRow> = {}): PageRow => ({ path, title, lastEdited: null, localChanges: false, inRepo: true, ...over });
 const rows = [row("/", "Home"), row("/about", "About"), row("/contact", "Contact"), row("/thanks", "Thank you", { inRepo: false, localChanges: true })];
@@ -68,18 +73,15 @@ describe("pages-panel: the panel", () => {
     return onMenuChange;
   };
   const group = (name: string) => screen.getByRole("region", { name });
-  const names = (name: string) => [...group(name).querySelectorAll(".pp-name a")].map((a) => a.textContent);
-  const opened = (title: string) => {
-    act(() => screen.getByRole("button", { name: `More for ${title}` }).click());
-    return screen.getByRole("list", { name: title });
-  };
+  const names = (name: string) => rowNames(group(name));
+  const opened = openMore;
 
   const move = (title: string, way: "up" | "down") => screen.getByRole("button", { name: `Move ${title} ${way} in the menu` });
   const hrefs = (call: unknown[]) => (call[0] as MenuLink[]).map((l) => l.href);
 
   it("shows Home, the menu and the rest in three groups", () => {
     show();
-    expect(screen.getAllByRole("heading", { level: 2 }).map((h) => h.textContent)).toEqual(["First page visitors see", "In your site’s menu", "Not in the menu"]);
+    expect(screen.getAllByRole("heading", { level: 2 }).map((h) => h.textContent)).toEqual(["First page visitors see", "In your site’s menu", "Not in the menu", "Home"]);
     expect(names("First page visitors see")).toEqual(["Home"]);
     expect(names("In your site’s menu")).toEqual(["About", "Contact"]);
     expect(names("Not in the menu")).toEqual(["Thank you"]);
@@ -100,15 +102,15 @@ describe("pages-panel: the panel", () => {
   it("labels only exceptions", () => {
     show();
     const item = (path: string) => document.querySelector(`[data-item="${path}"]`)!;
-    expect(item("/").querySelector(".pp-tag")).toBeNull();
-    expect(item("/thanks").querySelector(".pp-tag")!.textContent).toBe("Only in this browser");
+    expect(item("/").querySelector("[data-tag]")).toBeNull();
+    expect(item("/thanks").querySelector("[data-tag]")!.textContent).toBe("Only in this browser");
   });
 
   it("points out the pages with sample content left, and leads to the first", () => {
     show({ rows: [rows[0]!, row("/about", "About", { placeholders: 3 }), row("/contact", "Contact", { placeholders: 1 })] });
     expect(screen.getByText("About and 1 more page still have sample text or photos.")).toBeTruthy();
     expect(screen.getByRole("link", { name: /^Show me/ }).getAttribute("href")).toBe("#/edit?path=%2Fabout");
-    expect(document.querySelector('[data-item="/about"] .pp-tag')!.textContent).toBe("3 things to replace");
+    expect(document.querySelector('[data-item="/about"] [data-tag]')!.textContent).toBe("3 things to replace");
   });
 
   it("moves a page with its buttons, past links that are not listed, says so, and keeps focus on the button", () => {
@@ -171,21 +173,21 @@ describe("pages-panel: the panel", () => {
     const onMenuChange = show();
     const item = (path: string) => document.querySelector(`[data-item="${path}"]`)!;
     const dragOnto = (from: string, to: Element) => {
-      fireEvent.dragStart(item(from).querySelector(".pp-row")!);
+      fireEvent.dragStart(item(from).querySelector("[data-row]")!);
       fireEvent.dragOver(to);
       fireEvent.drop(to);
     };
     dragOnto("/contact", item("/about"));
     expect(onMenuChange.mock.calls[0]![0].map((l: MenuLink) => l.href)).toEqual(["/", "https://example.com", "/contact", "/about"]);
-    dragOnto("/thanks", group("In your site’s menu").querySelector(".pp-list")!);
+    dragOnto("/thanks", group("In your site’s menu").querySelector("ul")!);
     expect(onMenuChange.mock.calls[1]![0].at(-1).href).toBe("/thanks");
-    dragOnto("/about", group("Not in the menu").querySelector(".pp-list")!);
+    dragOnto("/about", group("Not in the menu").querySelector("ul")!);
     expect(onMenuChange.mock.calls[2]![0].map((l: MenuLink) => l.href)).toEqual(["/", "https://example.com", "/contact"]);
   });
 
   it("keeps drag out of a panel that can't save the menu", () => {
     show({ onMenuChange: undefined });
-    expect(document.querySelector(".pp-row[draggable='true']")).toBeNull();
+    expect(document.querySelector("[data-row][draggable='true']")).toBeNull();
     expect(screen.queryByRole("button", { name: /^Move / })).toBeNull();
   });
 
@@ -203,28 +205,29 @@ describe("pages-panel: the panel", () => {
     expect(screen.getByText(/Made a copy of “About”/)).toBeTruthy();
   });
 
-  it("closes a menu with Escape while the keyboard is still on its button", () => {
+  it("moves the keyboard into a menu when it opens", async () => {
     show();
-    const button = screen.getByRole("button", { name: "More for About" });
-    act(() => button.click());
-    fireEvent.keyDown(button, { key: "Escape" });
-    expect(screen.queryByRole("list", { name: "About" })).toBeNull();
-    expect(button.getAttribute("aria-expanded")).toBe("false");
+    const menu = opened("About");
+    await waitFor(() => expect(menu.contains(document.activeElement)).toBe(true));
   });
 
-  it("closes a menu with Escape and puts focus back on its button", () => {
+  it("closes a menu with Escape and puts focus back on its button", async () => {
     show();
-    const button = screen.getByRole("button", { name: "More for About" });
+    pick("About");
+    const button = moreButton("About");
+    button.focus();
     act(() => button.click());
-    fireEvent.keyDown(screen.getByRole("list", { name: "About" }), { key: "Escape" });
-    expect(screen.queryByRole("list", { name: "About" })).toBeNull();
-    expect(document.activeElement).toBe(button);
+    await waitFor(() => expect(screen.getByRole("dialog", { name: "About" }).contains(document.activeElement)).toBe(true));
+    fireEvent.keyDown(screen.getByRole("dialog", { name: "About" }), { key: "Escape" });
+    expect(screen.queryByRole("dialog", { name: "About" })).toBeNull();
+    expect(button.getAttribute("aria-expanded")).toBe("false");
+    await waitFor(() => expect(document.activeElement).toBe(button));
   });
 
   it("escapes page titles", () => {
     show({ rows: [row("/x", "<img src=x onerror=alert(1)>")], menu: [] });
-    expect(document.querySelector(".pp-name img")).toBeNull();
-    expect(screen.getByText("<img src=x onerror=alert(1)>")).toBeTruthy();
+    expect(document.querySelector("[data-item] img, h2 img")).toBeNull();
+    expect(screen.getAllByText("<img src=x onerror=alert(1)>")[0]).toBeTruthy();
   });
 
   it("uses only the app's colour tokens", () => {

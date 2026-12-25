@@ -12,6 +12,7 @@ import {
   savePost,
   type ApiResult,
 } from "./api-client";
+import { choose } from "./browse/browse";
 import { KeyboardActionBar, KeyboardCanvas, KeyboardRoot } from "./keyboard/KeyboardEditing";
 import { LayoutPhotoWatcher } from "./layouts/photos";
 import { LayoutInserters, LayoutsButton } from "./layouts/LayoutGallery";
@@ -214,6 +215,10 @@ function useRoute(): Route {
     window.addEventListener("hashchange", onChange);
     return () => window.removeEventListener("hashchange", onChange);
   }, []);
+  useEffect(() => {
+    if (route.name === "edit") choose("page", route.path);
+    if (route.name === "post") choose("post", route.slug);
+  }, [route]);
   return route;
 }
 

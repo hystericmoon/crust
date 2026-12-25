@@ -143,11 +143,12 @@ const screens = [
   // F091, F146: a page's menu open, on the Pages screen.
   ["Dashboard", "/#/", null, null, [], { wait: ".bui .th iframe" }],
   ["Dashboard, on a phone", "/#/", null, null, [], { phone: true, wait: ".bui .th iframe" }],
-  ["Pages, page menu", "/#/pages", null, null, ['button[aria-label^="More for"]', '.pp-menu'], { wait: ".pp-item" }],
+  ["Pages, page menu", "/#/pages", null, null, ['[data-pick="/about"]', "[data-more]"], { wait: "[data-item] .th iframe" }],
+  ["Pages, making one with mistakes", "/#/pages", null, null, ['button:has-text("New page")', 'button:has-text("Create and open")'], { wait: "[data-item] .th iframe" }],
   // F148: the lists on a phone, and a post's menu with the question before deleting.
-  ["phone Pages, page menu", "/#/pages", null, null, ['button[aria-label^="More for"]', ".pp-menu"], { phone: true, wait: ".pp-item .th iframe" }],
-  ["Posts, deleting one", "/#/posts", null, null, ['button[aria-label^="More for"]', ".pp-menu .pp-danger"], { wait: ".pp-item .th iframe" }],
-  ["phone Posts", "/#/posts", null, null, [], { phone: true, wait: ".pp-item .th iframe" }],
+  ["phone Pages, page menu", "/#/pages", null, null, ['[data-pick="/about"]', "[data-more]"], { phone: true, wait: "[data-item] .th iframe" }],
+  ["Posts, deleting one", "/#/posts", null, null, ["[data-more]", '[role="dialog"] button:has-text("Delete")'], { wait: "[data-item] .th iframe" }],
+  ["phone Posts", "/#/posts", null, null, [], { phone: true, wait: "[data-item] .th iframe" }],
   // F149: Photos: a photo's details beside the grid, the question before deleting, and the details alone on a phone.
   ["Photos", "/#/media", null, null, [], { media: true, wait: ".ph-card" }],
   ["Photos, details", "/#/media", null, null, ['.ph-card[data-file="stage.jpg"]', ".ph-focus summary"], { media: true, wait: ".ph-card" }],
@@ -184,7 +185,7 @@ const screens = [
   ["post page design, title selected", "/#/design?kind=post", null, '[data-puck-component^="PostTitle"]', []],
   ["blog page design, starting designs", "/#/design?kind=blog", null, null, ['button:has-text("Layouts")', '.ag-filter-option:has-text("Starting designs")']],
   ["Page not found design", "/#/design?kind=notFound", null, null, []],
-  ["posts screen with designs", "/#/posts", null, null, [], { wait: ".po-design" }],
+  ["posts screen with designs", "/#/posts", null, null, [], { wait: "[data-detail] iframe" }],
   // F081: the media library's photo details with the focal point picker.
   ["media library, focal point", "/#/edit?path=/", null, '[data-puck-component^="Card"]', [], { media: true, then: ['button:has-text("Choose photo"):visible', '.mp-photo[data-file="stage.jpg"]'] }],
   // F141: client mode. The client's side: their pages, their page, a photo, sending, the phone; someone not invited.

@@ -51,7 +51,7 @@ describe("changes: marking pages", () => {
         onCreate={() => {}}
       />,
     );
-    const item = (path: string) => Array.from(document.querySelectorAll(".pp-item[data-item]")).find((i) => i.getAttribute("data-item") === path)!;
+    const item = (path: string) => Array.from(document.querySelectorAll("[data-item]")).find((i) => i.getAttribute("data-item") === path)!;
     expect(item("/about").textContent).toContain("Edits not live yet");
     expect(item("/contact").textContent).toContain("Not live yet");
   });
@@ -73,6 +73,14 @@ describe("changes: what the next publish does", () => {
     expect(describeChanges(changes({ site: true }), titles).summary).toBe("1 change waiting to go live:");
     // A rename reads as a move, and its redirect needs no line of its own.
     expect(describeChanges(changes({ moved: [{ from: "/team", to: "/about" }], redirects: true }), titles).items).toEqual(["/team: moved to /about"]);
+  });
+
+  it("counts posts, and names each by its title (F151)", () => {
+    const posts = [{ slug: "a", title: "Opening day", change: "new" as const }, { slug: "b", title: "Bread", change: "edited" as const }, { slug: "c", title: "c", change: "removed" as const }];
+    expect(describeChanges(changes({ posts }), titles)).toEqual({
+      summary: "3 changes waiting to go live:",
+      items: ["Post “Opening day”: new", "Post “Bread”: edited", "Post “c”: deleted"],
+    });
   });
 
   it("says when everything is live, or nothing ever was", () => {

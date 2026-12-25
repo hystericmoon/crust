@@ -512,6 +512,25 @@ describe("save-api: changes since the last publish (F016)", () => {
     });
   });
 
+  it("names the posts that changed (F151)", async () => {
+    const post = (title: string) => JSON.stringify({ slug: "opening-day", title, description: "", date: "2026-10-30", cover: "", coverAlt: "", puck: { root: { props: {} }, content: [] } });
+    files.set("content/posts/opening-day.json", { content: post("Opening day"), sha: "a" });
+    files.set("content/posts/bread.json", { content: "not json", sha: "b" });
+    successRuns = [{ head_sha: "live123", created_at: "2026-10-28T09:00:00Z", html_url: "https://x/run/5" }];
+    compareFiles = [
+      { filename: "content/posts/opening-day.json", status: "added" },
+      { filename: "content/posts/bread.json", status: "modified" },
+      { filename: "content/posts/old.json", status: "removed" },
+    ];
+    const body = (await (await handleChanges(await get("/api/changes", await token()), env, fakeFetch)).json()) as { posts: unknown; pages: unknown };
+    expect(body.pages).toEqual([]);
+    expect(body.posts).toEqual([
+      { slug: "opening-day", title: "Opening day", change: "new" },
+      { slug: "bread", title: "bread", change: "edited" },
+      { slug: "old", title: "old", change: "removed" },
+    ]);
+  });
+
   it("reports nothing waiting when the branch matches what's live", async () => {
     successRuns = [{ head_sha: "live123", created_at: "2026-10-28T09:00:00Z", html_url: "https://x/run/5" }];
     const res = await handleChanges(await get("/api/changes", await token()), env, fakeFetch);

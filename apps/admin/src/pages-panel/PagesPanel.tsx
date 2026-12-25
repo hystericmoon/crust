@@ -1,18 +1,26 @@
 /**
- * The list on the Pages screen (F091, redrawn in F148 as on https://claude.ai/artifact/QacXLBECMEUHf8jd9hA33e):
- * Home, then "In your site's menu" in menu order, then "Not in the menu". Each row: a small picture of the page, its
- * name and address, a label only when something is out of the ordinary, Move up and Move down (menu pages; a row can
- * be dragged too), Edit, and a menu with settings, address, duplicate and delete.
+ * The Pages screen's list beside the chosen page (F091, redrawn in F151 as on https://claude.ai/artifact/NMu6LHGojRbCu1nm5BaLUi).
+ * The list: Home, then "In your site's menu" in menu order, then "Not in the menu", with a label only when something is
+ * out of the ordinary, and Move up and Move down (menu pages; a row can be dragged too). The chosen page: how it looks,
+ * Edit, and a menu with settings, address, duplicate and delete.
  */
 import { placeholderSummary, type MenuLink } from "@crust/blocks";
-import { useEffect, useId, useRef, useState, type ReactNode, type RefObject } from "react";
+import { useEffect, useId, useRef, useState, type ComponentProps, type ReactNode, type RefObject } from "react";
 import type { DeletedPage } from "../api-client";
-import { FrameIcon } from "../app-frame/icons";
+import { RiArrowDownSLine, RiArrowUpSLine } from "@remixicon/react";
 import { designScreenHref } from "../app-frame/SiteNav";
+import { Button, ButtonLink } from "../boardui/button";
+import { Chip } from "../boardui/chip";
+import { cx } from "../boardui/cx";
+import { DropdownDivider } from "../boardui/dropdown";
+import { SearchField } from "../boardui/search-field";
+import { useBrowse } from "../browse/browse";
+import { Beside, Detail, inner, link, MenuItem, MenuLinkItem, Problem, Row, Said, type Tag } from "../browse/parts";
+import { whenWords } from "../dashboard/figures";
 import { DeleteDialog, focusAfterDialog, RenameDialog, type LinkingPage, type PageAction } from "../pages/PageActions";
-import { exceptionOf, FIND_FROM, matchesQuery } from "../pages/list-view";
+import { exceptionOf, FIND_FROM, matchesQuery, pageStatus, type PageStatus } from "../pages/list-view";
 import type { PageRow } from "../pages/store";
-import { PageThumb } from "../thumbs/Thumb";
+import { PageThumb, usePageDrawing } from "../thumbs/Thumb";
 import { breakablePath, editHref, relinkedNote, settingsHref } from "./format";
 import { addPage, atKey, groupPages, moveBefore, moveStep, otherLinks, positionOf, sameAt, takeOut, type MenuEntry, type MenuPath } from "./model";
 import { RecentlyDeleted } from "./RecentlyDeleted";
@@ -65,7 +73,6 @@ export function PagesPanel({
   const [done, setDone] = useState("");
   const [failure, setFailure] = useState("");
   const [moved, setMoved] = useState("");
-  const [open, setOpen] = useState<string | null>(null);
   const [dialog, setDialog] = useState<{ kind: "rename" | "delete"; row: PageRow } | null>(null);
   const [busy, setBusy] = useState<string | null>(null);
   const [over, setOver] = useState<string | null>(null);
@@ -83,16 +90,6 @@ export function PagesPanel({
     return () => clearTimeout(t);
   }, [done]);
 
-  // A menu closes on a click elsewhere.
-  useEffect(() => {
-    if (open === null) return;
-    const away = (e: MouseEvent) => {
-      if (!(e.target instanceof Node) || !find("data-item", open)?.contains(e.target)) setOpen(null);
-    };
-    document.addEventListener("mousedown", away);
-    return () => document.removeEventListener("mousedown", away);
-  }, [open]);
-
   // After a move, the button that was pressed keeps focus, wherever its row went.
   useEffect(() => {
     if (!focusMove.current) return;
@@ -102,6 +99,9 @@ export function PagesPanel({
   });
 
   const all = rows ?? [];
+  const inOrder = groupPages(all.filter((r) => r.path !== "/"), menu);
+  const browse = useBrowse("page", rows && [...all.filter((r) => r.path === "/"), ...inOrder.inMenu.map((e) => e.row), ...inOrder.notInMenu].map((r) => r.path));
+  const picked = all.find((r) => r.path === browse.picked);
   // Home has a group of its own, so the other pages move past it, as they do past links that are not pages.
   const isListed = (href: string) => href !== "/" && all.some((r) => r.path === href);
   const listed = (m: MenuLink[], from = all) => groupPages(from.filter((r) => r.path !== "/"), m);
@@ -210,8 +210,9 @@ export function PagesPanel({
     const action = onRename!(row, to).then((r) => {
       if (r && typeof r === "object") {
         relinked = r.relinked;
-        return null;
+        r = null;
       }
+      if (!r) browse.remember(to);
       return r;
     });
     return after(action, () =>
@@ -221,7 +222,7 @@ export function PagesPanel({
     );
   };
   const remove = (row: PageRow) =>
-    after(onDelete!(row), row.inRepo ? `Deleted “${row.title}”. It leaves the live site the next time you publish.` : `Deleted “${row.title}”.`);
+    after(onDelete!(row).then((failed) => (failed || browse.close(), failed)), row.inRepo ? `Deleted “${row.title}”. It leaves the live site the next time you publish.` : `Deleted “${row.title}”.`);
   const run = async (key: string, action: PageAction | undefined) => {
     if (busy || !action) return;
     setBusy(key);
@@ -235,164 +236,94 @@ export function PagesPanel({
   const duplicate = (row: PageRow) =>
     run(row.path, after(onDuplicate!(row), `Made a copy of “${row.title}”. It is in “Not in the menu”, only in this browser until you save it.`));
 
-  const moreRef = (row: PageRow) => () => find("data-more", row.path);
+  const moreRef = (row: PageRow) => () => find("data-more", row.path) ?? find("data-pick", row.path);
+
+  const tagsOf = (row: PageRow): Tag[] => {
+    const status = exceptionOf(row, githubOn, liveKnown);
+    return [
+      ...(row.placeholders ? [{ text: placeholderSummary(row.placeholders), color: "orange" as const }] : []),
+      ...(status ? [{ text: status.label, color: "yellow" as const }] : []),
+    ];
+  };
 
   const renderRow = (row: PageRow, entry?: MenuEntry) => {
-    const status = exceptionOf(row, githubOn, liveKnown);
     const isHome = row.path === "/";
     const name = row.title || row.path;
     const key = entry && !isHome ? `in-${atKey(entry.at)}` : `out-${row.path}`;
-    const menuId = `${id}-m-${row.path}`;
-    const isOpen = open === row.path;
     const top = !isHome && entry?.at.length === 1;
-    const choose = (fn: () => void) => () => {
-      setOpen(null);
-      fn();
+    const on = row.path === browse.picked;
+    const move = (by: -1 | 1): ReactNode => {
+      const atEnd = moveStep(menu, entry!.at, by, isListed) === null;
+      return (
+        <Button
+          variant="ghost"
+          iconOnly
+          leadingIcon={by < 0 ? RiArrowUpSLine : RiArrowDownSLine}
+          data-move={`${by} ${row.path}`}
+          aria-label={`Move ${name} ${by < 0 ? "up" : "down"} in the menu`}
+          // It stays focusable at the end of the list, so the keyboard keeps its place.
+          aria-disabled={atEnd || undefined}
+          onClick={() => step(entry!, by)}
+        />
+      );
     };
-    const move = (by: -1 | 1): ReactNode => (
-      <button
-        type="button"
-        className="pp-move"
-        data-move={`${by} ${row.path}`}
-        aria-label={`Move ${name} ${by < 0 ? "up" : "down"} in the menu`}
-        // It stays focusable at the end of the list, so the keyboard keeps its place.
-        aria-disabled={moveStep(menu, entry!.at, by, isListed) === null || undefined}
-        onClick={() => step(entry!, by)}
-      >
-        <FrameIcon name={by < 0 ? "up" : "down"} size={20} />
-      </button>
-    );
     return (
-      <li
+      <Row
         key={row.path}
-        className={`pp-item${over === key ? " is-over" : ""}`}
-        data-item={row.path}
-        onDragOver={top ? allow(key) : undefined}
-        onDragLeave={() => setOver((o) => (o === key ? null : o))}
-        onDrop={top ? dropOnMenu(entry!.at) : undefined}
-      >
-        <div
-          className="pp-row"
-          draggable={canMove && !isHome && (top || !entry)}
-          onDragStart={canMove && !isHome ? startDrag(entry ? { kind: "in", at: entry.at } : { kind: "out", row }) : undefined}
-          onDragEnd={endDrag}
-        >
-          <PageThumb row={row} />
-          <span className="pp-name">
-            <a href={editHref(row.path)} draggable={false}>
-              {name}
-            </a>
-            <small>
-              {breakablePath(row.path)}
-              {entry?.under ? ` · in the “${entry.under}” dropdown` : ""}
-              {isHome && entry ? " · also in your site’s menu" : ""}
-            </small>
-          </span>
-          {row.placeholders || status ? (
-            <span className="pp-tags">
-              {row.placeholders ? <span className="pp-tag is-sample">{placeholderSummary(row.placeholders)}</span> : null}
-              {status ? <span className={`pp-tag is-${status.key}`}>{status.label}</span> : null}
-            </span>
-          ) : null}
-          {entry && !isHome && canMove ? (
-            <span className="pp-moves">
-              {move(-1)}
-              {move(1)}
-            </span>
-          ) : null}
-          <a className="st-button pp-edit" href={editHref(row.path)} aria-label={`Edit ${name}`} draggable={false}>
-            Edit
-          </a>
-          <button
-            type="button"
-            className="pp-more"
-            data-more={row.path}
-            aria-label={`More for ${name}`}
-            aria-expanded={isOpen}
-            aria-controls={isOpen ? menuId : undefined}
-            onClick={() => setOpen(isOpen ? null : row.path)}
-            // The keyboard is still here right after opening, so Escape has to work here too.
-            onKeyDown={(e) => {
-              if (e.key === "Escape" && isOpen) setOpen(null);
-            }}
-          >
-            <FrameIcon name="more" size={20} />
-          </button>
-        </div>
-        {isOpen ? (
-          <ul
-            className="pp-menu"
-            id={menuId}
-            aria-label={`${row.title}`}
-            onKeyDown={(e) => {
-              if (e.key === "Escape") {
-                e.stopPropagation();
-                setOpen(null);
-                moreRef(row)()?.focus();
-              }
-            }}
-          >
-            <li>
-              <a href={settingsHref(row.path)}>Page settings</a>
-            </li>
-            {canMenu ? (
-              <li>
-                {entry ? (
-                  <button type="button" onClick={choose(() => out(entry))}>
-                    Take out of menu
-                  </button>
-                ) : (
-                  <button type="button" onClick={choose(() => add(row))}>
-                    Add to menu
-                  </button>
-                )}
-              </li>
-            ) : null}
-            {canChange(row) ? (
-              <li>
-                <button
-                  type="button"
-                  onClick={() => {
-                    setOpen(null);
-                    setDialog({ kind: "rename", row });
-                  }}
-                >
-                  Change address
-                </button>
-              </li>
-            ) : null}
-            {canSave(row) ? (
-              <li>
-                <button type="button" aria-disabled={busy !== null || undefined} onClick={choose(() => void saveDraft(row))}>
-                  {busy === row.path ? "Saving…" : "Save"}
-                </button>
-              </li>
-            ) : null}
-            {onDuplicate ? (
-              <li>
-                <button type="button" aria-disabled={busy !== null || undefined} onClick={choose(() => void duplicate(row))}>
-                  Duplicate
-                </button>
-              </li>
-            ) : null}
-            {canChange(row) ? (
-              <li>
-                <button
-                  type="button"
-                  className="pp-danger"
-                  onClick={() => {
-                    setOpen(null);
-                    setDialog({ kind: "delete", row });
-                  }}
-                >
-                  Delete
-                </button>
-              </li>
-            ) : null}
-            {row.path === "/" ? <li className="pp-note">Home always lives at /</li> : null}
-          </ul>
+        id={row.path}
+        name={name}
+        sub={
+          <>
+            {breakablePath(row.path)}
+            {entry?.under ? ` · in the “${entry.under}” dropdown` : ""}
+            {isHome && entry ? " · also in your site’s menu" : ""}
+          </>
+        }
+        tags={tagsOf(row)}
+        thumb={<PageThumb row={row} />}
+        on={on}
+        onPick={() => browse.pick(row.path)}
+        onOpen={() => (location.hash = editHref(row.path))}
+        // On a wide screen only the chosen row has them, which keeps the list calm; a phone never shows a chosen row.
+        trailing={entry && !isHome && canMove ? <span className={cx("flex shrink-0", !on && "lg:hidden")}>{move(-1)}{move(1)}</span> : null}
+        item={{
+          over: over === key,
+          onDragOver: top ? allow(key) : undefined,
+          onDragLeave: () => setOver((o) => (o === key ? null : o)),
+          onDrop: top ? dropOnMenu(entry!.at) : undefined,
+        }}
+        drag={{
+          draggable: canMove && !isHome && (top || !entry),
+          onDragStart: canMove && !isHome ? startDrag(entry ? { kind: "in", at: entry.at } : { kind: "out", row }) : undefined,
+          onDragEnd: endDrag,
+        }}
+      />
+    );
+  };
+
+  const placeOf = (row: PageRow): string => {
+    const entry = row.path === "/" ? homeInMenu : full.inMenu.find((e) => e.row.path === row.path);
+    if (!entry) return "Not in the menu";
+    if (entry.under) return `In the “${entry.under}” dropdown`;
+    return row.path === "/" ? "In the menu" : `${positionOf(full.inMenu, entry.at)} of ${full.inMenu.length}`;
+  };
+  const moreFor = (row: PageRow) => (choose: (what: () => void) => () => void) => {
+    const entry = row.path === "/" ? homeInMenu : full.inMenu.find((e) => e.row.path === row.path);
+    return (
+      <>
+        <MenuLinkItem href={settingsHref(row.path)}>Page settings</MenuLinkItem>
+        {canMenu ? entry ? <MenuItem onSelect={choose(() => out(entry))}>Take out of menu</MenuItem> : <MenuItem onSelect={choose(() => add(row))}>Add to menu</MenuItem> : null}
+        {canChange(row) ? <MenuItem onSelect={choose(() => setDialog({ kind: "rename", row }))}>Change address</MenuItem> : null}
+        {canSave(row) ? <MenuItem busy={busy !== null} onSelect={choose(() => void saveDraft(row))}>Save</MenuItem> : null}
+        {onDuplicate ? <MenuItem busy={busy !== null} onSelect={choose(() => void duplicate(row))}>Duplicate</MenuItem> : null}
+        {canChange(row) ? (
+          <>
+            <DropdownDivider />
+            <MenuItem danger onSelect={choose(() => setDialog({ kind: "delete", row }))}>Delete</MenuItem>
+          </>
         ) : null}
-      </li>
+        {row.path === "/" ? <p className="px-2 py-1 text-body-2-medium text-text-secondary">Home always lives at /</p> : null}
+      </>
     );
   };
 
@@ -402,123 +333,91 @@ export function PagesPanel({
     if (row) focusAfterDialog(moreRef(row));
   };
 
-  return (
-    <div ref={rootRef} className="pp">
-      {sourceNote ? <p className="st-lede pp-lede">{sourceNote}</p> : null}
-      {loadError ? (
-        <div className="pg-load-error">
-          <p className="st-error" role="alert">
-            {loadError}
+  const groupTitle = "px-2 text-body-2-medium text-text-secondary";
+  const rowList = (key: string) => cx("flex flex-col gap-1 rounded-xl", over === key && "ring-2 ring-border-focus-ring");
+  const list = (
+    <>
+      {showTools ? (
+        <>
+          <SearchField placeholder="Find a page" value={query} onChange={setQuery} shape="rounded" autoComplete="off" />
+          <p className="pg-sr" role="status">
+            {query.trim() ? `${shown.length} of ${all.length} pages` : ""}
           </p>
-          {onRetry ? (
-            <button type="button" className="st-button pg-small" onClick={onRetry}>
-              Try again
-            </button>
-          ) : null}
-        </div>
+        </>
       ) : null}
-      <p className="st-status-inline" role="status">
-        {done}
-      </p>
+      {shown.length === 0 ? (
+        <div className="flex flex-col items-start gap-3 p-2 text-body-regular text-text-secondary">
+          <p>No pages match “{query.trim()}”.</p>
+          <Button variant="secondary" onClick={() => setQuery("")}>Show all pages</Button>
+        </div>
+      ) : (
+        <>
+          {home ? (
+            <section aria-labelledby={`${id}-home`} className="flex flex-col gap-1.5">
+              <h2 id={`${id}-home`} className={groupTitle}>First page visitors see</h2>
+              <ul className="flex flex-col">{renderRow(home, homeInMenu)}</ul>
+            </section>
+          ) : null}
+          {groups.inMenu.length || !finding ? (
+            <section aria-labelledby={`${id}-in`} className="flex flex-col gap-1.5">
+              <h2 id={`${id}-in`} className={groupTitle}>In your site’s menu</h2>
+              <ul
+                className={rowList("in-end")}
+                onDragOver={allow("in-end")}
+                onDragLeave={() => setOver((o) => (o === "in-end" ? null : o))}
+                onDrop={dropOnMenu(null)}
+              >
+                {groups.inMenu.map((e) => renderRow(e.row, e))}
+                {groups.inMenu.length === 0 ? <li className="p-2 text-body-regular text-text-secondary">No other pages in the menu yet. Choose a page, open its “More” menu and press “Add to menu”.</li> : null}
+              </ul>
+              {elsewhere.length && !finding ? (
+                <p className="px-2 text-body-2-medium text-text-secondary">
+                  Also in the menu: {elsewhere.join(", ")}. <a className={link} href={designScreenHref("site-header")}>Change the whole menu in Design</a>
+                </p>
+              ) : null}
+            </section>
+          ) : null}
+          {groups.notInMenu.length ? (
+            <section aria-labelledby={`${id}-out`} className="flex flex-col gap-1.5">
+              <h2 id={`${id}-out`} className={groupTitle}>Not in the menu</h2>
+              <ul
+                className={rowList("out")}
+                onDragOver={allow("out")}
+                onDragLeave={() => setOver((o) => (o === "out" ? null : o))}
+                onDrop={dropOut}
+              >
+                {groups.notInMenu.map((r) => renderRow(r))}
+              </ul>
+            </section>
+          ) : null}
+        </>
+      )}
+    </>
+  );
+
+  return (
+    <div ref={rootRef} className="flex min-w-0 flex-col gap-4">
+      {sourceNote ? <p className="px-1 text-body-regular text-text-secondary">{sourceNote}</p> : null}
+      {loadError ? <Problem onRetry={onRetry}>{loadError}</Problem> : null}
+      <Said>{done}</Said>
       <p className="pg-sr" role="status">
         {moved}
       </p>
-      {menuFailure ? (
-        <div className="pg-load-error">
-          <p className="st-error" role="alert">
-            {menuFailure.message}
-          </p>
-          <button type="button" className="st-button pg-small" onClick={() => void saveMenu(menuFailure.menu)}>
-            Try again
-          </button>
-        </div>
-      ) : null}
-      {failure ? (
-        <p className="st-error" role="alert">
-          {failure}
-        </p>
-      ) : null}
+      {menuFailure ? <Problem onRetry={() => void saveMenu(menuFailure.menu)}>{menuFailure.message}</Problem> : null}
+      {failure ? <Problem>{failure}</Problem> : null}
       {rows === null ? (
-        <p role="status">Loading pages…</p>
+        <p role="status" className={cx(inner, "p-4 text-body-regular text-text-secondary")}>Loading pages…</p>
       ) : rows.length === 0 ? (
-        <p>No pages yet. Use "New page" to make the first one.</p>
+        <p className={cx(inner, "p-4 text-body-regular text-text-secondary")}>No pages yet. Use “New page” to make the first one.</p>
       ) : (
         <>
-          {showTools ? (
-            <div className="pp-find">
-              <label className="st-field-label" htmlFor={`${id}-find`}>
-                Find a page
-              </label>
-              <input
-                id={`${id}-find`}
-                className="st-input"
-                type="search"
-                value={query}
-                placeholder="Title or address"
-                autoComplete="off"
-                onChange={(e) => setQuery(e.target.value)}
-              />
-              <p className="pg-sr" role="status">
-                {query.trim() ? `${shown.length} of ${all.length} pages` : ""}
-              </p>
-            </div>
-          ) : null}
           {finding ? null : <SampleBanner rows={all.filter((r) => r.placeholders)} />}
-          {shown.length === 0 ? (
-            <div className="pg-no-match">
-              <p>No pages match “{query.trim()}”.</p>
-              <button type="button" className="st-button pg-small" onClick={() => setQuery("")}>
-                Clear search
-              </button>
-            </div>
-          ) : (
-            <>
-              {home ? (
-                <section aria-labelledby={`${id}-home`} className="pp-group">
-                  <h2 id={`${id}-home`} className="pp-group-title">
-                    First page visitors see
-                  </h2>
-                  <ul className="pp-list">{renderRow(home, homeInMenu)}</ul>
-                </section>
-              ) : null}
-              {groups.inMenu.length || !finding ? (
-                <section aria-labelledby={`${id}-in`} className="pp-group">
-                  <h2 id={`${id}-in`} className="pp-group-title">
-                    In your site’s menu
-                  </h2>
-                  <ul
-                    className={`pp-list${over === "in-end" ? " is-over" : ""}`}
-                    onDragOver={allow("in-end")}
-                    onDragLeave={() => setOver((o) => (o === "in-end" ? null : o))}
-                    onDrop={dropOnMenu(null)}
-                  >
-                    {groups.inMenu.map((e) => renderRow(e.row, e))}
-                    {groups.inMenu.length === 0 ? <li className="pp-empty">No other pages in the menu yet. Open a page’s “⋯” and choose “Add to menu”.</li> : null}
-                  </ul>
-                  {elsewhere.length && !finding ? (
-                    <p className="pp-also">
-                      Also in the menu: {elsewhere.join(", ")}. <a href={designScreenHref("site-header")}>Change the whole menu in Design</a>
-                    </p>
-                  ) : null}
-                </section>
-              ) : null}
-              {groups.notInMenu.length ? (
-                <section aria-labelledby={`${id}-out`} className="pp-group">
-                  <h2 id={`${id}-out`} className="pp-group-title">
-                    Not in the menu
-                  </h2>
-                  <ul
-                    className={`pp-list${over === "out" ? " is-over" : ""}`}
-                    onDragOver={allow("out")}
-                    onDragLeave={() => setOver((o) => (o === "out" ? null : o))}
-                    onDrop={dropOut}
-                  >
-                    {groups.notInMenu.map((r) => renderRow(r))}
-                  </ul>
-                </section>
-              ) : null}
-            </>
-          )}
+          <Beside
+            open={browse.open}
+            label="All pages"
+            list={list}
+            detail={picked ? <PageDetail key={picked.path} row={picked} status={pageStatus(picked, githubOn, liveKnown)} place={placeOf(picked)} more={moreFor(picked)} back={browse.close} heading={browse.heading} /> : null}
+          />
         </>
       )}
       {deleted?.length && onRestore ? (
@@ -527,6 +426,7 @@ export function PagesPanel({
           onRestore={(d) => {
             let note = "";
             const action = onRestore(d).then((r) => {
+              if (!r || typeof r === "object") browse.remember(d.path);
               if (r && typeof r === "object") {
                 note = r.redirectNote;
                 return null;
@@ -552,23 +452,45 @@ export function PagesPanel({
   );
 }
 
+function PageDetail({ row, status, place, ...rest }: { row: PageRow; status: PageStatus; place: string } & Pick<ComponentProps<typeof Detail>, "more" | "back" | "heading">) {
+  const drawing = usePageDrawing(row);
+  const quiet = status.key === "saved" || status.key === "builtin";
+  return (
+    <Detail
+      id={row.path}
+      kind="page"
+      name={row.title || row.path}
+      sub={breakablePath(row.path)}
+      editHref={editHref(row.path)}
+      drawing={drawing}
+      facts={[
+        ["Status", <Chip key="s" color={status.key === "live" ? "lime" : quiet ? "neutral" : "yellow"}>{status.label}</Chip>],
+        ["Place in the menu", place],
+        ["Last changed", whenWords(row.lastEdited) || "Not known"],
+        ["Sample content", row.placeholders ? placeholderSummary(row.placeholders) : "None left"],
+      ]}
+      {...rest}
+    />
+  );
+}
+
 /** A template's sample words or photos are left: which page, why it matters, and the way there. */
 function SampleBanner({ rows }: { rows: PageRow[] }) {
   const first = rows[0];
   if (!first) return null;
   const more = rows.length - 1;
   return (
-    <div className="pp-sample">
-      <p>
-        <strong>
+    <div className="flex flex-wrap items-center gap-3 rounded-xl bg-status-orange-background p-4 text-body-regular text-status-orange-text">
+      <p className="min-w-0 flex-1 basis-60">
+        <strong className="text-body-medium">
           {first.title || first.path}
           {more ? ` and ${more} more ${more === 1 ? "page" : "pages"} still have` : " still has"} sample text or photos.
         </strong>{" "}
         Replace them before visitors see them.
       </p>
-      <a className="st-button" href={editHref(first.path)}>
+      <ButtonLink data-press variant="secondary" href={editHref(first.path)}>
         Show me<span className="pg-sr">: edit {first.title || first.path}</span>
-      </a>
+      </ButtonLink>
     </div>
   );
 }

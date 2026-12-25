@@ -505,6 +505,8 @@ export interface PendingChanges {
   redirects: boolean;
   /** Linked sections saved since (F043); each changes every page that shows it. */
   sections?: { id: string; name: string; change: "new" | "edited" | "removed" }[];
+  /** Posts saved since (F151). */
+  posts?: { slug: string; title: string; change: "new" | "edited" | "removed" }[];
 }
 
 /** GET /api/changes: what the next publish will change (F016). */
@@ -530,6 +532,12 @@ export async function handleChanges(request: Request, env: Env, fetchFn: typeof 
         const change = f.status === "removed" ? "removed" : f.status === "added" ? "new" : "edited";
         const name = change === "removed" ? sectionId : (parseLinkedSection(await readFile(cfg, f.path, fetchFn), sectionId)?.name ?? sectionId);
         (changes.sections ??= []).push({ id: sectionId, name, change });
+      }
+      const slug = slugForFile(f.path);
+      if (slug) {
+        const change = f.status === "removed" ? "removed" : f.status === "added" ? "new" : "edited";
+        const title = change === "removed" ? "" : parsePost(await readFile(cfg, f.path, fetchFn))?.title;
+        (changes.posts ??= []).push({ slug, title: title || slug, change });
       }
       const path = pagePathForFile(f.path);
       if (!path) continue;

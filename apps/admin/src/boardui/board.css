@@ -5,6 +5,10 @@
 @import "tailwindcss/utilities.css" layer(utilities) source(none);
 @source "./*.{ts,tsx}";
 @source "../dashboard/*.tsx";
+@source "../browse/*.tsx";
+@source "../pages/*.tsx";
+@source "../pages-panel/*.tsx";
+@source "../posts/*.tsx";
 @import "./theme.css";
 @import "./typography.css";
 @custom-variant dark (&:where([data-app-theme="dark"], [data-app-theme="dark"] *));
@@ -18,7 +22,7 @@
   .bui, .bui *, .bui ::before, .bui ::after { box-sizing: border-box; border: 0 solid; margin: 0; padding: 0; }
   .bui { font-family: var(--app-font); line-height: 1.5; color: var(--color-text-primary); -webkit-font-smoothing: antialiased; }
   .bui :is(h1, h2, h3) { font-size: inherit; font-weight: inherit; }
-  .bui :is(button, input) { font: inherit; color: inherit; background: transparent; border-radius: 0; }
+  .bui :is(button, input, textarea) { font: inherit; color: inherit; background: transparent; border-radius: 0; }
   .bui a { color: inherit; text-decoration: inherit; }
   .bui ul { list-style: none; }
   .bui :is(svg, img, iframe) { display: block; vertical-align: middle; }

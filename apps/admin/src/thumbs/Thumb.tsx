@@ -51,9 +51,10 @@ const read = new Map<string, Page | Post>();
 export const forgetThumbs = () => read.clear();
 
 /** What to draw, read when `near`; `stamp` is null when a change could not be noticed, and then nothing is kept. */
-function useContent<T extends Page | Post>(near: boolean, id: string, stamp: string | null, load: () => Promise<T | null>): T | null {
+function useContent<T extends Page | Post>(near: boolean, id: string, stamp: string | null, load: () => Promise<T | null>): { value: T | null; failed: boolean } {
   const key = `${id}|${stamp}`;
   const [found, setFound] = useState<{ key: string; value: T } | null>(null);
+  const [failed, setFailed] = useState<string | null>(null);
   useEffect(() => {
     if (!near) return;
     const kept = stamp === null ? undefined : (read.get(key) as T | undefined);
@@ -64,17 +65,20 @@ function useContent<T extends Page | Post>(near: boolean, id: string, stamp: str
     let live = true;
     inTurn(() => (live ? load() : Promise.resolve(null)))
       .then((value) => {
-        if (!value) return;
+        if (!value) {
+          if (live) setFailed(key);
+          return;
+        }
         if (stamp !== null) read.set(key, value);
         if (live) setFound({ key, value });
       })
       // No picture; the row works without it.
-      .catch(() => undefined);
+      .catch(() => live && setFailed(key));
     return () => void (live = false);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [near, key]);
   // The last picture stays until the new one is there.
-  return found?.value ?? null;
+  return { value: found?.value ?? null, failed: failed === key };
 }
 
 function Sheet({ innerRef, icon, children }: { innerRef?: RefObject<HTMLSpanElement | null>; icon: FrameIconName; children?: ReactNode }) {
@@ -88,14 +92,26 @@ function Sheet({ innerRef, icon, children }: { innerRef?: RefObject<HTMLSpanElem
 
 const Drawn = ({ html }: { html: string }) => (html ? <iframe title="Small picture" tabIndex={-1} sandbox="allow-same-origin" srcDoc={html} /> : null);
 
-export function PageThumb({ row }: { row: PageRow }) {
-  const ref = useRef<HTMLSpanElement>(null);
+/** A drawn page or post; `failed` when it could not be read. */
+export interface Drawing {
+  html: string;
+  failed: boolean;
+}
+
+/** F151: the whole page as visitors see it, once it is `wanted`. */
+export function usePageDrawing(row: PageRow, wanted = true): Drawing {
   const ctx = useContext(Ctx);
   const { sections } = useLinkedSections();
-  const near = useNear(ref) && ctx !== null;
+  const near = wanted && ctx !== null;
   const stamp = row.lastEdited && `${row.lastEdited}|${row.localChanges}`;
-  const page = useContent<Page>(near, `page:${row.path}`, stamp, async () => (await loadPage(row.path, ctx!.githubOn))?.value ?? null);
+  const { value: page, failed } = useContent<Page>(near, `page:${row.path}`, stamp, async () => (await loadPage(row.path, ctx!.githubOn))?.value ?? null);
   const html = useMemo(() => (ctx && page && sections ? drawPage(page)(ctx.site, sections) : ""), [ctx, page, sections]);
+  return { html, failed };
+}
+
+export function PageThumb({ row }: { row: PageRow }) {
+  const ref = useRef<HTMLSpanElement>(null);
+  const { html } = usePageDrawing(row, useNear(ref));
   return (
     <Sheet innerRef={ref} icon="pages">
       <Drawn html={html} />
@@ -116,22 +132,27 @@ export function PostThumb({ row, blog }: { row: PostRow; blog: BlogSettings }) {
   return <PostDrawn row={row} blog={blog} />;
 }
 
-function PostDrawn({ row, blog }: { row: PostRow; blog: BlogSettings }) {
-  const ref = useRef<HTMLSpanElement>(null);
+export function usePostDrawing(row: PostRow, blog: BlogSettings, wanted = true): Drawing {
   const ctx = useContext(Ctx);
   const { sections } = useLinkedSections();
   const { designs, status } = useDesigns();
-  const near = useNear(ref) && ctx !== null;
+  const near = wanted && ctx !== null;
   useEffect(() => {
     if (near) void loadDesigns();
   }, [near]);
   // The list doesn't know when a post was last changed, so it is read again each time.
-  const post = useContent<Post>(near, `post:${row.slug}`, null, async () => (await loadPost(row.slug, ctx!.githubOn))?.value ?? null);
+  const { value: post, failed } = useContent<Post>(near, `post:${row.slug}`, null, async () => (await loadPost(row.slug, ctx!.githubOn))?.value ?? null);
   const html = useMemo(() => {
     if (!ctx || !post || !sections || status !== "ready") return "";
     const newest = { ...post, puck: { ...post.puck, content: migrateRichTextBlocks(post.puck.content) } };
     return drawDesign("post", designs, { blog, newest, posts: [newest] })(ctx.site, sections);
   }, [ctx, post, sections, status, designs, blog]);
+  return { html, failed };
+}
+
+function PostDrawn({ row, blog }: { row: PostRow; blog: BlogSettings }) {
+  const ref = useRef<HTMLSpanElement>(null);
+  const { html } = usePostDrawing(row, blog, useNear(ref));
   return (
     <Sheet innerRef={ref} icon="blog">
       <Drawn html={html} />

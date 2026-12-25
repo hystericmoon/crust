@@ -29,6 +29,13 @@ describe("dashboard: recent changes", () => {
     const list = recentChanges([row("/old"), row("/new", { lastEdited: "2026-12-03T10:00:00Z" }), row("/wait", { unpublished: "edited" })], changes({ site: true, removed: ["/gone"] }));
     expect(list.map((c) => [c.name, c.live])).toEqual([["/wait", false], ["/gone", false], ["Design and settings", false], ["/new", true], ["/old", true]]);
   });
+  it("lists posts that wait to go live, with a way to each that still exists (F151)", () => {
+    const posts = [{ slug: "new one", title: "Opening day", change: "new" as const }, { slug: "gone", title: "gone", change: "removed" as const }];
+    expect(recentChanges([], changes({ posts })).map((c) => [c.name, c.kind, c.what, c.live, c.href])).toEqual([
+      ["Opening day", "Post", "New post", false, "#/post?slug=new%20one"],
+      ["gone", "Post", "Deleted", false, undefined],
+    ]);
+  });
   it("doesn't call a page live when that isn't known", () => expect(recentChanges([row("/")], null)[0]!.live).toBeNull());
 });
 

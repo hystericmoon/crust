@@ -3,7 +3,7 @@
 import { readdir, readFile } from "node:fs/promises";
 import { fakeApp } from "../../apps/admin/src/sites/fake-app";
 import { startBench } from "./bench";
-import { journey, openBrowser, SIZES, until } from "./steps";
+import { journey, more, openBrowser, SIZES, until } from "./steps";
 
 const bench = await startBench(); // only for the admin's files
 const browser = await openBrowser();
@@ -90,12 +90,10 @@ await t.step("a post, then delete both", async () => {
   await button("Create and edit").click();
   await page.getByRole("heading", { name: /^Editing post: Local note/ }).waitFor();
   await page.getByRole("link", { name: /^Back to/ }).click();
-  await button("More for Local note").click();
-  await page.locator(".pp-menu").getByRole("button", { name: "Delete" }).click();
+  await more(page, "Local note", "Delete");
   await button(/^Delete post/).click();
   await page.goto(`${bench.url}/#/pages`);
-  await button("More for On this computer").click();
-  await page.locator(".pp-menu").getByRole("button", { name: "Delete" }).click();
+  await more(page, "On this computer", "Delete");
   await button("Delete page").click();
   await until("both gone", () => !file("content/pages/on-this-computer.json") && !file("content/posts/local-note.json"));
 });

@@ -109,7 +109,7 @@ await t.step("move and delete a section from the list", async () => {
 await t.step("back to the list; move the page in the menu", async () => {
   await tabTo(/^Back to (Pages|Posts)|^Pages$/, 80, "Shift+Tab");
   await press("Enter");
-  await page.getByRole("link", { name: "Edit Home" }).waitFor();
+  await page.getByRole("link", { name: "Edit Keys only" }).waitFor();
   await tabTo(/^More for Keys only/, 80);
   await press("Enter");
   await tabTo(/^Add to menu/, 5);

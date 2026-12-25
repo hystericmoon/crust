@@ -1,7 +1,7 @@
 // End to end, web editor on a computer with a mouse: a page made, edited, saved, moved, renamed, deleted and brought back,
 // then published. Usage: npx tsx scripts/e2e/web-pages.ts [outDir]
 import { startBench } from "./bench";
-import { journey, openBrowser, SIZES, until } from "./steps";
+import { journey, more as moreFor, openBrowser, SIZES, until } from "./steps";
 
 const bench = await startBench();
 const browser = await openBrowser();
@@ -83,10 +83,7 @@ await t.step("go back to Pages", async () => {
   await page.getByRole("link", { name: "Edit Our Prices", exact: true }).waitFor();
 });
 await t.shot("list");
-const more = async (name: string, item: string) => {
-  await button(`More for ${name}`).click();
-  await page.locator(".pp-menu").getByRole("button", { name: item, exact: true }).click();
-};
+const more = (name: string, item: string) => moreFor(page, name, item);
 const menu = async () => ((await bench.readJson("content/site.json")).header?.menu ?? []).map((m: { label: string }) => m.label).join(",");
 await t.step("add it to the menu and move it up", async () => {
   await more("Our Prices", "Add to menu");

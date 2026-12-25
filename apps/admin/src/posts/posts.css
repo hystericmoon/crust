@@ -1,16 +1,3 @@
-/* Posts screen (F035, F148). Its rows are the Pages list's (pages-panel.css). */
-.po-lede a, .po-design a { color: var(--app-acc); text-underline-offset: 0.2em; }
-.po-design { margin: 0; color: var(--st-muted); font-size: 0.9375rem; line-height: 1.5; }
-.po-confirm { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; padding: 0 8px 14px; }
-.po-danger { background: var(--st-danger); border-color: var(--st-danger); color: var(--app-danger-fg); }
-.po-danger:hover { background: var(--app-danger-hover); }
-.po-empty { margin: 0; color: var(--st-muted); }
-.po-form { display: grid; gap: 14px; margin-top: 16px; }
-/* A109: the required mark is text, not only colour. */
-.po-required { font-weight: 400; color: var(--st-muted); font-size: 0.875rem; }
-.po-prefix { display: flex; align-items: center; gap: 6px; max-width: 32rem; }
-.po-prefix > span { color: var(--st-muted); font-family: var(--app-mono); font-size: 0.875rem; }
-.po-prefix .st-input { flex: 1; min-width: 0; }
-.po-date { max-width: 12rem; }
-.po-buttons { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+/* The date field in a post's settings (F035). The Posts screen is in BoardUI since F151. */
 .po-field { display: flex; flex-direction: column; gap: 8px; }
+.po-date { max-width: 12rem; }

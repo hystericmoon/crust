@@ -1,4 +1,8 @@
+import { RiArrowDownSLine, RiArrowRightSLine } from "@remixicon/react";
 import type { DeletedPage } from "../api-client";
+import { Button } from "../boardui/button";
+import { cx } from "../boardui/cx";
+import { inner, panel, Problem } from "../browse/parts";
 import { useState } from "react";
 import type { PageAction } from "../pages/PageActions";
 import { formatDate } from "./format";
@@ -22,33 +26,26 @@ export function RecentlyDeleted({ pages, onRestore }: { pages: DeletedPage[]; on
   };
 
   return (
-    <section className="st-card pg-deleted" aria-labelledby="deleted-h">
+    <section className={cx(panel, "flex flex-col gap-2")} aria-labelledby="deleted-h">
       <h2 id="deleted-h">
-        <button type="button" className="pg-disclosure" aria-expanded={open} aria-controls="deleted-list" onClick={() => setOpen((o) => !o)}>
-          <svg className="pg-chevron" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" focusable="false">
-            <path d="M6 3.5 10.5 8 6 12.5" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" />
-          </svg>
-          Recently deleted ({pages.length})
-        </button>
+        <Button variant="ghost" leadingIcon={open ? RiArrowDownSLine : RiArrowRightSLine} aria-expanded={open} aria-controls="deleted-list" onClick={() => setOpen((o) => !o)}>
+          {`Recently deleted (${pages.length})`}
+        </Button>
       </h2>
       <div id="deleted-list" hidden={!open}>
-        <p className="st-lede">Pages deleted from the builder. Restoring brings a page back at its old address, as it was.</p>
-        {error ? (
-          <p className="st-error" role="alert">
-            {error}
-          </p>
-        ) : null}
-        <ul className="pg-deleted-list">
+        <p className="px-2 pb-2 text-body-regular text-text-secondary">Pages deleted from the builder. Restoring brings a page back at its old address, as it was.</p>
+        {error ? <Problem>{error}</Problem> : null}
+        <ul className="flex flex-col gap-1">
           {pages.map((d) => (
-            <li key={d.path}>
-              <span className="pg-deleted-name">
-                <strong>{d.title}</strong> <span className="pg-path">{d.path}</span>
-                <span className="st-help">Deleted {formatDate(d.deletedAt)}</span>
+            <li key={d.path} className={cx(inner, "flex items-center justify-between gap-3 p-3")}>
+              <span className="flex min-w-0 flex-col">
+                <span className="text-body-medium text-text-primary wrap-anywhere">{d.title}</span>
+                <span className="text-body-2-medium text-text-secondary wrap-anywhere">{`${d.path} · Deleted ${formatDate(d.deletedAt)}`}</span>
               </span>
-              <button type="button" className="st-button pg-small" onClick={() => restore(d)} aria-disabled={busy !== null || undefined}>
+              <Button variant="secondary" className="shrink-0" onClick={() => restore(d)} aria-disabled={busy !== null || undefined}>
                 {busy === d.path ? "Restoring…" : "Restore"}
                 <span className="pg-sr"> {d.title}</span>
-              </button>
+              </Button>
             </li>
           ))}
         </ul>
@@ -56,4 +53,3 @@ export function RecentlyDeleted({ pages, onRestore }: { pages: DeletedPage[]; on
     </section>
   );
 }
-

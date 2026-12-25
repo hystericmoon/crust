@@ -54,3 +54,16 @@ export async function until(what: string, test: () => Promise<unknown> | unknown
     await new Promise((ok) => setTimeout(ok, 100));
   }
 }
+
+/** The Pages and Posts lists (F151): choose a page or post by its name. */
+export const pick = (page: Page, name: string) => page.locator("[data-pick]").filter({ has: page.getByText(name, { exact: true }) }).click();
+/** Choose it if it isn't yet, then press something in its More menu. */
+export async function more(page: Page, name: string, item: string, shot?: () => Promise<unknown>) {
+  const button = page.getByRole("button", { name: `More for ${name}`, exact: true });
+  if (!(await button.isVisible())) await pick(page, name);
+  await button.click();
+  const row = page.getByRole("dialog", { name, exact: true }).getByRole("button", { name: item, exact: true });
+  await row.waitFor();
+  await shot?.();
+  await row.click();
+}

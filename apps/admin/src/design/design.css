@@ -67,5 +67,5 @@ html:has(.ds) { scroll-padding: 88px 0 96px; }
 }
 /* Undo and Publish stay in reach of a long list, and the preview sits right under them. */
 @media (min-width: 900px) { .st:has(> .ds) > .af-top { position: sticky; top: 0; z-index: 5; } }
-.ds-part .st-help a, .po-design a { color: var(--app-acc); text-underline-offset: 0.2em; }
+.ds-part .st-help a { color: var(--app-acc); text-underline-offset: 0.2em; }
 .ds-block .st-help { margin: 0; }

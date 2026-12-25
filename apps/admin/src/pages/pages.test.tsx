@@ -117,8 +117,8 @@ describe("pages: list screen", () => {
 
   it("lists title, address and status, with links to the builder", () => {
     render(<PageList siteName="Demo" rows={rows} sourceNote="From GitHub." onCreate={() => {}} />);
-    expect(screen.getByRole("link", { name: "Home" }).getAttribute("href")).toBe("#/edit?path=%2F");
-    const about = Array.from(document.querySelectorAll(".pp-item[data-item]")).find((i) => i.getAttribute("data-item") === "/about")!;
+    expect(screen.getByRole("link", { name: "Edit Home" }).getAttribute("href")).toBe("#/edit?path=%2F");
+    const about = Array.from(document.querySelectorAll("[data-item]")).find((i) => i.getAttribute("data-item") === "/about")!;
     expect(about.textContent).toContain("Only in this browser");
     expect(about.textContent).toContain("/about");
     expect(screen.getByRole("heading", { level: 1 }).textContent).toBe("Demo: Pages");
@@ -137,7 +137,7 @@ describe("pages: list screen", () => {
     const toggle = screen.getByRole("button", { name: "New page" });
     act(() => toggle.click());
     expect(toggle.getAttribute("aria-expanded")).toBe("true");
-    const title = screen.getByLabelText("Title") as HTMLInputElement;
+    const title = screen.getByLabelText(/^Title \(required\)/) as HTMLInputElement;
     expect(document.activeElement).toBe(title);
 
     act(() => screen.getByRole("button", { name: "Create and open" }).click());
@@ -148,7 +148,7 @@ describe("pages: list screen", () => {
     act(() => {
       fireEvent.change(title, { target: { value: "About" } });
     });
-    const address = screen.getByLabelText("Address") as HTMLInputElement;
+    const address = screen.getByLabelText(/^Address \(required\)/) as HTMLInputElement;
     expect(address.value).toBe("about");
     act(() => screen.getByRole("button", { name: "Create and open" }).click());
     expect(screen.getByText("There's already a page at /about.")).toBeTruthy();

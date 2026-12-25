@@ -1,6 +1,8 @@
 import type { MenuLink, Page } from "@crust/blocks";
 import type { DeletedPage } from "../api-client";
 import { FrameIcon } from "../app-frame/icons";
+import { BoardScreen } from "../boardui/BoardScreen";
+import { screenBox } from "../browse/parts";
 import { AppTopBar } from "../app-frame/AppTopBar";
 import { useRef, useState, type ReactNode } from "react";
 import type { LinkingPage, PageAction } from "./PageActions";
@@ -80,7 +82,8 @@ export function PageList({ allSites = false, siteName, rows, sourceNote, loadErr
         }
       />
 
-      <main className="pg">
+      <main>
+        <BoardScreen className={screenBox}>
         <NewPageForm
           open={creating}
           existing={rows?.map((r) => r.path) ?? []}
@@ -111,6 +114,7 @@ export function PageList({ allSites = false, siteName, rows, sourceNote, loadErr
           deleted={deleted}
           onRestore={onRestore}
         />
+        </BoardScreen>
       </main>
     </div>
   );

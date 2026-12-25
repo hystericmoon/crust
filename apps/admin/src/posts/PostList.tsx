@@ -1,16 +1,31 @@
 /**
  * The Posts screen (F035): every post, newest first, with "New post", and
  * the blog list page's title and intro. Posts are edited in the builder
- * like pages and go live with the next Publish.
+ * like pages and go live with the next Publish. F151: the list is beside the
+ * chosen post, as on the Pages screen.
  */
 import { defaultBlog, formatPostDate, isValidDate, isValidSlug, newPost, postLimits, postPath, slugFor, today, type BlogSettings } from "@crust/blocks";
-import { useEffect, useId, useRef, useState, type FormEvent } from "react";
-import { deletePost, saveBlog, savePost } from "../api-client";
-import { designScreenHref } from "../app-frame/SiteNav";
-import { loadPostRows, removeLocalPost, saveLocalPost, type PostRow } from "./store";
+import { useEffect, useId, useRef, useState, type ComponentProps, type FormEvent } from "react";
+import { deletePost, getChanges, saveBlog, savePost, type PendingChanges } from "../api-client";
 import { FrameIcon } from "../app-frame/icons";
-import { PostThumb } from "../thumbs/Thumb";
 import { AppTopBar } from "../app-frame/AppTopBar";
+import { designScreenHref } from "../app-frame/SiteNav";
+import { BoardScreen } from "../boardui/BoardScreen";
+import { Button } from "../boardui/button";
+import { Chip } from "../boardui/chip";
+import { cx } from "../boardui/cx";
+import { Input } from "../boardui/input";
+import { SearchField } from "../boardui/search-field";
+import { SegmentedControl, SegmentedControlItem } from "../boardui/segmented-control";
+import { Textarea } from "../boardui/textarea";
+import { useBrowse } from "../browse/browse";
+import { Before, Beside, Detail, field, inner, link, MenuItem, MenuLinkItem, panel, Problem, Row, Said, screenBox } from "../browse/parts";
+import { DropdownDivider } from "../boardui/dropdown";
+import { ConfirmDelete, focusAfterDialog } from "../pages/PageActions";
+import { FIND_FROM } from "../pages/list-view";
+import { PostThumb, usePostDrawing } from "../thumbs/Thumb";
+import { matchesPost, onSite, postStatus, type PostStatus } from "./status";
+import { loadPostRows, removeLocalPost, saveLocalPost, type PostRow } from "./store";
 
 export const postEditHref = (slug: string) => `#/post?slug=${encodeURIComponent(slug)}`;
 
@@ -38,8 +53,10 @@ export function PostList({ siteName, githubOn, language }: { siteName: string; g
   const [error, setError] = useState("");
   const [message, setMessage] = useState("");
   const [creating, setCreating] = useState(false);
-  const [confirming, setConfirming] = useState<string | null>(null);
-  const [open, setOpen] = useState<string | null>(null);
+  const [deleting, setDeleting] = useState<PostRow | null>(null);
+  const [changes, setChanges] = useState<PendingChanges | null>(null);
+  const [query, setQuery] = useState("");
+  const [show, setShow] = useState<"all" | "live" | "not">("all");
   const [version, setVersion] = useState(0);
   const newRef = useRef<HTMLButtonElement>(null);
   const headingRef = useRef<HTMLHeadingElement>(null);
@@ -50,18 +67,20 @@ export function PostList({ siteName, githubOn, language }: { siteName: string; g
       setBlog(r.blog);
       setError(r.error ?? "");
     });
+    // If this fails, posts just aren't marked as live or not.
+    if (githubOn) void getChanges().then((r) => setChanges(r.ok ? r : null));
   }, [githubOn, version]);
 
-  // A menu closes on a click elsewhere.
-  useEffect(() => {
-    if (open === null) return;
-    const away = (e: MouseEvent) => {
-      if (!(e.target instanceof Node) || !document.getElementById(`post-${open}`)?.contains(e.target)) setOpen(null);
-    };
-    document.addEventListener("mousedown", away);
-    return () => document.removeEventListener("mousedown", away);
-  }, [open]);
-  const focusLater = (id: string) => requestAnimationFrame(() => document.getElementById(id)?.focus());
+  const all = rows ?? [];
+  const browse = useBrowse("post", rows && all.map((r) => r.slug));
+  const picked = all.find((r) => r.slug === browse.picked);
+  const liveKnown = githubOn && !!changes?.lastPublish;
+  const stateOf = (row: PostRow) => postStatus(row, githubOn, changes);
+  const live = all.filter((r) => onSite(r, changes));
+  const showFind = all.length >= FIND_FROM;
+  // Live or not is only a choice while both exist.
+  const showTabs = liveKnown && live.length > 0 && live.length < all.length;
+  const shown = all.filter((r) => (!showFind || matchesPost(r, query)) && (!showTabs || show === "all" || live.includes(r) === (show === "live")));
 
   const create = async (input: { title: string; slug: string; date: string }): Promise<string | null> => {
     const post = newPost(input.title, input.slug, input.date);
@@ -75,20 +94,19 @@ export function PostList({ siteName, githubOn, language }: { siteName: string; g
     return null;
   };
 
-  const remove = async (row: PostRow) => {
+  const remove = async (row: PostRow): Promise<string | null> => {
     if (row.inRepo && githubOn) {
       const res = await deletePost(row.slug);
-      if (!res.ok) {
-        setMessage(`Not deleted: ${res.error}`);
-        return;
-      }
+      if (!res.ok) return `Not deleted: ${res.error}`;
     }
     removeLocalPost(row.slug);
-    setConfirming(null);
     setMessage(`Deleted “${row.title}”.${row.inRepo ? " It leaves the live site the next time you publish." : ""}`);
     setVersion((v) => v + 1);
-    requestAnimationFrame(() => headingRef.current?.focus());
+    browse.close();
+    focusAfterDialog(() => headingRef.current);
+    return null;
   };
+  const moreOf = (row: PostRow) => () => Array.from(document.querySelectorAll<HTMLElement>("[data-more]")).find((el) => el.dataset.more === row.slug) ?? null;
 
   return (
     <div className="st">
@@ -107,7 +125,8 @@ export function PostList({ siteName, githubOn, language }: { siteName: string; g
           </button>
         }
       />
-      <main className="pg">
+      <main>
+        <BoardScreen className={screenBox}>
         {creating ? (
           <NewPostForm
             taken={rows?.map((r) => r.slug) ?? []}
@@ -119,116 +138,119 @@ export function PostList({ siteName, githubOn, language }: { siteName: string; g
           />
         ) : null}
 
-        <div className="pp">
-          {error ? (
-            <p className="st-error" role="alert">
-              {error}
-            </p>
-          ) : null}
-          <p className="st-status-inline" role="status">
-            {message}
-          </p>
-          {rows === null ? (
-            <p role="status">Loading posts…</p>
-          ) : rows.length === 0 ? (
-            <p className="po-empty">No posts yet. Press “New post” to write the first one; the blog appears on your site once it has a post.</p>
-          ) : (
-            <ul className="pp-list" aria-label="Posts, newest first">
-              {rows.map((row) => {
-                const name = row.title || "Untitled post";
-                const isOpen = open === row.slug;
-                return (
-                  <li key={row.slug} id={`post-${row.slug}`} className="pp-item">
-                    <div className="pp-row">
-                      <PostThumb row={row} blog={blog ?? defaultBlog} />
-                      <span className="pp-name">
-                        <a href={postEditHref(row.slug)}>{name}</a>
-                        <small>
-                          <time dateTime={row.date}>{formatPostDate(row.date, language)}</time>
-                        </small>
-                      </span>
-                      {row.localChanges ? (
-                        <span className="pp-tags">
-                          <span className="pp-tag is-local">{row.inRepo && githubOn ? "Changes not saved" : "Only in this browser"}</span>
-                        </span>
-                      ) : null}
-                      <a className="st-button pp-edit" href={postEditHref(row.slug)} aria-label={`Edit ${name}`}>
-                        Edit
-                      </a>
-                      <button
-                        type="button"
-                        id={`more-${row.slug}`}
-                        className="pp-more"
-                        aria-label={`More for ${name}`}
-                        aria-expanded={isOpen}
-                        aria-controls={isOpen ? `menu-${row.slug}` : undefined}
-                        onClick={() => setOpen(isOpen ? null : row.slug)}
-                        // The keyboard is still here right after opening, so Escape has to work here too.
-                        onKeyDown={(e) => {
-                          if (e.key === "Escape" && isOpen) setOpen(null);
-                        }}
-                      >
-                        <FrameIcon name="more" size={20} />
-                      </button>
-                    </div>
-                    {isOpen ? (
-                      <ul
-                        id={`menu-${row.slug}`}
-                        className="pp-menu"
-                        aria-label={name}
-                        onKeyDown={(e) => {
-                          if (e.key !== "Escape") return;
-                          setOpen(null);
-                          focusLater(`more-${row.slug}`);
-                        }}
-                      >
-                        <li>
-                          <button
-                            type="button"
-                            className="pp-danger"
-                            onClick={() => {
-                              setOpen(null);
-                              setConfirming(row.slug);
-                              focusLater(`delete-${row.slug}`);
-                            }}
-                          >
-                            Delete
-                          </button>
-                        </li>
-                      </ul>
-                    ) : null}
-                    {confirming === row.slug ? (
-                      <div className="po-confirm" role="group" aria-label={`Delete “${name}”?`}>
-                        <span>Delete this post?</span>
-                        <button type="button" id={`delete-${row.slug}`} className="st-button pg-small po-danger" onClick={() => void remove(row)}>
-                          Delete post
-                        </button>
-                        <button
-                          type="button"
-                          className="st-button pg-small"
-                          onClick={() => {
-                            setConfirming(null);
-                            focusLater(`more-${row.slug}`);
-                          }}
-                        >
-                          Keep it
-                        </button>
-                      </div>
-                    ) : null}
-                  </li>
-                );
-              })}
-            </ul>
-          )}
-          {/* F145: how they look is in Design, with the rest of the site's look. */}
-          <p className="po-design">
-            Want to change how all posts look? <a href={designScreenHref("special-pages")}>Open it in Design</a>
-          </p>
-        </div>
+        {error ? <Problem onRetry={() => setVersion((v) => v + 1)}>{error}</Problem> : null}
+        <Said>{message}</Said>
+        {rows === null ? (
+          <p role="status" className={cx(inner, "p-4 text-body-regular text-text-secondary")}>Loading posts…</p>
+        ) : rows.length === 0 ? (
+          <p className={cx(inner, "p-4 text-body-regular text-text-secondary")}>No posts yet. Press “New post” to write the first one; the blog appears on your site once it has a post.</p>
+        ) : (
+          <Beside
+            open={browse.open}
+            label="All posts"
+            list={
+              <>
+                {showFind ? <SearchField placeholder="Find a post" value={query} onChange={setQuery} shape="rounded" autoComplete="off" /> : null}
+                {showTabs ? (
+                  <SegmentedControl aria-label="Show" selectedKeys={[show]} onSelectionChange={(k) => setShow([...k][0] as typeof show)} className="w-full [&>button]:flex-1">
+                    <SegmentedControlItem id="all">{`All ${all.length}`}</SegmentedControlItem>
+                    <SegmentedControlItem id="live">{`Live ${live.length}`}</SegmentedControlItem>
+                    <SegmentedControlItem id="not">{`Not live ${all.length - live.length}`}</SegmentedControlItem>
+                  </SegmentedControl>
+                ) : null}
+                <p className="pg-sr" role="status">{showFind && query.trim() ? `${shown.length} of ${all.length} posts` : ""}</p>
+                {shown.length ? (
+                  <ul className="flex flex-col gap-1" aria-label="Posts, newest first">
+                    {shown.map((row) => {
+                      const status = stateOf(row);
+                      return (
+                        <Row
+                          key={row.slug}
+                          id={row.slug}
+                          name={row.title || "Untitled post"}
+                          sub={<time dateTime={row.date}>{formatPostDate(row.date, language)}</time>}
+                          tags={status.waiting ? [{ text: status.label, color: "yellow" }] : []}
+                          thumb={<PostThumb row={row} blog={blog ?? defaultBlog} />}
+                          on={row.slug === browse.picked}
+                          onPick={() => browse.pick(row.slug)}
+                          onOpen={() => (location.hash = postEditHref(row.slug))}
+                        />
+                      );
+                    })}
+                  </ul>
+                ) : (
+                  <div className="flex flex-col items-start gap-3 p-2 text-body-regular text-text-secondary">
+                    <p>{query.trim() ? `No posts match “${query.trim()}”.` : "No posts here."}</p>
+                    <Button variant="secondary" onClick={() => { setQuery(""); setShow("all"); }}>Show all posts</Button>
+                  </div>
+                )}
+                {/* F145: how they look is in Design, with the rest of the site's look. */}
+                <p className="px-2 pb-1 text-body-2-medium text-text-secondary">
+                  Want to change how all posts look? <a className={link} href={designScreenHref("special-pages")}>Open it in Design</a>
+                </p>
+              </>
+            }
+            detail={
+              picked ? (
+                <PostDetail
+                  key={picked.slug}
+                  row={picked}
+                  blog={blog ?? defaultBlog}
+                  date={formatPostDate(picked.date, language)}
+                  status={stateOf(picked)}
+                  back={browse.close}
+                  heading={browse.heading}
+                  more={(run) => (
+                    <>
+                      <MenuLinkItem href={designScreenHref("special-pages")}>Change how posts look</MenuLinkItem>
+                      <DropdownDivider />
+                      <MenuItem danger onSelect={run(() => setDeleting(picked))}>Delete</MenuItem>
+                    </>
+                  )}
+                />
+              ) : null
+            }
+          />
+        )}
+        {deleting ? (
+          <ConfirmDelete
+            kind="post"
+            name={deleting.title || "Untitled post"}
+            onDelete={() => remove(deleting)}
+            onClose={() => {
+              setDeleting(null);
+              focusAfterDialog(moreOf(deleting));
+            }}
+            onDone={() => setDeleting(null)}
+          >
+            <p>{deleting.inRepo ? "The post is removed now, and from the live site the next time you publish. This can’t be undone here." : "This post is only in this browser, so deleting it removes it for good."}</p>
+          </ConfirmDelete>
+        ) : null}
 
         {blog ? <BlogSettingsForm blog={blog} githubOn={githubOn} onSaved={setBlog} /> : null}
+        </BoardScreen>
       </main>
     </div>
+  );
+}
+
+function PostDetail({ row, blog, date, status, ...rest }: { row: PostRow; blog: BlogSettings; date: string; status: PostStatus } & Pick<ComponentProps<typeof Detail>, "more" | "back" | "heading">) {
+  return (
+    <Detail
+      id={row.slug}
+      kind="post"
+      name={row.title || "Untitled post"}
+      sub={`${date} · ${postPath(row.slug)}`}
+      editHref={postEditHref(row.slug)}
+      drawing={usePostDrawing(row, blog)}
+      facts={[
+        ["Status", <Chip key="s" color={status.waiting ? "yellow" : status.live ? "lime" : "neutral"}>{status.label}</Chip>],
+        ["Cover photo", !row.cover ? "None" : row.coverAlt.trim() ? "Described" : "No description yet"],
+        ["Summary", row.description.trim() ? "Written" : "Not written"],
+        ["Date", date],
+      ]}
+      {...rest}
+    />
   );
 }
 
@@ -242,6 +264,7 @@ function NewPostForm({ taken, onCancel, onCreate }: { taken: string[]; onCancel:
   const [failure, setFailure] = useState("");
   const [busy, setBusy] = useState(false);
   const titleRef = useRef<HTMLInputElement>(null);
+  const formRef = useRef<HTMLFormElement>(null);
   useEffect(() => titleRef.current?.focus(), []);
 
   const address = slugEdited ? slug : title.trim() ? slugFor(title, taken) : "";
@@ -251,7 +274,7 @@ function NewPostForm({ taken, onCancel, onCreate }: { taken: string[]; onCancel:
     const found = checkNewPost(input, taken);
     setErrors(found);
     if (Object.keys(found).length) {
-      document.getElementById(`${id}-${Object.keys(found)[0]}`)?.focus();
+      formRef.current?.querySelector<HTMLElement>(`[name="${Object.keys(found)[0]}"]`)?.focus();
       return;
     }
     setBusy(true);
@@ -259,74 +282,35 @@ function NewPostForm({ taken, onCancel, onCreate }: { taken: string[]; onCancel:
     setBusy(false);
     if (failed) setFailure(failed);
   };
-  const described = (field: keyof NewPostErrors, hint?: string) => [hint, errors[field] ? `${id}-${field}-error` : ""].filter(Boolean).join(" ") || undefined;
-
   return (
-    <section id="new-post" className="st-card" aria-labelledby={`${id}-h`}>
-      <h2 id={`${id}-h`}>New post</h2>
-      <form className="po-form" onSubmit={(e) => void submit(e)} noValidate>
-        <div className="pg-field">
-          <label className="st-field-label" htmlFor={`${id}-title`}>
-            Title <span className="po-required">(required)</span>
-          </label>
-          <input ref={titleRef} id={`${id}-title`} className="st-input" value={title} aria-invalid={!!errors.title} aria-required="true" aria-describedby={described("title")} onChange={(e) => setTitle(e.target.value)} />
-          {errors.title ? (
-            <p id={`${id}-title-error`} className="st-error">
-              {errors.title}
-            </p>
-          ) : null}
-        </div>
-        <div className="pg-field">
-          <label className="st-field-label" htmlFor={`${id}-slug`}>
-            Address <span className="po-required">(required)</span>
-          </label>
-          <div className="po-prefix">
-            <span aria-hidden="true">/blog/</span>
-            <input
-              id={`${id}-slug`}
-              className="st-input"
-              value={address}
-              aria-required="true"
-              aria-invalid={!!errors.slug}
-              aria-describedby={described("slug", `${id}-slug-hint`)}
-              onChange={(e) => {
-                setSlugEdited(true);
-                setSlug(e.target.value);
-              }}
-            />
-          </div>
-          <p id={`${id}-slug-hint`} className="st-help">
-            Made from the title. The post will be at /blog/{address || "my-title"}/{address ? "" : " (an example)"}.
-          </p>
-          {errors.slug ? (
-            <p id={`${id}-slug-error`} className="st-error">
-              {errors.slug}
-            </p>
-          ) : null}
-        </div>
-        <div className="pg-field">
-          <label className="st-field-label" htmlFor={`${id}-date`}>
-            Date
-          </label>
-          <input id={`${id}-date`} className="st-input po-date" type="date" value={date} aria-invalid={!!errors.date} aria-describedby={described("date")} onChange={(e) => setDate(e.target.value)} />
-          {errors.date ? (
-            <p id={`${id}-date-error`} className="st-error">
-              {errors.date}
-            </p>
-          ) : null}
-        </div>
-        {failure ? (
-          <p className="st-error" role="alert">
-            {failure}
-          </p>
-        ) : null}
-        <div className="po-buttons">
-          <button type="submit" className="st-button st-button-primary" disabled={busy}>
-            Create and edit
-          </button>
-          <button type="button" className="st-button" onClick={onCancel}>
-            Cancel
-          </button>
+    <section id="new-post" className={panel} aria-labelledby={`${id}-h`}>
+      <form ref={formRef} className={cx(inner, "flex flex-col items-start gap-4 p-5")} onSubmit={(e) => void submit(e)} noValidate>
+        <h2 id={`${id}-h`} className="text-title-3-semibold text-text-primary">New post</h2>
+        <Input ref={titleRef} className={field} name="title" label="Title (required)" isRequired validationBehavior="aria" value={title} isInvalid={!!errors.title} errorMessage={errors.title} onChange={setTitle} />
+        <Input
+          className={field}
+          name="slug"
+          label="Address (required)"
+          isRequired
+          validationBehavior="aria"
+          leadingAddon={<Before>/blog/</Before>}
+          value={address}
+          autoCapitalize="none"
+          autoCorrect="off"
+          spellCheck="false"
+          isInvalid={!!errors.slug}
+          errorMessage={errors.slug}
+          hint={`Made from the title. The post will be at /blog/${address || "my-title"}/${address ? "" : " (an example)"}.`}
+          onChange={(next) => {
+            setSlugEdited(true);
+            setSlug(next);
+          }}
+        />
+        <Input className="max-w-48" name="date" type="date" label="Date" validationBehavior="aria" value={date} isInvalid={!!errors.date} errorMessage={errors.date} onChange={setDate} />
+        {failure ? <p className="text-body-medium text-text-error-primary" role="alert">{failure}</p> : null}
+        <div className="flex flex-wrap gap-2">
+          <Button type="submit" disabled={busy}>Create and edit</Button>
+          <Button variant="secondary" onClick={onCancel}>Cancel</Button>
         </div>
       </form>
     </section>
@@ -338,12 +322,13 @@ function BlogSettingsForm({ blog, githubOn, onSaved }: { blog: BlogSettings; git
   const [title, setTitle] = useState(blog.title);
   const [intro, setIntro] = useState(blog.intro);
   const [status, setStatus] = useState("");
+  const titleRef = useRef<HTMLInputElement>(null);
   const changed = title !== blog.title || intro !== blog.intro;
   const save = async (e: FormEvent) => {
     e.preventDefault();
     if (!title.trim()) {
       setStatus("The blog page needs a title.");
-      document.getElementById(`${id}-title`)?.focus();
+      titleRef.current?.focus();
       return;
     }
     const next = { title: title.trim(), intro: intro.trim() };
@@ -354,31 +339,19 @@ function BlogSettingsForm({ blog, githubOn, onSaved }: { blog: BlogSettings; git
     } else setStatus(`Not saved: ${res.error}`);
   };
   return (
-    <section className="st-card" aria-labelledby={`${id}-h`}>
-      <h2 id={`${id}-h`}>Blog page</h2>
-      <p className="st-lede">The list of all posts, at /blog/, with an RSS feed. Add it to your menu in Design.</p>
-      <form className="po-form" onSubmit={(e) => void save(e)} noValidate>
-        <div className="pg-field">
-          <label className="st-field-label" htmlFor={`${id}-title`}>
-            Title
-          </label>
-          <input id={`${id}-title`} className="st-input" maxLength={postLimits.blogTitle} value={title} onChange={(e) => setTitle(e.target.value)} />
+    <section className={panel} aria-labelledby={`${id}-h`}>
+      <form className={cx(inner, "flex flex-col items-start gap-4 p-5")} onSubmit={(e) => void save(e)} noValidate>
+        <div>
+          <h2 id={`${id}-h`} className="text-title-3-semibold text-text-primary">Blog page</h2>
+          <p className="text-body-regular text-text-secondary">The list of all posts, at /blog/, with an RSS feed. Add it to your menu in Design.</p>
         </div>
-        <div className="pg-field">
-          <label className="st-field-label" htmlFor={`${id}-intro`}>
-            Intro (optional)
-          </label>
-          <textarea id={`${id}-intro`} className="st-input" rows={2} maxLength={postLimits.intro} value={intro} onChange={(e) => setIntro(e.target.value)} />
+        <Input ref={titleRef} className={field} label="Title" validationBehavior="aria" maxLength={postLimits.blogTitle} value={title} onChange={setTitle} />
+        <Textarea className={field} label="Intro (optional)" rows={2} maxLength={postLimits.intro} value={intro} onChange={setIntro} />
+        <div className="flex flex-wrap items-center gap-3">
+          <Button type="submit" disabled={!changed || !githubOn}>Save blog page</Button>
+          {!githubOn ? <span className="text-body-regular text-text-secondary">Saving works on crust-admin.pages.dev.</span> : null}
         </div>
-        <div className="po-buttons">
-          <button type="submit" className="st-button st-button-primary" disabled={!changed || !githubOn}>
-            Save blog page
-          </button>
-          {!githubOn ? <span className="st-help">Saving works on crust-admin.pages.dev.</span> : null}
-        </div>
-        <p className="st-status-inline" role="status">
-          {status}
-        </p>
+        <p className="text-body-medium text-text-primary " role="status">{status}</p>
       </form>
     </section>
   );
