@@ -13,7 +13,7 @@ message the owner asked for every time). Content JSON: `crust-content-format`.
 The message after every `/clear` stays the same: "Read HANDOVER.md on
 branch <branch> and continue".
 
-Last updated: 2026-12-24 (new home page and inner pages, the name is cRust); branch `ccr-d50f7e80-weuq18`.
+Last updated: 2026-12-25 (Pause motion moved to the footer, store published as cRust); branch `ccr-d50f7e80-weuq18`.
 
 ## Now: finish F139 with him, then the client mode settings, one step at a time, waiting for his "ok" after each
 
@@ -30,12 +30,19 @@ Last updated: 2026-12-24 (new home page and inner pages, the name is cRust); bra
      do there except wait for his notes.
    - Home page code: `home/page`, `scripts/home-pages.mjs`, `scripts/build-home.mjs`; tests `scripts/home-site.test.ts`. Run "Publish home"
      again after a new desktop version or template. Not tried on a real older phone. DECISIONS "Home page redesign".
-   - **The name is cRust** (owner, 2026-12-24), changed everywhere people read it (DECISIONS "The name is written cRust" lists what stays). The live store and the desktop app still say "Crust" until their next release: ask him first.
+     "Pause motion" sits in the footer, not the header (his choice, 2026-12-25).
+   - **The name is cRust** (owner, 2026-12-24), changed everywhere people read it (DECISIONS "The name is written cRust" lists what stays). The store was published again with it on 2026-12-25 (his yes). The desktop app and its downloads page still say "Crust" until the next version: ask him first.
 2. **F141 client mode** is built (DECISIONS "F141"). It switches on with two settings only he can make (docs/setup-client-mode.md). When he
    says "done": the editor has to be deployed once more (any merge to main does it), then check that he still gets the builder and that
    People shows him as owner. Code: `apps/admin/src/client/`, `server/people.ts`, `server/client.ts`.
 3. **Waiting for his review:** F136 guided start, F137 sample words, F138 one Undo, F140 version history, F141 client mode, F142 to F149 the admin redesign (DECISIONS by id).
 4. **Desktop app:** 0.1.3 is out. F136, F137, F138 and F140 come with the next version: ask him before releasing it.
+- **New look and dashboard (his words, 2026-12-25):** after signing in, show a dashboard with a summary of the website first, and use BoardUI's own components (buttons, every
+  component). Working prototype: https://claude.ai/artifact/NMu6LHGojRbCu1nm5BaLUi (source `design/dashboard-boardui-2026-12-25`). BoardUI's free repo is MIT; it brings
+  Tailwind 4, React Aria, Remix icons. Its greys and button blue miss WCAG AA; `app.css.txt` has the token fix (axe clean, light and dark). All six menu screens are in it (he asked for Photos, Design and Settings too). Pages and Posts use the list beside a
+  large preview (option B of https://claude.ai/artifact/54xGDTrR2zo5HcwkEfvxLB). **Waiting for his go on the prototype**, then add the items and build: shell and dashboard first, then the rest.
+- **Brand identity (he asked, 2026-12-25):** three logo directions, https://claude.ai/artifact/FPvQ7QGcj1mhfCSaxTHDa8 (source `design/brand-directions-2026-12-25`):
+  A the crimp (Claude's pick), B the layers, C the blocks. **Waiting for A, B or C.** Then the full kit and the change everywhere. The admin's accent comes from it. No trademark search done.
 - **The live store:** ask him before publishing again.
 - **F130 audit, still open:** D-16, BC-12, BC-13 (DECISIONS "F130 second pass" and "F130, Bistro and Counsel").
 

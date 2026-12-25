@@ -33,6 +33,12 @@ Features Claude suggests, still open. They are not work until the owner adds the
 
 # Standing rules and working agreements
 
+## 2026-12-25 — BoardUI and a dashboard first (owner)
+
+- Owner: after sign-in people see a dashboard summing up their website, built with BoardUI's components. This replaces Claude's advice to take only ideas from it.
+- Only the free MIT repository (github.com/BoardUI/boardui) is used, never the paid Pro parts. Its colours are corrected through tokens where they miss WCAG AA.
+- Visitor numbers are not shown: Crust doesn't collect any. Owner also asked for a full brand identity; directions drawn, his pick is open.
+
 ## 2026-11-11 — Automatic merge and publish (owner: "automate this for me")
 
 - The owner lifted his standing rule (no merging, no Publish unless he says so). New workflow
@@ -1212,7 +1218,9 @@ Owner chose 2A (https://claude.ai/artifact/XbbzAiXRsqKyso1Ef8cfYE). Code: `apps/
   The other pages keep the look picked last on the home page. The old store stays up: the live demos, paid delivery and the app's catalogue use it.
 - **Home page check holds still** (2026-12-24): the first publish of the inner pages was stopped because the accessibility check measured text colours
   while the home page was changing template, on a slow machine. "Publish home" now checks with less motion on, and checks all six looks (before: only the
-  first). Pages are checked three at a time. During the short fade itself, text can be fainter for a moment; the page has a Pause button.
+  first). Pages are checked three at a time. During the short fade itself, text can be fainter for a moment.
+- **"Pause motion" moved from the header to the footer** (owner, 2026-12-25), on the home page and the inner pages. He asked for the header button to go; without any
+  control WCAG 2.2.2 (Pause, Stop, Hide) isn't met, and he picked a quiet footer link (B) over motion that settles by itself (A) and no control (C).
 - **The name is written cRust** (owner, 2026-12-24: "cRust = CMS Rust"), also at the start of a sentence, everywhere people read it: home page, editor,
   store, emails, published sites, desktop app. Unchanged because something depends on them: code names, addresses, the `.crust` file type, the app's file
   name (`productName`: updates and installs go by it), the `Documents/Crust` folder (people's sites are in it), the keychain entry, and "Crust admin" in

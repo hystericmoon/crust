@@ -1,0 +1,10 @@
+@import "../styles/globals.css";
+@source "../components/base";
+@source "../components/application/dashboard/stat-cards.tsx";
+@source "./";
+body{margin:0;background:var(--color-background-full)}
+@media(pointer:coarse){button,[role=button]{min-height:44px;min-width:44px}}
+/* cRust's corrections: BoardUI's own greys and button blue miss WCAG AA */
+:root:root{--color-text-secondary:var(--color-neutral-600);--color-text-tertiary:var(--color-neutral-600);--color-text-placeholder:var(--color-neutral-600);--gradient-button-primary-default:linear-gradient(180deg,var(--color-accent-600),var(--color-accent-700));--gradient-button-primary-hover:linear-gradient(180deg,var(--color-accent-700),var(--color-accent-800))}
+:root:root.dark{--color-text-secondary:var(--color-neutral-400);--color-text-tertiary:var(--color-neutral-400);--color-text-placeholder:var(--color-neutral-400)}
+.stats span.rounded-full>svg{display:none}.stats span.rounded-full{padding-inline:8px}

@@ -1,0 +1,136 @@
+import { useEffect, useState, type ReactNode } from "react";
+import { createRoot } from "react-dom/client";
+import { RiAddLine, RiArrowDownSLine, RiArrowRightLine, RiArrowUpSLine, RiArticleLine, RiArticleFill, RiCheckLine, RiComputerLine, RiDashboardFill, RiDashboardLine, RiEditLine, RiExternalLinkLine, RiFileTextLine, RiFileTextFill, RiHistoryLine, RiImageLine, RiImageFill, RiMoonLine, RiMore2Fill, RiPaletteLine, RiQuestionLine, RiRocket2Line, RiSearchLine, RiSettings4Line, RiSmartphoneLine, RiSunLine, RiTimeFill, RiUploadCloud2Line } from "@remixicon/react";
+import { DirectionProvider } from "@/components/foundations/direction/direction";
+import { Button } from "@/components/base/buttons/button";
+import { Chip } from "@/components/base/badges/chip";
+import { Counter } from "@/components/base/badges/counter";
+import { StatusDot } from "@/components/base/badges/status-dot";
+import { Dropdown, DropdownItem, DropdownPopover, DropdownTrigger } from "@/components/base/dropdown/dropdown";
+import { SearchField } from "@/components/base/search-field/search-field";
+import { SegmentedControl, SegmentedControlItem } from "@/components/base/segmented-control/segmented-control";
+import { Table, TableBody, TableCell, TableColumn, TableHeader, TableRow } from "@/components/base/table/table";
+import { StatCards } from "@/components/application/dashboard/stat-cards";
+import { cx } from "@/utils/cx";
+import { Photos, Design, Settings } from "./more";
+import "./app.css";
+
+type Item = { id: string; name: string; sub: string; img: string; view: string; live: boolean; facts: [string, string][] };
+const page = (id: string, name: string, sub: string, place: string, img = id): Item => ({ id, name, sub, img, view: img, live: true, facts: [["Place in the menu", place], ["Title on Google", `${name} | Crust demo`], ["Last changed", "24 November"]] });
+const PAGES0 = [page("home", "Home", "/", "First page visitors see"), page("work", "Work", "/work", "1"), page("services", "Services", "/services", "2"), page("studio", "Studio", "/about", "3"), page("contact", "Contact", "/contact", "4")];
+const POSTS: Item[] = [
+  { id: "launch", name: "What a launch week looks like", sub: "Draft", img: "spiral-amber", view: "spiral-amber", live: false, facts: [["Cover photo", "No description yet"], ["Summary", "Not written"], ["Last changed", "Today"]] },
+  { id: "ideas", name: "Why first ideas take nine days", sub: "21 October 2026", img: "dark-desk", view: "dark-desk", live: true, facts: [["Cover photo", "Described"], ["Summary", "Written"], ["Last changed", "24 November"]] },
+  { id: "northfield", name: "How Northfield sold out before the line-up", sub: "12 August 2026", img: "red-stage", view: "post2", live: true, facts: [["Cover photo", "Described"], ["Summary", "Written"], ["Last changed", "24 November"]] },
+];
+const NAV = [["dashboard", "Dashboard", RiDashboardLine, RiDashboardFill], ["pages", "Pages", RiFileTextLine, RiFileTextFill], ["posts", "Posts", RiArticleLine, RiArticleFill], ["photos", "Photos", RiImageLine, RiImageFill], ["design", "Design", RiPaletteLine, RiPaletteLine], ["settings", "Settings", RiSettings4Line, RiSettings4Line]] as const;
+type Screen = (typeof NAV)[number][0];
+export const Pic = ({ n, className }: { n: string; className?: string }) => <span aria-hidden className={cx("block shrink-0 bg-cover", n === "home" ? "bg-bottom" : "bg-top", className)} style={{ backgroundImage: `url(./${n}.jpg)` }} />;
+export const Card = ({ title, action, children, className }: { title: string; action?: ReactNode; children: ReactNode; className?: string }) => (
+  <section className={cx("flex min-w-0 flex-col gap-3 rounded-2xl bg-background-secondary-default p-2", className)}>
+    <div className="flex min-h-9 items-center justify-between gap-2 ps-2 pt-1"><h2 className="text-headline-medium text-text-primary">{title}</h2>{action}</div>{children}
+  </section>);
+export const inner = "rounded-xl bg-background-inner-default shadow-card";
+
+export const reveal = (id: string) => { if (innerWidth < 1024) setTimeout(() => document.getElementById(id)?.scrollIntoView({ block: "start" }), 50); };
+
+function App() {
+  const [screen, setScreen] = useState<Screen>("dashboard");
+  const [waiting, setWaiting] = useState(3);
+  const [dark, setDark] = useState(document.documentElement.classList.contains("dark"));
+  const [missing, setMissing] = useState(false);
+  const [note, setNote] = useState("");
+  const [pages, setPages] = useState(PAGES0);
+  const [open, setOpen] = useState({ pages: "work", posts: "northfield" });
+  useEffect(() => { if (!note) return; const t = setTimeout(() => setNote(""), 4000); return () => clearTimeout(t); }, [note]);
+  const go = (s: Screen) => { setScreen(s); scrollTo(0, 0); };
+  const describe = () => { setMissing(true); go("photos"); };
+  const show = (s: "pages" | "posts", id: string) => { setOpen({ ...open, [s]: id }); go(s); };
+  const edit = (n: string) => setNote(`This would open “${n}” in the editor.`);
+  const publish = () => { setWaiting(0); setNote("Published. Your site is up to date."); };
+  const theme = () => { document.documentElement.dataset.theme = dark ? "light" : "dark"; setDark(!dark); };
+  const title = NAV.find((n) => n[0] === screen)![1];
+  const badge = (k: string) => (k === "posts" ? "1 draft" : null);
+  return (
+    <div className="flex min-h-dvh w-full gap-6 bg-background-full p-3 pb-24 lg:pe-6 lg:pb-3">
+      <aside className="sticky top-3 hidden h-[calc(100dvh-24px)] w-60 shrink-0 flex-col gap-1 rounded-2xl bg-background-secondary-default p-2 lg:flex">
+        <div className="mb-3 flex items-center gap-2.5 p-2"><span className="flex size-9 items-center justify-center rounded-2lg bg-text-primary text-body-medium text-background-full">C</span><span className="flex flex-col"><b className="text-body-medium text-text-primary">Crust demo</b><span className="text-body-2-medium text-text-secondary">crust-site.pages.dev</span></span></div>
+        <nav aria-label="Site" className="flex flex-col gap-1">{NAV.map(([k, l, I, F]) => { const on = k === screen, G = on ? F : I; return (
+          <button key={k} type="button" aria-current={on ? "page" : undefined} onClick={() => { setMissing(false); go(k); }} className={cx("flex h-11 cursor-pointer items-center gap-2.5 rounded-xl px-3 text-body-medium outline-none focus-visible:ring-2 focus-visible:ring-border-focus-ring", on ? "bg-background-inner-default text-text-primary shadow-card" : "text-text-secondary hover:bg-background-secondary-hover")}><G className={cx("size-5", on && "text-accent-600")} aria-hidden />{l}{badge(k) && <Counter className="ms-auto">{badge(k)}</Counter>}</button>); })}</nav>
+        <div className="mt-auto flex items-center justify-between p-1"><Button variant="ghost" leadingIcon={RiQuestionLine} onClick={() => setNote("This would open Help.")}>Help</Button><Button variant="ghost" iconOnly aria-label={dark ? "Use light colours" : "Use dark colours"} leadingIcon={dark ? RiSunLine : RiMoonLine} onClick={theme} /></div>
+      </aside>
+      <main className="flex min-w-0 flex-1 flex-col gap-4 sm:pt-3">
+        <header className="flex flex-wrap items-center justify-between gap-3">
+          <h1 className="px-1 text-title-2-medium text-text-primary">{title}</h1>
+          <div className="flex flex-wrap items-center gap-2.5">
+            <Dropdown><DropdownTrigger className="inline-flex h-9 cursor-pointer items-center gap-1 rounded-2lg border border-border-button-default bg-background-primary-default px-2.5 text-body-medium text-text-primary outline-none hover:bg-background-primary-hover focus-visible:ring-2 focus-visible:ring-border-focus-ring"><RiAddLine className="size-5" aria-hidden />New</DropdownTrigger>
+              <DropdownPopover aria-label="New">{["Page", "Post", "Photo"].map((n) => <DropdownItem key={n} onSelect={() => setNote(`This would start a new ${n.toLowerCase()}.`)}>{n}</DropdownItem>)}</DropdownPopover></Dropdown>
+            <Button className="max-sm:hidden" variant="secondary" leadingIcon={RiExternalLinkLine} onClick={() => setNote("This would open your live site.")}>View site</Button><Button className="sm:hidden" variant="secondary" iconOnly aria-label="View site" leadingIcon={RiExternalLinkLine} onClick={() => setNote("This would open your live site.")} />
+            <Button leadingIcon={waiting ? RiRocket2Line : RiCheckLine} disabled={!waiting} onClick={publish}>{waiting ? `Publish ${waiting} change${waiting > 1 ? "s" : ""}` : "All live"}</Button>
+          </div>
+        </header>
+        {screen === "dashboard" ? <Dashboard {...{ waiting, publish, go, show, edit, setNote, describe }} /> : screen === "pages" ? <Browse key="p" kind="page" items={pages} id={open.pages} pick={(id) => setOpen({ ...open, pages: id })} edit={edit} note={setNote} move={(id, d) => { const i = pages.findIndex((p) => p.id === id), j = i + d; if (i < 1 || j < 1 || j >= pages.length) return; const n = [...pages];[n[i], n[j]] = [n[j]!, n[i]!]; setPages(n.map((p, k) => k ? { ...p, facts: [["Place in the menu", String(k)], ...p.facts.slice(1)] as [string, string][] } : p)); setNote(`${pages[i]!.name} is now ${j} in the menu.`); }} /> : screen === "photos" ? <Photos note={setNote} missingFirst={missing} /> : screen === "design" ? <Design note={setNote} changed={() => setWaiting((w) => w + 1)} /> : screen === "settings" ? <Settings note={setNote} changed={() => setWaiting((w) => w + 1)} /> : <Browse key="b" kind="post" items={POSTS} id={open.posts} pick={(id) => setOpen({ ...open, posts: id })} edit={edit} note={setNote} />}
+      </main>
+      <nav aria-label="Site" className="fixed inset-x-0 bottom-0 z-20 flex justify-around border-t border-separator-border bg-background-full p-1 lg:hidden">{NAV.map(([k, l, I, F]) => { const G = k === screen ? F : I; return <button key={k} type="button" aria-current={k === screen ? "page" : undefined} onClick={() => { setMissing(false); go(k); }} className={cx("flex h-14 min-w-0 flex-1 cursor-pointer flex-col items-center justify-center gap-1 rounded-xl text-[11px] font-medium outline-none focus-visible:ring-2 focus-visible:ring-border-focus-ring", k === screen ? "text-accent-600 dark:text-accent-300" : "text-text-secondary")}><G className="size-5" aria-hidden />{l}</button>; })}</nav>
+      <div role="status" className="pointer-events-none fixed inset-x-0 top-4 z-30 flex justify-center px-4">{note && <span className="rounded-xl bg-text-primary px-4 py-3 text-body-medium text-background-full shadow-lg">{note}</span>}</div>
+    </div>);
+}
+
+function Dashboard({ waiting, publish, go, show, edit, setNote, describe }: { describe: () => void; waiting: number; publish: () => void; go: (s: Screen) => void; show: (s: "pages" | "posts", id: string) => void; edit: (n: string) => void; setNote: (s: string) => void }) {
+  const todo: [string, string, string, () => void][] = [["2 photos have no description", "People using a screen reader can’t tell what they show", "Describe", describe], ["Services has no Google description", "Google will pick a sentence for you", "Write it", () => edit("Services")], ["A post is still a draft", "What a launch week looks like", "Finish", () => show("posts", "launch")]];
+  const log: [string, string, string, string, boolean][] = [["What a launch week looks like", "Post", "New draft", "Today, 09:12", false], ["Work", "Page", "Photo changed", "Today, 08:40", !waiting], ["Home", "Page", "Text changed", "Yesterday, 17:05", !waiting], ["Contact", "Page", "Text changed", "Yesterday, 16:48", !waiting], ["Colours", "Design", "New main colour", "24 November", true]];
+  return (<>
+    <section className="grid gap-2 rounded-2xl bg-background-secondary-default p-2 md:grid-cols-[1.35fr_1fr]">
+      <Pic n="home" className="aspect-[16/10] rounded-xl md:aspect-auto md:min-h-[290px]" />
+      <div className={cx(inner, "flex flex-col gap-5 p-5")}>
+        <div className="flex items-center gap-2 text-body-medium text-text-secondary"><StatusDot />Your site is live</div>
+        <div><p className="text-title-1-medium text-text-primary">Crust demo</p><p className="text-body-regular text-text-secondary">crust-site.pages.dev</p></div>
+        <dl className="grid grid-cols-2 gap-4"><div><dt className="text-body-2-medium text-text-secondary">Last published</dt><dd className="text-body-medium text-text-primary">{waiting ? "24 November" : "Just now"}</dd></div><div><dt className="text-body-2-medium text-text-secondary">Not live yet</dt><dd className="text-body-medium text-text-primary">{waiting ? `${waiting} changes` : "Nothing"}</dd></div></dl>
+        <div className="mt-auto flex flex-wrap gap-2"><Button variant="secondary" leadingIcon={RiEditLine} onClick={() => edit("Home")}>Edit Home</Button>{waiting > 0 && <Button variant="ghost" trailingIcon={RiArrowRightLine} onClick={() => setNote("This would list the 3 changes: Work, Home and Contact.")}>See what changed</Button>}</div>
+      </div>
+    </section>
+    <div className="stats"><StatCards variant="footer" stats={[
+      { icon: RiFileTextFill, label: "Pages", value: "5", caption: "In the menu", delta: "4", deltaColor: "neutral", tone: "blue" },
+      { icon: RiArticleFill, label: "Posts", value: "3", caption: "Live", delta: "2", deltaColor: "neutral", tone: "purple" },
+      { icon: RiImageFill, label: "Photos", value: "15", caption: "No description", delta: "2", deltaColor: "neutral", tone: "orange" },
+      { icon: RiUploadCloud2Line, label: "Not live yet", value: String(waiting), caption: "Last published", delta: waiting ? "24 Nov" : "Now", deltaColor: "neutral", tone: "emerald" }]} /></div>
+    <div className="grid gap-4 xl:grid-cols-[1.6fr_1fr]">
+      <Card title="Recent changes" action={<Button variant="ghost" size="small" leadingIcon={RiHistoryLine} onClick={() => setNote("This would open the full history.")}>All history</Button>}>
+        <div className={cx(inner, "overflow-hidden px-2")}><Table aria-label="Recent changes"><TableHeader><TableColumn isRowHeader>What</TableColumn><TableColumn>Change</TableColumn><TableColumn>When</TableColumn><TableColumn>Status</TableColumn></TableHeader>
+          <TableBody>{log.map(([n, k, c, w, live]) => <TableRow key={n}><TableCell><span className="flex flex-col"><span className="text-body-medium text-text-primary">{n}</span><span className="text-body-2-medium text-text-secondary">{k}</span></span></TableCell><TableCell>{c}</TableCell><TableCell><span className="whitespace-nowrap">{w}</span></TableCell><TableCell>{live ? <Chip color="lime">Live</Chip> : <Chip color="yellow">{k === "Post" ? "Draft" : "Not live yet"}</Chip>}</TableCell></TableRow>)}</TableBody></Table></div>
+      </Card>
+      <Card title="Worth fixing" action={<Counter className="me-2">3</Counter>}>
+        <ul className="m-0 flex list-none flex-col gap-2 p-0">{todo.map(([t, d, b, f]) => <li key={t} className={cx(inner, "flex items-center gap-3 p-3")}><RiTimeFill className="size-5 shrink-0 text-foreground-icon-secondary" aria-hidden /><div className="min-w-0 flex-1"><p className="text-body-medium text-text-primary">{t}</p><p className="text-body-2-medium text-text-secondary">{d}</p></div><Button variant="secondary" size="small" onClick={f}>{b}</Button></li>)}</ul>
+      </Card>
+    </div>
+    <Card title="Your pages" action={<Button variant="ghost" size="small" trailingIcon={RiArrowRightLine} onClick={() => go("pages")}>All pages</Button>}>
+      <div className="grid grid-cols-2 gap-2 md:grid-cols-3 xl:grid-cols-5">{PAGES0.map((p) => <button key={p.id} type="button" onClick={() => show("pages", p.id)} className={cx(inner, "cursor-pointer p-1.5 text-start outline-none focus-visible:ring-2 focus-visible:ring-border-focus-ring")}><Pic n={p.img} className="aspect-[4/3] rounded-lg" /><span className="block px-1.5 py-2 text-body-medium text-text-primary">{p.name}</span></button>)}</div>
+    </Card>
+  </>);
+}
+
+function Browse({ kind, items, id, pick, edit, move, note }: { kind: "page" | "post"; items: Item[]; id: string; pick: (id: string) => void; edit: (n: string) => void; move?: (id: string, d: number) => void; note: (s: string) => void }) {
+  const [q, setQ] = useState(""), [tab, setTab] = useState("all"), [size, setSize] = useState("desktop");
+  const it = items.find((i) => i.id === id)!;
+  const found = items.filter((i) => i.name.toLowerCase().includes(q.toLowerCase()) && (tab === "all" || i.live === (tab === "live")));
+  return (
+    <div className="grid flex-1 gap-4 lg:grid-cols-[340px_1fr]">
+      <section aria-label={`All ${kind}s`} className="flex flex-col gap-2 rounded-2xl bg-background-secondary-default p-2">
+        <SearchField placeholder={`Find a ${kind}`} value={q} onChange={setQ} shape="rounded" icon={RiSearchLine} />
+        {kind === "post" && <SegmentedControl aria-label="Show" selectedKeys={[tab]} onSelectionChange={(k) => setTab(String([...k][0]))} className="w-full [&>button]:flex-1"><SegmentedControlItem id="all">All 3</SegmentedControlItem><SegmentedControlItem id="live">Live 2</SegmentedControlItem><SegmentedControlItem id="draft">Drafts 1</SegmentedControlItem></SegmentedControl>}
+        <ul className="m-0 flex list-none flex-col gap-1 p-0">{found.map((p) => { const on = p.id === id, i = items.indexOf(p); return (
+          <li key={p.id} className={cx("flex items-center rounded-xl", on ? inner : "hover:bg-background-secondary-hover")}>
+            <button type="button" aria-current={on || undefined} onClick={() => { pick(p.id); reveal("detail"); }} onDoubleClick={() => edit(p.name)} className="flex min-w-0 flex-1 cursor-pointer items-center gap-3 rounded-xl p-2 text-start outline-none focus-visible:ring-2 focus-visible:ring-border-focus-ring"><Pic n={p.img} className="h-13 w-18 rounded-lg" /><span className="flex min-w-0 flex-col"><span className="text-body-medium text-text-primary">{p.name}</span><span className="text-body-2-medium text-text-secondary">{p.live ? p.sub : "Not live yet"}</span></span></button>
+            {on && move && i > 0 && <span className="flex pe-1"><Button variant="ghost" iconOnly aria-label={`Move ${p.name} up`} leadingIcon={RiArrowUpSLine} aria-disabled={i === 1} onClick={() => move(p.id, -1)} /><Button variant="ghost" iconOnly aria-label={`Move ${p.name} down`} leadingIcon={RiArrowDownSLine} aria-disabled={i === items.length - 1} onClick={() => move(p.id, 1)} /></span>}
+          </li>); })}{!found.length && <li className="p-4 text-body-regular text-text-secondary">Nothing matches. Clear the search to see every {kind}.</li>}</ul>
+      </section>
+      <section id="detail" tabIndex={-1} aria-label={it.name} className="flex min-w-0 flex-col gap-2 rounded-2xl bg-background-secondary-default p-2">
+        <div className="flex flex-wrap items-center gap-2 p-2"><div className="me-auto min-w-0"><h2 className="text-title-3-semibold text-text-primary">{it.name}</h2><p className="text-body-regular text-text-secondary">{it.sub}</p></div>
+          <SegmentedControl aria-label="Preview size" selectedKeys={[size]} onSelectionChange={(k) => setSize(String([...k][0]))}><SegmentedControlItem id="desktop" aria-label="Desktop"><RiComputerLine className="size-5" aria-hidden /></SegmentedControlItem><SegmentedControlItem id="phone" aria-label="Phone"><RiSmartphoneLine className="size-5" aria-hidden /></SegmentedControlItem></SegmentedControl>
+          <Button variant="ghost" iconOnly aria-label={`More for ${it.name}`} leadingIcon={RiMore2Fill} onClick={() => note("Copy, rename and delete would be here.")} /><Button leadingIcon={RiEditLine} onClick={() => edit(it.name)}>Edit {kind}</Button></div>
+        <Pic n={it.view} className={cx("min-h-[420px] flex-1 rounded-xl", size === "phone" && "mx-auto w-[300px]")} />
+        <dl className={cx(inner, "m-0 grid grid-cols-2 gap-4 p-4 md:grid-cols-4")}><div><dt className="text-body-2-medium text-text-secondary">Status</dt><dd className="m-0 pt-1">{it.live ? <Chip color="lime">Live</Chip> : <Chip color="yellow">Not live yet</Chip>}</dd></div>{it.facts.map(([a, b]) => <div key={a}><dt className="text-body-2-medium text-text-secondary">{a}</dt><dd className="m-0 pt-1 text-body-medium text-text-primary">{b}</dd></div>)}</dl>
+      </section>
+    </div>);
+}
+createRoot(document.getElementById("root")!).render(<DirectionProvider locale="en-GB"><App /></DirectionProvider>);

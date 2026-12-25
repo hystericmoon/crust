@@ -1,0 +1,8 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>cRust dashboard in BoardUI</title>
+<meta name="claude:search" content="Working prototype of a website builder's admin rebuilt with BoardUI components: a dashboard shown first after sign-in, plus the Pages, Posts, Photos, Design and Settings screens. The dashboard summarises the live site, waiting changes, pages, posts, photos, things to fix and recent changes.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..700&family=Geist:wght@400..700&family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Young+Serif&family=Hanken+Grotesk:wght@400..700&display=swap">
+<style>:root{--font-inter:"Inter";color-scheme:light dark}</style>
+<script>{const r=document.documentElement,m=matchMedia('(prefers-color-scheme:dark)'),f=()=>r.classList.toggle('dark',r.dataset.theme?r.dataset.theme=='dark':m.matches);f();m.addEventListener('change',f);new MutationObserver(f).observe(r,{attributeFilter:['data-theme']})}</script>
+</head><body class="font-sans antialiased"><div id="root"></div><script type="module" src="./main.tsx"></script></body></html>
