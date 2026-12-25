@@ -1,5 +1,6 @@
 // @vitest-environment happy-dom
 // F069: fixes from Claude's review of 48 features (DECISIONS.md, Proposals, "From the review").
+import { openMore, pickButton } from "./browse/testing";
 import { config } from "@crust/blocks";
 import type { Config } from "@puckeditor/core";
 import { act, cleanup, fireEvent, render, screen, within } from "@testing-library/react";
@@ -325,7 +326,7 @@ describe("review-fixes 8: the rename message says how many links changed (F018)"
     ];
     const onRename = vi.fn(async () => ({ relinked: [{ path: "content/site.json", title: "Site header and footer", count: 2 }] }));
     render(<PageList siteName="Bakery" rows={rows} githubOn onRename={onRename} onDelete={vi.fn(async () => null)} sourceNote="" onCreate={vi.fn()} />);
-    act(() => screen.getByRole("button", { name: "More for Menu" }).click());
+    openMore("Menu");
     await act(async () => screen.getByRole("button", { name: "Change address" }).click());
     const dialog = screen.getByRole("dialog");
     fireEvent.change(within(dialog).getByLabelText("New address"), { target: { value: "food" } });
@@ -442,7 +443,7 @@ describe("review-fixes 10: polish", () => {
       { path: "/opening-hours", title: "Hours", lastEdited: null, localChanges: false, inRepo: true },
     ];
     render(<PageList siteName="Bakery" rows={rows} sourceNote="" onCreate={vi.fn()} />);
-    const small = document.querySelectorAll(".pp-name small")[1]!;
+    const small = pickButton("/opening-hours").children[1]!;
     expect(small.textContent).toBe("/opening-hours");
     expect(small.innerHTML).toBe("/<wbr>opening-<wbr>hours");
     render(<p data-testid="p">{breakablePath("/a")}</p>);

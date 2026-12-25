@@ -64,11 +64,11 @@ describe("review fixes: page list", () => {
     const toggle = screen.getByRole("button", { name: "New page" });
     act(() => toggle.click());
     act(() => {
-      fireEvent.change(screen.getByLabelText("Title"), { target: { value: "Contact us" } });
+      fireEvent.change(screen.getByLabelText(/^Title \(required\)/), { target: { value: "Contact us" } });
     });
     act(() => toggle.click());
     act(() => toggle.click());
-    expect((screen.getByLabelText("Title") as HTMLInputElement).value).toBe("Contact us");
+    expect((screen.getByLabelText(/^Title \(required\)/) as HTMLInputElement).value).toBe("Contact us");
   });
 
   it("returns focus to New page after Cancel", () => {

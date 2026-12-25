@@ -31,6 +31,7 @@ export function describeChanges(changes: PendingChanges, titles: Map<string, str
     ...changes.pages.map((p) => `${name(p.path)}: ${p.change === "new" ? "new page" : "edited"}`),
     ...changes.removed.map((path) => `${path}: removed`),
     ...changes.moved.map((m) => `${m.from}: moved to ${m.to}`),
+    ...(changes.posts ?? []).map((p) => `Post “${p.title}”: ${p.change === "new" ? "new" : p.change === "removed" ? "deleted" : "edited"}`),
     ...(changes.site ? ["Site settings"] : []),
     // F043: a linked section shows on many pages.
     ...(changes.sections ?? []).map((sec) => `Linked section “${sec.name}”: ${sec.change === "new" ? "new" : sec.change === "removed" ? "deleted" : "edited"}`),

@@ -34,7 +34,7 @@
 :root .af-hero .af-count { background: var(--app-pri-fg); color: var(--app-pri); }
 
 /* Menus and cards: 12px corners, a tinted footer under the picture. */
-:root :is(.af-menu, .pp-menu) { border-radius: var(--app-r-card); }
+:root .af-menu { border-radius: var(--app-r-card); }
 :root :is(.lg-card, .tp-card) { border-radius: var(--app-r-card); position: relative; }
 :root .lg-card-button::after { border-radius: var(--app-r-card); }
 :root :is(.lg-card-text, .tp-card-meta) { background: var(--app-fill); border-top: 1px solid var(--app-line); }
@@ -48,7 +48,7 @@
 :root :is(.lg-card, .tp-card):hover::before { opacity: 1; }
 
 /* Focus: the 3px ring stays; fields also get a soft halo. */
-:root :is(.st-input, .af-addsec-search input, .pp-find input):focus-visible { box-shadow: 0 0 0 6px var(--app-acc-soft); }
+:root :is(.st-input, .af-addsec-search input):focus-visible { box-shadow: 0 0 0 6px var(--app-acc-soft); }
 
 @media (prefers-reduced-motion: reduce) {
   :root :is(.lg-card, .tp-card)::before { transition: none; }

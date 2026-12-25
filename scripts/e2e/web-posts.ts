@@ -1,6 +1,6 @@
 // End to end, web editor on a computer: a post made, given its details, edited, re-dated, deleted; and the blog page.
 import { startBench } from "./bench";
-import { journey, openBrowser, SIZES, until } from "./steps";
+import { journey, more, openBrowser, SIZES, until } from "./steps";
 
 const bench = await startBench();
 const browser = await openBrowser();
@@ -52,22 +52,21 @@ await t.step("the post saves with all of it", () =>
   }, SLOW));
 await t.step("it is in the list, with its date", async () => {
   await page.getByRole("link", { name: /^Back to/ }).click();
-  await page.getByRole("link", { name: "Edit A quiet winter" }).waitFor();
+  await page.getByRole("link", { name: "Edit post: A quiet winter" }).waitFor();
 });
 await t.shot("list");
 await t.step("an older date moves it down the list", async () => {
-  await page.getByRole("link", { name: "Edit A quiet winter" }).click();
+  await page.getByRole("link", { name: "Edit post: A quiet winter" }).click();
   const date = page.locator('input[type="date"]:visible');
   await page.waitForTimeout(1500);
   if (!(await date.count())) await button("Post settings").first().click();
   await date.first().fill("2026-01-05");
   await until("saved", async () => (await saved())?.date === "2026-01-05", SLOW);
   await page.getByRole("link", { name: /^Back to/ }).click();
-  await until("last in the list", async () => (await page.locator("main time").last().textContent())?.includes("January 5"));
+  await until("last in the list", async () => (await page.locator("[data-pick] time").last().textContent())?.includes("January 5"));
 });
 await t.step("delete it", async () => {
-  await button("More for A quiet winter").click();
-  await page.locator(".pp-menu").getByRole("button", { name: "Delete" }).click();
+  await more(page, "A quiet winter", "Delete");
   await page.getByRole("button", { name: /^Delete post/ }).click();
   await until("deleted", async () => !(await saved()));
 });

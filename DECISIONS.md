@@ -33,6 +33,18 @@ Features Claude suggests, still open. They are not work until the owner adds the
 
 # Standing rules and working agreements
 
+## 2026-12-25 — F151: Pages and Posts as a list beside a preview (Claude, reversible)
+
+- Pressing a row chooses it; "Edit page" or a double click opens the editor. Before, pressing the name opened the editor at once. The chosen one is
+  remembered while the app is open, and what was opened in the editor from anywhere is the chosen one when the list comes back.
+- What can be done with a page is in one place, its More menu beside the preview. Only the chosen row shows Move up and down on a wide screen;
+  on a narrow one every row in the menu has them, because no row is chosen there. Labels on rows stay for exceptions only.
+- Below 1024px it is the list or the page, one at a time. "All pages" and the browser's Back do the same, and the keyboard goes to the page's name and back to its row.
+- Posts: All, Live and Not live show only when there are both. "Live" is what visitors can read now, also when newer edits wait. Find appears from six posts, as for pages.
+- Posts now count in "not live yet": `/api/changes` names the posts that changed (`posts`, only when there are any). No change to the content format.
+- The edit button is announced as "Edit page: Home", so voice control finds it by the words on it (WCAG 2.5.3).
+- `pages-panel.css` and `posts.css` keep only what Photos and the post's settings still use.
+
 ## 2026-12-25 — F150: how the dashboard and the new look are built (Claude, reversible)
 
 - `#/` is the dashboard and Pages is `#/pages`; old addresses still lead somewhere. Back from a page goes to the room you came from, else Pages.

@@ -1592,7 +1592,7 @@
       "description": "The list beside a large preview of the chosen page or post, with everything the lists do today. Owner asked for it on 2026-12-25 and said yes to building all six screens (prototype https://claude.ai/artifact/NMu6LHGojRbCu1nm5BaLUi, design/dashboard-boardui-2026-12-25).",
       "depends_on": ["F150"],
       "done_check": "npm test -- pages posts && npm run typecheck && npm run check:builder",
-      "passes": false,
+      "passes": true,
       "needs_review": true
     },
     {

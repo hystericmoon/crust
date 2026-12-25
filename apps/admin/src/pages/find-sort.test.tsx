@@ -1,5 +1,7 @@
 // @vitest-environment happy-dom
 import { act, cleanup, fireEvent, render, screen } from "@testing-library/react";
+import { forgetChosen } from "../browse/browse";
+import { pick, rowNames } from "../browse/testing";
 import { afterEach, describe, expect, it } from "vitest";
 import { matchesQuery, sortRows } from "./list-view";
 import { PageList } from "./PageList";
@@ -7,6 +9,7 @@ import type { PageRow } from "./store";
 
 afterEach(() => {
   cleanup();
+  forgetChosen();
   localStorage.clear();
 });
 
@@ -19,11 +22,7 @@ const rows = [
   row("/services", "Services", "2026-10-29T10:00:00Z"),
   row("/team", "Our team", "2026-10-21T10:00:00Z"),
 ];
-// The pages only: "Page not found" (F082) has a row of its own after them.
-const titles = () =>
-  Array.from(document.querySelectorAll(".pp-name a"))
-    .filter((a) => !a.closest(".pp-builtin"))
-    .map((a) => a.textContent);
+const titles = () => rowNames();
 
 describe("find-sort: rules", () => {
   it("matches every word in the title or address, ignoring case and accents", () => {
@@ -58,7 +57,7 @@ describe("find-sort: page list", () => {
       fireEvent.change(find, { target: { value: "zzz" } });
     });
     expect(screen.getByText("No pages match “zzz”.")).toBeTruthy();
-    act(() => screen.getByRole("button", { name: "Clear search" }).click());
+    act(() => screen.getByRole("button", { name: "Show all pages" }).click());
     expect(titles()).toHaveLength(6);
   });
 
@@ -67,12 +66,13 @@ describe("find-sort: page list", () => {
     render(<PageList siteName="Demo" rows={rows} menu={menu} sourceNote="" onCreate={() => {}} />);
     expect(titles()).toEqual(["Home", "Contact", "About us", "Café opening", "Services", "Our team"]);
     const inMenu = screen.getByRole("region", { name: "In your site’s menu" });
-    expect(Array.from(inMenu.querySelectorAll(".pp-name a")).map((a) => a.textContent)).toEqual(["Contact", "About us"]);
+    expect(rowNames(inMenu)).toEqual(["Contact", "About us"]);
   });
 
   it("has no Move up or down while finding: pages in between may be hidden", () => {
     const menu = [{ label: "Contact", href: "/contact" }, { label: "About", href: "/about" }];
     render(<PageList siteName="Demo" rows={rows} menu={menu} onMenuChange={() => {}} sourceNote="" onCreate={() => {}} />);
+    pick("Contact");
     expect(screen.getByRole("button", { name: "Move Contact down in the menu" })).toBeTruthy();
     fireEvent.change(screen.getByLabelText("Find a page"), { target: { value: "contact" } });
     expect(screen.queryByRole("button", { name: "Move Contact down in the menu" })).toBeNull();

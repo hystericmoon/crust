@@ -43,11 +43,11 @@ describe("page-status: one status per page", () => {
         onCreate={() => {}}
       />,
     );
-    const items = Array.from(document.querySelectorAll(".pp-item[data-item]"));
+    const items = Array.from(document.querySelectorAll("[data-item]"));
     const home = items.find((i) => i.getAttribute("data-item") === "/")!;
     const about = items.find((i) => i.getAttribute("data-item") === "/about")!;
-    expect(home.querySelector(".pp-tag")).toBeNull();
-    expect(about.querySelector(".pp-tag")!.textContent).toBe("Changes not saved");
+    expect(home.querySelector("[data-tag]")).toBeNull();
+    expect(about.querySelector("[data-tag]")!.textContent).toBe("Changes not saved");
     expect(about.textContent).not.toContain("Edits not live yet");
   });
 });

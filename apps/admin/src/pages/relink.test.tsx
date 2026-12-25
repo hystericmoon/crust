@@ -2,11 +2,16 @@
 import { countLinks, relinkHref, relinkPage } from "@crust/blocks/links";
 import type { Data } from "@puckeditor/core";
 import { act, cleanup, render, screen, within } from "@testing-library/react";
+import { forgetChosen } from "../browse/browse";
+import { openMore } from "../browse/testing";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { PageList } from "./PageList";
 import type { PageRow } from "./store";
 
-afterEach(cleanup);
+afterEach(() => {
+  cleanup();
+  forgetChosen();
+});
 
 describe("relink: which links point at a page", () => {
   it("matches the page with or without a slash, anchor or query", () => {
@@ -68,7 +73,7 @@ describe("relink: rename dialog", () => {
       { path: "/contact", title: "Contact", count: 1 },
     ]);
     render(<PageList siteName="Demo" rows={rows} sourceNote="" githubOn onCreate={() => {}} onRename={vi.fn()} onDelete={vi.fn()} findLinks={findLinks} />);
-    act(() => screen.getByRole("button", { name: "More for About" }).click());
+    openMore("About");
     await act(async () => screen.getByRole("button", { name: "Change address" }).click());
     const dialog = screen.getByRole("dialog");
     expect(dialog.textContent).toContain("Links elsewhere on your site are updated to the new address too: Home (2 links), Contact (1 link).");
@@ -78,7 +83,7 @@ describe("relink: rename dialog", () => {
 
   it("says nothing extra when no page links there", async () => {
     render(<PageList siteName="Demo" rows={rows} sourceNote="" githubOn onCreate={() => {}} onRename={vi.fn()} onDelete={vi.fn()} findLinks={async () => []} />);
-    act(() => screen.getByRole("button", { name: "More for About" }).click());
+    openMore("About");
     await act(async () => screen.getByRole("button", { name: "Change address" }).click());
     expect(screen.getByRole("dialog").textContent).not.toContain("Links on other pages");
   });

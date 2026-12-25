@@ -121,6 +121,8 @@ export interface PendingChanges {
   redirects: boolean;
   /** Linked sections saved since the last publish (F043). */
   sections?: { id: string; name: string; change: "new" | "edited" | "removed" }[];
+  /** Posts saved since the last publish (F151). */
+  posts?: { slug: string; title: string; change: "new" | "edited" | "removed" }[];
 }
 export const getChanges = () => call<PendingChanges>("/api/changes");
 

@@ -48,6 +48,7 @@ export function recentChanges(rows: PageRow[], changes: PendingChanges | null, m
     });
   const other: Change[] = known
     ? [
+        ...(changes.posts ?? []).map((p) => ({ key: `post:${p.slug}`, name: p.title, kind: "Post", what: p.change === "new" ? "New post" : p.change === "removed" ? "Deleted" : "Edited", when: null, live: false, ...(p.change === "removed" ? {} : { href: `#/post?slug=${encodeURIComponent(p.slug)}` }) })),
         ...changes.removed.map((path) => ({ key: `removed:${path}`, name: path, kind: "Page", what: "Deleted", when: null, live: false })),
         ...(changes.site ? [{ key: "site", name: "Design and settings", kind: "Whole site", what: "Edited", when: null, live: false, href: "#/design" }] : []),
         ...(changes.sections ?? []).map((s) => ({ key: `section:${s.name}`, name: s.name, kind: "Shared section", what: s.change === "new" ? "New" : s.change === "removed" ? "Deleted" : "Edited", when: null, live: false })),

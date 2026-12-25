@@ -5,6 +5,10 @@
   --color-text-secondary: var(--color-neutral-600);
   --color-text-tertiary: var(--color-neutral-600);
   --color-text-placeholder: var(--color-neutral-600);
+  --color-text-error-primary: var(--color-red-700);
+  --gradient-button-danger-default: linear-gradient(180deg, var(--color-red-600), var(--color-red-700));
+  --gradient-button-danger-hover: linear-gradient(180deg, var(--color-red-700), var(--color-red-800));
+  --color-border-button-active: #11140a;
   --color-border-focus-ring: #11140a;
   --gradient-button-primary-default: linear-gradient(180deg, #2a2f1d, #11140a);
   --gradient-button-primary-hover: linear-gradient(180deg, #3a4029, #23281a);
@@ -13,11 +17,15 @@
   --color-button-ghost-hover: var(--color-neutral-200);
   --color-button-ghost-active: var(--color-neutral-300);
   --color-button-ghost-foreground: var(--color-neutral-900);
+  --color-button-ghost-disabled: transparent;
+  --color-button-ghost-disabled-foreground: var(--color-neutral-400);
 }
 :root:root[data-app-theme="dark"] {
   --color-text-secondary: var(--color-neutral-400);
   --color-text-tertiary: var(--color-neutral-400);
   --color-text-placeholder: var(--color-neutral-400);
+  --color-text-error-primary: var(--color-red-400);
+  --color-border-button-active: #d2ff3c;
   --color-border-focus-ring: #d2ff3c;
   --gradient-button-primary-default: linear-gradient(180deg, #d2ff3c, #c6f22f);
   --gradient-button-primary-hover: linear-gradient(180deg, #dcff66, #d2ff3c);
@@ -25,6 +33,7 @@
   --color-button-ghost-hover: var(--color-neutral-800);
   --color-button-ghost-active: var(--color-neutral-700);
   --color-button-ghost-foreground: var(--color-neutral-100);
+  --color-button-ghost-disabled-foreground: var(--color-neutral-600);
 }
 [data-app-theme="dark"] .bui .bg-button-primary:not(:disabled) { color: #11140a; }
 
@@ -33,6 +42,15 @@
 .bui-figures span.rounded-full { padding-inline: 8px; }
 /* Finger-sized on touch. */
 @media (pointer: coarse) { .bui :is(button, a[data-press]) { min-height: 44px; min-width: 44px; } }
+/* Except the search field's little cross: Escape does the same, and the field around it is the target. */
+@media (pointer: coarse) { .bui :is([role="group"], [role="presentation"]) button[tabindex="-1"] { min-height: 32px; min-width: 32px; } }
+/* The focus ring goes around the whole field, also when it holds a mistake, not inside it. */
+.bui.bui :is(input, textarea):focus-visible { outline: none; }
+.bui [data-focus-within]:has(:is(input, textarea):focus-visible) { outline: 3px solid var(--app-acc); outline-offset: 2px; }
+/* The reset takes the browser's centring away. */
+.bui dialog { margin: auto; }
+/* "(required)" is said in words, so no star beside it (audit A109). */
+.bui [data-label] > span[aria-hidden="true"] { display: none; }
 /* The page pictures fill their card: drawn 1280 wide, scaled to the box. */
 .bui .th { width: 100%; height: auto; aspect-ratio: 16 / 10; border: 0; container-type: inline-size; background: var(--color-background-secondary-default); color: var(--color-text-tertiary); }
 .bui .th iframe { transform: scale(calc(100cqw / 1280px)); }

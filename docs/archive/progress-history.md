@@ -48,6 +48,11 @@ short. Older "Current" entries (newest first) and the older log.
 - **2026-12-10: F116 built: the showcase on the home page and in the store.** The Crust home page now links to the Stillwater showcase site, and the template store lists Showcase (free) beside Harbour, Signal and Corner, with its own page and pictures at computer, tablet and phone size. **To try:** after it merges and the home and store are published, open the store and click Showcase; on the home page find the link to the showcase site. Accessibility: the new pictures have descriptions; the store's checks pass.
 
 
+## Archived 2026-12-25 (F151 finished)
+
+- **2026-12-25, F150: a dashboard first, and the editor in black and lime.** **To try:** sign in, look at the dashboard, press a "Worth fixing" button, then the
+  same on a phone and in the dark look. **Next:** F151, Pages and Posts in the same design.
+
 ## Archived 2026-12-22 (documents tidied at the owner's request)
 
 ### Waiting on the owner

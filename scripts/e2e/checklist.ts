@@ -4,7 +4,7 @@ import { mkdtemp, readFile, rm, stat } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { startBench } from "./bench";
-import { journey, openBrowser, SIZES, until } from "./steps";
+import { journey, more as moreFor, openBrowser, pick, SIZES, until } from "./steps";
 
 const live = await mkdtemp(join(tmpdir(), "crust-checklist-"));
 const bench = await startBench({ publishTo: live });
@@ -21,10 +21,7 @@ const saved = (path: string) => bench.readJson(`content/pages/${path}.json`);
 const words = () => canvas.locator("body").innerText();
 const start = await bench.store.filesAt((await bench.store.head())!, "content");
 const startSite = JSON.stringify(await site());
-const more = async (name: string, item: string) => {
-  await button(`More for ${name}`).click();
-  await page.locator(".pp-menu").getByRole("button", { name: item, exact: true }).click();
-};
+const more = (name: string, item: string) => moreFor(page, name, item);
 const menu = async () => ((await site()).header?.menu ?? []).map((m: { label: string }) => m.label).join(",");
 
 await t.step("1 Page: create it and add two sections", async () => {
@@ -98,8 +95,7 @@ await t.step("3 Post: write one with a cover photo, delete it", async () => {
   await until("the cover is saved, with its words", async () => { const p = await post(); return p?.cover?.includes("spiral") && p.coverAlt; }, 15000);
   await t.shot("post");
   await page.getByRole("link", { name: /^Back to/ }).click();
-  await button("More for A test post").click();
-  await page.locator(".pp-menu").getByRole("button", { name: "Delete" }).click();
+  await more("A test post", "Delete");
   await button(/^Delete post/).click();
   await until("deleted", async () => !(await post()));
 });
@@ -153,7 +149,8 @@ await t.step("5 Photos: add one and describe it", async () => {
 });
 await t.step("6 Keyboard: Tab, arrows, Enter and Delete in the outline", async () => {
   await page.goto(`${bench.url}/#/pages`);
-  await page.getByRole("link", { name: "Edit Try out", exact: true }).click();
+  await pick(page, "Try out");
+  await page.getByRole("link", { name: "Edit page: Try out", exact: true }).click();
   const items = page.getByRole("treeitem", { name: "Section" });
   await items.first().waitFor();
   const on = () => page.evaluate(() => { const el = document.activeElement; return el?.getAttribute("role") === "treeitem" ? (el.getAttribute("aria-label") || el.textContent || "item").trim() : ""; });
@@ -180,7 +177,8 @@ const heading = phone.getByRole("textbox", { name: "Heading, part 1", exact: tru
 let was = "";
 const edit = async (text: string) => {
   await phone.goto(`${bench.url}/#/pages`);
-  await phone.getByRole("link", { name: "Studio", exact: true }).tap();
+  await pick(phone, "Studio");
+  await phone.getByRole("link", { name: "Edit page: Studio", exact: true }).tap();
   await heading.waitFor();
   was ||= await heading.inputValue();
   await heading.fill(text);
@@ -197,8 +195,7 @@ await p.step("8 Clean up: put the heading back, delete the test page", async () 
   await phone.getByRole("button", { name: "Save", exact: true }).first().tap();
   await until("the old heading", async () => !(await about()).includes("from my phone"));
   await phone.goto(`${bench.url}/#/pages`);
-  await phone.getByRole("button", { name: "More for Try out" }).tap();
-  await phone.locator(".pp-menu").getByRole("button", { name: "Delete" }).tap();
+  await moreFor(phone, "Try out", "Delete");
   await phone.getByRole("button", { name: "Delete page" }).tap();
   await until("gone", async () => !(await saved("try-out")));
 });

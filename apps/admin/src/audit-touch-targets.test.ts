@@ -39,15 +39,11 @@ describe("audit A006: layout cards", () => {
   });
 });
 
-describe("audit A309: pages list on a phone", () => {
-  const sheet = css("pages-panel/pages-panel.css");
-  const touch = "@media (pointer: coarse), (max-width: 640px)";
-  it("page names, Move up and down, More and menu items are 44px on touch or narrow screens", () => {
-    expect(px(rule(sheet, ".pp-more, .pp-move", touch), "min-height")).toBeGreaterThanOrEqual(44);
-    expect(px(rule(sheet, ".pp-more, .pp-move", touch), "min-width")).toBeGreaterThanOrEqual(44);
-    expect(px(rule(sheet, ".pp-more, .pp-move", touch), "min-height")).toBeGreaterThanOrEqual(44);
-    expect(px(rule(sheet, ".pp-name a", touch), "min-height")).toBeGreaterThanOrEqual(44);
-    expect(px(rule(sheet, ".pp-menu :is(a, button)", touch), "min-height")).toBeGreaterThanOrEqual(44);
+describe("audit A309: pages and posts lists on a phone", () => {
+  it("every button, menu row and link styled as a button in BoardUI is 44px on touch screens (F151)", () => {
+    const touch = rule(css("boardui/brand.css"), ".bui :is(button, a[data-press])", COARSE);
+    expect(px(touch, "min-height")).toBeGreaterThanOrEqual(44);
+    expect(px(touch, "min-width")).toBeGreaterThanOrEqual(44);
   });
 });
 

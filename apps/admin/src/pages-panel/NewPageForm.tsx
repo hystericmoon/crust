@@ -1,5 +1,10 @@
 import { useEffect, useId, useRef, useState, type FormEvent } from "react";
 import type { Page } from "@crust/blocks";
+import { Button } from "../boardui/button";
+import { cx } from "../boardui/cx";
+import { Input } from "../boardui/input";
+import { Textarea } from "../boardui/textarea";
+import { Before, field, inner, panel } from "../browse/parts";
 import { checkNewPage, createPage, slugify, type NewPageErrors, type NewPageInput } from "../pages/new-page";
 
 export function NewPageForm({
@@ -44,100 +49,57 @@ export function NewPageForm({
     onCreate(createPage(input));
   };
 
-  const field = (name: keyof NewPageInput) => ({
-    id: `${id}-${name}`,
-    name,
-    "aria-invalid": errors[name] ? true : undefined,
-    "aria-describedby": [`${id}-${name}-hint`, errors[name] ? `${id}-${name}-error` : null].filter(Boolean).join(" "),
-  });
-
   return (
-    <section className="st-card" id="new-page" aria-labelledby={`${id}-h`} hidden={!open}>
-      <h2 id={`${id}-h`}>New page</h2>
-      <form ref={formRef} className="pg-form" onSubmit={submit} noValidate>
-        <div className="pg-field">
-          <label className="st-field-label" htmlFor={`${id}-title`}>
-            Title
-          </label>
-          <input
-            ref={titleRef}
-            className="st-input"
-            {...field("title")}
-            value={input.title}
-            maxLength={140}
-            onChange={(e) =>
-              update({ ...input, title: e.target.value, address: addressTouched ? input.address : slugify(e.target.value) })
-            }
-          />
-          <p className="st-help" id={`${id}-title-hint`}>
-            Shown in the browser tab and in search results.
-          </p>
-          {errors.title ? (
-            <p className="st-error" id={`${id}-title-error`}>
-              {errors.title}
-            </p>
-          ) : null}
-        </div>
-
-        <div className="pg-field">
-          <label className="st-field-label" htmlFor={`${id}-address`}>
-            Address
-          </label>
-          <span className="pg-address">
-            <span className="pg-prefix" aria-hidden="true">
-              /
-            </span>
-            <input
-              className="st-input"
-              {...field("address")}
-              value={input.address}
-              autoCapitalize="none"
-              autoCorrect="off"
-              spellCheck={false}
-              onChange={(e) => {
-                setAddressTouched(true);
-                update({ ...input, address: e.target.value });
-              }}
-            />
-          </span>
-          <p className="st-help" id={`${id}-address-hint`}>
-            Lowercase letters, numbers and dashes. The page will live at /{input.address || "your-address"}.
-          </p>
-          {errors.address ? (
-            <p className="st-error" id={`${id}-address-error`}>
-              {errors.address}
-            </p>
-          ) : null}
-        </div>
-
-        <div className="pg-field">
-          <label className="st-field-label" htmlFor={`${id}-description`}>
-            Description <span className="st-help">(optional, add it before publishing)</span>
-          </label>
-          <textarea
-            className="st-input pg-textarea"
-            {...field("description")}
-            value={input.description}
-            rows={2}
-            onChange={(e) => update({ ...input, description: e.target.value })}
-          />
-          <p className="st-help" id={`${id}-description-hint`}>
-            One or two sentences search engines show under the title.
-          </p>
-          {errors.description ? (
-            <p className="st-error" id={`${id}-description-error`}>
-              {errors.description}
-            </p>
-          ) : null}
-        </div>
-
-        <div className="pg-form-actions">
-          <button type="submit" className="st-button st-button-primary">
-            Create and open
-          </button>
-          <button type="button" className="st-button" onClick={onCancel}>
-            Cancel
-          </button>
+    <section className={panel} id="new-page" aria-labelledby={`${id}-h`} hidden={!open}>
+      <form ref={formRef} className={cx(inner, "flex flex-col items-start gap-4 p-5")} onSubmit={submit} noValidate>
+        <h2 id={`${id}-h`} className="text-title-3-semibold text-text-primary">New page</h2>
+        <Input
+          ref={titleRef}
+          className={field}
+          name="title"
+          label="Title (required)"
+          isRequired
+          validationBehavior="aria"
+          value={input.title}
+          maxLength={140}
+          isInvalid={!!errors.title}
+          errorMessage={errors.title}
+          hint="Shown in the browser tab and in search results."
+          onChange={(title) => update({ ...input, title, address: addressTouched ? input.address : slugify(title) })}
+        />
+        <Input
+          className={field}
+          name="address"
+          label="Address (required)"
+          isRequired
+          validationBehavior="aria"
+          leadingAddon={<Before>/</Before>}
+          value={input.address}
+          autoCapitalize="none"
+          autoCorrect="off"
+          spellCheck="false"
+          isInvalid={!!errors.address}
+          errorMessage={errors.address}
+          hint={`Lowercase letters, numbers and dashes. The page will live at /${input.address || "your-address"}.`}
+          onChange={(address) => {
+            setAddressTouched(true);
+            update({ ...input, address });
+          }}
+        />
+        <Textarea
+          className={field}
+          name="description"
+          label="Description (optional, add it before publishing)"
+          validationBehavior="aria"
+          value={input.description}
+          rows={2}
+          isInvalid={!!errors.description}
+          hint={errors.description ?? "One or two sentences search engines show under the title."}
+          onChange={(description) => update({ ...input, description })}
+        />
+        <div className="flex flex-wrap gap-2">
+          <Button type="submit">Create and open</Button>
+          <Button variant="secondary" onClick={onCancel}>Cancel</Button>
         </div>
       </form>
     </section>

@@ -5,6 +5,20 @@ Notes moved out of HANDOVER.md on 2026-11-03 so a new session reads less
 Nothing here is needed to start a feature; look things up when a feature
 touches an older area ("How it fits" notes per feature, newest first).
 
+## Archived 2026-12-25 (F151 finished; both asks below are answered: prototype approved, logo A4 picked)
+
+- **Built for F150:** `#/` is the dashboard, Pages is `#/pages`, tests and e2e scripts follow (`dashboard/dashboard.test.tsx` is new). BoardUI parts are in
+  `apps/admin/src/boardui` (README there); `BoardScreen` puts their stylesheet on the page only while such a screen is open, so it never reaches the canvas.
+  Menu, top bar and every old screen are in black and lime through `--app-*` (app-theme.css: `--app-pri` main button, `--app-sun` lime for where you are,
+  `--app-acc` olive for links and focus on white). Inter comes from @fontsource-variable/inter (fonts.ts; licence in public/). Frame icons are Remix, the
+  current menu item filled; the Quarters mark is in the menu's head. Phone: figures two by two, changes as a list. Looked at in light, dark and phone.
+- **New look and dashboard (his words, 2026-12-25):** after signing in, show a dashboard with a summary of the website first, and use BoardUI's own components (buttons, every
+  component). Working prototype: https://claude.ai/artifact/NMu6LHGojRbCu1nm5BaLUi (source `design/dashboard-boardui-2026-12-25`). BoardUI's free repo is MIT; it brings
+  Tailwind 4, React Aria, Remix icons. Its greys and button blue miss WCAG AA; `app.css.txt` has the token fix (axe clean, light and dark). All six menu screens are in it (he asked for Photos, Design and Settings too). Pages and Posts use the list beside a
+  large preview (option B of https://claude.ai/artifact/54xGDTrR2zo5HcwkEfvxLB). **Waiting for his go on the prototype**, then add the items and build: shell and dashboard first, then the rest.
+- **Brand identity (he asked, 2026-12-25):** three logo directions, https://claude.ai/artifact/FPvQ7QGcj1mhfCSaxTHDa8 (source `design/brand-directions-2026-12-25`):
+  A the crimp (Claude's pick), B the layers, C the blocks. **Waiting for A, B or C.** Then the full kit and the change everywhere. The admin's accent comes from it. No trademark search done.
+
 ## Archived 2026-12-24 (F146 finished)
 
    - **Admin redesign:** he chose A, "clear rooms", and approved the eight steps (2026-12-24): F142 to F149, plan in `docs/admin-redesign.md`,

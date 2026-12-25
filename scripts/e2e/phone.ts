@@ -1,6 +1,6 @@
 // End to end, web editor on a phone: every room from the bottom bar, quick edit, a new page and a post.
 import { startBench } from "./bench";
-import { journey, openBrowser, SIZES, until } from "./steps";
+import { journey, more, openBrowser, pick, SIZES, until } from "./steps";
 
 const bench = await startBench();
 const browser = await openBrowser();
@@ -17,7 +17,8 @@ await t.step("every room from the bottom bar", async () => {
   }
 });
 await t.step("quick edit: change a heading, save", async () => {
-  await page.getByRole("link", { name: "Studio", exact: true }).tap();
+  await pick(page, "Studio");
+  await page.getByRole("link", { name: "Edit page: Studio", exact: true }).tap();
   await page.getByRole("textbox", { name: "Heading, part 1", exact: true }).fill("Twelve people and one kettle");
   await until("the picture follows", async () => (await page.frameLocator("main iframe").first().locator("body").innerText()).includes("one kettle"));
   await button("Save").first().tap();
@@ -51,11 +52,10 @@ await t.step("move a page in the menu, then delete one", async () => {
   await page.goto(`${bench.url}/#/pages`);
   await button("Move Work down in the menu").tap();
   await until("moved", async () => (await bench.readJson("content/site.json")).header.menu[0].label !== "Work");
-  await button("More for Services").tap();
-  await t.shot("menu");
-  await page.locator(".pp-menu").getByRole("button", { name: "Delete" }).tap();
+  await more(page, "Services", "Delete", () => t.shot("menu"));
   await button("Delete page").tap();
   await until("gone", async () => !(await bench.readJson("content/pages/services.json")));
+  await page.getByText(/^Deleted “Services”/).first().waitFor();
 });
 await t.step("a post in the full builder: add a section", async () => {
   await page.goto(`${bench.url}/#/post?slug=northfield-sold-out`);

@@ -1,5 +1,7 @@
 // @vitest-environment happy-dom
 import { act, cleanup, fireEvent, render, screen, within } from "@testing-library/react";
+import { forgetChosen } from "../browse/browse";
+import { moreButton, openMore } from "../browse/testing";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { checkAddress, createPage, toPath } from "./new-page";
 import { PageList } from "./PageList";
@@ -7,6 +9,7 @@ import { getLocalDraft, moveLocalDraft, removeLocalDraft, saveLocalDraft, type P
 
 afterEach(() => {
   cleanup();
+  forgetChosen();
   localStorage.clear();
 });
 
@@ -14,8 +17,8 @@ const row = (over: Partial<PageRow>): PageRow => ({ path: "/about", title: "Abou
 const rows = [row({ path: "/", title: "Home" }), row({}), row({ path: "/draft", title: "Draft idea", inRepo: false, localChanges: true })];
 
 // F091: a page's actions are in its "More for …" menu.
-const more = (title: string) => screen.getByRole("button", { name: `More for ${title}` });
-const openMenu = (title: string) => act(() => more(title).click());
+const more = moreButton;
+const openMenu = openMore;
 const flush = () => act(async () => {});
 // Focus moves on the next tick, once the dialog has closed.
 const tick = () => act(() => new Promise((ok) => setTimeout(ok, 0)));
@@ -48,7 +51,7 @@ describe("page-actions: page list", () => {
     expect(screen.queryByRole("button", { name: "Change address" })).toBeNull();
     expect(screen.queryByRole("button", { name: "Delete" })).toBeNull();
     openMenu("About");
-    const menu = screen.getByRole("list", { name: "About" });
+    const menu = screen.getByRole("dialog", { name: "About" });
     expect(within(menu).getByRole("button", { name: "Change address" })).toBeTruthy();
     expect(within(menu).getByRole("button", { name: "Delete" })).toBeTruthy();
   });
