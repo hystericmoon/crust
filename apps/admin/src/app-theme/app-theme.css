@@ -133,7 +133,8 @@
   --puck-color-interactive-soft-hover: var(--app-acc-soft);
   --puck-color-interactive-subtle: var(--app-acc-soft);
   --puck-color-selection-border: var(--app-acc);
-  --puck-color-selection-bg: var(--app-acc-soft);
+  /* Lies over the page being edited, so it stays faint enough to read through. */
+  --puck-color-selection-bg: color-mix(in srgb, var(--app-acc) 8%, transparent);
   --puck-color-line-placeholder: var(--app-acc);
   --puck-color-overlay-backdrop: var(--app-backdrop);
   /* The few places Puck names a grey or blue step directly. */

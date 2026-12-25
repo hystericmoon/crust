@@ -27,7 +27,7 @@ Last updated: 2026-12-25 (logo picked, "Pause motion" live in the footer, dashbo
   `--app-acc` olive for links and focus on white). Inter comes from @fontsource-variable/inter (fonts.ts; licence in public/). Frame icons are Remix, the
   current menu item filled; the Quarters mark is in the menu's head. Phone: figures two by two, changes as a list. Looked at in light, dark and phone.
 - **Left for F150:**
-  1. `npm run check:builder` was still running at the last save: run it, fix what is serious (dashboard rows are new).
+  1. `npm run check:builder` passes (242 screens, 2026-12-25).
   2. `npm run check:e2e` has not run on this work. Also look at the desktop app's All sites in the new look.
   3. done_check, scripts/verify.sh, `passes: true`, DECISIONS, CHANGELOG, PROGRESS. Then take the `hold` label off its PR (put there because
      green PRs merge and go live by themselves, and this one isn't finished).

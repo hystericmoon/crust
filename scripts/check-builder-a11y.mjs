@@ -97,7 +97,7 @@ const screens = [
   // F061: an update found from the Sites screen: the banner, the Crust card, and What's new.
   ["app Sites screen, update ready", "/#/sites", null, null, ['button:has-text("Check for updates")'], { app: "none", update: "available", wait: ".up-about" }],
   ["app What's new dialog", "/#/sites", null, null, ['button:has-text("Check for updates")', '.up-banner button:has-text("What\'s new")', "dialog[open]"], { app: "none", update: "available", wait: ".up-about" }],
-  ["app Pages screen, update ready", "/#/sites", null, null, ['button:has-text("Check for updates")', ".sn-link[href=\"#/pages\"]"], { app: "none", update: "available", wait: ".up-about" }],
+  ["app Dashboard, update ready", "/#/sites", null, null, ['button:has-text("Check for updates")', ".sn-link[href=\"#/\"]"], { app: "none", update: "available", wait: ".up-about" }],
   // F144: Design is a screen: the list, every row, one group opened, every element beside it, a bad value, and the phone.
   ["Design", "/#/design", null, null, [], { wait: ".ds .st-preview iframe" }],
   ["Design, ready-made styles", "/#/design?part=styles", null, null, [], { wait: ".ds .st-preview iframe" }],
