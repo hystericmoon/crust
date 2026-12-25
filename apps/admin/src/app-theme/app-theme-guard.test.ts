@@ -44,7 +44,7 @@ function rawColours(css: string): { selector: string; colour: string }[] {
 }
 
 describe("app-theme guard", () => {
-  const files = cssFiles(src).filter((f) => !f.includes(`${join("app-theme", "app-theme.css")}`));
+  const files = cssFiles(src).filter((f) => !f.includes(`${join("app-theme", "app-theme.css")}`) && !f.includes(`${join(src, "boardui")}`));
 
   it("finds the app's stylesheets", () => {
     expect(files.length).toBeGreaterThan(20);

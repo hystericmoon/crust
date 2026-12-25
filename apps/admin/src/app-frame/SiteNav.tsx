@@ -1,20 +1,20 @@
 /**
  * F100: the left menu inside a site (level 2 of the two-level menu,
- * DECISIONS 2026-11-25). "← All sites" (desktop app only), then Pages, Posts,
+ * DECISIONS 2026-11-25). "← All sites" (desktop app only), then Dashboard (F150: first after signing in), Pages, Posts,
  * Photos, and Design, Settings; Help and Sign out at the foot.
  * F142: one shape on every screen but the editors (F146: they are for one page, with Back). It is wide or folded to
  * icons only when the person presses the button at its top (menu-size.ts).
- * One nav landmark named "Site". On a phone: a bottom bar with the same five
+ * One nav landmark named "Site". On a phone: a bottom bar with the same six
  * (F144; All sites and Sign out are at the end of the Settings screen there).
  */
 import { useEffect, useId, useRef, useState, useSyncExternalStore, type ReactNode } from "react";
 import { KeyboardHelp, openKeyboardHelp } from "../keyboard/KeyboardHelp";
 import { SIGN_OUT_URL } from "../sign-out";
-import { FrameIcon, type FrameIconName } from "./icons";
+import { FrameIcon, Mark, type FrameIconName } from "./icons";
 import { setMenuFolded, useMenuFolded } from "./menu-size";
 import { useAppFrame } from "./AppTopBar";
 
-export type NavId = "pages" | "posts" | "media" | "design" | "settings";
+export type NavId = "dashboard" | "pages" | "posts" | "media" | "design" | "settings";
 export type NavMode = "list" | "all";
 export type AllId = "sites" | "templates" | "settings";
 
@@ -91,7 +91,7 @@ export function legacySettingsHash(hash: string): string | null {
     if (place === "people") return "#/settings?group=people";
     if (place === "blog") return "#/posts";
     if (place === "media") return "#/media";
-    if (place === "pages" || place === "help") return "#/";
+    if (place === "pages" || place === "help") return "#/pages";
     return ["look", "header", "footer", "shared", "designs"].includes(place ?? "") ? design(place) : null;
   }
   if (!hash.startsWith("#/settings")) return null;
@@ -101,7 +101,8 @@ export function legacySettingsHash(hash: string): string | null {
 }
 
 export const NAV_ITEMS: Item[] = [
-  { id: "pages", label: "Pages", href: "#/", icon: "pages" },
+  { id: "dashboard", label: "Dashboard", href: "#/", icon: "dashboard" },
+  { id: "pages", label: "Pages", href: "#/pages", icon: "pages" },
   { id: "posts", label: "Posts", href: "#/posts", icon: "blog" },
   { id: "media", label: "Photos", href: "#/media", icon: "media" },
   { id: "design", label: "Design", href: designScreenHref(), icon: "brush", divider: true },
@@ -117,7 +118,8 @@ export function navCurrent(hash: string): NavId | null {
   // F145: page designs, shared sections and templates are part of Design.
   if (["#/design", "#/section?", "#/templates"].some((d) => h.startsWith(d))) return "design";
   if (h.startsWith("#/settings")) return "settings";
-  return "pages";
+  if (h.startsWith("#/pages") || h.startsWith("#/edit")) return "pages";
+  return "dashboard";
 }
 
 /** Which menu a screen gets. F101: all sites only exists in the desktop app; the web version edits one site. */
@@ -199,7 +201,7 @@ function Menu({ label, name, className = "", children, onEscape }: { label: stri
       </button>
       <div className="sn-head">
         <span className="af-logo" aria-hidden="true">
-          {name.trim().charAt(0).toUpperCase() || "C"}
+          <Mark />
         </span>
         <span className="sn-site-name" aria-hidden="true">
           {name}
@@ -225,7 +227,7 @@ export function AllSitesNav({ hash }: { hash?: string }) {
         {ALL_ITEMS.map((i) => (
           <li key={i.id} className="sn-item">
             <a className="sn-link" href={i.href} aria-current={here === i.id ? "page" : undefined} onClick={() => (focusHeadingNext = true)}>
-              <FrameIcon name={i.icon} size={18} />
+              <FrameIcon name={i.icon} size={18} on={here === i.id} />
               <span className="sn-label">{i.label}</span>
             </a>
           </li>
@@ -290,7 +292,7 @@ export function SiteNav({ hash, desktop, siteName }: { hash?: string; desktop?: 
         {NAV_ITEMS.map((i) => (
           <li key={i.id} className={`sn-item${i.divider ? " sn-item-divider" : ""}`}>
             <a className="sn-link" href={i.href} aria-current={here === i.id ? "page" : undefined} onClick={() => (focusHeadingNext = true)}>
-              <FrameIcon name={i.icon} size={18} />
+              <FrameIcon name={i.icon} size={18} on={here === i.id} />
               <span className="sn-label">{i.label}</span>
             </a>
           </li>

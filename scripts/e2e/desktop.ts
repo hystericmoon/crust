@@ -71,7 +71,7 @@ await t.step("every room, and no Sign out", async () => {
   if (await page.getByText("Sign out").count()) throw new Error("the desktop app offers Sign out");
 });
 await t.step("make a page: it is a file in the site's folder", async () => {
-  await page.goto(`${bench.url}/#/`);
+  await page.goto(`${bench.url}/#/pages`);
   await button("New page").click();
   await box("Title").fill("On this computer");
   await button("Create and open").click();
@@ -93,7 +93,7 @@ await t.step("a post, then delete both", async () => {
   await button("More for Local note").click();
   await page.locator(".pp-menu").getByRole("button", { name: "Delete" }).click();
   await button(/^Delete post/).click();
-  await page.goto(`${bench.url}/#/`);
+  await page.goto(`${bench.url}/#/pages`);
   await button("More for On this computer").click();
   await page.locator(".pp-menu").getByRole("button", { name: "Delete" }).click();
   await button("Delete page").click();
@@ -107,7 +107,7 @@ await t.step("add a photo", async () => {
   await until("in the library", () => JSON.parse(file("content/media.json")!).length === 16, 20000);
 });
 await t.step("connect a host, then publish", async () => {
-  await page.goto(`${bench.url}/#/`);
+  await page.goto(`${bench.url}/#/pages`);
   await button(/^Publish/).first().click();
   await t.shot("publish");
   await page.locator("dialog[open]").getByRole("button", { name: /Cloudflare Pages/ }).click();

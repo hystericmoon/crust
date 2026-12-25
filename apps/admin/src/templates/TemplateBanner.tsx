@@ -16,7 +16,7 @@ interface Switch {
 }
 
 const reload = () => {
-  location.hash = "#/";
+  location.hash = "#/pages";
   location.reload();
 };
 

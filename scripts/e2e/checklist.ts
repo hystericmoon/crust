@@ -29,6 +29,8 @@ const menu = async () => ((await site()).header?.menu ?? []).map((m: { label: st
 
 await t.step("1 Page: create it and add two sections", async () => {
   await page.goto(bench.url);
+  await page.getByRole("heading", { name: /Dashboard$/, level: 1 }).waitFor();
+  await page.getByRole("navigation", { name: "Site" }).getByRole("link", { name: "Pages" }).click();
   await button("New page").click();
   await box("Title").fill("Try out");
   await button("Create and open").click();
@@ -150,7 +152,7 @@ await t.step("5 Photos: add one and describe it", async () => {
   await page.emulateMedia({ colorScheme: "light" });
 });
 await t.step("6 Keyboard: Tab, arrows, Enter and Delete in the outline", async () => {
-  await page.goto(`${bench.url}/#/`);
+  await page.goto(`${bench.url}/#/pages`);
   await page.getByRole("link", { name: "Edit Try out", exact: true }).click();
   const items = page.getByRole("treeitem", { name: "Section" });
   await items.first().waitFor();
@@ -177,7 +179,7 @@ const p = await journey("checklist-phone", phone, out);
 const heading = phone.getByRole("textbox", { name: "Heading, part 1", exact: true });
 let was = "";
 const edit = async (text: string) => {
-  await phone.goto(`${bench.url}/#/`);
+  await phone.goto(`${bench.url}/#/pages`);
   await phone.getByRole("link", { name: "Studio", exact: true }).tap();
   await heading.waitFor();
   was ||= await heading.inputValue();
@@ -194,7 +196,7 @@ await p.step("8 Clean up: put the heading back, delete the test page", async () 
   await edit(was);
   await phone.getByRole("button", { name: "Save", exact: true }).first().tap();
   await until("the old heading", async () => !(await about()).includes("from my phone"));
-  await phone.goto(`${bench.url}/#/`);
+  await phone.goto(`${bench.url}/#/pages`);
   await phone.getByRole("button", { name: "More for Try out" }).tap();
   await phone.locator(".pp-menu").getByRole("button", { name: "Delete" }).tap();
   await phone.getByRole("button", { name: "Delete page" }).tap();

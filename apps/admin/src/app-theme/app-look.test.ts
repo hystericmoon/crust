@@ -2,8 +2,7 @@
 import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { describe, expect, it } from "vitest";
-import { fontFaceCss } from "@crust/blocks";
-import { APP_FONTS } from "./fonts";
+import { appFontCss } from "./fonts";
 import { installSpotlight } from "./spotlight";
 
 /** F095: the "Magic touch" look (owner chose B and Instrument Sans, 2026-11-24). */
@@ -11,18 +10,17 @@ import { installSpotlight } from "./spotlight";
 const read = (name: string): string => readFileSync(fileURLToPath(new URL(name, import.meta.url)), "utf8");
 const look = read("./app-look.css").replace(/\/\*[\s\S]*?\*\//g, "");
 
-describe("F107 font", () => {
-  it("uses Schibsted Grotesk for headings and text, and a system monospace only for code", () => {
-    expect(APP_FONTS.heading).toContain("Schibsted Grotesk");
-    expect(APP_FONTS.body).toContain("Schibsted Grotesk");
-    expect(read("./app-theme.css")).toMatch(/--app-font: "Schibsted Grotesk"/);
+describe("F150 font", () => {
+  it("is Inter, with a system monospace only for code", () => {
+    expect(read("./app-theme.css")).toMatch(/--app-font: "Inter"/);
     expect(read("./app-theme.css")).toMatch(/--app-mono: ui-monospace/);
   });
 
-  it("loads the bundled Schibsted Grotesk files, so the desktop app works offline", () => {
-    const css = fontFaceCss(APP_FONTS);
-    expect(css).toContain("schibsted-grotesk-latin.woff2");
-    expect(css).toContain("url(/fonts/");
+  it("is bundled with its licence, so the desktop app works offline", () => {
+    expect(appFontCss.match(/font-family: 'Inter'/g)).toHaveLength(2);
+    expect(appFontCss).toMatch(/url\([^)]*inter-latin-wght-normal[^)]*\.woff2/);
+    expect(appFontCss).not.toMatch(/https?:/);
+    expect(read("../../public/inter-license.txt")).toContain("SIL Open Font License");
   });
 });
 

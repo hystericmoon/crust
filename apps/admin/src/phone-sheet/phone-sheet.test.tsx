@@ -253,7 +253,7 @@ describe("Quick edit in the sheet", () => {
     expect(links.map((a) => [a.getAttribute("href"), a.getAttribute("aria-current")])).toEqual([
       ["#/edit?path=%2F", "page"],
       ["#/edit?path=%2Fabout", null],
-      ["#/", null],
+      ["#/pages", null],
       ["#/edit?path=%2F&mode=full", null],
     ]);
     expect(links[0]!.textContent).toContain("Open now");

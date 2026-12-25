@@ -1,6 +1,6 @@
 /* F112: one add-section gallery (Sidebar studio). A large panel over the dimmed editor: the header (name, tabs,
    search, Close), the kind list on the left, the pictures, and "Put it" with Add at the foot.
-   Colours are --app-* tokens only; sodium (--app-sun) marks the chosen picture and the Add button, with dark text. */
+   Colours are --app-* tokens only; lime (--app-sun) marks the chosen picture. */
 .ag-dialog {
   width: min(1240px, calc(100vw - 96px)); height: calc(100vh - 80px); height: calc(100dvh - 80px);
   max-width: none; max-height: none; padding: 0; border: 1px solid var(--app-line); border-radius: 16px;
@@ -62,9 +62,9 @@
 .ag-foot-pick { justify-content: flex-end; text-align: right; }
 .ag-add {
   min-height: 40px; min-width: 120px; padding: 0 20px; border: 0; border-radius: 8px;
-  background: var(--app-sun); color: var(--app-sun-fg); font: inherit; font-weight: 700; cursor: pointer;
+  background: var(--app-pri); color: var(--app-pri-fg); font: inherit; font-weight: 700; cursor: pointer;
 }
-.ag-add:hover:not(:disabled) { background: var(--app-sun-hover); }
+.ag-add:hover:not(:disabled) { background: var(--app-pri-hover); }
 .ag-add:disabled { opacity: 0.5; cursor: not-allowed; }
 
 .ag-dialog :is(button, input):focus-visible { outline: 3px solid var(--app-acc); outline-offset: 2px; }

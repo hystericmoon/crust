@@ -11,8 +11,10 @@ const canvas = page.frameLocator("#preview-frame");
 const button = (name: string | RegExp) => page.getByRole("button", { name });
 const saved = (path: string) => bench.readJson(`content/pages/${path}.json`);
 
-await t.step("open Pages", async () => {
+await t.step("open Pages from the dashboard", async () => {
   await page.goto(bench.url);
+  await page.getByRole("heading", { name: /Dashboard$/, level: 1 }).waitFor();
+  await page.getByRole("navigation", { name: "Site" }).getByRole("link", { name: "Pages" }).click();
   await page.getByRole("heading", { name: "In your site’s menu" }).waitFor();
 });
 await t.step("make a page", async () => {

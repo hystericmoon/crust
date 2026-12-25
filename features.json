@@ -1583,7 +1583,7 @@
       "description": "BoardUI's free parts, colours and type in the admin; the menu and top bar; after sign-in a dashboard sums up the website: live or not, pages, posts, photos, what is not live yet, recent changes, what is worth fixing. Real figures only. Owner asked for it on 2026-12-25 and said yes to building all six screens (prototype https://claude.ai/artifact/NMu6LHGojRbCu1nm5BaLUi, design/dashboard-boardui-2026-12-25).",
       "depends_on": ["F149"],
       "done_check": "npm test -- dashboard app-frame app-theme && npm run typecheck && npm run check:builder",
-      "passes": false,
+      "passes": true,
       "needs_review": true
     },
     {

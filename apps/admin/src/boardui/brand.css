@@ -1,0 +1,42 @@
+/* cRust on BoardUI. Lime marks where you are; main buttons are black, and lime in the dark look. Never lime words on white.
+   BoardUI's own greys miss 4.5:1, so its quiet words are a step darker here. */
+:root:root {
+  --font-sans: var(--app-font);
+  --color-text-secondary: var(--color-neutral-600);
+  --color-text-tertiary: var(--color-neutral-600);
+  --color-text-placeholder: var(--color-neutral-600);
+  --color-border-focus-ring: #11140a;
+  --gradient-button-primary-default: linear-gradient(180deg, #2a2f1d, #11140a);
+  --gradient-button-primary-hover: linear-gradient(180deg, #3a4029, #23281a);
+  --gradient-button-primary-active: linear-gradient(180deg, #11140a, #11140a);
+  --color-button-ghost-background: transparent;
+  --color-button-ghost-hover: var(--color-neutral-200);
+  --color-button-ghost-active: var(--color-neutral-300);
+  --color-button-ghost-foreground: var(--color-neutral-900);
+}
+:root:root[data-app-theme="dark"] {
+  --color-text-secondary: var(--color-neutral-400);
+  --color-text-tertiary: var(--color-neutral-400);
+  --color-text-placeholder: var(--color-neutral-400);
+  --color-border-focus-ring: #d2ff3c;
+  --gradient-button-primary-default: linear-gradient(180deg, #d2ff3c, #c6f22f);
+  --gradient-button-primary-hover: linear-gradient(180deg, #dcff66, #d2ff3c);
+  --gradient-button-primary-active: linear-gradient(180deg, #c6f22f, #b9e425);
+  --color-button-ghost-hover: var(--color-neutral-800);
+  --color-button-ghost-active: var(--color-neutral-700);
+  --color-button-ghost-foreground: var(--color-neutral-100);
+}
+[data-app-theme="dark"] .bui .bg-button-primary:not(:disabled) { color: #11140a; }
+
+/* A figure's pill holds a plain number, not a rise or fall. */
+.bui-figures span.rounded-full > svg { display: none; }
+.bui-figures span.rounded-full { padding-inline: 8px; }
+/* Finger-sized on touch. */
+@media (pointer: coarse) { .bui :is(button, a[data-press]) { min-height: 44px; min-width: 44px; } }
+/* The page pictures fill their card: drawn 1280 wide, scaled to the box. */
+.bui .th { width: 100%; height: auto; aspect-ratio: 16 / 10; border: 0; container-type: inline-size; background: var(--color-background-secondary-default); color: var(--color-text-tertiary); }
+.bui .th iframe { transform: scale(calc(100cqw / 1280px)); }
+/* A phone shows the four figures two by two, so what changed comes sooner. */
+@media (max-width: 639px) {
+  .bui-figures > div { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+}

@@ -1,3 +1,4 @@
+import tailwindcss from "@tailwindcss/vite";
 import react from "@vitejs/plugin-react";
 import { cpSync, existsSync, readFileSync } from "node:fs";
 import { join, normalize } from "node:path";
@@ -28,6 +29,6 @@ function bundledFonts(): Plugin {
 }
 
 export default defineConfig({
-  plugins: [react(), bundledFonts()],
+  plugins: [react(), tailwindcss(), bundledFonts()],
   build: { outDir: "dist", sourcemap: true, chunkSizeWarningLimit: 1000 },
 });

@@ -88,7 +88,7 @@ describe("F107 sidebar layout", () => {
 
 describe("F107 Publish", () => {
   it("is sodium with dark words", () => {
-    expect(look).toMatch(/:root \.af-hero \{[^}]*color:\s*var\(--app-sun-fg\)[^}]*background:\s*linear-gradient\(var\(--app-sun\), var\(--app-sun\)\)/);
-    expect(look).toMatch(/:root \.af-hero:hover \{[^}]*var\(--app-sun-hover\)/);
+    expect(look).toMatch(/:root \.af-hero \{[^}]*color:\s*var\(--app-pri-fg\)[^}]*background:\s*linear-gradient\(var\(--app-pri\), var\(--app-pri\)\)/);
+    expect(look).toMatch(/:root \.af-hero:hover \{[^}]*var\(--app-pri-hover\)/);
   });
 });

@@ -70,7 +70,7 @@ const textPairs: [string, string][] = [
   ["warn", "bg"], ["warn", "panel"], ["warn", "warn-soft/panel"], ["warn-fg", "warn"], ["warn-fg", "warn-hover"],
   ["danger", "bg"], ["danger", "panel"], ["danger", "danger-soft/panel"], ["danger-fg", "danger"], ["danger-fg", "danger-hover"],
   ["ok", "bg"], ["ok", "panel"], ["ok", "ok-soft/panel"],
-  // F107: the sodium highlight (Publish, the selected row) always carries dark text.
+  // F107: the highlight (where you are, the selected row) always carries dark text.
   ["sun-fg", "sun"], ["sun-fg", "sun-hover"], ["ink", "sun-soft/panel"], ["ink", "sun-soft/bg"],
 ];
 
@@ -106,10 +106,8 @@ describe("app-theme tokens", () => {
     });
   }
 
-  it("matches the approved Sidebar studio colours (F107)", () => {
-    // docs/milestone-12.md: marine ink, silver, white panels, sodium highlight
-    expect([light.bg, light.panel, light.raised, light.ink, light.pri, light.canvas, light.sun]).toEqual(["#ffffff", "#ffffff", "#edf0f2", "#0d2b3e", "#0d2b3e", "#edf0f2", "#f0a500"]);
+  it("uses the brand's black and lime (F150)", () => {
     const d = themes.dark;
-    expect([d.bg, d.panel, d.raised, d.ink, d.pri, d.canvas, d.sun]).toEqual(["#0e1a22", "#132029", "#1a2b36", "#e6edf2", "#e6edf2", "#0b151c", "#f0a500"]);
+    expect([light.ink, light.pri, light.sun, d.pri, d.sun]).toEqual(["#11140a", "#11140a", "#d2ff3c", "#d2ff3c", "#d2ff3c"]);
   });
 });

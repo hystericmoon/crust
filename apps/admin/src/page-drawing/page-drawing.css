@@ -1,5 +1,5 @@
 /* F108: the page drawn in the sidebar. Sections are boxes, columns sit side by side, elements are smaller boxes inside.
-   Sodium (outline tone) marks what is found or selected; blue stays the keyboard focus ring. Tokens only. */
+   lime (outline tone) marks what is found or selected; blue stays the keyboard focus ring. Tokens only. */
 .pd { display: grid; gap: 8px; }
 .pd-tree { display: grid; gap: 8px; font-family: var(--app-font); color: var(--app-ink); }
 .pd-item {

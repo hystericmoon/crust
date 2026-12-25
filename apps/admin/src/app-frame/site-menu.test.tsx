@@ -50,7 +50,7 @@ describe("F100: the site menu on screens", () => {
     expect(legacySettingsHash("#/edit?path=%2F&mode=full&place=header")).toBe("#/design?part=site-header");
     expect(legacySettingsHash("#/edit?path=%2F&mode=full&place=blog")).toBe("#/posts");
     expect(legacySettingsHash("#/edit?path=%2F&mode=full&place=media")).toBe("#/media");
-    for (const id of ["pages", "help"]) expect(legacySettingsHash(`#/edit?path=%2F&mode=full&place=${id}`), id).toBe("#/");
+    for (const id of ["pages", "help"]) expect(legacySettingsHash(`#/edit?path=%2F&mode=full&place=${id}`), id).toBe("#/pages");
     // F145: page designs, shared sections, templates and theme packs moved to Design.
     expect(legacySettingsHash("#/edit?path=%2F&mode=full&place=shared")).toBe("#/design?part=shared");
     expect(legacySettingsHash("#/edit?path=%2F&mode=full&place=designs")).toBe("#/design?part=special-pages");

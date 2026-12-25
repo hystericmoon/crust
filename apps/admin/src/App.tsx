@@ -86,6 +86,7 @@ import { railPlugins } from "./app-frame/rail";
 import { StylesPanelContext } from "./styles-panel/context";
 import { DesignScreen } from "./design/DesignScreen";
 import { wordsHref } from "./placeholders/every-page";
+import { Dashboard } from "./dashboard/Dashboard";
 import { SettingsScreen } from "./settings/SettingsScreen";
 import "./page-first/page-first.css";
 import { PageFirstContext, PageFirstWatcher, SettingsButton, SettingsPanel, withSettingsLabel } from "./page-first/PageFirst";
@@ -140,10 +141,12 @@ function useTokenStyles(css: string) {
 export { saveFailed, saveMessage } from "./save-messages";
 import { saveFailed, saveMessage } from "./save-messages";
 
-// --- Routing: #/ pages · #/edit?path=/about · #/settings · #/posts · #/post?slug=x ---
+// --- Routing: #/ dashboard · #/pages · #/edit?path=/about · #/settings · #/posts · #/post?slug=x ---
 
 export type Route =
-  | { name: "pages"; focus?: "publish" }
+  /** F150: the first screen after signing in. */
+  | { name: "dashboard"; focus?: "publish" }
+  | { name: "pages" }
   | { name: "edit"; path: string }
   // F035: the Posts screen and one post in the builder.
   | { name: "posts" }
@@ -180,7 +183,7 @@ export function parseRoute(hash: string): Route {
     const id = q.get("id");
     const from = q.get("from") ?? "";
     // Back only ever goes to a screen of this app.
-    if (id) return { name: "section", id, from: from.startsWith("#/") ? from : "#/" };
+    if (id) return { name: "section", id, from: from.startsWith("#/") ? from : "#/pages" };
   }
   if (hash.startsWith("#/design?")) {
     const kind = new URLSearchParams(hash.split("?")[1] ?? "").get("kind");
@@ -190,10 +193,12 @@ export function parseRoute(hash: string): Route {
   if (hash.startsWith("#/edit")) {
     const path = new URLSearchParams(hash.split("?")[1] ?? "").get("path");
     if (path) return { name: "edit", path };
+    return { name: "pages" };
   }
-  // F024, F147: the page list, with Publish open.
-  if (new URLSearchParams(hash.split("?")[1] ?? "").get("focus") === "publish") return { name: "pages", focus: "publish" };
-  return { name: "pages" };
+  if (hash.startsWith("#/pages")) return { name: "pages" };
+  // F024, F147: the first screen, with Publish open.
+  if (new URLSearchParams(hash.split("?")[1] ?? "").get("focus") === "publish") return { name: "dashboard", focus: "publish" };
+  return { name: "dashboard" };
 }
 
 function useRoute(): Route {
@@ -316,7 +321,9 @@ function AppScreens({ githubOn, round }: { githubOn: boolean | null; round: numb
                   ? "Start from a template · cRust"
                   : route.name === "design"
                     ? `${designNames[route.kind]} design · cRust`
-                    : "Pages · cRust";
+                    : route.name === "pages"
+                      ? "Pages · cRust"
+                      : "Dashboard · cRust";
   }, [route]);
 
   const saveSiteTokens = async (tokens: SiteTokens) => {
@@ -350,7 +357,7 @@ function AppScreens({ githubOn, round }: { githubOn: boolean | null; round: numb
     }
     return saveMessage(result, local, "Site settings");
   };
-  const pageOptions = usePageOptions(githubOn, route.name === "edit" || route.name === "pages" || route.name === "settings" || route.name === "look");
+  const pageOptions = usePageOptions(githubOn, route.name === "edit" || route.name === "pages" || route.name === "dashboard" || route.name === "settings" || route.name === "look");
   // F091: the pages panel's "In the menu" is the header menu. A site whose header was never edited gets its menu
   // from its pages at publish time, so until then every page counts as in the menu.
   const menuIsAutomatic = site.header === undefined && sameChrome(savedChrome, defaultChrome);
@@ -481,7 +488,7 @@ function AppScreens({ githubOn, round }: { githubOn: boolean | null; round: numb
 
   // F147: the old address of Publish (a link in an email, a bookmark) opens the panel over Pages.
   useEffect(() => {
-    if (route.name !== "pages" || route.focus !== "publish") return;
+    if (route.name !== "dashboard" || route.focus !== "publish") return;
     history.replaceState(null, "", "#/");
     openPublish();
   }, [route]);
@@ -623,6 +630,14 @@ function AppScreens({ githubOn, round }: { githubOn: boolean | null; round: numb
           <MediaPicker />
         </SiteChromeContext.Provider>
       </SiteStyleContext.Provider>
+    );
+  }
+
+  if (route.name === "dashboard") {
+    return (
+      <ThumbsProvider preview={preview} githubOn={githubOn}>
+        <Dashboard siteName={savedDetails.name} address={savedAddress ?? ""} githubOn={githubOn} round={round} menu={panelMenu} />
+      </ThumbsProvider>
     );
   }
 
@@ -835,7 +850,7 @@ function Builder({ path, githubOn, onSaved, pages, preview }: { preview: Preview
         <main className="pg">
           <h1 className="st-title">There's no page at {path}</h1>
           <p>
-            <a href="#/">Back to pages</a>
+            <a href="#/pages">Back to pages</a>
           </p>
         </main>
       </div>
@@ -1023,7 +1038,7 @@ function QuickEditScreen({ path, githubOn, pages, preview, siteDescription }: { 
         <main className="pg">
           <h1 className="st-title">There's no page at {path}</h1>
           <p>
-            <a href="#/">Back to pages</a>
+            <a href="#/pages">Back to pages</a>
           </p>
         </main>
       </div>

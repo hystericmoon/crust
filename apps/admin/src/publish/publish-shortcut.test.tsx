@@ -13,8 +13,8 @@ afterEach(() => {
 
 describe("publish-shortcut", () => {
   it("keeps the old address of Publish working", () => {
-    expect(parseRoute("#/?focus=publish")).toEqual({ name: "pages", focus: "publish" });
-    expect(parseRoute("#/")).toEqual({ name: "pages" });
+    expect(parseRoute("#/?focus=publish")).toEqual({ name: "dashboard", focus: "publish" });
+    expect(parseRoute("#/")).toEqual({ name: "dashboard" });
   });
 
   it("counts waiting changes plus browser drafts", async () => {

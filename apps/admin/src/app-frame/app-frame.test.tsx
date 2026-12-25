@@ -141,12 +141,12 @@ describe("app frame: the top bar", () => {
     expect(within(bar).getByText("3 changes not live")).toBeTruthy();
   });
 
-  it("the left menu: one nav named Site with the five items, the current one marked", () => {
+  it("the left menu: one nav named Site with the six items, the current one marked", () => {
     setAppFrame({ desktop: false });
     render(<SiteNav hash="#/posts" />);
     const nav = screen.getByRole("navigation", { name: "Site" });
     const names = within(nav).getAllByRole("link").map((l) => l.textContent);
-    expect(names).toEqual(["Pages", "Posts", "Photos", "Design", "Settings", "Sign out"]);
+    expect(names).toEqual(["Dashboard", "Pages", "Posts", "Photos", "Design", "Settings", "Sign out"]);
     expect(within(nav).getAllByRole("link", { current: "page" }).map((l) => l.textContent)).toEqual(["Posts"]);
     expect(within(nav).queryByText("Menus")).toBeNull();
     expect(within(nav).queryByText("Modules")).toBeNull();
@@ -162,18 +162,20 @@ describe("app frame: the top bar", () => {
     expect(screen.getByRole("link", { name: "All sites", hidden: false }).getAttribute("href")).toBe("#/sites");
   });
 
-  it("F144: the phone's bar has the same five, with nothing behind a More button", () => {
+  it("F144: the phone's bar has the same six, with nothing behind a More button", () => {
     setAppFrame({ desktop: true });
     render(<SiteNav hash="#/" />);
     expect(screen.queryByRole("button", { name: "More" })).toBeNull();
-    expect([...document.querySelectorAll(".sn-item")].map((li) => li.textContent)).toEqual(["Pages", "Posts", "Photos", "Design", "Settings"]);
+    expect([...document.querySelectorAll(".sn-item")].map((li) => li.textContent)).toEqual(["Dashboard", "Pages", "Posts", "Photos", "Design", "Settings"]);
     // What the phone hides (All sites, Sign out) is at the end of Settings there.
     const css = readFileSync("apps/admin/src/settings/settings-screen.css", "utf8");
     expect(css).toMatch(/\.se-leave \{ display: none; \}[\s\S]*@media \(max-width: 700px\) \{\s*\.se-leave \{ display: block/);
   });
 
   it("knows which item a screen belongs to and which menu shape it gets", () => {
-    expect(navCurrent("")).toBe("pages");
+    expect(navCurrent("")).toBe("dashboard");
+    expect(navCurrent("#/?focus=publish")).toBe("dashboard");
+    expect(navCurrent("#/pages")).toBe("pages");
     expect(navCurrent("#/edit?path=/about")).toBe("pages");
     expect(navCurrent("#/templates")).toBe("design");
     expect(navCurrent("#/posts")).toBe("posts");
