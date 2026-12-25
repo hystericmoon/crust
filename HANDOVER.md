@@ -37,9 +37,12 @@ Last updated: 2026-12-25 (Pause motion moved to the footer, store published as c
    People shows him as owner. Code: `apps/admin/src/client/`, `server/people.ts`, `server/client.ts`.
 3. **Waiting for his review:** F136 guided start, F137 sample words, F138 one Undo, F140 version history, F141 client mode, F142 to F149 the admin redesign (DECISIONS by id).
 4. **Desktop app:** 0.1.3 is out. F136, F137, F138 and F140 come with the next version: ask him before releasing it.
-- **Pages and Posts look (his note, 2026-12-25):** he finds both screens "boring and generic" and not like our design system; he pointed to boardui.com. Three drawn
-  layouts: https://claude.ai/artifact/54xGDTrR2zo5HcwkEfvxLB (source `design/pages-posts-layout-2026-12-25`): A picture wall, B site beside the list (Claude's pick),
-  C full-width table. **Waiting for his A, B or C.** Then it is a rework he asked for: add the item, build, no new dependencies (BoardUI is ideas only).
+- **New look and dashboard (his words, 2026-12-25):** after signing in, show a dashboard with a summary of the website first, and use BoardUI's own components (buttons, every
+  component). Working prototype: https://claude.ai/artifact/NMu6LHGojRbCu1nm5BaLUi (source `design/dashboard-boardui-2026-12-25`). BoardUI's free repo is MIT; it brings
+  Tailwind 4, React Aria, Remix icons. Its greys and button blue miss WCAG AA; `app.css.txt` has the token fix (axe clean, light and dark). Pages and Posts use the list beside a
+  large preview (option B of https://claude.ai/artifact/54xGDTrR2zo5HcwkEfvxLB). **Waiting for his go on the prototype**, then add the items and build: shell and dashboard first, then the rest.
+- **Brand identity (he asked, 2026-12-25):** three logo directions, https://claude.ai/artifact/FPvQ7QGcj1mhfCSaxTHDa8 (source `design/brand-directions-2026-12-25`):
+  A the crimp (Claude's pick), B the layers, C the blocks. **Waiting for A, B or C.** Then the full kit and the change everywhere. The admin's accent comes from it. No trademark search done.
 - **The live store:** ask him before publishing again.
 - **F130 audit, still open:** D-16, BC-12, BC-13 (DECISIONS "F130 second pass" and "F130, Bistro and Counsel").
 

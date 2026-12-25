@@ -33,6 +33,12 @@ Features Claude suggests, still open. They are not work until the owner adds the
 
 # Standing rules and working agreements
 
+## 2026-12-25 — BoardUI and a dashboard first (owner)
+
+- Owner: after sign-in people see a dashboard summing up their website, built with BoardUI's components. This replaces Claude's advice to take only ideas from it.
+- Only the free MIT repository (github.com/BoardUI/boardui) is used, never the paid Pro parts. Its colours are corrected through tokens where they miss WCAG AA.
+- Visitor numbers are not shown: Crust doesn't collect any. Owner also asked for a full brand identity; directions drawn, his pick is open.
+
 ## 2026-11-11 — Automatic merge and publish (owner: "automate this for me")
 
 - The owner lifted his standing rule (no merging, no Publish unless he says so). New workflow
