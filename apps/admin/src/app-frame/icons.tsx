@@ -20,6 +20,7 @@ const paths = {
   footer: "M3 4h18v16H3zM3 15h18",
   sliders: "M4 7h9M17 7h3M15 5v4M4 17h3M11 17h9M9 15v4",
   layers: "M12 3l9 5-9 5-9-5 9-5zM3 13l9 5 9-5",
+  dashboard: "M4 4h7v9H4zM13 4h7v5h-7zM13 11h7v9h-7zM4 15h7v5H4z",
   pages: "M14 3H6v18h12V7l-4-4zM14 3v4h4",
   text: "M5 7V5h14v2M12 5v14M9 19h6",
   shapes: "M3 5h11v7H3zM17 10a4 4 0 11-3.5 6",

@@ -21,7 +21,7 @@ export function PagesTab({ pages, current, fullBuilder }: { pages: { path: strin
       </ul>
       <p className="ps-note">Photos, colours, the menu and settings are on the pages screen. To move, add or remove sections, use the full builder, best on a computer.</p>
       <div className="ps-links">
-        <a className="ps-link" href="#/">
+        <a className="ps-link" href="#/pages">
           All pages and settings
         </a>
         <a className="ps-link" href={fullBuilder}>

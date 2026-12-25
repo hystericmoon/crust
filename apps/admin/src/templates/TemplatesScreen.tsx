@@ -56,7 +56,7 @@ export interface TemplatesScreenProps {
 const fromStore = () => premiumTemplates(location.hash, location.href);
 
 const reload = () => {
-  location.hash = "#/";
+  location.hash = "#/pages";
   location.reload();
 };
 

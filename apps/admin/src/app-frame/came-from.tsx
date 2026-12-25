@@ -12,7 +12,7 @@ export interface Room {
 }
 
 const KEY = "crust:came-from";
-const PAGES: Room = { href: "#/", label: "Pages" };
+const PAGES: Room = { href: "#/pages", label: "Pages" };
 const POSTS: Room = { href: "#/posts", label: "Posts" };
 
 /** The screens for one page, post, design or shared section. They fill the window; the site menu isn't there. */
