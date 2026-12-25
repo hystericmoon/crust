@@ -13,25 +13,22 @@ message the owner asked for every time). Content JSON: `crust-content-format`.
 The message after every `/clear` stays the same: "Read HANDOVER.md on
 branch <branch> and continue".
 
-Last updated: 2026-12-25 (logo picked, "Pause motion" live in the footer, dashboard built, checks left); branch `ccr-d50f7e80-weuq18`.
+Last updated: 2026-12-25 (logo picked, "Pause motion" live in the footer, dashboard and new editor look done); branch `ccr-d50f7e80-weuq18`.
 
-## Checkpoint (2026-12-25): F150, BoardUI base and dashboard, is started
+## Next to build: F151, Pages and Posts in BoardUI (F150, the dashboard, is done)
 
 - He said yes to all six screens in BoardUI: F150 to F154 are in features.json. Prototype code: design/dashboard-boardui-2026-12-25.
 - **Logo picked (2026-12-25):** A4 Quarters in lime #D2FF3C and black #11140A. Files: `brand/logo/`, drawn by `node brand/build.mjs`; `brand/icons.py`
-  (Pillow) makes the desktop icons and favicon. Kit page: https://claude.ai/artifact/HjLeqqHxny23mChqHzbR8s (design/brand-kit-2026-12-25). Icons are swapped in the editor, website and desktop app; screens are not restyled yet.
+  (Pillow) makes the desktop icons and favicon. Kit page: https://claude.ai/artifact/HjLeqqHxny23mChqHzbR8s (design/brand-kit-2026-12-25). Icons are swapped in the editor, website and desktop app; the website's pages are not restyled in the brand yet.
   Editor accent: lime marks where you are, main buttons are black (dark look: lime button, black words). Never lime text on white.
 - **Built for F150:** `#/` is the dashboard, Pages is `#/pages`, tests and e2e scripts follow (`dashboard/dashboard.test.tsx` is new). BoardUI parts are in
   `apps/admin/src/boardui` (README there); `BoardScreen` puts their stylesheet on the page only while such a screen is open, so it never reaches the canvas.
   Menu, top bar and every old screen are in black and lime through `--app-*` (app-theme.css: `--app-pri` main button, `--app-sun` lime for where you are,
   `--app-acc` olive for links and focus on white). Inter comes from @fontsource-variable/inter (fonts.ts; licence in public/). Frame icons are Remix, the
   current menu item filled; the Quarters mark is in the menu's head. Phone: figures two by two, changes as a list. Looked at in light, dark and phone.
-- **Left for F150:**
-  1. `npm run check:builder` passes (242 screens, 2026-12-25).
-  2. `npm run check:e2e` has not run on this work. Also look at the desktop app's All sites in the new look.
-  3. done_check, scripts/verify.sh, `passes: true`, DECISIONS, CHANGELOG, PROGRESS. Then take the `hold` label off its PR (put there because
-     green PRs merge and go live by themselves, and this one isn't finished).
-  4. After PR #200 (logo): start "Publish home" from main, so the website's tab icon goes live.
+- **How F151 to F154 go:** draw each screen in `BoardScreen` with BoardUI's parts, following the prototype; add its folder as an `@source` in
+  `boardui/board.css`. `npm run check:builder` can run in three parts side by side (`CHECK_PART=1/3`), `scripts/e2e/*.ts` three at a time.
+- **Once, after the logo's PR #200 has merged:** start "Publish home" from main, so the website's tab icon goes live (check https://crust-home.pages.dev).
 - `@remixicon/react` stays pinned to 4.8.0 (later versions have a licence we can't use). No visitor numbers.
 
 ## Now: finish F139 with him, then the client mode settings, one step at a time, waiting for his "ok" after each
@@ -54,7 +51,7 @@ Last updated: 2026-12-25 (logo picked, "Pause motion" live in the footer, dashbo
 2. **F141 client mode** is built (DECISIONS "F141"). It switches on with two settings only he can make (docs/setup-client-mode.md). When he
    says "done": the editor has to be deployed once more (any merge to main does it), then check that he still gets the builder and that
    People shows him as owner. Code: `apps/admin/src/client/`, `server/people.ts`, `server/client.ts`.
-3. **Waiting for his review:** F136 guided start, F137 sample words, F138 one Undo, F140 version history, F141 client mode, F142 to F149 the admin redesign (DECISIONS by id).
+3. **Waiting for his review:** F136 guided start, F137 sample words, F138 one Undo, F140 version history, F141 client mode, F142 to F149 the admin redesign, F150 the dashboard (DECISIONS by id).
 4. **Desktop app:** 0.1.3 is out. F136, F137, F138 and F140 come with the next version: ask him before releasing it.
 - **New look and dashboard (his words, 2026-12-25):** after signing in, show a dashboard with a summary of the website first, and use BoardUI's own components (buttons, every
   component). Working prototype: https://claude.ai/artifact/NMu6LHGojRbCu1nm5BaLUi (source `design/dashboard-boardui-2026-12-25`). BoardUI's free repo is MIT; it brings
@@ -122,6 +119,7 @@ The main session's model per feature. Helpers always run on Sonnet 5.6 (CLAUDE.m
 
 | Feature | Model |
 |---|---|
+| F150 to F154 | opus (the session's model when he said yes, 2026-12-25) |
 | F142 to F149 | opus (the session's model when he approved them, 2026-12-24) |
 | F136 to F141 | opus (the session's model when he approved them, 2026-12-22) |
 | F130 | opus plans and reviews, up to three helpers audit (owner, 2026-12-22) |

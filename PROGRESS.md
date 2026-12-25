@@ -6,6 +6,8 @@ entry to docs/archive/progress-history.md.
 
 ## Current
 
+- **2026-12-25, F150: a dashboard first, and the editor in black and lime.** **To try:** sign in, look at the dashboard, press a "Worth fixing" button, then the
+  same on a phone and in the dark look. **Next:** F151, Pages and Posts in the same design.
 - **2026-12-25, his two asks:** "Pause motion" moved from the header to the footer, on every page of the home site; the store is published again as cRust. **Next:** his save and publish for F139.
 - **2026-12-24, new home page and its inner pages are live** (PR #196, #197) at https://crust-home.pages.dev (`home/page`, `scripts/home-pages.mjs`). **To try:** open Templates, pick one, then Download. **Next:** his notes. The name is cRust in the whole product; ask him before a new desktop version.
 - **2026-12-24, his eight-step list run by Claude first.** All eight pass on a copy of the site (`scripts/e2e/checklist.ts`); two fixes: dark logos in a photo's details in

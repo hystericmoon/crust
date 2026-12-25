@@ -48,7 +48,7 @@ const saved = (p: string) => bench.readJson(`content/pages/${p}.json`);
 
 await t.step("skip past the menu", async () => {
   await page.goto(bench.url);
-  await page.getByRole("link", { name: "Edit Home" }).waitFor();
+  await page.getByRole("link", { name: "Edit Home" }).first().waitFor();
   await press("Tab");
   if (!/Skip/.test(await focus())) throw new Error(`first stop is "${await focus()}"`);
   await press("Enter");

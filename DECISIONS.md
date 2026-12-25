@@ -33,6 +33,15 @@ Features Claude suggests, still open. They are not work until the owner adds the
 
 # Standing rules and working agreements
 
+## 2026-12-25 — F150: how the dashboard and the new look are built (Claude, reversible)
+
+- `#/` is the dashboard and Pages is `#/pages`; old addresses still lead somewhere. Back from a page goes to the room you came from, else Pages.
+- BoardUI's free parts are copied into `apps/admin/src/boardui` (MIT), with Tailwind only there. Their stylesheet is on the page only while a
+  BoardUI screen is open, because Puck copies page styles into the canvas.
+- Colours: lime is a surface that marks where you are, never a word or line on white (1.2:1); links, focus and selection there are a dark olive.
+  Main buttons are black, lime in the dark look. The tint over a selected block stays at 8%: stronger, and the text under it lost its contrast.
+- Font: Inter, bundled with the app and not added to the fonts offered for sites. On a phone the changes table is a list.
+
 ## 2026-12-25 — BoardUI and a dashboard first (owner)
 
 - Owner: after sign-in people see a dashboard summing up their website, built with BoardUI's components. This replaces Claude's advice to take only ideas from it.

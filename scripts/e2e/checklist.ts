@@ -29,6 +29,8 @@ const menu = async () => ((await site()).header?.menu ?? []).map((m: { label: st
 
 await t.step("1 Page: create it and add two sections", async () => {
   await page.goto(bench.url);
+  await page.getByRole("heading", { name: /Dashboard$/, level: 1 }).waitFor();
+  await page.getByRole("navigation", { name: "Site" }).getByRole("link", { name: "Pages" }).click();
   await button("New page").click();
   await box("Title").fill("Try out");
   await button("Create and open").click();

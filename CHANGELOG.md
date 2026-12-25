@@ -4,6 +4,8 @@ User-visible changes, newest first, in plain language.
 
 ## Unreleased
 
+- **A dashboard comes first (2026-12-25, F150).** After you sign in you see your website at a glance: whether it is live, what isn't live yet, how many pages, posts and photos it has, your latest changes, and what is worth fixing, each with a button that takes you there. Pages has its own place in the menu. There are no visitor numbers; cRust doesn't collect any.
+- **The editor is in cRust's own colours (2026-12-25, F150).** Black and lime, with the new logo in the menu, a new font and new icons, in the light and the dark look. Lime shows where you are; the main button is black, and lime in the dark look.
 - **cRust has a logo (2026-12-25).** Four quarters of a circle that read as c and R, in lime and black. It is the icon in the browser tab of the editor and the website; the desktop app gets it with its next release.
 - **A new home page for cRust (2026-12-24).** Pick one of six templates and the whole page changes with it: a moving background made for that template, its colours, its headline font and the real editor with the site open. Visitors can try Crust on the page: change colours, font and corners, and type their own headline. "Pause motion" in the footer stops all movement, and the page stays still for visitors whose device asks for less motion.
 - Its inner pages have the same design: all templates, a page for each of the 15 templates in its own colours, fonts and moving background, help, licence, download and "page not found" (2026-12-24).
