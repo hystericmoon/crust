@@ -6,6 +6,7 @@
 import { useEffect, useId, useRef, useState, type FormEvent, type ReactNode } from "react";
 import { Button } from "../boardui/button";
 import { Input } from "../boardui/input";
+import type { Kind } from "../browse/browse";
 import { Before } from "../browse/parts";
 import { checkAddress, toPath } from "./new-page";
 import type { PageRow } from "./store";
@@ -189,8 +190,8 @@ export function DeleteDialog({ row, onDelete, onClose, onDone }: { row: PageRow;
   );
 }
 
-/** Asks before deleting a page or a post, and says what it means. */
-export function ConfirmDelete({ kind, name, onDelete, onClose, onDone, children }: { kind: "page" | "post"; name: string; onDelete: () => PageAction; onClose: () => void; onDone: () => void; children: ReactNode }) {
+/** Asks before deleting a page, a post or a photo, and says what it means. */
+export function ConfirmDelete({ kind, name, onDelete, onClose, onDone, children }: { kind: Kind; name: string; onDelete: () => PageAction; onClose: () => void; onDone: () => void; children: ReactNode }) {
   const id = useId();
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);

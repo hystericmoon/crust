@@ -3,6 +3,7 @@ import { siteHost, type MediaItem, type MenuLink } from "@crust/blocks";
 import type { PendingChanges } from "../api-client";
 import type { PageRow } from "../pages/store";
 import { editHref } from "../pages-panel/format";
+import { photosToDescribe } from "../media/filters";
 import type { PostRow } from "../posts/store";
 
 export interface Todo {
@@ -20,7 +21,7 @@ export function worthFixing(rows: PageRow[], posts: PostRow[], photos: MediaItem
     ...rows
       .filter((r) => r.placeholders)
       .map((r) => ({ key: `sample:${r.path}`, title: `${r.title} still has sample text or photos`, why: `${r.placeholders} ${r.placeholders === 1 ? "thing" : "things"} from the template to replace`, action: "Replace", href: editHref(r.path) })),
-    ...(bare ? [{ key: "photos", title: bare === 1 ? "1 photo has no description" : `${bare} photos have no description`, why: "People using a screen reader can’t tell what they show", action: "Describe", href: "#/media" }] : []),
+    ...(bare ? [{ key: "photos", title: bare === 1 ? "1 photo has no description" : `${bare} photos have no description`, why: "People using a screen reader can’t tell what they show", action: "Describe", href: photosToDescribe }] : []),
     ...posts
       .filter((p) => !p.description.trim())
       .map((p) => ({ key: `post:${p.slug}`, title: `“${p.title}” has no summary`, why: "The blog page and Google show it under the title", action: "Write it", href: `#/post?slug=${encodeURIComponent(p.slug)}` })),

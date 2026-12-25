@@ -4,6 +4,8 @@ User-visible changes, newest first, in plain language.
 
 ## Unreleased
 
+- **Photos beside their details (2026-12-25, F152).** The grid stays on the left and the photo you press opens beside it: what it shows, where it is used, what stays in view, and delete. On a phone you see the grid first, then the photo. New tabs show only the photos without a description, the ones you don't use, or your logos.
+- **"No description" is a to-do list (2026-12-25, F152).** Write what a photo shows, press "Save and next", and the next one that needs it opens, until every photo has a description. "Describe" on the dashboard goes straight there, and so does adding several photos at once.
 - **Pages and Posts show what you pick (2026-12-25, F151).** The list stays on the left and the page or post you press is drawn large beside it, as on a computer or a phone, with its status, its place in the menu, when it last changed and any sample content left. "Edit page" or a double click opens the editor. On a phone you see the list first, then the page. Everything the lists did is still there: moving pages in the menu, duplicate, change address, delete and bring back.
 - **Posts tell you what is live (2026-12-25, F151).** A new or changed post now counts in "not live yet" on the dashboard and in Publish, by its title. With many posts you can search them, and show only the live ones or only the others.
 - **A dashboard comes first (2026-12-25, F150).** After you sign in you see your website at a glance: whether it is live, what isn't live yet, how many pages, posts and photos it has, your latest changes, and what is worth fixing, each with a button that takes you there. Pages has its own place in the menu. There are no visitor numbers; cRust doesn't collect any.

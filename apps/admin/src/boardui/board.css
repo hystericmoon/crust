@@ -6,6 +6,7 @@
 @source "./*.{ts,tsx}";
 @source "../dashboard/*.tsx";
 @source "../browse/*.tsx";
+@source "../media/*.tsx";
 @source "../pages/*.tsx";
 @source "../pages-panel/*.tsx";
 @source "../posts/*.tsx";

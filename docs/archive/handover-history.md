@@ -5,6 +5,13 @@ Notes moved out of HANDOVER.md on 2026-11-03 so a new session reads less
 Nothing here is needed to start a feature; look things up when a feature
 touches an older area ("How it fits" notes per feature, newest first).
 
+## Archived 2026-12-25 (F152 done)
+
+- **From F151, use these for Photos:** `apps/admin/src/browse/` has the list beside one chosen thing: `useBrowse` (what is chosen, one at a time below 1024px, Back),
+  `parts.tsx` (`Beside`, `Row`, `Detail`, `Tag`, `Problem`, `Said`, menu items) and `testing.ts` (choose a row, open its menu). Also new in boardui: input, textarea,
+  search field, segmented control. Delete questions: `ConfirmDelete` in `pages/PageActions.tsx`. `pages-panel.css` is only there for Photos (`.pp-sample`, `.pp-tag`): delete it with F152.
+  In e2e scripts, `pick` and `more` in `steps.ts`. An edit button's name must start with the words on it ("Edit page: Home"), or check:builder fails.
+
 ## Archived 2026-12-25 (owner dropped the ISI side work: do not bring it up again unless he does)
 
 ### Side work: ISI (not Crust)

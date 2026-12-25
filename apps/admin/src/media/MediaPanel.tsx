@@ -1,18 +1,25 @@
 /**
- * F149: the site's photos. A grid with each photo's description and where it is used; press one and its details open
- * beside the grid (on a narrow window in its place): what it shows, where it is used, the part that must stay in view,
- * and Delete, which asks first. Photos without a description are counted at the top, with a way through them.
+ * F149, F152: the site's photos. A grid beside the chosen photo's details (below 1024px one at a time, as Pages and
+ * Posts). "No description" works as a to-do list: saving one description opens the next photo that needs one.
  */
-import { formatBytes, mediaSrc, type MediaItem } from "@crust/blocks";
+import { mediaSrc, type MediaItem } from "@crust/blocks";
 import { useEffect, useMemo, useRef, useState, type RefObject } from "react";
-import { FrameIcon } from "../app-frame/icons";
+import { Button } from "../boardui/button";
+import { Chip } from "../boardui/chip";
+import { cx } from "../boardui/cx";
+import { SearchField } from "../boardui/search-field";
+import { SegmentedControl, SegmentedControlItem } from "../boardui/segmented-control";
+import { useBrowse } from "../browse/browse";
+import { inner, panel, Problem, Said } from "../browse/parts";
 import { useLeaveGuard } from "../leave-guard";
-import { CENTRE, FocusPicker, sameFocus, type Focus } from "./FocusPicker";
+import { ConfirmDelete } from "../pages/PageActions";
+import { inTab, showFrom, tabsFor, type Show } from "./filters";
+import { CENTRE, sameFocus, type Focus } from "./FocusPicker";
 import { filterMedia } from "./MediaPicker";
-import { isLogoShaped } from "./PhotoGrid";
+import { PhotoDetail, whole } from "./PhotoDetail";
 import { ACCEPT } from "./shrink";
 import { addPhoto, describePhoto, loadMedia, removePhoto, savePhotoDetails, useMedia } from "./store";
-import { usedWords, whereHref } from "./where-used";
+import { usedWords } from "./where-used";
 
 export type AddPhotos = () => void;
 /** What was changed for a photo and isn't saved yet. */
@@ -24,21 +31,25 @@ interface Draft {
 const nameOf = (i: MediaItem) => i.alt || i.file;
 /** From this many photos there is something to search. */
 const FIND_FROM = 7;
+const note = cx(inner, "p-4 text-body-regular text-text-secondary");
 
 export function MediaPanel({ addRef, headingRef }: { addRef?: RefObject<AddPhotos | null>; headingRef?: RefObject<HTMLElement | null> }) {
   const media = useMedia();
   const root = useRef<HTMLDivElement>(null);
   const fileInput = useRef<HTMLInputElement>(null);
-  const title = useRef<HTMLHeadingElement>(null);
   const altInput = useRef<HTMLTextAreaElement>(null);
   const [query, setQuery] = useState("");
-  const [selected, setSelected] = useState<string | null>(null);
+  const [tab, setTab] = useState<Show>(() => showFrom(location.hash));
   const [drafts, setDrafts] = useState<Record<string, Draft>>({});
   const [busy, setBusy] = useState("");
+  /** Above the grid: what was added or deleted. */
   const [message, setMessage] = useState("");
   const [errors, setErrors] = useState<string[]>([]);
+  /** Beside the Save button. */
+  const [said, setSaid] = useState("");
+  const [saveError, setSaveError] = useState("");
   const [altError, setAltError] = useState(false);
-  const [asking, setAsking] = useState(false);
+  const [deleting, setDeleting] = useState<MediaItem | null>(null);
   const [dragging, setDragging] = useState(false);
   // Saves go one after another: two at once would be two versions of the same list.
   const line = useRef<Promise<unknown>>(Promise.resolve());
@@ -47,78 +58,143 @@ export function MediaPanel({ addRef, headingRef }: { addRef?: RefObject<AddPhoto
     if (media.status === "idle") void loadMedia();
   }, [media.status]);
 
-  const shown = useMemo(() => filterMedia(media.items, query), [media.items, query]);
-  const missing = media.items.filter((i) => !i.alt);
-  const item = media.items.find((i) => i.file === selected) ?? null;
-  const usedOn = item ? (media.usage[item.file] ?? []) : [];
+  const { items, usage } = media;
+  const loaded = media.status === "ready" || items.length > 0;
+  const tabs = useMemo(() => tabsFor(items, usage), [items, usage]);
+  // A tab that ran empty is gone: the last description written leads back to all photos.
+  const show = tabs.some((t) => t.id === tab) ? tab : "all";
+  const showFind = items.length >= FIND_FROM;
+  const shown = useMemo(() => filterMedia(inTab(show, items, usage), showFind ? query : ""), [show, items, usage, query, showFind]);
+  const elsewhere = shown.length ? 0 : filterMedia(items, query).length;
+  // Arriving at the to-do list, the first photo in it is the chosen one.
+  const arriving = useRef(show !== "all" || tab !== "all");
+  const browse = useBrowse("photo", loaded ? items.map((i) => i.file) : null);
+  const { picked, open: detailOpen } = browse;
+  const current = useRef(picked);
+  current.current = picked;
+
+  useEffect(() => {
+    if (!arriving.current || !loaded) return;
+    arriving.current = false;
+    if (shown[0] && !shown.some((i) => i.file === current.current)) browse.remember(shown[0].file);
+  });
+
+  const item = items.find((i) => i.file === picked) ?? null;
   const draft = (item && drafts[item.file]) || {};
   const alt = draft.alt ?? item?.alt ?? "";
   const focus = draft.focus ?? item?.focus ?? CENTRE;
   const altChanged = !!item && alt.trim() !== item.alt;
   const focusChanged = !!item && !sameFocus(focus, item.focus);
   const changed = altChanged || focusChanged;
-  const nextMissing = missing.find((i) => i.file !== item?.file);
+  const missing = items.filter((i) => !i.alt);
+  /** In the to-do list: the one after this, or the first again. */
+  const after = shown.slice(shown.findIndex((i) => i.file === picked) + 1);
+  const next = show === "missing" ? ([...after, ...shown].find((i) => i.file !== picked) ?? null) : null;
 
   const dirty = useRef(false);
-  dirty.current = media.items.some((i) => {
+  dirty.current = items.some((i) => {
     const d = drafts[i.file];
     return !!d && ((d.alt ?? i.alt).trim() !== i.alt || !sameFocus(d.focus ?? i.focus, i.focus));
   });
   const rearm = useLeaveGuard(dirty, setMessage);
 
-  const soon = (fn: () => void) => requestAnimationFrame(fn);
-  const card = (file: string) => Array.from(root.current?.querySelectorAll<HTMLElement>("[data-file]") ?? []).find((el) => el.dataset.file === file);
+  // After React has drawn it, and after `browse` has moved the focus itself.
+  const soon = (fn: () => void) => requestAnimationFrame(() => setTimeout(fn, 0));
+  const card = (file: string | null) => Array.from(root.current?.querySelectorAll<HTMLElement>("[data-pick]") ?? []).find((el) => el.dataset.pick === file);
   const change = (d: Draft) => item && setDrafts((all) => ({ ...all, [item.file]: { ...all[item.file], ...d } }));
 
-  /** Saves what changed for the open photo, in one go. An emptied description is never saved. */
-  const save = async (): Promise<boolean> => {
-    if (!item || !changed) return true;
+  /** Saves what changed for the chosen photo, in one go. An emptied description is never saved. */
+  const save = async (): Promise<{ ok: boolean; error?: string }> => {
+    if (!item || !changed) return { ok: true };
     const { file } = item;
     const text = alt.trim();
-    if (altChanged && !text) return false;
+    if (altChanged && !text) return { ok: false };
     const job = line.current.then(() => (focusChanged ? savePhotoDetails(file, text, sameFocus(focus, CENTRE) ? null : focus) : describePhoto(file, text)));
     line.current = job.catch(() => {});
-    setErrors([]);
-    setMessage("Saving…");
     const res = await job;
-    if (!res.ok) {
-      setMessage("");
-      setErrors([`${file}: ${res.error}`]);
-      return false;
-    }
+    if (!res.ok) return res;
     // What was typed while it saved stays a change.
     setDrafts((all) => {
       const { [file]: mine, ...rest } = all;
       return mine && (mine.alt ?? text).trim() === text && sameFocus(mine.focus ?? focus, focus) ? rest : all;
     });
     rearm();
-    setMessage(focusChanged ? "Saved." : "Description saved.");
-    return true;
+    return { ok: true };
+  };
+  /** On the way to something else: what was typed is saved, and only a problem is worth a word. */
+  const saveQuietly = () => {
+    const file = item?.file;
+    void save().then((res) => res.error && setErrors([`${file}: ${res.error}`]));
+  };
+  const saveNow = async () => {
+    if (!item) return;
+    if (altChanged && !alt.trim()) {
+      setAltError(true);
+      altInput.current?.focus();
+      return;
+    }
+    const { file } = item;
+    const left = missing.filter((i) => i.file !== file).length;
+    const described = altChanged && !item.alt;
+    setMessage("");
+    setErrors([]);
+    setSaveError("");
+    setSaid("Saving…");
+    const res = await save();
+    if (current.current !== file) return setSaid("");
+    if (!res.ok) {
+      setSaid("");
+      setSaveError(res.error ?? "");
+      return;
+    }
+    if (described && next) go(next.file, "description");
+    setSaid(!described ? "Saved." : !left ? "Saved. Every photo has a description." : left === 1 ? "Saved. 1 more photo needs a description." : `Saved. ${left} more photos need a description.`);
   };
 
-  const open = (file: string, to: "title" | "description" = "title") => {
-    if (file !== item?.file) void save();
-    setAsking(false);
+  const clear = () => {
     setAltError(false);
-    setSelected(file);
+    setSaid("");
+    setSaveError("");
+  };
+  const go = (file: string, to: "title" | "description" = "title") => {
+    clear();
+    browse.pick(file);
+    // The keyboard goes along: with many photos the details are far from the one pressed.
     soon(() => {
-      const el = to === "description" ? altInput.current : title.current;
-      el?.focus({ preventScroll: true });
-      // In a narrow window the details take the grid's place: start at their top.
-      if (window.matchMedia?.("(max-width: 960px)").matches) window.scrollTo?.(0, 0);
+      (to === "description" ? altInput.current : browse.heading.current)?.focus({ preventScroll: true });
+      if (window.matchMedia?.("(max-width: 1023px)").matches) window.scrollTo?.(0, 0);
     });
   };
-  const close = () => {
-    if (!item) return;
-    void save();
-    setSelected(null);
-    setAsking(false);
-    soon(() => (card(item.file) ?? headingRef?.current)?.focus());
+  const open = (file: string) => {
+    if (file !== picked) saveQuietly();
+    setErrors([]);
+    setMessage("");
+    go(file);
+  };
+  // Also when the browser's Back closes the details.
+  const wasOpen = useRef(detailOpen);
+  useEffect(() => {
+    if (wasOpen.current && !detailOpen) saveQuietly();
+    wasOpen.current = detailOpen;
+  });
+  const escape = () => {
+    if (detailOpen) return browse.close();
+    saveQuietly();
+    (card(picked) ?? headingRef?.current)?.focus();
+  };
+  const showTab = (to: Show) => {
+    setTab(to);
+    const list = filterMedia(inTab(to, items, usage), showFind ? query : "");
+    if (!list[0] || list.some((i) => i.file === picked)) return;
+    saveQuietly();
+    clear();
+    browse.remember(list[0].file);
   };
 
   const upload = async (files: File[]) => {
     if (!files.length || busy) return;
-    void save();
+    saveQuietly();
+    clear();
     setErrors([]);
     setMessage("");
     const problems: string[] = [];
@@ -136,32 +212,29 @@ export function MediaPanel({ addRef, headingRef }: { addRef?: RefObject<AddPhoto
     if (!last) return;
     const count = files.length - problems.length;
     setQuery("");
+    // Several at once: the to-do list leads from one to the next.
+    setTab(count > 1 ? "missing" : "all");
     setMessage(`Added ${count === 1 ? last.file : `${count} photos`}. Now say what ${count === 1 ? "it shows" : "they show"}.`);
-    setSelected(last.file);
-    setAsking(false);
-    soon(() => altInput.current?.focus());
+    go(last.file, "description");
   };
 
-  const remove = async () => {
-    if (!item) return;
-    const { file } = item;
+  /** Gives the problem, or null when it is gone. */
+  const remove = async (gone: MediaItem): Promise<string | null> => {
+    const { file } = gone;
     const at = shown.findIndex((i) => i.file === file);
-    const next = shown.filter((i) => i.file !== file)[Math.max(0, at - 1)];
-    setBusy("Deleting…");
+    const near = shown.filter((i) => i.file !== file)[Math.max(0, at - 1)];
     const job = line.current.then(() => removePhoto(file));
     line.current = job.catch(() => {});
     const res = await job;
-    setBusy("");
-    setAsking(false);
-    if (!res.ok) {
-      setErrors([res.error]);
-      soon(() => title.current?.focus());
-      return;
-    }
+    if (!res.ok) return res.error;
     setDrafts(({ [file]: _gone, ...rest }) => rest);
-    setSelected(null);
+    clear();
+    setErrors([]);
     setMessage(`Deleted ${file}.`);
-    soon(() => ((next && card(next.file)) ?? headingRef?.current)?.focus());
+    if (near) browse.remember(near.file);
+    if (detailOpen) browse.close();
+    soon(() => ((near && card(near.file)) ?? headingRef?.current)?.focus());
+    return null;
   };
 
   const uploadsOff = media.status === "off";
@@ -173,7 +246,7 @@ export function MediaPanel({ addRef, headingRef }: { addRef?: RefObject<AddPhoto
   return (
     <div
       ref={root}
-      className={`ph-body${item ? " is-open" : ""}`}
+      className="flex min-h-[70dvh] flex-col gap-4"
       onDragOver={(e) => {
         if (uploadsOff || !e.dataTransfer.types.includes("Files")) return;
         e.preventDefault();
@@ -201,200 +274,107 @@ export function MediaPanel({ addRef, headingRef }: { addRef?: RefObject<AddPhoto
           void upload(files);
         }}
       />
-      <div className="ph-notes">
-        <p className="ph-status" role="status">
-          {busy || message}
-        </p>
-        {errors.length ? (
-          <ul className="mp-errors" role="alert">
-            {errors.map((err) => (
-              <li key={err}>{err}</li>
-            ))}
-          </ul>
-        ) : null}
-      </div>
-      <div className="ph-library">
-        {media.items.length >= FIND_FROM ? (
-          <div className="pg-field">
-            <label className="st-field-label" htmlFor="ph-find">
-              Find a photo
-            </label>
-            <input id="ph-find" type="search" className="st-input ph-find" placeholder="What it shows, or its file name" value={query} onChange={(e) => setQuery(e.target.value)} />
-          </div>
-        ) : null}
-        {missing.length ? (
-          <div className="pp-sample">
-            <p>
-              <strong>{missing.length === 1 ? "1 photo has no description." : `${missing.length} photos have no description.`}</strong> People who can’t see {missing.length === 1 ? "it" : "them"} won’t know what{" "}
-              {missing.length === 1 ? "it shows" : "they show"}.
-            </p>
-            <button type="button" className="st-button" onClick={() => open(missing[0]!.file, "description")}>
-              {missing.length === 1 ? "Describe it" : "Describe them"}
-            </button>
-          </div>
-        ) : null}
-        {media.status === "loading" || media.status === "idle" ? (
-          <p className="ph-note">Loading your photos…</p>
-        ) : media.status === "off" ? (
-          <p className="ph-note">The photo library needs saving to be switched on, which works on crust-admin.pages.dev.</p>
-        ) : media.status === "error" ? (
-          <p className="ph-note">
-            {media.error}{" "}
-            <button type="button" className="mp-link" onClick={() => void loadMedia(true)}>
-              Try again
-            </button>
-          </p>
-        ) : !media.items.length ? (
-          <div className="ph-empty">
-            <h2>No photos yet</h2>
-            <p>Add photos from your computer or phone. They stay here, ready to use on any page. JPG, PNG or WebP, up to 20 MB each.</p>
-            <button type="button" className="st-button" disabled={!!busy} onClick={pick}>
-              Add your first photos
-            </button>
-          </div>
-        ) : !shown.length ? (
-          <p className="ph-note">No photos match “{query}”.</p>
-        ) : (
-          <ul className="ph-grid" aria-label={`Photos (${shown.length})`}>
-            {shown.map((p) => (
-              <li key={p.file}>
-                <button type="button" className={isLogoShaped(p) ? "ph-card is-logo" : "ph-card"} data-file={p.file} aria-current={p.file === selected ? "true" : undefined} onClick={() => open(p.file)}>
-                  <img src={mediaSrc(p.file)} alt="" loading="lazy" decoding="async" style={p.focus ? { objectPosition: `${p.focus.x}% ${p.focus.y}%` } : undefined} />
-                  <span className="ph-name">{nameOf(p)}</span>
-                  <span className="ph-used">{usedWords(media.usage[p.file] ?? [])}</span>
-                  {p.alt ? null : <span className="pp-tag is-sample">No description</span>}
-                </button>
-              </li>
-            ))}
-          </ul>
-        )}
-      </div>
-      {item ? (
-        <section
-          className="ph-details"
-          aria-label="Photo details"
-          onKeyDown={(e) => {
-            if (e.key !== "Escape") return;
-            e.preventDefault();
-            if (!asking) return close();
-            setAsking(false);
-            soon(() => document.getElementById("ph-delete")?.focus());
-          }}
-        >
-          <div className="ph-head">
-            <button type="button" className="ph-back" onClick={close}>
-              <FrameIcon name="back" />
-              All photos
-            </button>
-            <h2 ref={title} tabIndex={-1}>
-              {nameOf(item)}
-            </h2>
-            <button type="button" className="ph-close" aria-label="Close photo details" onClick={close}>
-              <FrameIcon name="close" size={18} />
-            </button>
-          </div>
-          <img className={isLogoShaped(item) ? "ph-large is-logo" : "ph-large"} src={mediaSrc(item.file)} alt="" />
-          <div className="mp-field">
-            <label className="mp-label" htmlFor="ph-alt">
-              What does it show?
-            </label>
-            <textarea
-              ref={altInput}
-              id="ph-alt"
-              className="mp-input"
-              rows={2}
-              maxLength={250}
-              value={alt}
-              aria-invalid={altError && !alt.trim()}
-              aria-describedby={altError && !alt.trim() ? "ph-alt-error ph-alt-hint" : "ph-alt-hint"}
-              onChange={(e) => change({ alt: e.target.value })}
-            />
-            {altError && !alt.trim() ? (
-              <p id="ph-alt-error" className="mp-error">
-                Write a few words about what the photo shows.
-              </p>
+      {errors.map((err) => <Problem key={err}>{err}</Problem>)}
+      <Said>{busy || message}</Said>
+      {media.status === "error" ? (
+        <Problem onRetry={() => void loadMedia(true)}>{media.error}</Problem>
+      ) : media.status === "off" ? (
+        <p className={note}>The photo library needs saving to be switched on, which works on crust-admin.pages.dev.</p>
+      ) : !loaded ? (
+        <p role="status" className={note}>Loading your photos…</p>
+      ) : !items.length ? (
+        <div className={cx(inner, "flex flex-col items-start gap-3 p-5")}>
+          <h2 className="text-title-3-semibold text-text-primary">No photos yet</h2>
+          <p className="max-w-lg text-body-regular text-text-secondary">Add photos from your computer or phone. They stay here, ready to use on any page. JPG, PNG or WebP, up to 20 MB each.</p>
+          <Button disabled={!!busy} onClick={pick}>Add your first photos</Button>
+        </div>
+      ) : (
+        <div className="grid items-start gap-4 lg:grid-cols-[minmax(0,1fr)_360px]">
+          <div role="region" aria-label="All photos" className={cx(panel, "min-w-0 flex-col gap-3", detailOpen ? "hidden lg:flex" : "flex")}>
+            {showFind ? <SearchField placeholder="Find a photo" value={query} onChange={setQuery} shape="rounded" autoComplete="off" /> : null}
+            {tabs.length > 1 ? (
+              // Four tabs are wider than a phone: they scroll sideways.
+              <div className="-m-1 overflow-x-auto p-1">
+                <SegmentedControl aria-label="Show" selectedKeys={[show]} onSelectionChange={(k) => showTab([...k][0] as Show)} className="[&>button]:whitespace-nowrap">
+                  {tabs.map((t) => <SegmentedControlItem key={t.id} id={t.id}>{t.label}</SegmentedControlItem>)}
+                </SegmentedControl>
+              </div>
             ) : null}
-            <p id="ph-alt-hint" className="mp-hint">
-              Read aloud to people who can’t see the photo. One short sentence is enough.
-            </p>
-          </div>
-          <details className="ph-focus">
-            <summary>Choose what stays in view</summary>
-            <FocusPicker key={item.file} item={item} focus={focus} onChange={(f) => change({ focus: f })} />
-          </details>
-          <div className="mp-actions">
-            <button
-              type="button"
-              className="mp-button mp-primary"
-              aria-disabled={!changed}
-              onClick={() => {
-                if (!altChanged || alt.trim()) return void save();
-                setAltError(true);
-                altInput.current?.focus();
-              }}
-            >
-              Save
-            </button>
-            {nextMissing ? (
-              <button type="button" className="mp-button" onClick={() => open(nextMissing.file, "description")}>
-                Next without a description
-              </button>
+            {show === "missing" ? (
+              <p className="px-2 text-body-regular text-text-secondary">People who can’t see these photos don’t know what they show. Describe one, and the next one opens.</p>
             ) : null}
-          </div>
-          <div className="ph-where">
-            <h3>Where it’s used</h3>
-            {usedOn.length ? (
-              <ul>
-                {usedOn.map((u) => {
-                  const href = whereHref(u);
-                  return <li key={`${u.path} ${u.title}`}>{href ? <a href={href}>{u.title}</a> : u.title}</li>;
-                })}
+            <p className="pg-sr" role="status">{showFind && query.trim() ? `${shown.length} of ${items.length} photos` : ""}</p>
+            {shown.length ? (
+              <ul className="grid grid-cols-[repeat(auto-fill,minmax(min(168px,44%),1fr))] gap-2" aria-label={`Photos (${shown.length})`}>
+                {shown.map((p) => (
+                  <li key={p.file} data-item={p.file} className="grid">
+                    <button
+                      type="button"
+                      data-pick={p.file}
+                      aria-current={p.file === picked || undefined}
+                      onClick={() => open(p.file)}
+                      className={cx(
+                        inner,
+                        "flex min-w-0 cursor-pointer flex-col items-start gap-0.5 p-1.5 text-start outline-none hover:bg-background-secondary-hover focus-visible:ring-2 focus-visible:ring-border-focus-ring focus-visible:ring-offset-2",
+                        p.file === picked && "lg:outline-solid lg:outline-2 lg:outline-border-focus-ring",
+                      )}
+                    >
+                      <img
+                        src={mediaSrc(p.file)}
+                        alt=""
+                        loading="lazy"
+                        decoding="async"
+                        className={cx("mb-1 aspect-[4/3] w-full rounded-lg", whole(p) ? "bg-neutral-200 object-contain p-[12%]" : "bg-background-tertiary-default object-cover")}
+                        style={p.focus ? { objectPosition: `${p.focus.x}% ${p.focus.y}%` } : undefined}
+                      />
+                      <span className="line-clamp-2 max-w-full px-1.5 text-body-medium text-text-primary wrap-anywhere">{nameOf(p)}</span>
+                      <span className="max-w-full px-1.5 pb-1 text-body-2-medium text-text-secondary wrap-anywhere">{usedWords(usage[p.file] ?? [])}</span>
+                      {p.alt ? null : <span className="px-1.5 pb-1"><Chip data-tag variant="caption" color="yellow">No description</Chip></span>}
+                    </button>
+                  </li>
+                ))}
               </ul>
             ) : (
-              <p>Not used yet. To put it on a page, select a photo there and press Choose photo.</p>
-            )}
-          </div>
-          <p className="mp-hint">
-            {item.file} · {item.width} × {item.height} px · {formatBytes(item.bytes)}
-          </p>
-          <div className="mp-delete">
-            {usedOn.length ? (
-              <p className="mp-hint">You can delete this photo once it’s no longer used. Choose another one in the {usedOn.length === 1 ? "place" : "places"} above first.</p>
-            ) : asking ? (
-              <div className="mp-confirm" role="group" aria-label="Delete this photo?">
-                <p>Delete this photo? You can’t undo this.</p>
-                <button type="button" id="ph-delete-yes" className="mp-button mp-danger" disabled={!!busy} onClick={() => void remove()}>
-                  Delete photo
-                </button>
-                <button
-                  type="button"
-                  className="mp-button"
-                  onClick={() => {
-                    setAsking(false);
-                    soon(() => document.getElementById("ph-delete")?.focus());
-                  }}
-                >
-                  Keep it
-                </button>
+              <div className="flex flex-col items-start gap-3 p-2 text-body-regular text-text-secondary">
+                {/* The search looks in the open tab only: say so when the photo is in another one. */}
+                <p>{elsewhere ? `No photos here match “${query.trim()}”, but ${elsewhere === 1 ? "1 other photo does" : `${elsewhere} other photos do`}.` : `No photos match “${query.trim()}”.`}</p>
+                <Button variant="secondary" onClick={() => { if (!elsewhere) setQuery(""); setTab("all"); }}>{elsewhere ? `Show ${elsewhere === 1 ? "it" : "them"}` : "Show all photos"}</Button>
               </div>
-            ) : (
-              <button
-                type="button"
-                id="ph-delete"
-                className="mp-button ph-delete"
-                onClick={() => {
-                  setAsking(true);
-                  soon(() => document.getElementById("ph-delete-yes")?.focus());
-                }}
-              >
-                Delete
-              </button>
             )}
           </div>
-        </section>
+          <div className={cx("min-w-0 lg:sticky lg:top-4 lg:max-h-[calc(100dvh-32px)] lg:overflow-y-auto lg:rounded-2xl", !detailOpen && "max-lg:hidden")}>
+            {item ? (
+              // No key: the line that says what was saved has to outlive the photo to be read aloud.
+              <PhotoDetail
+                item={item}
+                uses={usage[item.file] ?? []}
+                alt={alt}
+                focus={focus}
+                changed={changed}
+                emptied={altError && !alt.trim()}
+                goesOn={!!next && !item.alt}
+                said={said}
+                error={saveError}
+                heading={browse.heading}
+                field={altInput}
+                onAlt={(text) => change({ alt: text })}
+                onFocus={(f) => change({ focus: f })}
+                onSave={() => void saveNow()}
+                onDelete={() => setDeleting(item)}
+                onBack={browse.close}
+                onEscape={escape}
+              />
+            ) : null}
+          </div>
+        </div>
+      )}
+      {deleting ? (
+        <ConfirmDelete kind="photo" name={nameOf(deleting)} onDelete={() => remove(deleting)} onClose={() => setDeleting(null)} onDone={() => setDeleting(null)}>
+          <p>No page uses it. You can’t undo this.</p>
+        </ConfirmDelete>
       ) : null}
       {dragging ? (
-        <div className="mp-dropping" aria-hidden="true">
+        <div aria-hidden className="pointer-events-none fixed inset-3 z-20 grid place-items-center rounded-2xl border-3 border-dashed border-border-focus-ring bg-background-inner-default/90 text-title-3-semibold text-text-primary">
           Drop photos to add them
         </div>
       ) : null}

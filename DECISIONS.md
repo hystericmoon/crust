@@ -41,6 +41,17 @@ Picked on https://claude.ai/artifact/2jmqqsW1z437c5nBM87Ycb ("hands are OK, open
 - **Home page:** opens in cRust's own lime and black with the Quarters logo, not in Portfolio's dark red. Added as F155, built after F152 and before F153.
   Lime is a background only, never words on white. Measure text contrast over the moving background.
 
+## 2026-12-25 — F152: Photos beside their details, and the to-do list (Claude, reversible)
+
+- "No description" is a to-do list: the button says "Save and next" while there is a next one, so the jump is no surprise. From the other tabs
+  Save stays on the photo. When the last one is done the tab goes away and all photos are back. Adding several photos opens this tab; adding one doesn't.
+- A tab shows only when something is in it. Search looks in the open tab; when the match is in another one it says so, with "Show it".
+- "Logos" needs no new field: a logo has "logo" in its file name, or is a long strip saved as PNG. A wide JPG is a panorama. The content format is unchanged.
+- The details' heading is the file name, as in the prototype: the description is right below it, so the old heading said the same thing twice.
+- Pressing a photo takes the keyboard to its details (unlike Pages: a grid can hold a hundred photos); Escape goes back to the photo.
+- The prototype let you delete a photo that is in use. Kept as it was: only an unused one can be deleted, because the server refuses the other and a page would lose its picture.
+- What was typed is saved on the way to another photo, a tab or back to the grid. "Saved" is said beside the button; problems from a quiet save are at the top, with the file's name.
+
 ## 2026-12-25 — F151: Pages and Posts as a list beside a preview (Claude, reversible)
 
 - Pressing a row chooses it; "Edit page" or a double click opens the editor. Before, pressing the name opened the editor at once. The chosen one is

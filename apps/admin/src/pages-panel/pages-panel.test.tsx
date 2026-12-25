@@ -2,7 +2,6 @@
 /** F091: the Pages panel: groups from the header menu, reordering by buttons and drag, labels only for exceptions. */
 import type { MenuLink } from "@crust/blocks";
 import { act, cleanup, createEvent, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
-import { readFileSync } from "node:fs";
 import { forgetChosen } from "../browse/browse";
 import { moreButton, openMore, pick, rowNames } from "../browse/testing";
 import { afterEach, describe, expect, it, vi } from "vitest";
@@ -228,11 +227,6 @@ describe("pages-panel: the panel", () => {
     show({ rows: [row("/x", "<img src=x onerror=alert(1)>")], menu: [] });
     expect(document.querySelector("[data-item] img, h2 img")).toBeNull();
     expect(screen.getAllByText("<img src=x onerror=alert(1)>")[0]).toBeTruthy();
-  });
-
-  it("uses only the app's colour tokens", () => {
-    const css = readFileSync("apps/admin/src/pages-panel/pages-panel.css", "utf8").replace(/\/\*[\s\S]*?\*\//g, "");
-    expect(css).not.toMatch(/#[0-9a-f]{3,8}\b|\brgba?\(|\bhsla?\(/i);
   });
 });
 

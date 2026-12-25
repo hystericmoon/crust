@@ -149,12 +149,13 @@ const screens = [
   ["phone Pages, page menu", "/#/pages", null, null, ['[data-pick="/about"]', "[data-more]"], { phone: true, wait: "[data-item] .th iframe" }],
   ["Posts, deleting one", "/#/posts", null, null, ["[data-more]", '[role="dialog"] button:has-text("Delete")'], { wait: "[data-item] .th iframe" }],
   ["phone Posts", "/#/posts", null, null, [], { phone: true, wait: "[data-item] .th iframe" }],
-  // F149: Photos: a photo's details beside the grid, the question before deleting, and the details alone on a phone.
-  ["Photos", "/#/media", null, null, [], { media: true, wait: ".ph-card" }],
-  ["Photos, details", "/#/media", null, null, ['.ph-card[data-file="stage.jpg"]', ".ph-focus summary"], { media: true, wait: ".ph-card" }],
-  ["Photos, deleting one", "/#/media", null, null, ['.ph-card[data-file="door.jpg"]', "#ph-delete"], { media: true, wait: ".ph-card" }],
-  ["phone Photos", "/#/media", null, null, [], { media: true, phone: true, wait: ".ph-card" }],
-  ["phone Photos, details", "/#/media", null, null, ['.ph-card[data-file="door.jpg"]'], { media: true, phone: true, wait: ".ph-card" }],
+  // F149, F152: Photos: one chosen beside the grid, the to-do list, the question before deleting, and the details alone on a phone.
+  ["Photos", "/#/media", null, null, [], { media: true, wait: "[data-pick]" }],
+  ["Photos, details", "/#/media", null, null, ['[data-pick="stage.jpg"]', "[data-detail] summary"], { media: true, wait: "[data-pick]" }],
+  ["Photos, to describe", "/#/media?show=no-description", null, null, [], { media: true, wait: "[data-pick]" }],
+  ["Photos, deleting one", "/#/media", null, null, ['[data-pick="door.jpg"]', "[data-delete]"], { media: true, wait: "[data-pick]" }],
+  ["phone Photos", "/#/media", null, null, [], { media: true, phone: true, wait: "[data-pick]" }],
+  ["phone Photos, details", "/#/media", null, null, ['[data-pick="door.jpg"]'], { media: true, phone: true, wait: "[data-pick]" }],
   // F098: the one full-screen gallery: opened from This page, a layout chosen, the Hero topic, and the Mine tab.
   ["layout gallery", "/#/edit?path=/", null, null, ['.af-add-section', "dialog[open]"]],
   ["layout gallery, Hero chosen", "/#/edit?path=/", null, null, ['.af-add-section', '.ag-filter-option:has-text("Hero")', ".lg-card-button"]],

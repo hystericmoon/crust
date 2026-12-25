@@ -1601,7 +1601,7 @@
       "description": "The grid beside the chosen photo's details, with a No description filter that works as a to-do list. Owner asked for it on 2026-12-25 and said yes to building all six screens (prototype https://claude.ai/artifact/NMu6LHGojRbCu1nm5BaLUi, design/dashboard-boardui-2026-12-25).",
       "depends_on": ["F151"],
       "done_check": "npm test -- media && npm run typecheck && npm run check:builder",
-      "passes": false,
+      "passes": true,
       "needs_review": true
     },
     {
