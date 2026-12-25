@@ -15,6 +15,17 @@ branch <branch> and continue".
 
 Last updated: 2026-12-25 (Pause motion moved to the footer, store published as cRust); branch `ccr-d50f7e80-weuq18`.
 
+## Checkpoint (2026-12-25): F150, BoardUI base and dashboard, is started
+
+- He said yes to all six screens in BoardUI: F150 to F154 are in features.json. Prototype code: design/dashboard-boardui-2026-12-25.
+- **Logo:** round 1 rejected ("more modern"); in round 2 (design/brand-modern-2026-12-25) he liked A and C and asked for variants: https://claude.ai/artifact/7nfzjBMtbCwWdjeWfGVVvF (design/brand-variants-2026-12-25). Claude's pick A2, runner-up A x C. His pick sets the accent colour; until then BoardUI's blue.
+- **Done:** only the packages are installed (`@remixicon/react` pinned to 4.8.0: later versions have a licence we can't use). No app code yet.
+- **Plan:** `#/` becomes the dashboard and Pages moves to `#/pages` (NAV_ITEMS, navCurrent, came-from, parseRoute, legacySettingsHash, TemplateBanner, "Back to pages" links, tests, scripts/e2e, check-builder-a11y). `#/?focus=publish` opens Publish over the dashboard.
+- Copy the BoardUI parts (repo commit 8190cb43, MIT licence with them) into apps/admin/src/boardui with relative imports: button, chip, counter, status-dot, table, tooltip, dropdown, stat-cards, direction, cx. Leave out Pro parts.
+- Tailwind without its reset; its stylesheet loads only on BoardUI screens (`?inline` in a `<style>`), never in an editor, because Puck copies page styles into the canvas. `.dark` becomes `[data-app-theme="dark"]`. Keep the contrast fixes in app.css.txt.
+- The menu and top bar keep their markup and are restyled through `--app-*` tokens (Inter, neutral ink, accent instead of yellow), so the other screens match too.
+- Dashboard figures: usePagesData, loadPostRows, media store, usePendingCount, getChanges, chooseLiveUrl, PageThumb. No visitor numbers.
+
 ## Now: finish F139 with him, then the client mode settings, one step at a time, waiting for his "ok" after each
 
 1. **F139** Google sign-in: **his setup is done** (all 4 steps, 2026-12-23); the live sign-in page shows Google and the email code.

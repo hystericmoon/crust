@@ -1576,6 +1576,51 @@
       "done_check": "npm test -- media && npm run typecheck && npm run check:builder",
       "passes": true,
       "needs_review": true
+    },
+    {
+      "id": "F150",
+      "title": "BoardUI 1: the base and a dashboard first",
+      "description": "BoardUI's free parts, colours and type in the admin; the menu and top bar; after sign-in a dashboard sums up the website: live or not, pages, posts, photos, what is not live yet, recent changes, what is worth fixing. Real figures only. Owner asked for it on 2026-12-25 and said yes to building all six screens (prototype https://claude.ai/artifact/NMu6LHGojRbCu1nm5BaLUi, design/dashboard-boardui-2026-12-25).",
+      "depends_on": ["F149"],
+      "done_check": "npm test -- dashboard app-frame app-theme && npm run typecheck && npm run check:builder",
+      "passes": false,
+      "needs_review": true
+    },
+    {
+      "id": "F151",
+      "title": "BoardUI 2: Pages and Posts",
+      "description": "The list beside a large preview of the chosen page or post, with everything the lists do today. Owner asked for it on 2026-12-25 and said yes to building all six screens (prototype https://claude.ai/artifact/NMu6LHGojRbCu1nm5BaLUi, design/dashboard-boardui-2026-12-25).",
+      "depends_on": ["F150"],
+      "done_check": "npm test -- pages posts && npm run typecheck && npm run check:builder",
+      "passes": false,
+      "needs_review": true
+    },
+    {
+      "id": "F152",
+      "title": "BoardUI 3: Photos",
+      "description": "The grid beside the chosen photo's details, with a No description filter that works as a to-do list. Owner asked for it on 2026-12-25 and said yes to building all six screens (prototype https://claude.ai/artifact/NMu6LHGojRbCu1nm5BaLUi, design/dashboard-boardui-2026-12-25).",
+      "depends_on": ["F151"],
+      "done_check": "npm test -- media && npm run typecheck && npm run check:builder",
+      "passes": false,
+      "needs_review": true
+    },
+    {
+      "id": "F153",
+      "title": "BoardUI 4: Design",
+      "description": "The eight approved groups beside a live preview. Owner asked for it on 2026-12-25 and said yes to building all six screens (prototype https://claude.ai/artifact/NMu6LHGojRbCu1nm5BaLUi, design/dashboard-boardui-2026-12-25).",
+      "depends_on": ["F152"],
+      "done_check": "npm test -- design settings && npm run typecheck && npm run check:builder",
+      "passes": false,
+      "needs_review": true
+    },
+    {
+      "id": "F154",
+      "title": "BoardUI 5: Settings",
+      "description": "Every part at once, beside a live preview of the Google result and the shared link. Owner asked for it on 2026-12-25 and said yes to building all six screens (prototype https://claude.ai/artifact/NMu6LHGojRbCu1nm5BaLUi, design/dashboard-boardui-2026-12-25).",
+      "depends_on": ["F153"],
+      "done_check": "npm test -- settings client && npm run typecheck && npm run check:builder",
+      "passes": false,
+      "needs_review": true
     }
   ]
 }
