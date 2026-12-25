@@ -4,7 +4,7 @@ User-visible changes, newest first, in plain language.
 
 ## Unreleased
 
-- **A new home page for cRust (2026-12-24).** Pick one of six templates and the whole page changes with it: a moving background made for that template, its colours, its headline font and the real editor with the site open. Visitors can try Crust on the page: change colours, font and corners, and type their own headline. The page stays still for visitors whose device asks for less motion.
+- **A new home page for cRust (2026-12-24).** Pick one of six templates and the whole page changes with it: a moving background made for that template, its colours, its headline font and the real editor with the site open. Visitors can try Crust on the page: change colours, font and corners, and type their own headline. "Pause motion" in the footer stops all movement, and the page stays still for visitors whose device asks for less motion.
 - Its inner pages have the same design: all templates, a page for each of the 15 templates in its own colours, fonts and moving background, help, licence, download and "page not found" (2026-12-24).
 - The name is written cRust in the editor, the store, emails and published sites (2026-12-24). The store shows it since 2026-12-25; the desktop app will from its next release.
 - **A page or post you delete stays deleted (2026-12-24).** If it was still open on another device, that device's next save brought it back. It now says the page was deleted and leaves it deleted.

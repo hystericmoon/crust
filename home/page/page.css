@@ -133,13 +133,16 @@ h1{font-size:calc(clamp(3rem,min(6.7vw,12.4vh),8.4rem)*var(--fit));min-height:ca
 .end p{font-size:1.3rem;margin:22px 0 0;max-width:20em}
 footer{position:relative;background:var(--paper);padding:26px var(--pad);display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px 40px}
 footer nav{display:flex;flex-wrap:wrap;gap:0 26px}
-footer a{min-height:44px;display:inline-flex;align-items:center}
+footer a,.motion{min-height:44px;display:inline-flex;align-items:center}
+footer nav{margin-left:auto}
+.motion{padding:0;border:0;background:none;color:inherit;font:inherit;text-decoration:underline;text-underline-offset:.2em;cursor:pointer}
 
 .swap .line>span{animation:rise .95s var(--ease) both}.swap .line+.line>span{animation-delay:.09s}
 @keyframes rise{from{transform:translateY(105%) rotate(4deg)}}
 
 @media (max-width:880px){
  body{font-size:17px}
+ footer nav{margin-left:0}
  .bar{padding-left:18px;gap:0}.bar nav a{padding:0 8px;font-size:15px}.bar .btn.small{display:none}.bar .logo{font-size:calc(1.3rem*var(--fit))}
  .hero{grid-template:auto 1fr auto/minmax(0,1fr);padding-top:92px;row-gap:0}
  h1{font-size:calc(min(13.4vw,4.6rem)*var(--fit));min-height:calc(min(13.4vw,4.6rem)*2.3)}
@@ -172,4 +175,4 @@ footer a{min-height:44px;display:inline-flex;align-items:center}
 .still .in,.still .swap .line>span{animation:none!important}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.files{height:auto}.pin{position:relative}}
 @media (forced-colors:active){#world{display:none}.pick input:checked+span,.sw input:checked+span,.face input:checked+span{outline:3px solid Highlight}}
-@media (scripting:none){.dock,.panel{display:none}.files{height:auto}.pin{position:relative}}
+@media (scripting:none){.dock,.panel,.motion{display:none}.files{height:auto}.pin{position:relative}}

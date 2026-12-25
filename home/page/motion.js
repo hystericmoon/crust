@@ -6,15 +6,18 @@ export const memory = {
   set: (k, v) => { try { localStorage.setItem(k, v); } catch { /* private window: the page still works */ } },
 };
 
-/** Moves by itself, except for people whose device asks for less motion. */
-export function followMotion(world, changed = () => undefined) {
-  const state = { moving: !still.matches };
+/** "Pause motion" in the footer. Starts still for people who asked for less motion, and on the next page if they paused on this one. */
+export function motionButton(world, changed = () => undefined) {
+  const button = document.querySelector("#motion");
+  const state = { moving: !still.matches && memory.get("crust-still") !== "1" };
   const apply = (on) => {
     state.moving = on;
     document.documentElement.classList.toggle("still", !on);
+    button.textContent = on ? "Pause motion" : "Play motion";
     if (on) world.start(); else world.stop();
     changed(on);
   };
+  button.addEventListener("click", () => { apply(!state.moving); memory.set("crust-still", state.moving ? "0" : "1"); });
   still.addEventListener("change", () => apply(!still.matches));
   return { state, begin: () => apply(state.moving) };
 }

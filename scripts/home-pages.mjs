@@ -116,6 +116,7 @@ ${end ? `<section class="end short" aria-labelledby="end-title">
     ${link("/help/", "Help")}
     ${link("/licence/", "Licence")}
   </nav>
+  <button class="motion" type="button" id="motion">Pause motion</button>
 </footer>
 </body>
 </html>

@@ -1,5 +1,5 @@
 import { makeWorld, still } from "./worlds.js";
-import { followMotion, memory } from "./motion.js";
+import { memory, motionButton } from "./motion.js";
 
 const $ = (s) => document.querySelector(s);
 const root = document.documentElement;
@@ -18,7 +18,7 @@ const held = new URLSearchParams(location.search).get("look");
 let look = Number(root.dataset.look);
 let timer = 0;
 const world = makeWorld($("#world"), look);
-const motion = followMotion(world, (on) => { if (on) play(); else rest(); });
+const motion = motionButton(world, (on) => { if (on) play(); else rest(); });
 
 // --- Changing the whole page ---
 function picture(box, src, alt, sizes) {
@@ -66,7 +66,7 @@ LOOKS.forEach((l, n) => {
 });
 root.dataset.look = String(look);
 show(LOOKS[look]);
-// By itself the page changes every eight seconds, until someone picks, uses the keyboard or scrolls on.
+// By itself the page changes every eight seconds, until someone picks, pauses, uses the keyboard or scrolls on.
 const rest = () => { clearInterval(timer); timer = 0; };
 const play = () => {
   rest();
