@@ -122,13 +122,13 @@ await t.step("4 Design: a colour and a font in the preview, then Discard", async
 await t.step("5 Photos: a logo in dark mode", async () => {
   await page.emulateMedia({ colorScheme: "dark" });
   await page.goto(`${bench.url}/#/media`);
-  await page.locator(".ph-card").filter({ has: page.locator('img[src*="logo-"]') }).first().click();
-  await page.locator(".ph-details img").first().waitFor();
+  await page.locator("[data-pick]").filter({ has: page.locator('img[src*="logo-"]') }).first().click();
+  await page.locator("[data-detail] img").first().waitFor();
   await page.waitForTimeout(600);
   await t.shot("logo-dark");
   await page.getByText("Choose what stays in view").click();
   // Most logos are dark and see-through: thumbnail, large picture and crop pictures all need a light ground.
-  for (const at of [".ph-card.is-logo img", ".ph-large", ".ph-focus img >> nth=0", ".ph-focus img >> nth=1"]) {
+  for (const at of ["[data-pick*='logo'] img", "[data-large]", "[data-detail] details img >> nth=0", "[data-detail] details img >> nth=1"]) {
     const rgb = await page.locator(at).first().evaluate((el) => getComputedStyle(el).backgroundColor.match(/[\d.]+/g)!.map(Number));
     if (rgb.length > 3 && rgb[3] === 0 || Math.min(rgb[0]!, rgb[1]!, rgb[2]!) < 180) throw new Error(`${at} sits on ${rgb.join(",")}, too dark for a dark logo`);
   }
@@ -140,9 +140,9 @@ await t.step("5 Photos: add one and describe it", async () => {
   await (await chooser).setFiles("apps/admin/public/layout-photos/" + (await import("node:fs")).readdirSync("apps/admin/public/layout-photos").find((f) => f.endsWith(".jpg"))!);
   await until("in the library", async () => (await bench.readJson("content/media.json")).length === count + 1, 20000);
   await page.waitForTimeout(800);
-  if (!(await page.locator(".ph-details").count())) await page.locator(".ph-card").first().click();
-  await box("What does it show?").fill("A test photo of a room");
-  await page.locator(".ph-details").getByRole("button", { name: "Save" }).click();
+  if (!(await page.locator("[data-detail]").count())) await page.locator("[data-pick]").first().click();
+  await box("Description").fill("A test photo of a room");
+  await page.locator("[data-detail]").getByRole("button", { name: /^Save/ }).click();
   await until("described", async () => /test photo of a room/.test(JSON.stringify(await bench.readJson("content/media.json"))));
   await t.shot("photo-dark");
   await page.emulateMedia({ colorScheme: "light" });

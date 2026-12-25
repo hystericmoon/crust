@@ -146,10 +146,10 @@ await t.step("delete it; Escape first keeps it", async () => {
 });
 await t.step("a photo: open, describe, close", async () => {
   await page.goto(`${bench.url}/#/media`);
-  await page.locator(".ph-card").first().waitFor();
+  await page.locator("[data-pick]").first().waitFor();
   await tabTo(/^A crowd with raised hands/);
   await press("Enter");
-  await tabTo(/^What does it show/, 25);
+  await tabTo(/^Description/, 25);
   await press("Escape");
   await until("the keyboard is back on the photo", async () => /^A crowd with raised hands/.test(await focus()));
 });

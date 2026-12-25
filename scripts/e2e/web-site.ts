@@ -102,25 +102,26 @@ await t.step("add two photos", async () => {
 await t.shot("photos-added");
 await t.step("describe a photo", async () => {
   await page.waitForTimeout(800);
-  if (!(await page.locator(".ph-details").count())) await page.locator(".ph-card").first().click();
-  await box("What does it show?").fill("A bright room with a long table");
-  await page.locator(".ph-details").getByRole("button", { name: "Save" }).click();
+  if (!(await page.locator("[data-detail]").count())) await page.locator("[data-pick]").first().click();
+  await box("Description").fill("A bright room with a long table");
+  await page.locator("[data-detail]").getByRole("button", { name: /^Save/ }).click();
   await until("saved", async () => /long table/.test(JSON.stringify(await bench.readJson("content/media.json"))));
 });
 await t.step("find it, then delete it", async () => {
   await page.getByRole("searchbox", { name: "Find a photo" }).fill("long table");
-  await until("one photo found", async () => (await page.locator(".ph-card").count()) === 1);
-  if (!(await page.locator(".ph-details").count())) await page.locator(".ph-card").first().click();
-  await page.locator(".ph-details").getByRole("button", { name: /^Delete/ }).click();
+  await button("Show it").click(); // Adding two opened the ones to describe; this one is described.
+  await until("one photo found", async () => (await page.locator("[data-pick]").count()) === 1);
+  await page.locator("[data-pick]").first().click();
+  await page.locator("[data-detail]").getByRole("button", { name: /^Delete/ }).click();
   await t.shot("photo-delete");
-  await page.getByRole("group", { name: "Delete this photo?" }).getByRole("button", { name: /^Delete/ }).click();
+  await page.locator("dialog[open]").getByRole("button", { name: "Delete photo" }).click();
   await until("gone", async () => (await bench.readJson("content/media.json")).length === 16);
 });
 await t.step("a photo in use says where, and can't be deleted by accident", async () => {
   await page.getByRole("searchbox", { name: "Find a photo" }).fill("spiral");
-  await page.locator(".ph-card").first().click();
-  await page.locator(".ph-details").getByRole("link", { name: "Work" }).waitFor();
-  if (await page.locator(".ph-details").getByRole("button", { name: /^Delete/ }).count()) throw new Error("Delete is offered for a photo in use");
+  await page.locator("[data-pick]").first().click();
+  await page.locator("[data-detail]").getByRole("link", { name: "Work" }).waitFor();
+  if (await page.locator("[data-detail]").getByRole("button", { name: /^Delete/ }).count()) throw new Error("Delete is offered for a photo in use");
 });
 await t.step("a template can be looked through", async () => {
   await go("/#/templates");

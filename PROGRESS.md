@@ -6,8 +6,8 @@ entry to docs/archive/progress-history.md.
 
 ## Current
 
-- **2026-12-25, F151: Pages and Posts are a list beside a large preview.** **To try:** open Pages, press a few pages, switch the preview to Phone, open the three-dot
-  menu; then the same in Posts, and once on a phone, where Back returns to the list. **Next:** F152, Photos in the same design.
+- **2026-12-25, F152: Photos are a grid beside the chosen photo.** **To try:** open Photos, press a few, look at the tabs. Add two or three photos at once, write what the
+  first one shows and press "Save and next"; then the same once on a phone. **Next:** F155, the home page in lime and black, then F153.
 - **2026-12-25, his two asks:** "Pause motion" moved from the header to the footer, on every page of the home site; the store is published again as cRust. **Next:** his save and publish for F139.
 - **2026-12-24, new home page and its inner pages are live** (PR #196, #197) at https://crust-home.pages.dev (`home/page`, `scripts/home-pages.mjs`). **To try:** open Templates, pick one, then Download. **Next:** his notes. The name is cRust in the whole product; ask him before a new desktop version.
 - **2026-12-24, his eight-step list run by Claude first.** All eight pass on a copy of the site (`scripts/e2e/checklist.ts`); two fixes: dark logos in a photo's details in

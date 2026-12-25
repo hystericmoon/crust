@@ -18,7 +18,7 @@ const changes = (more: Partial<PendingChanges> = {}) => ({ lastPublish: { at: "2
 describe("dashboard: what is worth fixing", () => {
   it("lists sample text, photos without a description and posts without a summary, each with a way there", () => {
     const todo = worthFixing([row("/a", { placeholders: 2 }), row("/b")], [{ slug: "p", title: "P", description: " " } as PostRow], [{ file: "x", alt: "" }, { file: "y", alt: "A cat" }] as MediaItem[]);
-    expect(todo.map((t) => t.href)).toEqual(["#/edit?path=%2Fa", "#/media", "#/post?slug=p"]);
+    expect(todo.map((t) => t.href)).toEqual(["#/edit?path=%2Fa", "#/media?show=no-description", "#/post?slug=p"]);
     expect(todo[1]!.title).toBe("1 photo has no description");
   });
   it("is empty when all is well", () => expect(worthFixing([row("/")], [], [])).toEqual([]));

@@ -13,9 +13,9 @@ message the owner asked for every time). Content JSON: `crust-content-format`.
 The message after every `/clear` stays the same: "Read HANDOVER.md on
 branch <branch> and continue".
 
-Last updated: 2026-12-25 (F151, Pages and Posts, done); branch `ccr-d50f7e80-weuq18`.
+Last updated: 2026-12-25 (F152, Photos, done); branch `ccr-d50f7e80-weuq18`.
 
-## Next to build: F152, Photos in BoardUI (F150 the dashboard and F151 Pages and Posts are done)
+## Next to build: F155, the home page in lime and black (F150 dashboard, F151 Pages and Posts, F152 Photos are done)
 
 - He said yes to all six screens in BoardUI: F150 to F154 are in features.json. Prototype code: design/dashboard-boardui-2026-12-25.
 - **Logo picked (2026-12-25):** A4 Quarters in lime #D2FF3C and black #11140A. Files: `brand/logo/`, drawn by `node brand/build.mjs`; `brand/icons.py`
@@ -23,13 +23,12 @@ Last updated: 2026-12-25 (F151, Pages and Posts, done); branch `ccr-d50f7e80-weu
   Editor accent: lime marks where you are, main buttons are black (dark look: lime button, black words). Never lime text on white.
 - **From F150:** BoardUI parts are in `apps/admin/src/boardui` (README there). `BoardScreen` puts their stylesheet on the page only while such a screen is open, so it
   never reaches the canvas. Old screens are in black and lime through `--app-*` (app-theme.css). Icons are Remix, font Inter.
-- **From F151, use these for Photos:** `apps/admin/src/browse/` has the list beside one chosen thing: `useBrowse` (what is chosen, one at a time below 1024px, Back),
-  `parts.tsx` (`Beside`, `Row`, `Detail`, `Tag`, `Problem`, `Said`, menu items) and `testing.ts` (choose a row, open its menu). Also new in boardui: input, textarea,
-  search field, segmented control. Delete questions: `ConfirmDelete` in `pages/PageActions.tsx`. `pages-panel.css` is only there for Photos (`.pp-sample`, `.pp-tag`): delete it with F152.
-  In e2e scripts, `pick` and `more` in `steps.ts`. An edit button's name must start with the words on it ("Edit page: Home"), or check:builder fails.
-- **How F152 to F154 go:** draw each screen in `BoardScreen` with BoardUI's parts, following the prototype; add its folder as an `@source` in
+- **From F151 and F152:** `apps/admin/src/browse/` has the list beside one chosen thing (`useBrowse`, `parts.tsx`, `testing.ts`). Delete questions: `ConfirmDelete` in
+  `pages/PageActions.tsx`. Photos: `media/MediaPanel.tsx` (grid, tabs, saving), `PhotoDetail.tsx`, `filters.ts` (tabs, what counts as a logo). In e2e scripts and checks
+  use `[data-pick]` and `[data-detail]`. A button's spoken name must start with the words on it ("Edit page: Home"), or check:builder fails.
+- **How F153 and F154 go:** draw each screen in `BoardScreen` with BoardUI's parts, following the prototype; add its folder as an `@source` in
   `boardui/board.css`. `npm run check:builder` can run in three parts side by side (`CHECK_PART=1/3`), `scripts/e2e/*.ts` three at a time.
-- **After F152 comes F155 (his order), then F153:** the home page opens in lime and black (DECISIONS "Hands in photos, and the home page"). Pictures and the rough
+- **F155 now (his order), then F153:** the home page opens in lime and black (DECISIONS "Hands in photos, and the home page"). Pictures and the rough
   mockup script: `design/home-lime-2026-12-25` (it recolours the live page; build a proper look in `home/page`). Then run Actions -> Publish home.
 - Photos in templates: hands are OK, faces are not (owner, 2026-12-25).
 - `@remixicon/react` stays pinned to 4.8.0 (later versions have a licence we can't use). No visitor numbers.
@@ -54,7 +53,7 @@ Last updated: 2026-12-25 (F151, Pages and Posts, done); branch `ccr-d50f7e80-weu
 2. **F141 client mode** is built (DECISIONS "F141"). It switches on with two settings only he can make (docs/setup-client-mode.md). When he
    says "done": the editor has to be deployed once more (any merge to main does it), then check that he still gets the builder and that
    People shows him as owner. Code: `apps/admin/src/client/`, `server/people.ts`, `server/client.ts`.
-3. **Waiting for his review:** F136 guided start, F137 sample words, F138 one Undo, F140 version history, F141 client mode, F142 to F149 the admin redesign, F150 the dashboard, F151 Pages and Posts (DECISIONS by id).
+3. **Waiting for his review:** F136 guided start, F137 sample words, F138 one Undo, F140 version history, F141 client mode, F142 to F149 the admin redesign, F150 the dashboard, F151 Pages and Posts, F152 Photos (DECISIONS by id).
 4. **Desktop app:** 0.1.3 is out. F136, F137, F138 and F140 come with the next version: ask him before releasing it.
 - **The live store:** ask him before publishing again.
 - **F130 audit, still open:** D-16, BC-12, BC-13 (DECISIONS "F130 second pass" and "F130, Bistro and Counsel").
@@ -116,7 +115,7 @@ The main session's model per feature. Helpers always run on Sonnet 5.6 (CLAUDE.m
 
 ## Where things stand
 
-- **main** has everything through F149; the end-to-end test and its fixes come with the PR from this branch. **One PR per feature**; the session branch is brought up to date from main after each merge.
+- **main** has everything through F151; F152 comes with the PR from this branch. **One PR per feature**; the session branch is brought up to date from main after each merge.
 - **Merge and publish are automatic** since 2026-11-11 (`automerge.yml`; label a PR `hold` to stop it).
 - **Live site** https://crust-site.pages.dev. **Admin** https://crust-admin.pages.dev (main). Preview of the session
   branch: https://ccr-d50f7e80-weuq18.crust-admin.pages.dev (can't save).

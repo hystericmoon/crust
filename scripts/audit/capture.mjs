@@ -116,7 +116,7 @@ const SCREENS = [
   { id: "S42", area: 5, title: "Media library picker (search, grid, upload)", shares: "S30", note: "The library is the dialog S30 opens: search, grid and upload are all in it." },
   { id: "S43", area: 5, title: "Delete photo confirm", hash: "/#/edit?path=/", seed: "home", builder: true, ...MEDIA, steps: [...PHOTO_PICK, { click: '.mp-photo[data-file="door.jpg"]' }, { click: ".mp-delete .mp-link" }, { waitFor: '[role="group"][aria-label="Delete this photo?"]' }] },
   { id: "S44", area: 5, title: "Web address for an image", hash: "/#/edit?path=/", seed: "home", builder: true, steps: [{ canvas: CARD }, { click: 'summary:has-text("Use a web address instead")' }] },
-  { id: "S45", area: 5, title: "Photos screen", hash: "/#/media", ...MEDIA, steps: [{ click: ".ph-card" }, { waitFor: ".ph-details" }] },
+  { id: "S45", area: 5, title: "Photos screen", hash: "/#/media", ...MEDIA, steps: [{ click: "[data-pick]" }, { waitFor: "[data-detail]" }] },
   { id: "S46", area: 5, title: "Image shrink and optimise on upload", notReached: "Runs when a file is uploaded; the capture cannot pick a file." },
 
   // Area 6: Design (F144) and the Settings page (F143).

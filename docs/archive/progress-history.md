@@ -3,6 +3,8 @@
 Moved out of PROGRESS.md on 2026-11-03 to keep the start of each session
 short. Older "Current" entries (newest first) and the older log.
 
+- **2026-12-25, F151: Pages and Posts are a list beside a large preview.** **To try:** open Pages, press a few pages, switch the preview to Phone, open the three-dot
+  menu; then the same in Posts, and once on a phone, where Back returns to the list. **Next:** F152, Photos in the same design.
 - **2026-12-24, F148: the Pages and Posts lists** (step 7 of 8 of the admin redesign, `docs/admin-redesign.md`). Small pictures of each page, groups by
   the site's menu, move up and move down buttons, labels only for exceptions. **He hasn't tested F142 to F147 yet** and wants to try everything once at the
   end, so those reviews are open again. **Next:** F149 Photos, then an end-to-end test of the whole admin by Claude, then one list for him to try.

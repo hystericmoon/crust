@@ -1,10 +1,10 @@
 /**
- * F151: the list beside one chosen page or post. The choice is remembered while the app is open. On a wide screen both
+ * F151, F152: the list beside one chosen page, post or photo. The choice is remembered while the app is open. On a wide screen both
  * are there; on a narrow one the list or the chosen one, and the browser's Back goes from the one to the other.
  */
 import { useEffect, useRef, useState } from "react";
 
-export type Kind = "page" | "post";
+export type Kind = "page" | "post" | "photo";
 const chosen = new Map<Kind, string>();
 /** What was opened in the editor, from anywhere, is the chosen one when the list comes back. */
 export const choose = (kind: Kind, id: string) => void chosen.set(kind, id);
