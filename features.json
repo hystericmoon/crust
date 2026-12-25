@@ -1605,6 +1605,15 @@
       "needs_review": true
     },
     {
+      "id": "F155",
+      "title": "Home page opens in lime and black",
+      "description": "The website's home page opens in cRust's own look (lime, black, the Quarters logo in the header) instead of the Portfolio template's dark red. Picking a template still changes the whole page, and Portfolio's red becomes one of the six picks. The inner pages follow. Owner picked C on https://claude.ai/artifact/2jmqqsW1z437c5nBM87Ycb on 2026-12-25, to be built after Photos (design/home-lime-2026-12-25).",
+      "depends_on": ["F152"],
+      "done_check": "npm test -- home-site && npm run typecheck && npm run publish:home",
+      "passes": false,
+      "needs_review": true
+    },
+    {
       "id": "F153",
       "title": "BoardUI 4: Design",
       "description": "The eight approved groups beside a live preview. Owner asked for it on 2026-12-25 and said yes to building all six screens (prototype https://claude.ai/artifact/NMu6LHGojRbCu1nm5BaLUi, design/dashboard-boardui-2026-12-25).",
