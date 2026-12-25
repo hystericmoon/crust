@@ -1225,3 +1225,11 @@ Owner chose 2A (https://claude.ai/artifact/XbbzAiXRsqKyso1Ef8cfYE). Code: `apps/
   store, emails, published sites, desktop app. Unchanged because something depends on them: code names, addresses, the `.crust` file type, the app's file
   name (`productName`: updates and installs go by it), the `Documents/Crust` folder (people's sites are in it), the keychain entry, and "Crust admin" in
   Cloudflare (named there). Code comments change when touched.
+
+## Brand: the Quarters logo, lime and black (2026-12-25)
+
+- Owner's pick after three rounds: A4 "Quarters" in lime #D2FF3C and black #11140A. Drawn from code (`brand/build.mjs`), files in `brand/logo/`.
+- Under 48 pixels the icon uses wider cuts on whole pixels, because the normal ones close up. The name is Geist SemiBold turned into outlines.
+- Lime is a surface: black on it is 16.1:1, lime on white is 1.2:1. In the editor it marks where you are; main buttons are black, and lime in the dark look.
+- The icon is changed in the editor's tab, the website's tab and the desktop app. No similar website builder came up in a web search; that is not a trademark search.
+- Approved the same day: the admin in BoardUI (F150 to F154). `#/` becomes the dashboard and Pages moves to `#/pages`. `@remixicon/react` stays at 4.8.0, the last version with a licence we can use.

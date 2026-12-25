@@ -4,6 +4,7 @@ User-visible changes, newest first, in plain language.
 
 ## Unreleased
 
+- **cRust has a logo (2026-12-25).** Four quarters of a circle that read as c and R, in lime and black. It is the icon in the browser tab of the editor and the website; the desktop app gets it with its next release.
 - **A new home page for cRust (2026-12-24).** Pick one of six templates and the whole page changes with it: a moving background made for that template, its colours, its headline font and the real editor with the site open. Visitors can try Crust on the page: change colours, font and corners, and type their own headline. "Pause motion" in the footer stops all movement, and the page stays still for visitors whose device asks for less motion.
 - Its inner pages have the same design: all templates, a page for each of the 15 templates in its own colours, fonts and moving background, help, licence, download and "page not found" (2026-12-24).
 - The name is written cRust in the editor, the store, emails and published sites (2026-12-24). The store shows it since 2026-12-25; the desktop app will from its next release.
