@@ -5,6 +5,14 @@ Notes moved out of HANDOVER.md on 2026-11-03 so a new session reads less
 Nothing here is needed to start a feature; look things up when a feature
 touches an older area ("How it fits" notes per feature, newest first).
 
+## Archived 2026-12-25 (owner dropped the ISI side work: do not bring it up again unless he does)
+
+### Side work: ISI (not Crust)
+
+Repo `hystericmoon/isi`, live at isi-indonesia.vercel.app. Editing at /keystatic is switched on; next, he signs in and saves
+a small Team bio edit, and Claude checks that the commit reached main and Vercel rebuilt. After that, the contact-form email
+(docs/contact-form.md there: Resend, Turnstile, Wix DNS, Vercel env).
+
 ## Archived 2026-12-25 (F151 finished; both asks below are answered: prototype approved, logo A4 picked)
 
 - **Built for F150:** `#/` is the dashboard, Pages is `#/pages`, tests and e2e scripts follow (`dashboard/dashboard.test.tsx` is new). BoardUI parts are in

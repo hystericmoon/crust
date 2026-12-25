@@ -33,6 +33,14 @@ Features Claude suggests, still open. They are not work until the owner adds the
 
 # Standing rules and working agreements
 
+## 2026-12-25 — Hands in photos, and the home page in lime and black (owner)
+
+Picked on https://claude.ai/artifact/2jmqqsW1z437c5nBM87Ycb ("hands are OK, open in lime and black, after Photos").
+
+- **Photos in templates:** hands are OK, faces are not. Corner keeps `latte-pour.jpg`. The Japanese print question is closed: F130 had already removed it from Portfolio.
+- **Home page:** opens in cRust's own lime and black with the Quarters logo, not in Portfolio's dark red. Added as F155, built after F152 and before F153.
+  Lime is a background only, never words on white. Measure text contrast over the moving background.
+
 ## 2026-12-25 — F151: Pages and Posts as a list beside a preview (Claude, reversible)
 
 - Pressing a row chooses it; "Edit page" or a double click opens the editor. Before, pressing the name opened the editor at once. The chosen one is

@@ -29,6 +29,9 @@ Last updated: 2026-12-25 (F151, Pages and Posts, done); branch `ccr-d50f7e80-weu
   In e2e scripts, `pick` and `more` in `steps.ts`. An edit button's name must start with the words on it ("Edit page: Home"), or check:builder fails.
 - **How F152 to F154 go:** draw each screen in `BoardScreen` with BoardUI's parts, following the prototype; add its folder as an `@source` in
   `boardui/board.css`. `npm run check:builder` can run in three parts side by side (`CHECK_PART=1/3`), `scripts/e2e/*.ts` three at a time.
+- **After F152 comes F155 (his order), then F153:** the home page opens in lime and black (DECISIONS "Hands in photos, and the home page"). Pictures and the rough
+  mockup script: `design/home-lime-2026-12-25` (it recolours the live page; build a proper look in `home/page`). Then run Actions -> Publish home.
+- Photos in templates: hands are OK, faces are not (owner, 2026-12-25).
 - `@remixicon/react` stays pinned to 4.8.0 (later versions have a licence we can't use). No visitor numbers.
 
 ## Now: finish F139 with him, then the client mode settings, one step at a time, waiting for his "ok" after each
@@ -76,20 +79,12 @@ Making another template:
 - **Reviews:** `npm run next` lists what waits. All fifteen templates have passed (2026-12-22). F100 to F106 are on https://claude.ai/artifact/X3puhYhyddNqW68nRD6CHi
   (ArtifactData `list`, collection `reviews`, doc id = feature id: `verdict` pass/fix, `note`). Record each pass as
   `reviewed: true`; list each fix for him and ask before reworking. No alert arrives for answers.
-- **Questions:** is the Japanese print with poem text (Portfolio, `paper-bamboo.jpg`) OK? Are hands OK in photos (Corner,
-  `latte-pour.jpg`)? What does he think of the home page (https://crust-home.pages.dev)?
 - **To propose:** replace the Unsplash-origin photos outside the templates (`apps/admin/public/layout-photos/sample-*.jpg`,
   `packages/blocks/src/layout-photos.ts`, `content/media/`).
 - **Tries only he can do:** F061, does his installed 0.1.1 show "update ready"? If yes, add "Updates itself" back to
   `home/page` and run Actions -> Publish home. F058, publish from the app with a TEST project `crust-app-test` (never
   `crust-site`). F059, only if he has an FTP/SFTP host. The Cloudflare token link (audit A207) on his Mac. Record in DECISIONS.
 - **Tokens expire around 2027-01-26:** `crust-github-preview` (Cloudflare) and `crust-admin-save` (GitHub, about 01-27).
-
-## Side work: ISI (not Crust)
-
-Repo `hystericmoon/isi`, live at isi-indonesia.vercel.app. Editing at /keystatic is switched on; next, he signs in and saves
-a small Team bio edit, and Claude checks that the commit reached main and Vercel rebuilt. After that, the contact-form email
-(docs/contact-form.md there: Resend, Turnstile, Wix DNS, Vercel env).
 
 ## Working tips
 
@@ -113,7 +108,7 @@ The main session's model per feature. Helpers always run on Sonnet 5.6 (CLAUDE.m
 
 | Feature | Model |
 |---|---|
-| F150 to F154 | opus (the session's model when he said yes, 2026-12-25) |
+| F150 to F155 | opus (the session's model when he said yes, 2026-12-25) |
 | F142 to F149 | opus (the session's model when he approved them, 2026-12-24) |
 | F136 to F141 | opus (the session's model when he approved them, 2026-12-22) |
 | F130 | opus plans and reviews, up to three helpers audit (owner, 2026-12-22) |
