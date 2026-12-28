@@ -15,11 +15,6 @@ branch <branch> and continue".
 
 Last updated: 2026-12-28 (own addresses and security headers; F152 done); branch `ccr-d50f7e80-weuq18`.
 
-## Waiting for his yes: publish the three public sites (2026-12-28)
-
-Own addresses, sharing tags and security headers are built (DECISIONS 2026-12-28) but live only after Actions -> Publish home, Publish store and Publish downloads page, run on `main`.
-The downloads page then also says "cRust" instead of "Crust". After each, check the live `_headers`, robots.txt and sitemap.xml.
-
 ## Next to build: F155, the home page in lime and black (F150 dashboard, F151 Pages and Posts, F152 Photos are done)
 
 - He said yes to all six screens in BoardUI: F150 to F154 are in features.json. Prototype code: design/dashboard-boardui-2026-12-25.
@@ -54,7 +49,7 @@ The downloads page then also says "cRust" instead of "Crust". After each, check 
    - Home page code: `home/page`, `scripts/home-pages.mjs`, `scripts/build-home.mjs`; tests `scripts/home-site.test.ts`. Run "Publish home"
      again after a new desktop version or template. Not tried on a real older phone. DECISIONS "Home page redesign".
      "Pause motion" sits in the footer, not the header (his choice, 2026-12-25).
-   - **The name is cRust** (owner, 2026-12-24), changed everywhere people read it (DECISIONS "The name is written cRust" lists what stays). The store was published again with it on 2026-12-25 (his yes). The desktop app and its downloads page still say "Crust" until the next version: ask him first.
+   - **The name is cRust** (owner, 2026-12-24), changed everywhere people read it (DECISIONS "The name is written cRust" lists what stays). The store was published again with it on 2026-12-25 (his yes). The desktop app still says "Crust" until the next version: ask him first.
 2. **F141 client mode** is built (DECISIONS "F141"). It switches on with two settings only he can make (docs/setup-client-mode.md). When he
    says "done": the editor has to be deployed once more (any merge to main does it), then check that he still gets the builder and that
    People shows him as owner. Code: `apps/admin/src/client/`, `server/people.ts`, `server/client.ts`.
@@ -121,6 +116,7 @@ The main session's model per feature. Helpers always run on Sonnet 5.6 (CLAUDE.m
 ## Where things stand
 
 - **main** has everything through F151; F152 comes with the PR from this branch. **One PR per feature**; the session branch is brought up to date from main after each merge.
+- **The three public sites** were published and checked live on 2026-12-28 with their own addresses and security headers (DECISIONS 2026-12-28).
 - **Merge and publish are automatic** since 2026-11-11 (`automerge.yml`; label a PR `hold` to stop it).
 - **Live site** https://crust-site.pages.dev. **Admin** https://crust-admin.hahostudio.id (main; behind Cloudflare Access, don't change that). Preview of the session
   branch: https://ccr-d50f7e80-weuq18.crust-admin.pages.dev (can't save).
