@@ -4,6 +4,7 @@ User-visible changes, newest first, in plain language.
 
 ## Unreleased
 
+- **No visitor counter on the public sites (2026-12-28).** Cloudflare was adding one to the pages of cRust's website, template store and downloads page. It no longer does.
 - **The website opens quickly on every device (2026-12-28).** crust.hahostudio.id froze for some seconds on devices without a graphics card. They now get a still picture of the same background; everywhere else it moves as before, and starts once the page is on screen.
 - **The public sites have their own addresses (2026-12-28).** cRust is at crust.hahostudio.id, its templates at crust-store.hahostudio.id and its downloads at crust-dl.hahostudio.id. Search engines and shared links now get those addresses, a shared store link shows a picture, and the sites can't be shown inside someone else's page. "See a site made with cRust" on the home page opens the Showcase template's page.
 - **Photos beside their details (2026-12-25, F152).** The grid stays on the left and the photo you press opens beside it: what it shows, where it is used, what stays in view, and delete. On a phone you see the grid first, then the photo. New tabs show only the photos without a description, the ones you don't use, or your logos.

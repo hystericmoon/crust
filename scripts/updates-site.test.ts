@@ -8,7 +8,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { parse } from "yaml";
-import { SECURITY_HEADERS } from "./site-headers.mjs";
+import { PAGES_AS_THEY_ARE, SECURITY_HEADERS } from "./site-headers.mjs";
 import { builtFiles, DOWNLOADS_URL, filesUrl, releaseFor, updatesSite, type BuiltFile } from "./updates-site";
 
 const RELEASE = { version: "0.2.0", date: "2026-11-02", notes: ["Faster publishing.", "Photos <b>fixed</b> & tidier."] };
@@ -105,6 +105,7 @@ describe("updates site: the feed", () => {
       // The installers are not copied into the Pages folder (too big for it).
       expect(existsSync(join(out, version))).toBe(false);
       expect(readFileSync(join(out, "_headers"), "utf8")).toContain("/updates/*\n  Cache-Control: no-cache");
+      expect(readFileSync(join(out, "_headers"), "utf8")).toContain(PAGES_AS_THEY_ARE);
       for (const h of SECURITY_HEADERS) expect(readFileSync(join(out, "_headers"), "utf8")).toContain(`  ${h}\n`);
       expect(readFileSync(join(out, "robots.txt"), "utf8")).toContain(`${DOWNLOADS_URL}/sitemap.xml`);
       expect(readFileSync(join(out, "sitemap.xml"), "utf8")).toContain(`<loc>${DOWNLOADS_URL}/</loc>`);

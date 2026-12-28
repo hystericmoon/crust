@@ -196,7 +196,8 @@ describe("home page: files", () => {
     expect(headers.startsWith("/*\n")).toBe(true);
     for (const h of [...SECURITY_HEADERS, "Content-Security-Policy: default-src 'self'"]) expect(headers).toContain(`  ${h}`);
     // Cloudflare adds its visitor counter to any page without "no-transform"; the rule above blocks it with a console error.
-    for (const l of listed) expect(headers, l).toContain(`\n${new URL(l).pathname}\n  Cache-Control: public, max-age=0, must-revalidate, no-transform\n`);
+    for (const path of ["/", "/*/"]) expect(headers).toContain(`\n${path}\n  Cache-Control: public, max-age=0, must-revalidate, no-transform\n`);
+    for (const l of listed) expect(l.endsWith("/"), l).toBe(true);
   });
 
   it("offers the installers of the app's current version", () => {

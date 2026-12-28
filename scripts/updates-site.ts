@@ -25,7 +25,7 @@ import { mkdir, readdir, readFile, writeFile } from "node:fs/promises";
 import { basename, join, relative } from "node:path";
 import { fileURLToPath } from "node:url";
 import { isDeepStrictEqual } from "node:util";
-import { DOWNLOADS_URL, headersFile } from "./site-headers.mjs";
+import { DOWNLOADS_URL, headersFile, PAGES_AS_THEY_ARE } from "./site-headers.mjs";
 
 export { DOWNLOADS_URL };
 /** Where the installers live for a version: that version's GitHub release. */
@@ -197,7 +197,7 @@ export const siteFiles = (index: string): [string, string][] => [
   ["robots.txt", `User-agent: *\nAllow: /\nSitemap: ${DOWNLOADS_URL}/sitemap.xml\n`],
   ["sitemap.xml", `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>${DOWNLOADS_URL}/</loc></url></urlset>\n`],
   // The feed must never be cached for long, or people get updates late.
-  ["_headers", headersFile([], "/updates/*\n  Cache-Control: no-cache\n")],
+  ["_headers", headersFile([], PAGES_AS_THEY_ARE + "/updates/*\n  Cache-Control: no-cache\n")],
 ];
 
 async function main(argv: string[]) {

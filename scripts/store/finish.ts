@@ -6,7 +6,7 @@
  */
 import { copyFile, readdir, readFile, writeFile } from "node:fs/promises";
 import { join } from "node:path";
-import { headersFile, websiteJsonLd } from "../site-headers.mjs";
+import { headersFile, PAGES_AS_THEY_ARE, websiteJsonLd } from "../site-headers.mjs";
 import { ROOT } from "./load";
 import { DEMOS_DIR } from "./demos";
 import { SHARE_IMAGE, STORE_URL } from "./model";
@@ -23,7 +23,7 @@ export async function finishStore(dir: string): Promise<number> {
   const pages = ((await readdir(dir, { recursive: true })) as string[]).map((p) => p.replaceAll("\\", "/")).filter((p) => p.endsWith(".html") && !p.startsWith(`${DEMOS_DIR}/`));
   for (const path of pages) await writeFile(join(dir, path), finishPage(await readFile(join(dir, path), "utf8"), path));
   await copyFile(join(ROOT, "store", SHARE_IMAGE), join(dir, SHARE_IMAGE));
-  await writeFile(join(dir, "_headers"), headersFile());
+  await writeFile(join(dir, "_headers"), headersFile([], PAGES_AS_THEY_ARE));
   return pages.length;
 }
 

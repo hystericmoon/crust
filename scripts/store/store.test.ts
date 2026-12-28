@@ -3,7 +3,8 @@
  * pages written from it, the pictures, the catalogue for the app, and the
  * "Publish store" workflow.
  */
-import { readFileSync, existsSync, readdirSync } from "node:fs";
+import { existsSync, mkdtempSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { parse } from "yaml";
 import { describe, expect, it } from "vitest";
@@ -11,7 +12,8 @@ import { parseMediaIndex } from "@crust/blocks";
 import { readCatalogue, STORE_CATALOGUE_ADDRESS, STORE_CATALOGUE_URL } from "../../apps/admin/src/templates/catalogue";
 import { readSiteContent, renderSite } from "../../packages/render/src/site";
 import { DOWNLOADS_URL } from "../updates-site";
-import { finishPage } from "./finish";
+import { finishPage, finishStore } from "./finish";
+import { PAGES_AS_THEY_ARE } from "../site-headers.mjs";
 import { loadStore, ROOT, storeContentFiles } from "./load";
 import {
   CATALOGUE_FILE,
@@ -205,6 +207,13 @@ describe("the store's pages", () => {
     const block = JSON.parse(/<script type="application\/ld\+json">(.*?)<\/script>/.exec(page)![1]!);
     expect(block).toMatchObject({ "@type": "WebSite", name: "cRust Store", url: "https://crust-store.hahostudio.id/", publisher: { name: "Haho Studio", url: "https://hahostudio.id/" } });
     expect(finishPage("<head></head>", "help/index.html")).toBe("<head></head>");
+  });
+
+  it("asks Cloudflare not to add its visitor counter to the pages", async () => {
+    const dir = mkdtempSync(join(tmpdir(), "crust-store-"));
+    writeFileSync(join(dir, "index.html"), "<head></head>");
+    await finishStore(dir);
+    expect(readFileSync(join(dir, "_headers"), "utf8")).toContain(PAGES_AS_THEY_ARE);
   });
 
   it("is committed as written (run npm run build:store after changing the list or a template)", () => {

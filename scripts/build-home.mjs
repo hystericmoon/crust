@@ -5,7 +5,7 @@ import { createHash } from "node:crypto";
 import { cpSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { HOME, writePages } from "./home-pages.mjs";
-import { headersFile, websiteJsonLd } from "./site-headers.mjs";
+import { headersFile, PAGES_AS_THEY_ARE, websiteJsonLd } from "./site-headers.mjs";
 
 const out = process.argv[2] ?? "dist/home";
 rmSync(out, { recursive: true, force: true });
@@ -29,8 +29,5 @@ writeFileSync(join(out, "robots.txt"), `User-agent: *\nAllow: /\nSitemap: ${HOME
 const addresses = pages.filter((p) => p !== "404.html").map((p) => `${HOME}/${p.replace(/index\.html$/, "")}`);
 writeFileSync(join(out, "sitemap.xml"), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${addresses.map((a) => `<url><loc>${a}</loc></url>`).join("")}</urlset>\n`);
 const csp = "Content-Security-Policy: default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'";
-// "no-transform" on each page stops Cloudflare adding its visitor counter to it: cRust collects no visitor numbers, and the
-// rule above would block the script anyway, with an error in the console.
-const asIs = addresses.map((a) => `${new URL(a).pathname}\n  Cache-Control: public, max-age=0, must-revalidate, no-transform\n`).join("");
-writeFileSync(join(out, "_headers"), headersFile([csp], asIs + "/fonts/*\n  Cache-Control: public, max-age=31536000, immutable\n"));
+writeFileSync(join(out, "_headers"), headersFile([csp], PAGES_AS_THEY_ARE + "/fonts/*\n  Cache-Control: public, max-age=31536000, immutable\n"));
 console.log(`Home page: ${out} (${pages.length} pages)`);
