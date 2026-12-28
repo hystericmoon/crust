@@ -206,14 +206,15 @@ describe("the store's pages", () => {
     expect(page).toContain(`<meta name="twitter:image" content="${STORE_URL}/${SHARE_IMAGE}">`);
     const block = JSON.parse(/<script type="application\/ld\+json">(.*?)<\/script>/.exec(page)![1]!);
     expect(block).toMatchObject({ "@type": "WebSite", name: "cRust Store", url: "https://crust-store.hahostudio.id/", publisher: { name: "Haho Studio", url: "https://hahostudio.id/" } });
-    expect(finishPage("<head></head>", "help/index.html")).toBe("<head></head>");
+    expect(finishPage("<head></head>", "help/index.html")).toBe('<head><link rel="icon" href="/icon.svg" type="image/svg+xml">\n</head>');
   });
 
-  it("asks Cloudflare not to add its visitor counter to the pages", async () => {
+  it("asks Cloudflare not to add its visitor counter to the pages, and brings the cRust icon", async () => {
     const dir = mkdtempSync(join(tmpdir(), "crust-store-"));
     writeFileSync(join(dir, "index.html"), "<head></head>");
     await finishStore(dir);
     expect(readFileSync(join(dir, "_headers"), "utf8")).toContain(PAGES_AS_THEY_ARE);
+    expect(readFileSync(join(dir, "icon.svg"), "utf8")).toBe(readFileSync("brand/logo/icon-small.svg", "utf8"));
   });
 
   it("is committed as written (run npm run build:store after changing the list or a template)", () => {
