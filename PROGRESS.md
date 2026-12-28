@@ -7,7 +7,7 @@ entry to docs/archive/progress-history.md.
 ## Current
 
 - **2026-12-28, the three public sites use their own addresses** (crust, crust-store and crust-dl at hahostudio.id), with sharing tags, a sharing picture for the store and
-  security headers on all three. Built and checked, **not published yet**: needs his yes, then Actions -> Publish home, Publish store, Publish downloads page. **Next:** F155.
+  security headers on all three. Published with his yes and checked live. **To try:** paste a store link in a chat and look at the picture. **Next:** F155.
 - **2026-12-25, F152: Photos are a grid beside the chosen photo.** **To try:** open Photos, press a few, look at the tabs. Add two or three photos at once, write what the
   first one shows and press "Save and next"; then the same once on a phone. **Next:** F155, the home page in lime and black, then F153.
 - **2026-12-25, his two asks:** "Pause motion" moved from the header to the footer, on every page of the home site; the store is published again as cRust. **Next:** his save and publish for F139.
