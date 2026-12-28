@@ -8,7 +8,7 @@ compatibility_date = "2026-10-01"
 # Filled in by the deploy workflow from store/list.json "checkout".
 PROVIDER = ""
 MODE = ""
-STORE_URL = "https://crust-store.pages.dev"
+STORE_URL = "https://crust-store.hahostudio.id"
 
 [[kv_namespaces]]
 binding = "FILES"

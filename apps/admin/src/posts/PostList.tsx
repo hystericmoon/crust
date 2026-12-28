@@ -349,7 +349,7 @@ function BlogSettingsForm({ blog, githubOn, onSaved }: { blog: BlogSettings; git
         <Textarea className={field} label="Intro (optional)" rows={2} maxLength={postLimits.intro} value={intro} onChange={setIntro} />
         <div className="flex flex-wrap items-center gap-3">
           <Button type="submit" disabled={!changed || !githubOn}>Save blog page</Button>
-          {!githubOn ? <span className="text-body-regular text-text-secondary">Saving works on crust-admin.pages.dev.</span> : null}
+          {!githubOn ? <span className="text-body-regular text-text-secondary">Saving works on crust-admin.hahostudio.id.</span> : null}
         </div>
         <p className="text-body-medium text-text-primary " role="status">{status}</p>
       </form>

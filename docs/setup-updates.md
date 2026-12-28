@@ -58,13 +58,16 @@ run, because Mac minutes count 10×), so it's only done for a release.
 
 When it's green:
 
-- The download page is at **https://crust-downloads.pages.dev** (a free
-  Cloudflare Pages site; the first run creates it).
+- The download page is at **https://crust-dl.hahostudio.id** (the free
+  Cloudflare Pages project `crust-downloads`).
 - Everyone with cRust gets the new version within a day: it downloads in
   the background, a short note says it's ready, and it installs the next
   time cRust opens (or straight away with **Restart now**). Sites are
   never touched by an update.
 
-If the run stops at "Check the update address", Cloudflare gave the site
-a slightly different address; the message says which. Add the variable
-`CRUST_UPDATE_FEED` with the address it shows and run it again.
+If the run stops at "Check the update address", the address the app
+asks (crust-dl.hahostudio.id) isn't connected to the `crust-downloads`
+project. Connect it in Cloudflare under **Custom domains** and run it again.
+
+To change only the download page (not the app), run **Actions** → **Publish
+downloads page**. It keeps the version that is out exactly as it is.

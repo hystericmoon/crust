@@ -5,6 +5,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { parse } from "yaml";
+import { SECURITY_HEADERS } from "./site-headers.mjs";
 
 const PAGE = "home/page";
 const html = readFileSync(`${PAGE}/index.html`, "utf8");
@@ -31,12 +32,12 @@ describe("home page: words and links", () => {
     expect(html).toContain('href="/download/">Download cRust</a>');
   });
 
-  it("only links to its own pages, the example site and parts of itself", () => {
+  it("only links to its own pages and parts of itself", () => {
     const links = [...html.matchAll(/<a [^>]*href="([^"]+)"/g)].map((m) => m[1]!);
     expect(links.length).toBeGreaterThan(8);
     for (const href of links) {
       if (href.startsWith("#")) expect(html, href).toContain(`id="${href.slice(1)}"`);
-      else expect(href).toMatch(/^(\/|\/(templates|help|licence|download)\/|https:\/\/crust-showcase\.pages\.dev)$/);
+      else expect(href).toMatch(/^\/((templates|help|licence|download|templates\/showcase)\/)?$/);
     }
   });
 
@@ -101,7 +102,7 @@ describe("home page: files", () => {
     expect(pages).toHaveLength(store.length + 6);
     for (const { id } of store) {
       expect(read("templates/index.html"), id).toContain(`href="/templates/${id}/"`);
-      expect(read(`templates/${id}/index.html`), id).toContain(`https://crust-store.pages.dev/demos/${id}/`);
+      expect(read(`templates/${id}/index.html`), id).toContain(`https://crust-store.hahostudio.id/demos/${id}/`);
       expect(read("sitemap.xml"), id).toContain(`/templates/${id}/</loc>`);
     }
   });
@@ -123,6 +124,26 @@ describe("home page: files", () => {
       expect(page, f).not.toMatch(/\bCrust\b(?!_)/);
       for (const [tag] of page.matchAll(/<img [^>]*>/g)) expect(tag).toMatch(/ alt="/);
     }
+  });
+
+  it("names its own address and nothing at pages.dev, and sends the security headers", () => {
+    const own = "https://crust.hahostudio.id";
+    for (const f of pages) {
+      const page = read(f);
+      expect(page, f).toContain(`<link rel="canonical" href="${own}/`);
+      expect(page, f).toContain(`<meta property="og:url" content="${own}/`);
+      for (const tag of ['property="og:site_name" content="cRust"', 'property="og:type" content="website"', 'name="twitter:card" content="summary_large_image"']) expect(page, f).toContain(tag);
+      expect(page, f).not.toContain("pages.dev");
+    }
+    const block = JSON.parse(/<script type="application\/ld\+json">(.*?)<\/script>/.exec(read("index.html"))![1]!);
+    expect(block).toMatchObject({ "@type": "WebSite", name: "cRust", url: `${own}/`, publisher: { name: "Haho Studio", url: "https://hahostudio.id/" } });
+    expect(read("robots.txt")).toContain(`Sitemap: ${own}/sitemap.xml`);
+    const listed = [...read("sitemap.xml").matchAll(/<loc>(.*?)<\/loc>/g)].map((m) => m[1]!);
+    expect(listed).toHaveLength(pages.length - 1);
+    for (const l of listed) expect(l.startsWith(`${own}/`), l).toBe(true);
+    const headers = read("_headers");
+    expect(headers.startsWith("/*\n")).toBe(true);
+    for (const h of [...SECURITY_HEADERS, "Content-Security-Policy: default-src 'self'"]) expect(headers).toContain(`  ${h}`);
   });
 
   it("offers the installers of the app's current version", () => {

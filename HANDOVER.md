@@ -13,7 +13,12 @@ message the owner asked for every time). Content JSON: `crust-content-format`.
 The message after every `/clear` stays the same: "Read HANDOVER.md on
 branch <branch> and continue".
 
-Last updated: 2026-12-25 (F152, Photos, done); branch `ccr-d50f7e80-weuq18`.
+Last updated: 2026-12-28 (own addresses and security headers; F152 done); branch `ccr-d50f7e80-weuq18`.
+
+## Waiting for his yes: publish the three public sites (2026-12-28)
+
+Own addresses, sharing tags and security headers are built (DECISIONS 2026-12-28) but live only after Actions -> Publish home, Publish store and Publish downloads page, run on `main`.
+The downloads page then also says "cRust" instead of "Crust". After each, check the live `_headers`, robots.txt and sitemap.xml.
 
 ## Next to build: F155, the home page in lime and black (F150 dashboard, F151 Pages and Posts, F152 Photos are done)
 
@@ -44,7 +49,7 @@ Last updated: 2026-12-25 (F152, Photos, done); branch `ccr-d50f7e80-weuq18`.
    - After F139: guide him one step at a time through docs/setup-client-mode.md (item 2), waiting for his "ok" after each.
    - **Admin redesign (F142 to F149) and the end-to-end test are done** (DECISIONS "End-to-end test"; `npm run check:e2e`). He got a list of eight
      steps to try himself. Claude ran all eight on a copy (`scripts/e2e/checklist.ts`) and fixed two things; he hasn't said he tested any step yet. Record a Pass only when he says he tested it.
-   - **Home page and inner pages are live** (published and checked 2026-12-24: all 20 pages, and a wrong address gives "Page not found"): https://crust-home.pages.dev. Nothing left to
+   - **Home page and inner pages are live** (published and checked 2026-12-24: all 20 pages, and a wrong address gives "Page not found"): https://crust.hahostudio.id. Nothing left to
      do there except wait for his notes.
    - Home page code: `home/page`, `scripts/home-pages.mjs`, `scripts/build-home.mjs`; tests `scripts/home-site.test.ts`. Run "Publish home"
      again after a new desktop version or template. Not tried on a real older phone. DECISIONS "Home page redesign".
@@ -117,10 +122,10 @@ The main session's model per feature. Helpers always run on Sonnet 5.6 (CLAUDE.m
 
 - **main** has everything through F151; F152 comes with the PR from this branch. **One PR per feature**; the session branch is brought up to date from main after each merge.
 - **Merge and publish are automatic** since 2026-11-11 (`automerge.yml`; label a PR `hold` to stop it).
-- **Live site** https://crust-site.pages.dev. **Admin** https://crust-admin.pages.dev (main). Preview of the session
+- **Live site** https://crust-site.pages.dev. **Admin** https://crust-admin.hahostudio.id (main; behind Cloudflare Access, don't change that). Preview of the session
   branch: https://ccr-d50f7e80-weuq18.crust-admin.pages.dev (can't save).
-- **Downloads** https://crust-downloads.pages.dev (0.1.3; installers on GitHub releases because Pages refuses files over 25 MiB).
-- **Store** (F063-F068) is free: https://crust-store.pages.dev. All templates are free (`store/list.json`), one Licence page.
+- **Downloads** https://crust-dl.hahostudio.id (0.1.3; installers on GitHub releases because Pages refuses files over 25 MiB).
+- **Store** (F063-F068) is free: https://crust-store.hahostudio.id. All templates are free (`store/list.json`), one Licence page.
 - **Repository is public** since 2026-11-03 (free CI). Never commit paid template files while public (DECISIONS "Repository public for now").
 - **Free first (owner, 2026-11-11):** no budget for a domain, app signing or payments; those rows are parked in BLOCKED.md.
 - **Desktop app**: a fresh download needs "Open Anyway" once (no Apple Developer ID; $99/year, his call). Mac launch test:

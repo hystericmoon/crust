@@ -109,7 +109,7 @@ const SCREENS = [
   { id: "S37", area: 4, title: "New post dialog", hash: "/#/posts", wait: "#posts-h", steps: [{ click: 'button:has-text("New post")' }, { waitFor: "#new-post" }] },
   { id: "S38", area: 4, title: "Blog page settings", shares: "S36", note: "The Blog page is a card on the Posts screen, not a dialog as the inventory says." },
   { id: "S39", area: 4, title: "Post editor (sample post)", hash: "/#/post?slug=audit-post", post: SAMPLE_POST, builder: true, steps: [] },
-  { id: "S40", area: 4, title: "Saving works on crust-admin.pages.dev note", shares: "S36", note: "The note shows in the Blog page card when GitHub saving is off, the offline state of every S36 capture." },
+  { id: "S40", area: 4, title: "Saving works on crust-admin.hahostudio.id note", shares: "S36", note: "The note shows in the Blog page card when GitHub saving is off, the offline state of every S36 capture." },
   { id: "S41", area: 4, title: "Post held, not saved (validation)", notReached: "Needs a post with missing required fields and a save press; the capture seeds only a complete sample post." },
 
   // Area 5: Media.

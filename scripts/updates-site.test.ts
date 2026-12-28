@@ -8,7 +8,8 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { parse } from "yaml";
-import { builtFiles, filesUrl, releaseFor, updatesSite, type BuiltFile } from "./updates-site";
+import { SECURITY_HEADERS } from "./site-headers.mjs";
+import { builtFiles, DOWNLOADS_URL, filesUrl, releaseFor, updatesSite, type BuiltFile } from "./updates-site";
 
 const RELEASE = { version: "0.2.0", date: "2026-11-02", notes: ["Faster publishing.", "Photos <b>fixed</b> & tidier."] };
 const MAC: BuiltFile = { path: "/b/macos/Crust.app.tar.gz", name: "Crust.app.tar.gz", signature: "c2lnLW1hYw==" };
@@ -103,7 +104,11 @@ describe("updates site: the feed", () => {
       expect(latest.platforms["darwin-aarch64"].url).toBe(`${filesUrl(version)}/Crust.app.tar.gz`);
       // The installers are not copied into the Pages folder (too big for it).
       expect(existsSync(join(out, version))).toBe(false);
-      expect(readFileSync(join(out, "_headers"), "utf8")).toContain("Cache-Control: no-cache");
+      expect(readFileSync(join(out, "_headers"), "utf8")).toContain("/updates/*\n  Cache-Control: no-cache");
+      for (const h of SECURITY_HEADERS) expect(readFileSync(join(out, "_headers"), "utf8")).toContain(`  ${h}\n`);
+      expect(readFileSync(join(out, "robots.txt"), "utf8")).toContain(`${DOWNLOADS_URL}/sitemap.xml`);
+      expect(readFileSync(join(out, "sitemap.xml"), "utf8")).toContain(`<loc>${DOWNLOADS_URL}/</loc>`);
+      expect(readFileSync(join(out, "index.html"), "utf8")).toContain(`<link rel="canonical" href="${DOWNLOADS_URL}/">`);
       expect(readFileSync(join(out, "index.html"), "utf8")).toContain("Download cRust");
     });
   }, 30_000);
@@ -176,5 +181,41 @@ describe("updates site: the Make update key workflow", () => {
     // The same tool version as the app's build.
     const lock = JSON.parse(readFileSync("package-lock.json", "utf8"));
     expect(keyFlow.env.TAURI_CLI_VERSION).toBe(lock.packages["node_modules/@tauri-apps/cli"].version);
+  });
+});
+
+describe("refreshing the downloads site without a new version (Publish downloads page)", () => {
+  const { version } = JSON.parse(readFileSync("crates/crust-desktop/tauri.conf.json", "utf8"));
+  const release = releaseFor(JSON.parse(readFileSync("crates/crust-desktop/whats-new.json", "utf8")), version);
+  const names = ["Crust.app.tar.gz", `Crust_${version}_universal.dmg`, `Crust_${version}_x64-setup.exe`, `Crust_${version}_amd64.AppImage`, `Crust_${version}_amd64.deb`];
+  const { latest, index } = updatesSite(names.map((name) => ({ path: "", name, signature: /tar|exe|App/.test(name) ? `sig-${name}` : undefined })), release);
+  const refresh = (feed: string) => {
+    const dir = mkdtempSync(join(tmpdir(), "crust-refresh-"));
+    writeFileSync(join(dir, "latest.json"), feed);
+    const run = spawnSync("npx", ["tsx", "scripts/updates-site.ts", "--refresh", join(dir, "latest.json"), join(dir, "out")], { encoding: "utf8", env: { ...process.env, GITHUB_REPOSITORY: "", CRUST_FILES_URL: "" } });
+    return { run, out: join(dir, "out") };
+  };
+
+  it("puts the feed back exactly as it was, with the same downloads", () => {
+    const feed = JSON.stringify(latest); // written differently from how this script writes it
+    const { run, out } = refresh(feed);
+    expect(run.status, run.stderr).toBe(0);
+    expect(readFileSync(join(out, "updates/latest.json"), "utf8")).toBe(feed);
+    expect(readFileSync(join(out, "index.html"), "utf8")).toBe(index);
+  }, 30_000);
+
+  it("writes nothing when another version is out", () => {
+    const { run, out } = refresh(JSON.stringify({ ...latest, version: "9.9.9" }));
+    expect(run.status).toBe(1);
+    expect(existsSync(out)).toBe(false);
+  }, 30_000);
+
+  it("is started by hand only and can't run beside a release", () => {
+    const wf = parse(readFileSync(".github/workflows/publish-downloads.yml", "utf8"));
+    expect(Object.keys(wf.on)).toEqual(["workflow_dispatch"]);
+    expect(wf.permissions).toEqual({ contents: "read" });
+    expect(wf.concurrency.group).toBe("desktop-release");
+    expect(wf.env.DOWNLOADS_URL).toBe(DOWNLOADS_URL);
+    for (const s of wf.jobs.publish.steps) expect(s.run ?? "").not.toMatch(/\$\{\{/);
   });
 });

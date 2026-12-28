@@ -37,6 +37,7 @@ concurrency:
 
 env:
   DOWNLOADS_PROJECT: crust-downloads
+  DOWNLOADS_URL: https://crust-dl.hahostudio.id
   PRODUCTION_BRANCH: main
   WRANGLER_VERSION: 4.145.0
 
@@ -223,17 +224,17 @@ jobs:
             jq -c '.errors' project.json || true
             exit 1
           fi
-          echo "subdomain=$(jq -r '.result.subdomain' project.json)" >> "$GITHUB_OUTPUT"
+          echo "addresses=$(jq -c '[.result.subdomain] + (.result.domains // [])' project.json)" >> "$GITHUB_OUTPUT"
           rm project.json
 
       - name: Check the update address
         env:
-          SUBDOMAIN: ${{ steps.project.outputs.subdomain }}
+          ADDRESSES: ${{ steps.project.outputs.addresses }}
         run: |
-          actual="https://$SUBDOMAIN/updates/latest.json"
-          built_in="${CRUST_UPDATE_FEED:-https://crust-downloads.pages.dev/updates/latest.json}"
-          if [ "$actual" != "$built_in" ]; then
-            echo "::error::The app looks for updates at $built_in, but the downloads site is at $actual. Set the repository variable CRUST_UPDATE_FEED to $actual and run this again."
+          built_in="${CRUST_UPDATE_FEED:-$DOWNLOADS_URL/updates/latest.json}"
+          host="${built_in#https://}"
+          if ! echo "$ADDRESSES" | jq -e --arg host "${host%%/*}" 'index($host) != null' > /dev/null; then
+            echo "::error::The app looks for updates at $built_in, but the downloads site is only at $ADDRESSES. Connect that address to the project in Cloudflare (Custom domains) and run this again."
             exit 1
           fi
 
@@ -251,7 +252,7 @@ jobs:
           if gh release view "v$version" >/dev/null 2>&1; then
             gh release upload "v$version" $files --clobber
           else
-            gh release create "v$version" $files --target "$BUILT" --title "cRust $version" --notes "Installers and update files for cRust $version. The download page has what's new: https://crust-downloads.pages.dev"
+            gh release create "v$version" $files --target "$BUILT" --title "cRust $version" --notes "Installers and update files for cRust $version. The download page has what's new: $DOWNLOADS_URL"
           fi
 
       - name: Put together the downloads site
@@ -265,12 +266,10 @@ jobs:
             --project-name "$DOWNLOADS_PROJECT" --branch "$PRODUCTION_BRANCH" --commit-dirty=true
 
       - name: Write job summary
-        env:
-          SUBDOMAIN: ${{ steps.project.outputs.subdomain }}
         run: |
           {
             echo "### Downloads site updated"
             echo ""
-            echo "Download page: https://$SUBDOMAIN/"
+            echo "Download page: $DOWNLOADS_URL/"
             echo "Everyone with cRust gets this version the next time it checks (at most a day)."
           } >> "$GITHUB_STEP_SUMMARY"

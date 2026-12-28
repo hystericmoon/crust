@@ -11,6 +11,7 @@ import { parseMediaIndex } from "@crust/blocks";
 import { readCatalogue, STORE_CATALOGUE_ADDRESS, STORE_CATALOGUE_URL } from "../../apps/admin/src/templates/catalogue";
 import { readSiteContent, renderSite } from "../../packages/render/src/site";
 import { DOWNLOADS_URL } from "../updates-site";
+import { finishPage } from "./finish";
 import { loadStore, ROOT, storeContentFiles } from "./load";
 import {
   CATALOGUE_FILE,
@@ -27,6 +28,7 @@ import {
   storePages,
   storeSite,
   STORE_PROJECT,
+  SHARE_IMAGE,
   STORE_URL,
   templateFacts,
   type StoreTemplate,
@@ -194,6 +196,17 @@ describe("the store's pages", () => {
     expect(site.baseUrl).toBe(STORE_URL);
   });
 
+  it("shares links with its own picture, name and publisher, at its own address", () => {
+    const png = readFileSync(join(ROOT, "store", SHARE_IMAGE));
+    expect([png.readUInt32BE(16), png.readUInt32BE(20)]).toEqual([1200, 630]);
+    expect(storeSite([]).name).toBe("cRust Store");
+    const page = finishPage(`<head>\n<meta property="og:image" content="${STORE_URL}/${SHARE_IMAGE}">\n</head>`, "index.html");
+    expect(page).toContain(`<meta name="twitter:image" content="${STORE_URL}/${SHARE_IMAGE}">`);
+    const block = JSON.parse(/<script type="application\/ld\+json">(.*?)<\/script>/.exec(page)![1]!);
+    expect(block).toMatchObject({ "@type": "WebSite", name: "cRust Store", url: "https://crust-store.hahostudio.id/", publisher: { name: "Haho Studio", url: "https://hahostudio.id/" } });
+    expect(finishPage("<head></head>", "help/index.html")).toBe("<head></head>");
+  });
+
   it("is committed as written (run npm run build:store after changing the list or a template)", () => {
     const files = storeContentFiles(templates, loadStore().checkout);
     for (const [path, text] of files) expect(readFileSync(join(ROOT, "store/content", path), "utf8"), path).toBe(text);
@@ -294,7 +307,7 @@ describe("the Publish store workflow", () => {
   it("publishes to the crust-store project at the address the app knows", () => {
     expect(wf.env.STORE_PROJECT).toBe(STORE_PROJECT);
     expect(wf.env.STORE_URL).toBe(STORE_URL);
-    expect(step("Check the store's address").run).toContain('"https://$SUBDOMAIN" != "$STORE_URL"');
+    expect(step("Check the store's address").run).toContain('--arg host "${STORE_URL#https://}"');
     expect(step("Deploy to Cloudflare Pages").run).toContain("pages deploy dist/store");
     expect(wf.env.WRANGLER_VERSION).toMatch(/^\d+\.\d+\.\d+$/);
   });
@@ -302,7 +315,7 @@ describe("the Publish store workflow", () => {
   it("checks before it deploys: pages up to date, crust-publish, the catalogue, axe", () => {
     const names = steps.map((s) => s.name);
     const at = (n: string) => names.indexOf(n);
-    for (const n of ["Check the store's pages are up to date", "Check and finish the store (crust-publish)", "Write the catalogue for the app", "Accessibility check (stops the publish on serious issues)"]) {
+    for (const n of ["Check the store's pages are up to date", "Check and finish the store (crust-publish)", "Add the security headers and sharing tags", "Write the catalogue for the app", "Accessibility check (stops the publish on serious issues)"]) {
       expect(at(n), n).toBeGreaterThan(0);
       expect(at(n), n).toBeLessThan(at("Deploy to Cloudflare Pages"));
     }

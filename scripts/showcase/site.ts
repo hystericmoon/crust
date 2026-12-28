@@ -40,7 +40,7 @@ addPhotos(showcasePhotos);
 export const SITE_NAME = "Stillwater";
 export const BASE_URL = "https://crust-showcase.pages.dev";
 /** Where "Made with Crust" leads: the Crust home page. */
-export const CRUST_HOME = "https://crust-home.pages.dev";
+export const CRUST_HOME = "https://crust.hahostudio.id";
 export const look = { look: { id: "matte", variation: "oat" }, motion: "lively" } as const;
 
 /** The journeys, one photo each: the sideways gallery on Home. */

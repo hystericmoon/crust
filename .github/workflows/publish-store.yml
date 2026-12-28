@@ -26,7 +26,7 @@ concurrency:
 env:
   STORE_PROJECT: crust-store
   # The app reads the catalogue here (apps/admin/src/templates/catalogue.ts).
-  STORE_URL: https://crust-store.pages.dev
+  STORE_URL: https://crust-store.hahostudio.id
   PRODUCTION_BRANCH: main
   WRANGLER_VERSION: 4.145.0
 
@@ -76,16 +76,16 @@ jobs:
             jq -c '.errors' project.json || true
             exit 1
           fi
-          echo "subdomain=$(jq -r '.result.subdomain' project.json)" >> "$GITHUB_OUTPUT"
+          echo "addresses=$(jq -c '[.result.subdomain] + (.result.domains // [])' project.json)" >> "$GITHUB_OUTPUT"
           rm project.json
 
       # The app looks for the catalogue at STORE_URL, so the store must be there.
       - name: Check the store's address
         env:
-          SUBDOMAIN: ${{ steps.project.outputs.subdomain }}
+          ADDRESSES: ${{ steps.project.outputs.addresses }}
         run: |
-          if [ "https://$SUBDOMAIN" != "$STORE_URL" ]; then
-            echo "::error::Cloudflare gave the store https://$SUBDOMAIN, but the app looks for it at $STORE_URL. Nothing was published; ask Claude to change the store's address in the app and here."
+          if ! echo "$ADDRESSES" | jq -e --arg host "${STORE_URL#https://}" 'index($host) != null' > /dev/null; then
+            echo "::error::$STORE_URL isn't connected to the store in Cloudflare (it has $ADDRESSES), but the app looks for the store there. Nothing was published; connect it under the project's Custom domains."
             exit 1
           fi
 
@@ -119,6 +119,9 @@ jobs:
 
       - name: Check and finish the store (crust-publish)
         run: cargo run -q -p crust-publish -- dist/store --base-url "$STORE_URL" --media store/content/media --photo-cache .crust-cache/photos --fonts packages/blocks/fonts
+
+      - name: Add the security headers and sharing tags
+        run: npx tsx scripts/store/finish.ts dist/store
 
       - name: Build the store's search index (Pagefind)
         run: npx pagefind --site dist/store

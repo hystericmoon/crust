@@ -279,7 +279,7 @@ export function MediaPanel({ addRef, headingRef }: { addRef?: RefObject<AddPhoto
       {media.status === "error" ? (
         <Problem onRetry={() => void loadMedia(true)}>{media.error}</Problem>
       ) : media.status === "off" ? (
-        <p className={note}>The photo library needs saving to be switched on, which works on crust-admin.pages.dev.</p>
+        <p className={note}>The photo library needs saving to be switched on, which works on crust-admin.hahostudio.id.</p>
       ) : !loaded ? (
         <p role="status" className={note}>Loading your photos…</p>
       ) : !items.length ? (

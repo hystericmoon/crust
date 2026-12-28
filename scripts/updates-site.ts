@@ -13,14 +13,21 @@
  *
  *   npx tsx scripts/updates-site.ts <built files folder> <out folder>
  *
+ *   npx tsx scripts/updates-site.ts --refresh <latest.json> <out folder>
+ *
+ * The second form only refreshes the site around a version that is already out
+ * (the "Publish downloads page" workflow): the feed is kept exactly as it is.
+ *
  * The version comes from crates/crust-desktop/tauri.conf.json and what's new
  * from crates/crust-desktop/whats-new.json, which must have an entry for it.
  */
 import { mkdir, readdir, readFile, writeFile } from "node:fs/promises";
 import { basename, join, relative } from "node:path";
 import { fileURLToPath } from "node:url";
+import { isDeepStrictEqual } from "node:util";
+import { DOWNLOADS_URL, headersFile } from "./site-headers.mjs";
 
-export const DOWNLOADS_URL = "https://crust-downloads.pages.dev";
+export { DOWNLOADS_URL };
 /** Where the installers live for a version: that version's GitHub release. */
 export const filesUrl = (version: string, repository = "hystericmoon/crust") => `https://github.com/${repository}/releases/download/v${version}`;
 
@@ -121,6 +128,7 @@ function indexPage(release: Release, downloads: UpdatesSite["downloads"]): strin
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Download cRust</title>
   <meta name="description" content="Download the cRust app for Mac, Windows and Linux.">
+  <link rel="canonical" href="${DOWNLOADS_URL}/">
   <style>
     body { margin: 0; background: #f6f6f7; color: #18181b; font: 16px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; }
     main { max-width: 40rem; margin: 0 auto; padding: 48px 16px; }
@@ -175,20 +183,39 @@ export async function builtFiles(dir: string): Promise<BuiltFile[]> {
   return files;
 }
 
+/** The built files behind a feed that is already out, by the names the release has. Their paths are empty: nothing is copied. */
+export function releasedFiles(feed: UpdatesSite["latest"]): BuiltFile[] {
+  const signed = new Map(Object.values(feed.platforms).map((p) => [decodeURIComponent(basename(p.url)), p.signature]));
+  const file = (name: string): BuiltFile => ({ path: "", name, signature: signed.get(name) });
+  const v = feed.version;
+  return ["Crust.app.tar.gz", `Crust_${v}_universal.dmg`, `Crust_${v}_x64-setup.exe`, `Crust_${v}_amd64.AppImage`, `Crust_${v}_amd64.deb`].map(file);
+}
+
+/** Everything on the site besides the feed. */
+export const siteFiles = (index: string): [string, string][] => [
+  ["index.html", index],
+  ["robots.txt", `User-agent: *\nAllow: /\nSitemap: ${DOWNLOADS_URL}/sitemap.xml\n`],
+  ["sitemap.xml", `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>${DOWNLOADS_URL}/</loc></url></urlset>\n`],
+  // The feed must never be cached for long, or people get updates late.
+  ["_headers", headersFile([], "/updates/*\n  Cache-Control: no-cache\n")],
+];
+
 async function main(argv: string[]) {
-  const [input, output] = argv;
-  if (!input || !output) throw new Error("Usage: tsx scripts/updates-site.ts <built files folder> <out folder>");
+  const refresh = argv[0] === "--refresh";
+  const [input, output] = refresh ? argv.slice(1) : argv;
+  if (!input || !output) throw new Error("Usage: tsx scripts/updates-site.ts <built files folder> <out folder>, or --refresh <latest.json> <out folder>");
   const root = join(fileURLToPath(import.meta.url), "../..");
   const conf = JSON.parse(await readFile(join(root, "crates/crust-desktop/tauri.conf.json"), "utf8")) as { version: string };
   const release = releaseFor(JSON.parse(await readFile(join(root, "crates/crust-desktop/whats-new.json"), "utf8")), conf.version);
+  const feedText = refresh ? await readFile(input, "utf8") : null;
   const repository = process.env.GITHUB_REPOSITORY || undefined;
-  const site = updatesSite(await builtFiles(input), release, process.env.CRUST_FILES_URL || filesUrl(release.version, repository));
+  const site = updatesSite(feedText ? releasedFiles(JSON.parse(feedText)) : await builtFiles(input), release, process.env.CRUST_FILES_URL || filesUrl(release.version, repository));
+  // A refresh must not change what installed apps are told: same version, same files, same signatures.
+  if (feedText && !isDeepStrictEqual(JSON.parse(feedText), site.latest)) throw new Error(`The feed that is out doesn't match version ${release.version} in this repository, so nothing was written. Release that version first.`);
   await mkdir(join(output, "updates"), { recursive: true });
   // The installers aren't copied here: the workflow puts them on the version's GitHub release.
-  await writeFile(join(output, "updates/latest.json"), `${JSON.stringify(site.latest, null, 2)}\n`);
-  await writeFile(join(output, "index.html"), site.index);
-  // The feed must never be cached for long, or people get updates late.
-  await writeFile(join(output, "_headers"), "/updates/*\n  Cache-Control: no-cache\n");
+  await writeFile(join(output, "updates/latest.json"), feedText ?? `${JSON.stringify(site.latest, null, 2)}\n`);
+  for (const [path, text] of siteFiles(site.index)) await writeFile(join(output, path), text);
   console.log(`Downloads site for cRust ${release.version} in ${relative(process.cwd(), output) || "."}: ${site.downloads.map((d) => d.label).join(", ")}; updates for ${Object.keys(site.latest.platforms).join(", ") || "nothing (no update key)"}.`);
 }
 

@@ -17,14 +17,16 @@
 import { readTemplate, type MediaItem, type Page, type RichText, type Site, type Template, config } from "@crust/blocks";
 import { kit, type Block } from "../starter-templates/kit";
 import { lookTokens } from "../starter-templates/starter";
-import { DOWNLOADS_URL } from "../updates-site";
+import { DOWNLOADS_URL, STORE_URL } from "../site-headers.mjs";
 import { demoPath } from "./demos";
 import { buyLinkProblem, checkoutLine, checkoutUrl, readCheckout, testNote, THANKS_PATH, type Checkout } from "./checkout";
 import { buyLegalLine, legalPages, LICENCE_PATH, REFUNDS_PATH, TERMS_PATH } from "./legal";
 
 export const STORE_FORMAT = "crust-store";
 /** The store's own address: its free Cloudflare Pages project, "crust-store". */
-export const STORE_URL = "https://crust-store.pages.dev";
+export { STORE_URL };
+/** The picture shown when a store link is shared, at the site's root. */
+export const SHARE_IMAGE = "og-image.png";
 export const STORE_PROJECT = "crust-store";
 /** Where the app reads the catalogue (apps/admin/src/templates/catalogue.ts says the same). */
 export const CATALOGUE_FILE = "catalogue.json";
@@ -497,9 +499,11 @@ function storeTokens() {
 /** The store's site.json. */
 export function storeSite(templates: StoreTemplate[]): Site {
   return {
-    name: "cRust",
+    name: "cRust Store",
     baseUrl: STORE_URL,
     language: "en",
+    // The picture itself is store/og-image.png (scripts/store/finish.ts puts it on the site).
+    seo: { image: `/${SHARE_IMAGE}`, imageAlt: "cRust Store: whole websites to start from, with four of the templates." },
     tokens: storeTokens(),
     header: {
       show: true,
