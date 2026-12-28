@@ -3,7 +3,7 @@ import { spawnSync } from "node:child_process";
 import { existsSync, mkdtempSync, readdirSync, readFileSync, statSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { describe, expect, it } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
 import { parse } from "yaml";
 import { SECURITY_HEADERS } from "./site-headers.mjs";
 
@@ -76,6 +76,57 @@ describe("home page: motion", () => {
   });
 });
 
+describe("home page: the moving background", () => {
+  afterEach(() => vi.unstubAllGlobals());
+
+  /** The page's own script, in a browser whose graphics are `renderer` (null: no WebGL). */
+  async function open(renderer: string | null) {
+    const asked: string[] = [], lost = vi.fn(), later: (() => void)[] = [];
+    const probe = {
+      RENDERER: 1, getParameter: (n: number) => (n === 1 ? "WebKit WebGL" : renderer),
+      getExtension: (n: string) => (n === "WEBGL_lose_context" ? { loseContext: lost } : { UNMASKED_RENDERER_WEBGL: 2 }),
+    };
+    vi.stubGlobal("window", {});
+    vi.stubGlobal("matchMedia", () => ({ matches: false }));
+    vi.stubGlobal("requestAnimationFrame", (f: () => void) => later.push(f));
+    vi.stubGlobal("setTimeout", (f: () => void) => later.push(f));
+    vi.stubGlobal("document", { createElement: () => ({ getContext: () => (renderer === null ? null : probe) }) });
+    // @ts-expect-error A plain script for the page, without types.
+    const { makeWorld } = await import("../home/page/worlds.js");
+    const canvas = { hidden: false, getContext: () => { asked.push("webgl"); return null; } };
+    const world = makeWorld(canvas as never, 0, undefined);
+    const before = asked.length;
+    while (later.length) later.shift()!();
+    return { world, canvas, asked, before, lost };
+  }
+
+  it("never starts without a graphics card, and the page can still ask it things", async () => {
+    for (const r of [null, "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)", "llvmpipe (LLVM 15.0.7, 256 bits)", "Microsoft Basic Render Driver"]) {
+      const { world, canvas, asked, lost } = await open(r);
+      expect(asked, String(r)).toEqual([]);
+      expect(canvas.hidden).toBe(true);
+      expect(lost).toHaveBeenCalledTimes(r === null ? 0 : 1);
+      world.go(1, 0.5, 0); world.stop(); world.start(); world.show(false);
+    }
+  });
+
+  it("starts on a real one, but only after the first paint, and gives the test context back", async () => {
+    for (const r of ["Apple GPU", "Adreno (TM) 740", "Mali-G78", "ANGLE (Intel, Intel(R) UHD Graphics 620 Direct3D11 vs_5_0 ps_5_0, D3D11)"]) {
+      const { asked, before, lost } = await open(r);
+      expect(before, r).toBe(0);
+      expect(asked, r).toEqual(["webgl"]);
+      expect(lost).toHaveBeenCalledTimes(1);
+    }
+  });
+
+  it("lies over a still picture of the same look, wide and tall, for every template", () => {
+    for (const { id } of JSON.parse(readFileSync("store/list.json", "utf8")).templates) {
+      for (const size of ["wide", "tall"]) expect(existsSync(`${PAGE}/img/world-${id}-${size}.webp`), `${id}: run node scripts/home-stills.mjs ${id}`).toBe(true);
+    }
+    for (const { id } of looks) expect(css).toContain(`--wide:url(img/world-${id}-wide.webp);--tall:url(img/world-${id}-tall.webp)`);
+  });
+});
+
 describe("home page: files", () => {
   const out = join(mkdtempSync(join(tmpdir(), "crust-home-")), "site");
   const run = spawnSync("node", ["scripts/build-home.mjs", out], { encoding: "utf8" });
@@ -144,6 +195,8 @@ describe("home page: files", () => {
     const headers = read("_headers");
     expect(headers.startsWith("/*\n")).toBe(true);
     for (const h of [...SECURITY_HEADERS, "Content-Security-Policy: default-src 'self'"]) expect(headers).toContain(`  ${h}`);
+    // Cloudflare adds its visitor counter to any page without "no-transform"; the rule above blocks it with a console error.
+    for (const l of listed) expect(headers, l).toContain(`\n${new URL(l).pathname}\n  Cache-Control: public, max-age=0, must-revalidate, no-transform\n`);
   });
 
   it("offers the installers of the app's current version", () => {

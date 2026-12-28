@@ -13,7 +13,7 @@ message the owner asked for every time). Content JSON: `crust-content-format`.
 The message after every `/clear` stays the same: "Read HANDOVER.md on
 branch <branch> and continue".
 
-Last updated: 2026-12-28 (own addresses and security headers; F152 done); branch `ccr-d50f7e80-weuq18`.
+Last updated: 2026-12-28 (home site quick without a graphics card; own addresses and security headers; F152 done); branch `ccr-d50f7e80-weuq18`.
 
 ## Next to build: F155, the home page in lime and black (F150 dashboard, F151 Pages and Posts, F152 Photos are done)
 
@@ -30,6 +30,7 @@ Last updated: 2026-12-28 (own addresses and security headers; F152 done); branch
   `boardui/board.css`. `npm run check:builder` can run in three parts side by side (`CHECK_PART=1/3`), `scripts/e2e/*.ts` three at a time.
 - **F155 now (his order), then F153:** the home page opens in lime and black (DECISIONS "Hands in photos, and the home page"). Pictures and the rough
   mockup script: `design/home-lime-2026-12-25` (it recolours the live page; build a proper look in `home/page`). Then run Actions -> Publish home.
+- **Home page backgrounds** have a still underneath (`home/page/img/world-*.webp`). F155 changes a background or look: run `node scripts/home-stills.mjs`. DECISIONS 2026-12-28.
 - Photos in templates: hands are OK, faces are not (owner, 2026-12-25).
 - `@remixicon/react` stays pinned to 4.8.0 (later versions have a licence we can't use). No visitor numbers.
 

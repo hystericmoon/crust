@@ -6,6 +6,8 @@ entry to docs/archive/progress-history.md.
 
 ## Current
 
+- **2026-12-28, the home site no longer freezes on devices without a graphics card.** They see a still of the same background; everyone else sees it move as before.
+  **To try:** open https://crust.hahostudio.id on your phone and pick a few templates; run PageSpeed again. **Next:** F155.
 - **2026-12-28, the three public sites use their own addresses** (crust, crust-store and crust-dl at hahostudio.id), with sharing tags, a sharing picture for the store and
   security headers on all three. Published with his yes and checked live. **To try:** paste a store link in a chat and look at the picture. **Next:** F155.
 - **2026-12-25, F152: Photos are a grid beside the chosen photo.** **To try:** open Photos, press a few, look at the tabs. Add two or three photos at once, write what the
