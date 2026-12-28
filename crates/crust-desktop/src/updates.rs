@@ -23,7 +23,7 @@ use url::Url;
 /// if Cloudflare gave the site a different address).
 pub const DEFAULT_FEED: &str = match option_env!("CRUST_UPDATE_FEED") {
     Some(feed) if !feed.is_empty() => feed,
-    _ => "https://crust-downloads.pages.dev/updates/latest.json",
+    _ => "https://crust-dl.hahostudio.id/updates/latest.json",
 };
 /// The update key's public half, built into release copies of the app.
 const BUILT_IN_KEY: Option<&str> = option_env!("CRUST_UPDATE_PUBKEY");

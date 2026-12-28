@@ -1,7 +1,11 @@
 {
-  "name": "cRust",
-  "baseUrl": "https://crust-store.pages.dev",
+  "name": "cRust Store",
+  "baseUrl": "https://crust-store.hahostudio.id",
   "language": "en",
+  "seo": {
+    "image": "/og-image.png",
+    "imageAlt": "cRust Store: whole websites to start from, with four of the templates."
+  },
   "tokens": {
     "colors": {
       "background": "#FFFFFF",

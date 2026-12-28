@@ -3,11 +3,12 @@
 // files, so they can't drift from what the app has. Styles: home/page/page.css and inner.css.
 import { copyFileSync, existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
+import { HOME_URL, STORE_URL } from "./site-headers.mjs";
 
-export const HOME = "https://crust-home.pages.dev";
+export const HOME = HOME_URL;
 const json = (file) => JSON.parse(readFileSync(file, "utf8"));
 const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
-const demo = (id) => `https://crust-store.pages.dev/demos/${id}/`;
+const demo = (id) => `${STORE_URL}/demos/${id}/`;
 
 /** Six templates have a look and a living background of their own on the home page. */
 const LOOKS = { portfolio: 0, stay: 1, gather: 2, bistro: 3, counsel: 4, community: 5 };
@@ -72,11 +73,14 @@ function page({ path, title, description, main, end, wear, fonts = [], world = "
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(description)}">
 <link rel="canonical" href="${HOME}${path}">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="cRust">
 <meta property="og:title" content="${esc(title)}">
 <meta property="og:description" content="${esc(description)}">
 <meta property="og:image" content="${HOME}/img/share.jpg">
 <meta property="og:url" content="${HOME}${path}">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="${HOME}/img/share.jpg">
 <link rel="icon" href="/icon.svg" type="image/svg+xml">
 ${wear ? "" : '<script src="/look.js"></script>\n'}<link rel="stylesheet" href="/page.css">
 <link rel="stylesheet" href="/inner.css">

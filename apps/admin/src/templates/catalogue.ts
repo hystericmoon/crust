@@ -49,7 +49,7 @@ export interface Catalogue {
 }
 
 /** Where the Crust store (F063, scripts/store/) publishes its catalogue. */
-export const STORE_CATALOGUE_ADDRESS = "https://crust-store.pages.dev/catalogue.json";
+export const STORE_CATALOGUE_ADDRESS = "https://crust-store.hahostudio.id/catalogue.json";
 
 /**
  * The catalogue the gallery reads. Off until the store sells its first

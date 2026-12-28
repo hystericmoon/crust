@@ -33,6 +33,18 @@ Features Claude suggests, still open. They are not work until the owner adds the
 
 # Standing rules and working agreements
 
+## 2026-12-28 — Own addresses, sharing tags and security headers (owner asked; details Claude, reversible)
+
+- The three addresses, the security headers and the WebSite block live in one file, `scripts/site-headers.mjs`. Store extras go on in `scripts/store/finish.ts`;
+  published sites made by users are unchanged. The store's site name is now "cRust Store" (page titles, `og:site_name`, copyright line); its logo still says cRust.
+- `store/og-image.png` is drawn by `node scripts/store/share-picture.mjs`.
+- **The showcase site (Stillwater) is a separate site with no address of its own**, still at crust-showcase.pages.dev. The home page now links to `/templates/showcase/` instead.
+- **Downloads can be published without a release:** Actions -> Publish downloads page. It puts the update feed back byte for byte and stops if the feed's version isn't this
+  repository's. The next desktop version asks crust-dl.hahostudio.id for updates; installed copies keep asking crust-downloads.pages.dev, so **never delete or redirect that address** (nor
+  crust-store.pages.dev/catalogue.json, which installed copies read).
+- **`pages.dev` that stays, on purpose:** `example.pages.dev` (means "no address set yet" in the content format), what users get from Cloudflare, tests, the owner's site at crust-site.pages.dev
+  (no own address yet), the editor's branch previews, setup guides that name Cloudflare projects, and old notes. No gmail, vercel.app or github.io address was in the repository.
+
 ## 2026-12-25 — Hands in photos, and the home page in lime and black (owner)
 
 Picked on https://claude.ai/artifact/2jmqqsW1z437c5nBM87Ycb ("hands are OK, open in lime and black, after Photos").

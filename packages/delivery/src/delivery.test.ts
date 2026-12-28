@@ -38,7 +38,7 @@ function setup(over: Partial<Env> = {}) {
   const kv = new MemoryKV();
   kv.map.set(keys.template("harbour"), JSON.stringify(harbour));
   kv.map.set(keys.file("harbour"), '{"format":"crust-template"}');
-  const env: Env = { FILES: kv, PROVIDER: "polar", MODE: "live", WEBHOOK_SECRET: SECRET, RESEND_API_KEY: "rk", STORE_URL: "https://crust-store.pages.dev", ...over };
+  const env: Env = { FILES: kv, PROVIDER: "polar", MODE: "live", WEBHOOK_SECRET: SECRET, RESEND_API_KEY: "rk", STORE_URL: "https://crust-store.hahostudio.id", ...over };
   return { kv, env };
 }
 
@@ -256,7 +256,7 @@ describe("delivery Worker (F067): pages and email", () => {
     const mail = deliveryEmail(harbour, `${ORIGIN}/d/abc`, env);
     expect(mail.text).toContain("Pages → Start from a template → Open a file");
     expect(mail.text).toContain("this page always has the newest version");
-    expect(mail.text).toContain("https://crust-store.pages.dev/download/");
+    expect(mail.text).toContain("https://crust-store.hahostudio.id/download/");
     expect(mail.text).not.toContain("test order");
   });
 

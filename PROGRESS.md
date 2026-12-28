@@ -6,10 +6,12 @@ entry to docs/archive/progress-history.md.
 
 ## Current
 
+- **2026-12-28, the three public sites use their own addresses** (crust, crust-store and crust-dl at hahostudio.id), with sharing tags, a sharing picture for the store and
+  security headers on all three. Built and checked, **not published yet**: needs his yes, then Actions -> Publish home, Publish store, Publish downloads page. **Next:** F155.
 - **2026-12-25, F152: Photos are a grid beside the chosen photo.** **To try:** open Photos, press a few, look at the tabs. Add two or three photos at once, write what the
   first one shows and press "Save and next"; then the same once on a phone. **Next:** F155, the home page in lime and black, then F153.
 - **2026-12-25, his two asks:** "Pause motion" moved from the header to the footer, on every page of the home site; the store is published again as cRust. **Next:** his save and publish for F139.
-- **2026-12-24, new home page and its inner pages are live** (PR #196, #197) at https://crust-home.pages.dev (`home/page`, `scripts/home-pages.mjs`). **To try:** open Templates, pick one, then Download. **Next:** his notes. The name is cRust in the whole product; ask him before a new desktop version.
+- **2026-12-24, new home page and its inner pages are live** (PR #196, #197) at https://crust.hahostudio.id (`home/page`, `scripts/home-pages.mjs`). **To try:** open Templates, pick one, then Download. **Next:** his notes. The name is cRust in the whole product; ask him before a new desktop version.
 - **2026-12-24, his eight-step list run by Claude first.** All eight pass on a copy of the site (`scripts/e2e/checklist.ts`); two fixes: dark logos in a photo's details in
   dark mode, and a deleted page came back when it was still open on another device. **To try:** the same list on the live editor, ending with one save and publish signed in with Google.
 - **2026-12-24, end-to-end test of the whole admin.** Nine test runs in a real browser: web on a computer and a phone, light and dark, keyboard only, the desktop

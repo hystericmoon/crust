@@ -66,7 +66,7 @@ Routing summary: `#/` or empty opens the Home page editor (`#/edit?path=/`). `#/
 | S37 | "New post" dialog | "New post" button on S36 | `posts/PostList.tsx` | D, Er (validation) |
 | S38 | "Blog page" dialog (the blog listing page's settings) | Blog page action on S36 | `posts/PostList.tsx` | D |
 | S39 | Post editor (same builder, post details in "Post settings") | `#/post?slug=…` | `App.tsx` (`PostBuilder`), `posts/editing.tsx` | Sel, Er ("There's no post at /blog/{slug}"), L, Long |
-| S40 | "Saving works on crust-admin.pages.dev." note (saving not connected) | Posts list when GitHub saving is off | `posts/PostList.tsx` | E |
+| S40 | "Saving works on crust-admin.hahostudio.id." note (saving not connected) | Posts list when GitHub saving is off | `posts/PostList.tsx` | E |
 | S41 | Post held, not saved: "Kept in this browser, not saved yet: …" (validation problems) | Post with missing required fields in S39 | `App.tsx` (`PostBuilder.save`), `posts/store.ts` | Er |
 
 ## 5. Media

@@ -1,0 +1,83 @@
+# The downloads site (crust-dl.hahostudio.id) without a new version of the app:
+# the page, its security headers, robots.txt and sitemap. The update feed that
+# is out is fetched and put back exactly as it is, so installed apps notice
+# nothing; if it doesn't match the version in this repository, nothing is
+# published. Runs only when started by hand (Actions → Publish downloads page).
+# A new version goes out with "Desktop installers" instead.
+name: Publish downloads page
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# The same group as "Desktop installers": never both at once.
+concurrency:
+  group: desktop-release
+  cancel-in-progress: false
+
+env:
+  DOWNLOADS_PROJECT: crust-downloads
+  DOWNLOADS_URL: https://crust-dl.hahostudio.id
+  PRODUCTION_BRANCH: main
+  WRANGLER_VERSION: 4.145.0
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install
+        run: npm ci
+
+      - name: Fetch the update feed that is out
+        run: |
+          mkdir -p dist
+          curl -fsSL --retry 3 -o dist/latest.json "$DOWNLOADS_URL/updates/latest.json"
+
+      - name: Put together the downloads site
+        run: npm run publish:downloads
+
+      - name: Check the installers can be downloaded
+        run: |
+          grep -ohE 'https://github.com/[^"]+/releases/download/[^"]+' dist/downloads/index.html dist/downloads/updates/latest.json | sort -u | while read -r url; do
+            curl -fsSIL --retry 3 -o /dev/null "$url" || { echo "::error::$url can't be downloaded."; exit 1; }
+          done
+
+      - name: Install Chromium for the accessibility check
+        run: npx playwright-core install --with-deps chromium
+
+      - name: Accessibility check (stops the publish on serious issues)
+        run: node scripts/check-a11y.mjs dist/downloads
+
+      - name: Deploy to Cloudflare Pages
+        run: |
+          npx --yes "wrangler@$WRANGLER_VERSION" pages deploy dist/downloads \
+            --project-name="$DOWNLOADS_PROJECT" \
+            --branch="$PRODUCTION_BRANCH" \
+            --commit-hash="$GITHUB_SHA"
+
+      - name: Check the live site
+        run: |
+          for attempt in $(seq 1 12); do
+            if curl -fsSI --max-time 10 "$DOWNLOADS_URL/" | grep -qi '^x-frame-options: DENY' && curl -fsSL --max-time 10 "$DOWNLOADS_URL/updates/latest.json" | cmp -s - dist/latest.json; then
+              echo "Downloads site is live: $DOWNLOADS_URL"
+              echo "Live at $DOWNLOADS_URL" >> "$GITHUB_STEP_SUMMARY"
+              exit 0
+            fi
+            echo "Attempt $attempt: not ready yet, waiting 15s"
+            sleep 15
+          done
+          echo "::error::$DOWNLOADS_URL did not serve the new page, or the update feed changed, within 3 minutes."
+          exit 1

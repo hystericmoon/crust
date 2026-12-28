@@ -268,7 +268,7 @@ export function MediaPicker() {
               {media.status === "loading" || media.status === "idle" ? (
                 <p className="mp-note">Loading your photos…</p>
               ) : media.status === "off" ? (
-                <p className="mp-note">The photo library needs saving to be switched on, which works on crust-admin.pages.dev. Here you can still type a web address in the image field.</p>
+                <p className="mp-note">The photo library needs saving to be switched on, which works on crust-admin.hahostudio.id. Here you can still type a web address in the image field.</p>
               ) : media.status === "error" ? (
                 <p className="mp-note">
                   {media.error}{" "}
