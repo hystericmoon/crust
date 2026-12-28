@@ -33,6 +33,17 @@ Features Claude suggests, still open. They are not work until the owner adds the
 
 # Standing rules and working agreements
 
+## 2026-12-28 — The home site stays quick without a graphics card (owner asked; details Claude, reversible)
+
+- `home/page/worlds.js` asks a throwaway canvas which graphics are there. None, or software ones (SwiftShader, llvmpipe, Microsoft Basic Render and the like): the moving
+  background never starts. On a real card it starts after the first paint and looks as before.
+- **The fallback is a still of the same background**, one wide and one tall per template (`home/page/img/world-*.webp`, 16 to 127 KB), shown first to everybody.
+  After changing a background or adding a template run `node scripts/home-stills.mjs [id]`; a test fails if one is missing.
+- **Best Practices 92 was Cloudflare's visitor counter** (Web Analytics, switched on for hahostudio.id): Cloudflare adds its script to the pages and our security rule blocks it,
+  with a console error. cRust collects no visitor numbers, so the pages of all three sites (home, store with its demos, downloads) now say `no-transform`
+  (`PAGES_AS_THEY_ARE` in `scripts/site-headers.mjs`), which stops it being added. The owner chose this over switching the counter off (2026-12-28): it is
+  one setting for the whole of hahostudio.id, and he keeps it for his other sites.
+
 ## 2026-12-28 — Own addresses, sharing tags and security headers (owner asked; details Claude, reversible)
 
 - The three addresses, the security headers and the WebSite block live in one file, `scripts/site-headers.mjs`. Store extras go on in `scripts/store/finish.ts`;

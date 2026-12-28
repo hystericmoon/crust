@@ -86,7 +86,7 @@ ${wear ? "" : '<script src="/look.js"></script>\n'}<link rel="stylesheet" href="
 <link rel="stylesheet" href="/inner.css">
 <style>
 ${faces([...(wear ? [wear.head, wear.text] : []), ...fonts])}
-${own ? `:root{${vars(wear)}}` : ""}
+${own ? `:root{${vars(wear)};--wide:url(/img/world-${wear.id}-wide.webp);--tall:url(/img/world-${wear.id}-tall.webp)}` : ""}
 </style>
 <script type="module" src="/inner.js"></script>
 </head>

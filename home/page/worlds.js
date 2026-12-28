@@ -1,6 +1,7 @@
 // Six living backgrounds for the home page, drawn by the graphics card (WebGL, no library).
 // Each template has its own world; changing template spreads the new one out from the place that was pressed.
-// Without WebGL the page keeps its plain background colour, and nothing else changes.
+// A still picture of the same world (img/world-*.webp, made by scripts/home-stills.mjs) lies underneath from the start.
+// The moving one takes over after the first paint, and only on a real graphics card: without one the picture stays.
 
 const HEAD = `precision highp float;
 uniform vec2 R,M,O;uniform float T,K;uniform int A,B;uniform vec3 C0,C1,C2;
@@ -93,11 +94,48 @@ void main(){vec2 u=gl_FragCoord.xy/R;float k=R.x/R.y;vec2 q=vec2(u.x*k,u.y);vec3
 
 export const still = matchMedia("(prefers-reduced-motion: reduce)");
 
+/** Graphics worked out by the processor instead of a graphics card: every frame would hold up the whole page. */
+export const isSoftware = (renderer) => /swiftshader|llvmpipe|softpipe|software|subzero|basic render/i.test(renderer);
+
+/** True on a real graphics card. Asks a throwaway canvas, and gives its context back at once. */
+export function hasGraphicsCard() {
+  const gl = document.createElement("canvas").getContext("webgl");
+  if (!gl) return false;
+  // Firefox names the card here, and warns in the console about the extension; Chrome and Safari need the extension.
+  let name = String(gl.getParameter(gl.RENDERER));
+  const info = /^webkit webgl$/i.test(name) && gl.getExtension("WEBGL_debug_renderer_info");
+  if (info) name = String(gl.getParameter(info.UNMASKED_RENDERER_WEBGL));
+  gl.getExtension("WEBGL_lose_context")?.loseContext();
+  return !isSoftware(name);
+}
+
+/** After the first paint, when the browser has a moment. */
+const afterPaint = (run) => requestAnimationFrame(() => {
+  if (window.requestIdleCallback) requestIdleCallback(run, { timeout: 2000 }); else setTimeout(run, 200);
+});
+
 /** `colours`: paper, main and accent (hex), for the two worlds that take a template's own colours. */
 export function makeWorld(canvas, first, colours) {
+  let world = null, at = first, moving = !still.matches, seen = true;
+  afterPaint(() => {
+    world = hasGraphicsCard() ? paint(canvas, at, colours, moving, seen) : null;
+    if (!world) { canvas.hidden = true; return; }
+    canvas.classList.add("on");
+    // Once it has faded in, the still picture isn't needed (nor fetched for the next look).
+    setTimeout(() => document.documentElement.classList.add("live"), 900);
+  });
+  return {
+    go(next, x, y) { at = next; world?.go(next, x, y); },
+    stop() { moving = false; world?.stop(); },
+    start() { moving = true; world?.start(); },
+    show(on) { seen = on; world?.show(on); },
+  };
+}
+
+/** The moving picture itself, or null when this browser can't draw it. */
+function paint(canvas, first, colours, moving, seen) {
   const gl = canvas.getContext("webgl", { antialias: false, powerPreference: "high-performance" });
-  const nothing = { go() {}, stop() {}, start() {}, show() {} };
-  if (!gl) return nothing;
+  if (!gl) return null;
   const shader = (type, source) => { const s = gl.createShader(type); gl.shaderSource(s, source); gl.compileShader(s); return s; };
   const program = gl.createProgram();
   const frag = shader(gl.FRAGMENT_SHADER, HEAD + WORLDS + MAIN);
@@ -105,7 +143,7 @@ export function makeWorld(canvas, first, colours) {
   gl.attachShader(program, frag);
   gl.bindAttribLocation(program, 0, "a");
   gl.linkProgram(program);
-  if (!gl.getProgramParameter(program, gl.LINK_STATUS)) { console.warn(gl.getShaderInfoLog(frag)); canvas.hidden = true; return nothing; }
+  if (!gl.getProgramParameter(program, gl.LINK_STATUS)) { console.warn(gl.getShaderInfoLog(frag)); return null; }
   gl.useProgram(program);
   gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
   gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
@@ -115,7 +153,7 @@ export function makeWorld(canvas, first, colours) {
 
   (colours ?? []).forEach((c, i) => gl.uniform3f(U[`C${i}`], ...[1, 3, 5].map((k) => parseInt(c.slice(k, k + 2), 16) / 255)));
 
-  let from = first, to = first, mix = 1, origin = [0.5, 0], time = 30, last = 0, frame = 0, moving = !still.matches, seen = true;
+  let from = first, to = first, mix = 1, origin = [0.5, 0], time = 30, last = 0, frame = 0;
   let mouse = [0.5, 0.5], aim = [0.5, 0.5], quality = 0.62, slow = 0;
   const draw = () => {
     gl.uniform2f(U.R, canvas.width, canvas.height); gl.uniform2f(U.M, ...mouse); gl.uniform2f(U.O, ...origin);

@@ -14,6 +14,12 @@ export const SECURITY_HEADERS = [
 /** A `_headers` file: the security headers (and `extra`) for every address, then `rest` for particular folders. */
 export const headersFile = (extra = [], rest = "") => `/*\n${[...SECURITY_HEADERS, ...extra].map((h) => `  ${h}\n`).join("")}${rest}`;
 
+/**
+ * Rules for every page (addresses that end in "/"), not for files. "no-transform" stops Cloudflare adding its visitor counter
+ * (Web Analytics is on for the whole of hahostudio.id): cRust collects no visitor numbers. The rest is what Pages sends anyway.
+ */
+export const PAGES_AS_THEY_ARE = ["/", "/*/"].map((path) => `${path}\n  Cache-Control: public, max-age=0, must-revalidate, no-transform\n`).join("");
+
 /** The WebSite block for a site's first page. */
 export const websiteJsonLd = (name, address) =>
   `<script type="application/ld+json">${JSON.stringify({
