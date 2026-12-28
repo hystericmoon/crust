@@ -42,7 +42,10 @@ Features Claude suggests, still open. They are not work until the owner adds the
 - **Best Practices 92 was Cloudflare's visitor counter** (Web Analytics, switched on for hahostudio.id): Cloudflare adds its script to the pages and our security rule blocks it,
   with a console error. cRust collects no visitor numbers, so the pages of all three sites (home, store with its demos, downloads) now say `no-transform`
   (`PAGES_AS_THEY_ARE` in `scripts/site-headers.mjs`), which stops it being added. The owner chose this over switching the counter off (2026-12-28): it is
-  one setting for the whole of hahostudio.id, and he keeps it for his other sites.
+  one setting for the whole of hahostudio.id, and he keeps it for his other sites. The price: Cloudflare doesn't compress those pages any more (4 to 13 KB on
+  the home site, 80 to 98 KB on the store, still 100 for performance on 2026-12-28).
+- **The store has the cRust icon in the browser tab** (owner's yes, 2026-12-28): `brand/logo/icon-small.svg`, added in `scripts/store/finish.ts`. The demos keep none:
+  each stands in for a customer's own site.
 
 ## 2026-12-28 — Own addresses, sharing tags and security headers (owner asked; details Claude, reversible)
 
